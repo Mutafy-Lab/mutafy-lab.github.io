@@ -11,7 +11,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="1688 China Import Duty &amp; Landed Cost Calculator — Mutafy" />
   <meta property="og:description" content="Free zero-login formula converting 1688 RMB factory prices into MYR, SGD, GBP, or USD doorstep landed cost." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/app.css" />
   <script type="application/ld+json">
   {
@@ -36,19 +38,26 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
+        </span>
+        <span data-brand-name>Mutafy</span>
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="../">All Tools</a>
-        <a href="../profit/?preset=shopee_my">Open 1688 + Margin Calc</a>
+        <a href="../">Overview</a>
+        <a href="../profit/?preset=shopee_my">Profit</a>
         <a href="../shopee-my/">Shopee MY</a>
-        <a href="../tiktok-shop/">TikTok Shop</a>
+        <a href="../tiktok-shop/">TikTok</a>
       </nav>
-    </header>
+    </div>
+  </div>
 
+  <div class="wrap">
     <main>
-      <div class="eyebrow">1688 RMB (¥) → Doorstep Landed Cost → Marketplace Profit</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>1688 RMB (¥) → Doorstep Landed Cost → Profit</div>
       <h1>1688 China Import Duty &amp; Landed Cost Calculator</h1>
 
       <section class="aeo-answer" aria-label="Direct Answer">
@@ -59,18 +68,20 @@
 
       <article class="card" style="margin-bottom:20px;">
         <h2>Standard 1688 Cross-Border Corridor Presets</h2>
-        <table class="breakdown">
-          <thead><tr><th>Corridor</th><th>Typical FX (from 1 RMB)</th><th>Standard Import Tax / LVG / VAT</th></tr></thead>
-          <tbody>
-            <tr><td>China (1688) → Malaysia</td><td>0.62 MYR</td><td>10% LVG / SST</td></tr>
-            <tr><td>China (1688) → Singapore</td><td>0.19 SGD</td><td>9% GST</td></tr>
-            <tr><td>China (1688) → United Kingdom</td><td>0.11 GBP</td><td>20% UK VAT</td></tr>
-            <tr><td>China (1688) → United States</td><td>0.14 USD</td><td>15%+ Tariff (varies by HS)</td></tr>
-          </tbody>
-        </table>
+        <div class="table-wrap">
+          <table class="breakdown">
+            <thead><tr><th>Corridor</th><th>Typical FX (from 1 RMB)</th><th>Standard Import Tax / LVG / VAT</th></tr></thead>
+            <tbody>
+              <tr><td>China (1688) → Malaysia</td><td class="num">0.62 MYR</td><td>10% LVG / SST</td></tr>
+              <tr><td>China (1688) → Singapore</td><td class="num">0.19 SGD</td><td>9% GST</td></tr>
+              <tr><td>China (1688) → United Kingdom</td><td class="num">0.11 GBP</td><td>20% UK VAT</td></tr>
+              <tr><td>China (1688) → United States</td><td class="num">0.14 USD</td><td>15%+ Tariff (varies by HS)</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="actions">
-          <a class="btn btn-primary" href="../profit/?preset=shopee_my">Open Free 1688 Landed Cost Calculator →</a>
-          <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener">Pull Live 1688 Supplier Tiers (Apify)</a>
+          <a class="btn btn-primary" href="../profit/?preset=shopee_my">Open 1688 Landed Calculator</a>
+          <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener">Live 1688 Supplier Data</a>
         </div>
       </article>
 
@@ -82,7 +93,7 @@
 
     <footer class="foot">
       <div><strong data-brand-name>Mutafy</strong> · Cross-border China sourcing &amp; landed-cost utilities</div>
-      <div><a href="../3d-print/">Try Bambu 3D Print Calculator →</a></div>
+      <div><a href="../3d-print/">Bambu 3D Print Profit Calculator</a></div>
     </footer>
   </div>
   <script src="../assets/theme-loader.js"></script>

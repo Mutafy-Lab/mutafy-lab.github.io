@@ -38,16 +38,23 @@
     Object.keys(cfg.themes || {}).forEach(k => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.textContent = k.replace("-", " ");
+      btn.textContent = (cfg.themes[k].label || k).split(" (")[0];
       btn.style.cssText =
-        "font-size:11px;padding:4px 8px;border-radius:6px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;" +
-        (k === activeKey ? "font-weight:800;outline:2px solid var(--accent);" : "opacity:.8;");
+        "font-size:11.5px;padding:4px 9px;border-radius:7px;border:1px solid var(--border);background:var(--surface);color:var(--ink);cursor:pointer;min-height:28px;" +
+        (k === activeKey ? "font-weight:700;border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);" : "opacity:.82;");
       btn.addEventListener("click", () => {
         applyThemeVars(cfg.themes[k]);
         try { localStorage.setItem("hustle_theme", k); } catch (_) {}
-        wrap.querySelectorAll("button").forEach(b => { b.style.outline = "none"; b.style.fontWeight = "500"; });
-        btn.style.outline = "2px solid var(--accent)";
-        btn.style.fontWeight = "800";
+        wrap.querySelectorAll("button").forEach(b => {
+          b.style.borderColor = "var(--border)";
+          b.style.boxShadow = "none";
+          b.style.fontWeight = "500";
+          b.style.opacity = "0.82";
+        });
+        btn.style.borderColor = "var(--accent)";
+        btn.style.boxShadow = "inset 0 0 0 1px var(--accent)";
+        btn.style.fontWeight = "700";
+        btn.style.opacity = "1";
       });
       wrap.appendChild(btn);
     });
@@ -73,7 +80,6 @@
     .then(r => r.json())
     .then(b => {
       document.querySelectorAll("[data-brand-name]").forEach(el => { el.textContent = b.brand_name; });
-      document.querySelectorAll(".brand-mark").forEach(el => { el.textContent = (b.brand_name || "T")[0].toUpperCase(); });
       document.querySelectorAll("[data-polar-csv]").forEach(el => { el.href = b.polar_pro_csv_checkout; });
       document.querySelectorAll("[data-polar-maker]").forEach(el => { el.href = b.polar_maker_kit_checkout; });
       document.querySelectorAll("[data-apify-link]").forEach(el => { el.href = b.apify_actor_url; });

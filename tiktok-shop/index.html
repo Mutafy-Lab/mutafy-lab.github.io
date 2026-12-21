@@ -11,7 +11,9 @@
   <meta property="og:type" content="article" />
   <meta property="og:title" content="TikTok Shop Affiliate Profit &amp; Break-Even ROAS Guide — Mutafy" />
   <meta property="og:description" content="Why a 15% creator affiliate cut pushes break-even ROAS on a $29.99 TikTok Shop product to 2.60x–2.68x." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/app.css" />
   <script type="application/ld+json">
   {
@@ -36,19 +38,26 @@
   </script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
+        </span>
+        <span data-brand-name>Mutafy</span>
+      </a>
       <nav class="nav" aria-label="Primary">
-        <a href="../">All Tools</a>
-        <a href="../profit/?preset=tiktok_us">Open TikTok Calculator</a>
-        <a href="../shopee-my/">Shopee MY Guide</a>
-        <a href="../1688-landed-cost/">1688 Landed Cost</a>
+        <a href="../">Overview</a>
+        <a href="../profit/?preset=tiktok_us">Profit</a>
+        <a href="../shopee-my/">Shopee MY</a>
+        <a href="../1688-landed-cost/">1688</a>
       </nav>
-    </header>
+    </div>
+  </div>
 
+  <div class="wrap">
     <main>
-      <div class="eyebrow">Affiliate Stacking · Break-Even ROAS · Zero Login</div>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Affiliate Stacking · Break-Even ROAS · Zero Login</div>
       <h1>TikTok Shop True Net Profit &amp; Break-Even ROAS</h1>
 
       <section class="aeo-answer" aria-label="Direct Answer">
@@ -59,20 +68,40 @@
 
       <article class="card" style="margin-bottom:20px;">
         <h2>Worked TikTok Shop US Order ($29.99 Retail · 15% Creator Affiliate)</h2>
-        <table class="breakdown">
-          <thead><tr><th>Line Item</th><th>Rate</th><th>USD</th></tr></thead>
-          <tbody>
-            <tr><td>Selling Price</td><td>100%</td><td>$29.99</td></tr>
-            <tr><td>Landed COGS + Shipping/Packaging</td><td>—</td><td>-$11.00</td></tr>
-            <tr><td>Referral + Payment + Flat Fee</td><td>6% + 2.9% + $0.30</td><td>-$2.97</td></tr>
-            <tr><td>Creator Affiliate Commission</td><td>15.0%</td><td>-$4.50</td></tr>
-            <tr><td>4% Return Shrinkage Buffer</td><td>4.0%</td><td>-$0.31</td></tr>
-            <tr class="total"><td>Pre-Ad Profit (Break-Even ROAS = 2.68x)</td><td>37.4%</td><td>$11.21</td></tr>
-          </tbody>
-        </table>
+        <div class="waterfall-box">
+          <div class="wf-head">
+            <span class="wf-title">$29.99 Order Pre-Ad Split</span>
+            <span class="num" style="font-size:12px;color:var(--muted);">Break-Even ROAS: 2.68x</span>
+          </div>
+          <div class="wf-track">
+            <div class="wf-seg cogs" style="width:36.7%"></div>
+            <div class="wf-seg fees" style="width:24.9%"></div>
+            <div class="wf-seg ads" style="width:1.0%"></div>
+            <div class="wf-seg profit" style="width:37.4%"></div>
+          </div>
+          <div class="wf-legend">
+            <div class="wf-item"><span class="wf-dot cogs"></span>COGS+Ship <strong>37%</strong></div>
+            <div class="wf-item"><span class="wf-dot fees"></span>Fees+Aff <strong>25%</strong></div>
+            <div class="wf-item"><span class="wf-dot ads"></span>Returns <strong>1%</strong></div>
+            <div class="wf-item"><span class="wf-dot profit"></span>Pre-Ad <strong>37%</strong></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="breakdown">
+            <thead><tr><th>Line Item</th><th>Rate</th><th>USD</th></tr></thead>
+            <tbody>
+              <tr><td>Selling Price</td><td>100%</td><td>$29.99</td></tr>
+              <tr><td>Landed COGS + Shipping/Packaging</td><td>—</td><td>-$11.00</td></tr>
+              <tr><td>Referral + Payment + Flat Fee</td><td>6% + 2.9% + $0.30</td><td>-$2.97</td></tr>
+              <tr><td>Creator Affiliate Commission</td><td>15.0%</td><td>-$4.50</td></tr>
+              <tr><td>4% Return Shrinkage Buffer</td><td>4.0%</td><td>-$0.31</td></tr>
+              <tr class="total"><td>Pre-Ad Profit (Break-Even ROAS = 2.68x)</td><td>37.4%</td><td>$11.21</td></tr>
+            </tbody>
+          </table>
+        </div>
         <div class="actions">
-          <a class="btn btn-primary" href="../profit/?preset=tiktok_us">Run TikTok Shop US Calculator ($) →</a>
-          <a class="btn btn-ghost" href="../profit/?preset=tiktok_my">Run TikTok Shop MY Calculator (RM) →</a>
+          <a class="btn btn-primary" href="../profit/?preset=tiktok_us&sell=29.99&cogs=6.50&ad=4.00">Run TikTok Shop US Calculator</a>
+          <a class="btn btn-ghost" href="../profit/?preset=tiktok_my">Run TikTok Shop MY Calculator</a>
         </div>
       </article>
 
@@ -84,7 +113,7 @@
 
     <footer class="foot">
       <div><strong data-brand-name>Mutafy</strong> · Zero-login TikTok Shop profit utilities</div>
-      <div><a href="../1688-landed-cost/">Calculate 1688 China Landed Cost →</a></div>
+      <div><a href="../1688-landed-cost/">Calculate 1688 China Landed Cost</a></div>
     </footer>
   </div>
   <script src="../assets/theme-loader.js"></script>

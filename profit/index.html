@@ -11,7 +11,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Shopee MY, TikTok Shop &amp; 1688 True Net Profit Calculator — Mutafy" />
   <meta property="og:description" content="2026 true net profit calculator with 8% SST on Shopee fees, RM0.50 support fee, TikTok affiliate ROAS, 1688 landed cost, and browser-local CSV audit." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/app.css" />
   <script type="application/ld+json">
   {
@@ -48,146 +50,193 @@
   }
   </script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
-      <nav class="nav">
-        <a href="../">All Tools</a>
-        <a class="active" href="./">Shopee / TikTok / 1688 Profit</a>
-        <a href="../3d-print/">Bambu 3D Print Profit</a>
+<body class="has-sticky-bar">
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
+        </span>
+        <span data-brand-name>Mutafy</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a class="active" href="./">Profit</a>
+        <a href="../3d-print/">3D Print</a>
+        <a class="nav-cta" href="../pro-csv/">CSV Audit</a>
       </nav>
-    </header>
-
-    <div class="eyebrow">2026 Fee Stack · Zero OAuth · Side-by-Side Platform Arbitrage</div>
-    <h1>Shopee, TikTok Shop &amp; 1688 True Net Profit</h1>
-    <p class="lead">Your dashboard hides 8% SST on fees, RM0.50 platform support fees, Live Xtra/voucher deductions, creator affiliate cuts, and return shrinkage. See your real pocket profit in 5 seconds.</p>
-    <section class="aeo-answer" aria-label="Direct Answer">
-      <strong class="aeo-tag">Quick Answer · True 2026 Net Margin Formula</strong>
-      <p><strong>True Net Profit</strong> equals Selling Price minus Landed COGS (1688 RMB + FX + freight + LVG/VAT), Marketplace Fees (Commission + Txn + Programme + Flat Support Fee + <strong>8% SST on fees</strong> + Creator Affiliate %), Packaging, Ad Spend, and Return Shrinkage. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
-    </section>
-
-    <div class="tabs" role="tablist">
-      <button class="tab-btn active" data-preset="shopee_my" type="button">Shopee MY (RM)</button>
-      <button class="tab-btn" data-preset="tiktok_my" type="button">TikTok Shop MY (RM)</button>
-      <button class="tab-btn" data-preset="tiktok_us" type="button">TikTok Shop US ($)</button>
-      <button class="tab-btn" data-preset="lazada_my" type="button">Lazada MY (RM)</button>
     </div>
+  </div>
 
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h2>1. 1688 China Landed Cost (Optional Auto-Fill)</h2>
-          <div class="form-grid">
-            <label class="field">1688 Factory Price (RMB ¥)<input id="rmbPrice" type="number" step="0.1" value="18" /></label>
-            <label class="field">FX Rate (1 RMB → Dest)<input id="fxRate" type="number" step="0.01" value="0.62" /></label>
-            <label class="field">Sea/Air Freight / Unit<input id="freightUnit" type="number" step="0.1" value="2.80" /></label>
-            <label class="field">Duty / LVG / VAT (%)<input id="dutyPct" type="number" step="0.5" value="10" /></label>
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>2026 Fee Stack · Zero OAuth · Platform Arbitrage</div>
+      <h1>Shopee, TikTok Shop &amp; 1688 True Net Profit</h1>
+      <p class="lead">Every hidden fee stacked in one place: 8% SST on platform fees, RM0.50 support fee, Free Shipping/Live Xtra deductions, creator affiliate cuts, and return shrinkage.</p>
+
+      <div class="tabs" role="tablist" aria-label="Marketplace presets">
+        <button class="tab-btn active" data-preset="shopee_my" type="button" role="tab">Shopee MY (RM)</button>
+        <button class="tab-btn" data-preset="tiktok_my" type="button" role="tab">TikTok Shop MY (RM)</button>
+        <button class="tab-btn" data-preset="tiktok_us" type="button" role="tab">TikTok Shop US ($)</button>
+        <button class="tab-btn" data-preset="lazada_my" type="button" role="tab">Lazada MY (RM)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>1. 1688 China Landed Cost (Optional Auto-Fill)</h2>
+            <div class="form-grid">
+              <label class="field">1688 Factory Price (RMB ¥)<input id="rmbPrice" type="number" step="0.1" value="18" /></label>
+              <label class="field">FX Rate (1 RMB → Dest)<input id="fxRate" type="number" step="0.01" value="0.62" /></label>
+              <label class="field">Sea/Air Freight / Unit<input id="freightUnit" type="number" step="0.1" value="2.80" /></label>
+              <label class="field">Duty / LVG / VAT (%)<input id="dutyPct" type="number" step="0.5" value="10" /></label>
+            </div>
+            <div class="actions">
+              <button id="applyLandedBtn" class="btn btn-ghost" type="button"><span>Apply Landed COGS (<span id="landedPreview">RM 15.53</span>)</span></button>
+            </div>
           </div>
-          <div class="actions">
-            <button id="applyLandedBtn" class="btn btn-ghost" type="button">Apply Landed Cost (<span id="landedPreview">RM 15.53</span>) to COGS ↓</button>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>2. Order Price &amp; 2026 Marketplace Fee Stack</h2>
+            <div class="form-grid">
+              <label class="field">Selling Price (<span class="cur">RM</span>)<input id="sellPrice" type="number" step="0.1" value="49.90" /></label>
+              <label class="field">Unit Landed COGS (<span class="cur">RM</span>)<input id="cogs" type="number" step="0.1" value="16.00" /></label>
+              <label class="field">Platform Commission (%)<input id="commissionPct" type="number" step="0.1" value="7.5" /></label>
+              <label class="field">Payment / Txn Fee (%)<input id="txnFeePct" type="number" step="0.1" value="3.5" /></label>
+              <label class="field">Free Ship / Cashback / Live (%)<input id="programmePct" type="number" step="0.1" value="5.5" /></label>
+              <label class="field">Affiliate Creator Cut (%)<input id="affiliatePct" type="number" step="0.5" value="0" /></label>
+              <label class="field">Flat Support Fee (<span class="cur">RM</span>)<input id="flatSupportFee" type="number" step="0.05" value="0.50" /></label>
+              <label class="field">SST / Tax on Fees (%)<input id="feeTaxPct" type="number" step="0.5" value="8" /></label>
+              <label class="field">Packaging + Seller Ship (<span class="cur">RM</span>)<input id="shippingPackaging" type="number" step="0.1" value="2.20" /></label>
+              <label class="field">Ad Spend / Order (<span class="cur">RM</span>)<input id="adSpendPerOrder" type="number" step="0.1" value="5.00" /></label>
+              <label class="field">Return / Damaged Rate (%)<input id="returnRatePct" type="number" step="0.5" value="4" /></label>
+            </div>
           </div>
         </div>
 
-        <div class="card" style="margin-top:16px;">
-          <h2>2. Order Price &amp; 2026 Marketplace Fee Stack</h2>
-          <div class="form-grid">
-            <label class="field">Selling Price (<span class="cur">RM</span>)<input id="sellPrice" type="number" step="0.1" value="49.90" /></label>
-            <label class="field">Unit Landed COGS (<span class="cur">RM</span>)<input id="cogs" type="number" step="0.1" value="16.00" /></label>
-            <label class="field">Platform Commission (%)<input id="commissionPct" type="number" step="0.1" value="7.5" /></label>
-            <label class="field">Payment / Txn Fee (%)<input id="txnFeePct" type="number" step="0.1" value="3.5" /></label>
-            <label class="field">Free Ship / Cashback / Live (%)<input id="programmePct" type="number" step="0.1" value="5.5" /></label>
-            <label class="field">Affiliate Creator Cut (%)<input id="affiliatePct" type="number" step="0.5" value="0" /></label>
-            <label class="field">Flat Support Fee (<span class="cur">RM</span>)<input id="flatSupportFee" type="number" step="0.05" value="0.50" /></label>
-            <label class="field">SST / Tax on Fees (%)<input id="feeTaxPct" type="number" step="0.5" value="8" /></label>
-            <label class="field">Packaging + Seller Ship (<span class="cur">RM</span>)<input id="shippingPackaging" type="number" step="0.1" value="2.20" /></label>
-            <label class="field">Ad Spend / Order (<span class="cur">RM</span>)<input id="adSpendPerOrder" type="number" step="0.1" value="5.00" /></label>
-            <label class="field">Return / Damaged Rate (%)<input id="returnRatePct" type="number" step="0.5" value="4" /></label>
+        <div>
+          <div class="card" id="autopsyCard">
+            <h2>True Net Profit Autopsy</h2>
+
+            <div class="waterfall-box" aria-live="polite">
+              <div class="wf-head">
+                <span class="wf-title">Order Revenue Split</span>
+                <span class="num" style="font-size:12px;color:var(--muted);" id="pFeeSummary">Fees: RM 9.43</span>
+              </div>
+              <div class="wf-track" role="img" aria-label="Profit waterfall bar">
+                <div id="pWfCogs" class="wf-seg cogs" style="width:32%"></div>
+                <div id="pWfFees" class="wf-seg fees" style="width:19%"></div>
+                <div id="pWfAds" class="wf-seg ads" style="width:15%"></div>
+                <div id="pWfProfit" class="wf-seg profit" style="width:34%"></div>
+              </div>
+              <div class="wf-legend">
+                <div class="wf-item"><span class="wf-dot cogs"></span>COGS <strong id="pLgCogs">32%</strong></div>
+                <div class="wf-item"><span class="wf-dot fees"></span>Fees <strong id="pLgFees">19%</strong></div>
+                <div class="wf-item"><span class="wf-dot ads"></span>Ads+Ret <strong id="pLgAds">15%</strong></div>
+                <div class="wf-item"><span class="wf-dot profit"></span>Pocket <strong id="pLgProfit">34%</strong></div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div id="kpiProfit" class="kpi good">
+                <div class="k-label">Net Profit / Order</div>
+                <div id="outProfit" class="k-val">RM 0.00</div>
+              </div>
+              <div id="kpiMargin" class="kpi good">
+                <div class="k-label">True Net Margin</div>
+                <div id="outMargin" class="k-val">0.0%</div>
+              </div>
+              <div class="kpi">
+                <div class="k-label">Break-Even ROAS</div>
+                <div id="outRoas" class="k-val">0.0x</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="breakdown">
+                <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+                <tbody id="breakdownBody"></tbody>
+              </table>
+            </div>
+
+            <div style="font-size:13.5px;color:var(--muted);margin-bottom:10px;">
+              Min. selling price for <strong>20% net margin</strong>: <strong class="num" id="outMin20">—</strong>
+            </div>
+
+            <div class="actions">
+              <button id="downloadPngBtn" class="btn btn-dark" type="button">Download Autopsy PNG</button>
+              <button id="copySummaryBtn" class="btn btn-ghost" type="button">Copy Breakdown</button>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>Side-by-Side Platform Arbitrage (Same COGS)</h2>
+            <div class="table-wrap">
+              <table class="breakdown" style="margin-bottom:0;">
+                <thead><tr><th>Channel</th><th>Total Fees</th><th>Net Profit</th><th>Margin</th></tr></thead>
+                <tbody id="compareBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>3. Browser-Local Bulk-SKU CSV Auditor (Zero OAuth)</h2>
+            <p style="font-size:13.5px;color:var(--muted);margin:0 0 12px;">Drop a CSV with columns <code>sku,sell_price,cogs</code>. Runs 100% locally in your browser — preview first 5 SKUs free.</p>
+            <label class="dropzone" for="csvInput">
+              <strong>Upload SKU Catalog CSV</strong> (or test with sample 6-SKU catalog below)
+              <input id="csvInput" type="file" accept=".csv,text/csv" style="display:none;" />
+            </label>
+            <div class="actions">
+              <button id="sampleCsvBtn" class="btn btn-ghost" type="button">Run 6-SKU Sample</button>
+            </div>
+            <div id="csvOut" style="margin-top:14px;"></div>
+          </div>
+
+          <div class="upsell">
+            <div class="upsell-price">
+              <span class="up-amt">$19</span>
+              <span class="up-term">one-time · unlimited 1,000-SKU offline export</span>
+            </div>
+            <h3>Pro Bulk-SKU Margin Auditor + 1688 Sourcing Templates</h3>
+            <p>Flag every negative-margin SKU across Shopee and TikTok in 2 seconds with zero Seller Centre login — plus direct link to our $2/1K 1688 &amp; Xiaohongshu Data Actors.</p>
+            <div class="actions">
+              <a class="btn btn-primary" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Pro CSV Pack</a>
+              <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener" style="background:transparent;color:#ffffff;border-color:#475569;">Live 1688 Data API</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div>
-        <div class="card">
-          <h2>True Net Profit Autopsy</h2>
-          <div class="kpi-row">
-            <div id="kpiProfit" class="kpi good">
-              <div class="k-label">Net Profit / Order</div>
-              <div id="outProfit" class="k-val">RM 0.00</div>
-            </div>
-            <div id="kpiMargin" class="kpi good">
-              <div class="k-label">True Net Margin</div>
-              <div id="outMargin" class="k-val">0.0%</div>
-            </div>
-            <div class="kpi">
-              <div class="k-label">Break-Even ROAS</div>
-              <div id="outRoas" class="k-val">0.0x</div>
-            </div>
-          </div>
-
-          <table class="breakdown">
-            <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
-            <tbody id="breakdownBody"></tbody>
-          </table>
-
-          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
-            Min. selling price for <strong>20% net margin</strong>: <strong id="outMin20">—</strong>
-          </div>
-
-          <div class="actions">
-            <button id="downloadPngBtn" class="btn btn-dark" type="button">Download Margin Autopsy PNG</button>
-            <button id="copySummaryBtn" class="btn btn-ghost" type="button">Copy Breakdown</button>
-          </div>
-        </div>
-
-        <div class="card" style="margin-top:16px;">
-          <h2>Side-by-Side Platform Arbitrage (Same COGS)</h2>
-          <table class="breakdown">
-            <thead><tr><th>Channel</th><th>Total Fees</th><th>Net Profit</th><th>Margin</th></tr></thead>
-            <tbody id="compareBody"></tbody>
-          </table>
-        </div>
-
-        <div class="card" style="margin-top:16px;">
-          <h2>3. Browser-Local Bulk-SKU CSV Auditor (Zero OAuth)</h2>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Drop a CSV with columns <code>sku,sell_price,cogs</code>. Everything runs 100% inside your browser — preview first 5 SKUs free.</p>
-          <label class="dropzone" for="csvInput">
-            <strong>Click to upload CSV</strong> (or test with sample 6-SKU catalog below)
-            <input id="csvInput" type="file" accept=".csv,text/csv" style="display:none;" />
-          </label>
-          <div class="actions">
-            <button id="sampleCsvBtn" class="btn btn-ghost" type="button">Run Sample 6-SKU Audit</button>
-          </div>
-          <div id="csvOut" style="margin-top:12px;"></div>
-        </div>
-
-        <div class="upsell">
-          <h3>Unlock Unlimited 500-SKU CSV Export + 1688 Margin Templates ($19 once)</h3>
-          <p>Zero monthly fees, zero store API login. Flag every negative-margin SKU in your Shopee &amp; TikTok catalog in 2 seconds — plus direct link to our $2/1K 1688 &amp; Xiaohongshu Data Actors.</p>
-          <div class="actions">
-            <a class="btn btn-primary" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Pro Bulk-SKU Pack — $19</a>
-            <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#475569;">Pull Live 1688 Prices (Apify)</a>
-          </div>
-        </div>
-      </div>
-    </div>
+      <section class="aeo-answer" aria-label="Direct Answer">
+        <strong class="aeo-tag">Quick Answer · True 2026 Net Margin Formula</strong>
+        <p><strong>True Net Profit</strong> equals Selling Price minus Landed COGS (1688 RMB + FX + freight + LVG/VAT), Marketplace Fees (Commission + Txn + Programme + Flat Support Fee + <strong>8% SST on fees</strong> + Creator Affiliate %), Packaging, Ad Spend, and Return Shrinkage. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+      </section>
+    </main>
 
     <canvas id="pngCanvas" width="960" height="540" style="display:none;"></canvas>
 
     <footer class="foot">
-      <div><strong data-brand-name>Mutafy</strong> · Estimates use standard 2026 fee templates; verify category-specific promos in Seller Centre.</div>
-      <div><a href="../3d-print/">Try Bambu 3D Print Profit Calculator →</a></div>
+      <div><strong data-brand-name>Mutafy</strong> · Standard 2026 fee templates; verify category-specific promos in Seller Centre.</div>
+      <div><a href="../3d-print/">Bambu 3D Print Profit Calculator</a> · <a href="../shopee-my/">Shopee MY 8% SST Guide</a></div>
     </footer>
+  </div>
+
+  <div class="mobile-sticky-bar" aria-live="polite">
+    <div class="msb-meta">
+      <span class="msb-lbl" id="pMsbLbl">Shopee MY Net Profit</span>
+      <span class="msb-val" id="pMsbVal">RM 16.86 (33.8%)</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#autopsyCard">View Autopsy</a>
   </div>
 
   <script src="../assets/math.js"></script>
   <script>
     (function () {
       const PRESETS = {
-        shopee_my: { cur: "RM", fx: 0.62, duty: 10, commission: 7.5, txn: 3.5, prog: 5.5, aff: 0, flat: 0.50, tax: 8, pack: 2.20, ad: 5.00, sell: 49.90, cogs: 16.00 },
-        tiktok_my: { cur: "RM", fx: 0.62, duty: 10, commission: 6.5, txn: 3.5, prog: 3.0, aff: 12.0, flat: 0.50, tax: 8, pack: 2.20, ad: 4.00, sell: 49.90, cogs: 16.00 },
-        tiktok_us: { cur: "$",  fx: 0.14, duty: 15, commission: 6.0, txn: 2.9, prog: 0.0, aff: 15.0, flat: 0.30, tax: 0, pack: 4.50, ad: 4.00, sell: 29.99, cogs: 6.50  },
-        lazada_my: { cur: "RM", fx: 0.62, duty: 10, commission: 7.0, txn: 3.5, prog: 5.0, aff: 0, flat: 0.00, tax: 8, pack: 2.20, ad: 4.50, sell: 49.90, cogs: 16.00 },
+        shopee_my: { label: "Shopee MY", cur: "RM", fx: 0.62, duty: 10, commission: 7.5, txn: 3.5, prog: 5.5, aff: 0, flat: 0.50, tax: 8, pack: 2.20, ad: 5.00, sell: 49.90, cogs: 16.00 },
+        tiktok_my: { label: "TikTok MY", cur: "RM", fx: 0.62, duty: 10, commission: 6.5, txn: 3.5, prog: 3.0, aff: 12.0, flat: 0.50, tax: 8, pack: 2.20, ad: 4.00, sell: 49.90, cogs: 16.00 },
+        tiktok_us: { label: "TikTok US", cur: "$",  fx: 0.14, duty: 15, commission: 6.0, txn: 2.9, prog: 0.0, aff: 15.0, flat: 0.30, tax: 0, pack: 4.50, ad: 4.00, sell: 29.99, cogs: 6.50  },
+        lazada_my: { label: "Lazada MY", cur: "RM", fx: 0.62, duty: 10, commission: 7.0, txn: 3.5, prog: 5.0, aff: 0, flat: 0.00, tax: 8, pack: 2.20, ad: 4.50, sell: 49.90, cogs: 16.00 },
       };
       let activePreset = "shopee_my";
       let brandName = "Mutafy";
@@ -197,15 +246,15 @@
       const val = id => Number($(id).value || 0);
       const fmt = n => PRESETS[activePreset].cur + " " + Number(n).toFixed(2);
 
-      function loadPreset(key) {
+      function loadPreset(key, overrides) {
         activePreset = key;
         const p = PRESETS[key];
         document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
         document.querySelectorAll(".cur").forEach(el => el.textContent = p.cur);
         $("fxRate").value = p.fx;
         $("dutyPct").value = p.duty;
-        $("sellPrice").value = p.sell;
-        $("cogs").value = p.cogs;
+        $("sellPrice").value = overrides && overrides.sell ? overrides.sell : p.sell;
+        $("cogs").value = overrides && overrides.cogs ? overrides.cogs : p.cogs;
         $("commissionPct").value = p.commission;
         $("txnFeePct").value = p.txn;
         $("programmePct").value = p.prog;
@@ -213,7 +262,7 @@
         $("flatSupportFee").value = p.flat;
         $("feeTaxPct").value = p.tax;
         $("shippingPackaging").value = p.pack;
-        $("adSpendPerOrder").value = p.ad;
+        $("adSpendPerOrder").value = overrides && overrides.ad ? overrides.ad : p.ad;
         recalc();
       }
 
@@ -246,10 +295,34 @@
         $("outMargin").textContent = res.netMarginPct.toFixed(1) + "%";
         $("outRoas").textContent = res.breakEvenRoas ? res.breakEvenRoas.toFixed(2) + "x" : "N/A";
         $("outMin20").textContent = res.minPrice20Pct ? fmt(res.minPrice20Pct) : "Unprofitable fee stack";
+        $("pFeeSummary").textContent = "Fees: " + fmt(res.totalMarketplaceFees);
 
         const stateClass = res.netProfit > 0 ? (res.netMarginPct >= 15 ? "good" : "warn") : "bad";
         $("kpiProfit").className = "kpi " + stateClass;
         $("kpiMargin").className = "kpi " + stateClass;
+
+        // Waterfall bar
+        const sell = Math.max(0.01, res.sellPrice);
+        const cogsPct = Math.max(0, (res.cogs / sell) * 100);
+        const feesPct = Math.max(0, (res.totalMarketplaceFees / sell) * 100);
+        const adsRetPct = Math.max(0, ((res.shippingPackaging + res.adSpendPerOrder + res.returnLossPerOrder) / sell) * 100);
+        const profPct = Math.max(0, res.netMarginPct);
+        const tot = Math.max(1, cogsPct + feesPct + adsRetPct + profPct);
+
+        $("pWfCogs").style.width = ((cogsPct / tot) * 100).toFixed(1) + "%";
+        $("pWfFees").style.width = ((feesPct / tot) * 100).toFixed(1) + "%";
+        $("pWfAds").style.width = ((adsRetPct / tot) * 100).toFixed(1) + "%";
+        $("pWfProfit").style.width = ((profPct / tot) * 100).toFixed(1) + "%";
+        $("pWfProfit").className = "wf-seg " + (res.netProfit >= 0 ? "profit" : "loss");
+
+        $("pLgCogs").textContent = Math.round(cogsPct) + "%";
+        $("pLgFees").textContent = Math.round(feesPct) + "%";
+        $("pLgAds").textContent = Math.round(adsRetPct) + "%";
+        $("pLgProfit").textContent = res.netMarginPct.toFixed(0) + "%";
+
+        $("pMsbLbl").textContent = PRESETS[activePreset].label + " Net Profit";
+        $("pMsbVal").textContent = `${fmt(res.netProfit)} (${res.netMarginPct.toFixed(1)}%)`;
+        $("pMsbVal").className = "msb-val" + (res.netProfit < 0 ? " bad" : "");
 
         const rows = [
           ["Selling Price", fmt(res.sellPrice)],
@@ -267,7 +340,6 @@
         $("breakdownBody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") +
           `<tr class="total"><td>True Net Profit</td><td>${fmt(res.netProfit)} (${res.netMarginPct.toFixed(1)}%)</td></tr>`;
 
-        // Side-by-side platform arbitrage using current sell price & COGS
         const cmpKeys = PRESETS[activePreset].cur === "$" ? ["tiktok_us"] : ["shopee_my", "tiktok_my", "lazada_my"];
         const cmpNames = { shopee_my: "Shopee MY", tiktok_my: "TikTok Shop MY", lazada_my: "Lazada MY", tiktok_us: "TikTok Shop US" };
         $("compareBody").innerHTML = cmpKeys.map(k => {
@@ -280,7 +352,7 @@
             returnRatePct: val("returnRatePct"),
           });
           const badge = c.netProfit >= 0 ? "good" : "bad";
-          return `<tr><td><strong>${cmpNames[k]}</strong></td><td>${fmt(c.totalMarketplaceFees)}</td><td><span class="pill ${badge}">${fmt(c.netProfit)}</span></td><td>${c.netMarginPct.toFixed(1)}%</td></tr>`;
+          return `<tr><td><strong>${cmpNames[k]}</strong></td><td class="num">${fmt(c.totalMarketplaceFees)}</td><td class="num"><span class="pill ${badge}">${fmt(c.netProfit)}</span></td><td class="num">${c.netMarginPct.toFixed(1)}%</td></tr>`;
         }).join("");
       }
 
@@ -310,11 +382,11 @@
         const locked = Math.max(0, parsed.length - 5);
         $("csvOut").innerHTML = `
           <div style="font-size:13px;margin-bottom:8px;">Audited <strong>${parsed.length} SKUs</strong> locally · <span class="pill ${losers ? "bad" : "good"}">${losers} losing money</span></div>
-          <table class="breakdown">
+          <div class="table-wrap"><table class="breakdown">
             <thead><tr><th>SKU</th><th>Price</th><th>Net Profit</th><th>Margin</th></tr></thead>
-            <tbody>${preview.map(x => `<tr><td>${x.sku}</td><td>${fmt(x.sellPrice)}</td><td><span class="pill ${x.netProfit >= 0 ? "good" : "bad"}">${fmt(x.netProfit)}</span></td><td>${x.netMarginPct.toFixed(1)}%</td></tr>`).join("")}</tbody>
-          </table>
-          ${locked > 0 ? `<div style="font-size:12px;color:var(--warn);">+ ${locked} more SKUs ready — unlock unlimited 500-SKU CSV export below ($19 once).</div>` : ""}
+            <tbody>${preview.map(x => `<tr><td>${x.sku}</td><td class="num">${fmt(x.sellPrice)}</td><td class="num"><span class="pill ${x.netProfit >= 0 ? "good" : "bad"}">${fmt(x.netProfit)}</span></td><td class="num">${x.netMarginPct.toFixed(1)}%</td></tr>`).join("")}</tbody>
+          </table></div>
+          ${locked > 0 ? `<div style="font-size:12.5px;color:var(--warn);">+ ${locked} more SKUs ready — unlock unlimited 1,000-SKU CSV export below ($19 once).</div>` : ""}
         `;
       }
 
@@ -322,9 +394,9 @@
         if (!lastRes) return;
         const c = $("pngCanvas");
         const ctx = c.getContext("2d");
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#0f1419";
         ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = "#38bdf8";
+        ctx.fillStyle = "#5eead4";
         ctx.font = "bold 18px sans-serif";
         ctx.fillText(brandName.toUpperCase() + " · 2026 TRUE NET PROFIT AUTOPSY", 48, 62);
         ctx.fillStyle = "#ffffff";
@@ -341,7 +413,7 @@
         lines.forEach((l, i) => ctx.fillText(l, 48, 200 + i * 54));
         ctx.fillStyle = "#94a3b8";
         ctx.font = "16px sans-serif";
-        ctx.fillText("Audited free (zero login) · " + brandName + " Commerce Calculators", 48, 495);
+        ctx.fillText("Audited free (zero login) · https://mutafy-lab.github.io/profit/", 48, 495);
         const a = document.createElement("a");
         a.download = `margin-autopsy-${activePreset}.png`;
         a.href = c.toDataURL("image/png");
@@ -361,7 +433,11 @@
       $("downloadPngBtn").addEventListener("click", downloadPng);
       $("copySummaryBtn").addEventListener("click", () => {
         if (!lastRes || !navigator.clipboard) return;
-        navigator.clipboard.writeText(`${brandName} (${activePreset}): Sell ${fmt(lastRes.sellPrice)} | Fees ${fmt(lastRes.totalMarketplaceFees)} | Net ${fmt(lastRes.netProfit)} (${lastRes.netMarginPct.toFixed(1)}%) | BE-ROAS ${lastRes.breakEvenRoas || "N/A"}x`);
+        const btn = $("copySummaryBtn");
+        navigator.clipboard.writeText(`${brandName} (${activePreset}): Sell ${fmt(lastRes.sellPrice)} | Fees ${fmt(lastRes.totalMarketplaceFees)} | Net ${fmt(lastRes.netProfit)} (${lastRes.netMarginPct.toFixed(1)}%) | BE-ROAS ${lastRes.breakEvenRoas || "N/A"}x`).then(() => {
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy Breakdown"; }, 1800);
+        }).catch(() => {});
       });
       $("csvInput").addEventListener("change", e => {
         const file = e.target.files && e.target.files[0];
@@ -379,8 +455,13 @@
         document.querySelectorAll("[data-apify-link]").forEach(el => el.href = b.apify_actor_url);
       }).catch(() => {});
 
-      const qpPreset = new URLSearchParams(window.location.search).get("preset");
-      loadPreset(PRESETS[qpPreset] ? qpPreset : "shopee_my");
+      const qp = new URLSearchParams(window.location.search);
+      const qpPreset = qp.get("preset");
+      const overrides = {};
+      if (qp.get("sell") && Number.isFinite(Number(qp.get("sell")))) overrides.sell = Number(qp.get("sell"));
+      if (qp.get("cogs") && Number.isFinite(Number(qp.get("cogs")))) overrides.cogs = Number(qp.get("cogs"));
+      if (qp.get("ad") && Number.isFinite(Number(qp.get("ad")))) overrides.ad = Number(qp.get("ad"));
+      loadPreset(PRESETS[qpPreset] ? qpPreset : "shopee_my", overrides);
     })();
   </script>
   <script src="../assets/theme-loader.js"></script>

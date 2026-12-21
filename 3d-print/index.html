@@ -11,7 +11,9 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Bambu Lab 3D Print Cost &amp; Etsy/POD Profit Calculator — Mutafy" />
   <meta property="og:description" content="Browser-local .gcode parser with AMS purge waste, 12% failure buffer, Etsy/TikTok fees, and Print-at-Home vs Angled.io 48h POD comparison." />
-  <meta name="twitter:card" content="summary" />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
   <link rel="stylesheet" href="../assets/app.css" />
   <script type="application/ld+json">
   {
@@ -36,105 +38,150 @@
   }
   </script>
 </head>
-<body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
-      <nav class="nav">
-        <a href="../">All Tools</a>
-        <a href="../profit/">Shopee / TikTok / 1688 Profit</a>
-        <a class="active" href="./">Bambu 3D Print Profit</a>
+<body class="has-sticky-bar">
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
+        </span>
+        <span data-brand-name>Mutafy</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Overview</a>
+        <a href="../profit/">Profit</a>
+        <a class="active" href="./">3D Print</a>
+        <a class="nav-cta" href="../pro-csv/">CSV Audit</a>
       </nav>
-    </header>
-
-    <div class="eyebrow">Bambu A1 / P1S / X1C Presets · AMS Purge Waste · Home vs Angled.io POD</div>
-    <h1>Bambu Lab 3D Print-to-Profit Calculator</h1>
-    <p class="lead">Slicer filament cost is only half the story. Add AMS multicolor purge waste, failed-print shrinkage, box/bubble wrap, and Etsy/TikTok fees — and compare printing at home vs zero-labor 48h POD.</p>
-    <section class="aeo-answer" aria-label="Direct Answer">
-      <strong class="aeo-tag">Quick Answer · True 3D Print Unit Cost Formula</strong>
-      <p>True home print cost equals <strong><code>((Model_Grams + AMS_Purge_Grams) / 1000 × Spool_Price + Electricity + Depreciation) / (1 - Failure_Rate) + Packaging + Channel_Fees</code></strong>. Drop a sliced <code>.gcode</code> file below to parse grams &amp; print hours locally. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
-    </section>
-
-    <div class="tabs">
-      <button class="tab-btn active" data-printer="a1_mini" type="button">Bambu A1 Mini (95W)</button>
-      <button class="tab-btn" data-printer="p1s" type="button">Bambu P1S (120W)</button>
-      <button class="tab-btn" data-printer="x1c" type="button">Bambu X1C (145W)</button>
     </div>
+  </div>
 
-    <div class="grid-2">
-      <div>
-        <div class="card">
-          <h2>1. Drop Sliced .gcode File (Optional Auto-Fill)</h2>
-          <label class="dropzone" for="gcodeInput">
-            <strong>Click to upload Bambu Studio / OrcaSlicer .gcode</strong> (reads filament grams &amp; print hours locally)
-            <input id="gcodeInput" type="file" accept=".gcode,.txt" style="display:none;" />
-          </label>
-          <div id="gcodeMsg" style="font-size:12px;color:var(--muted);margin-top:8px;">100% browser-local parsing — files never leave your computer.</div>
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Bambu A1 / P1S / X1C · AMS Purge Waste · Home vs POD</div>
+      <h1>Bambu Lab 3D Print-to-Profit Calculator</h1>
+      <p class="lead">Slicer filament cost ignores AMS multicolor purge waste, failed prints, box/postage, and Etsy/TikTok fees. Drop a <code>.gcode</code> file or enter grams to compare Home vs Angled.io 48h POD.</p>
+
+      <div class="tabs" role="tablist" aria-label="Bambu printer presets">
+        <button class="tab-btn active" data-printer="a1_mini" type="button" role="tab">Bambu A1 Mini (95W)</button>
+        <button class="tab-btn" data-printer="p1s" type="button" role="tab">Bambu P1S (120W)</button>
+        <button class="tab-btn" data-printer="x1c" type="button" role="tab">Bambu X1C (145W)</button>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card">
+            <h2>1. Drop Sliced .gcode File (Optional Auto-Fill)</h2>
+            <label class="dropzone" for="gcodeInput">
+              <strong>Upload Bambu Studio / OrcaSlicer .gcode</strong> (reads filament grams &amp; print hours locally)
+              <input id="gcodeInput" type="file" accept=".gcode,.txt" style="display:none;" />
+            </label>
+            <div id="gcodeMsg" style="font-size:12.5px;color:var(--muted);margin-top:8px;">100% browser-local parsing — files never leave your computer.</div>
+          </div>
+
+          <div class="card" style="margin-top:18px;">
+            <h2>2. Print, AMS Waste &amp; Selling Channel Inputs</h2>
+            <div class="form-grid">
+              <label class="field">Model Filament (grams)<input id="modelGrams" type="number" step="1" value="68" /></label>
+              <label class="field">AMS Multicolor Purge Waste (g)<input id="amsPurgeGrams" type="number" step="1" value="18" /></label>
+              <label class="field">Filament Spool Cost ($ / kg)<input id="spoolPrice" type="number" step="0.5" value="20" /></label>
+              <label class="field">Print Time (hours)<input id="printHours" type="number" step="0.25" value="2.5" /></label>
+              <label class="field">Printer Avg Draw (Watts)<input id="printerWatts" type="number" step="5" value="95" /></label>
+              <label class="field">Electricity ($ / kWh)<input id="kwhRate" type="number" step="0.01" value="0.15" /></label>
+              <label class="field">Machine Wear ($ / hr)<input id="machineDep" type="number" step="0.05" value="0.30" /></label>
+              <label class="field">Failed Print Buffer (%)<input id="failRatePct" type="number" step="1" value="12" /></label>
+              <label class="field">Selling Price ($)<input id="sellPrice" type="number" step="0.5" value="24.99" /></label>
+              <label class="field">Box + Postage ($)<input id="packShip" type="number" step="0.25" value="5.20" /></label>
+              <label class="field">Etsy / TikTok Fee (%)<input id="chanFeePct" type="number" step="0.5" value="9.5" /></label>
+              <label class="field">Angled.io POD Landed Quote ($)<input id="podCost" type="number" step="0.5" value="9.50" /></label>
+            </div>
+          </div>
         </div>
 
-        <div class="card" style="margin-top:16px;">
-          <h2>2. Print, AMS Waste &amp; Selling Channel Inputs</h2>
-          <div class="form-grid">
-            <label class="field">Model Filament (grams)<input id="modelGrams" type="number" step="1" value="68" /></label>
-            <label class="field">AMS Multicolor Purge Waste (g)<input id="amsPurgeGrams" type="number" step="1" value="18" /></label>
-            <label class="field">Filament Spool Cost ($ / kg)<input id="spoolPrice" type="number" step="0.5" value="20" /></label>
-            <label class="field">Print Time (hours)<input id="printHours" type="number" step="0.25" value="2.5" /></label>
-            <label class="field">Printer Avg Draw (Watts)<input id="printerWatts" type="number" step="5" value="95" /></label>
-            <label class="field">Electricity ($ / kWh)<input id="kwhRate" type="number" step="0.01" value="0.15" /></label>
-            <label class="field">Machine Wear ($ / hr)<input id="machineDep" type="number" step="0.05" value="0.30" /></label>
-            <label class="field">Failed Print Buffer (%)<input id="failRatePct" type="number" step="1" value="12" /></label>
-            <label class="field">Selling Price ($)<input id="sellPrice" type="number" step="0.5" value="24.99" /></label>
-            <label class="field">Box + Postage ($)<input id="packShip" type="number" step="0.25" value="5.20" /></label>
-            <label class="field">Etsy / TikTok Fee (%)<input id="chanFeePct" type="number" step="0.5" value="9.5" /></label>
-            <label class="field">Angled.io POD Landed Quote ($)<input id="podCost" type="number" step="0.5" value="9.50" /></label>
+        <div>
+          <div class="card" id="printSummaryCard">
+            <h2>Home Print vs Angled.io 48h POD</h2>
+
+            <div class="waterfall-box" aria-live="polite">
+              <div class="wf-head">
+                <span class="wf-title">Home Unit Cost vs Pocket Profit</span>
+                <span class="num" style="font-size:12px;color:var(--muted);" id="dTotalGrams">86g total</span>
+              </div>
+              <div class="wf-track" role="img" aria-label="3D print cost split bar">
+                <div id="dWfPrint" class="wf-seg cogs" style="width:12%"></div>
+                <div id="dWfShip" class="wf-seg fees" style="width:21%"></div>
+                <div id="dWfChan" class="wf-seg ads" style="width:11%"></div>
+                <div id="dWfProf" class="wf-seg profit" style="width:56%"></div>
+              </div>
+              <div class="wf-legend">
+                <div class="wf-item"><span class="wf-dot cogs"></span>Print <strong id="dLgPrint">12%</strong></div>
+                <div class="wf-item"><span class="wf-dot fees"></span>Ship <strong id="dLgShip">21%</strong></div>
+                <div class="wf-item"><span class="wf-dot ads"></span>Fees <strong id="dLgChan">11%</strong></div>
+                <div class="wf-item"><span class="wf-dot profit"></span>Profit <strong id="dLgProf">56%</strong></div>
+              </div>
+            </div>
+
+            <div class="kpi-row">
+              <div id="kpiHome" class="kpi good">
+                <div class="k-label">Print-at-Home Net</div>
+                <div id="outHomeNet" class="k-val">$0.00</div>
+              </div>
+              <div id="kpiPod" class="kpi good">
+                <div class="k-label">Angled.io POD Net</div>
+                <div id="outPodNet" class="k-val">$0.00</div>
+              </div>
+              <div class="kpi">
+                <div class="k-label">Winner</div>
+                <div id="outWinner" class="k-val" style="font-size:14px;line-height:1.25;">—</div>
+              </div>
+            </div>
+
+            <div class="table-wrap">
+              <table class="breakdown">
+                <thead><tr><th>Cost Line (Print at Home)</th><th>USD</th></tr></thead>
+                <tbody id="printBody"></tbody>
+              </table>
+            </div>
+
+            <div class="actions">
+              <button id="quotePngBtn" class="btn btn-dark" type="button">Download Client Quote PNG</button>
+            </div>
+          </div>
+
+          <div class="upsell">
+            <div class="upsell-price">
+              <span class="up-amt">$19</span>
+              <span class="up-term">one-time · 15 verified POD blueprints</span>
+            </div>
+            <h3>Maker Pricing Sheet + Top 15 3D POD SKU Blueprints</h3>
+            <p>Includes batch Etsy/TikTok pricing calculator, AMS purge-reduction checklist, and 15 demand-verified desk &amp; collector SKU specs ready for Slant 3D / Angled.io 48h fulfillment.</p>
+            <div class="actions">
+              <a class="btn btn-primary" data-polar-maker href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Maker POD Kit</a>
+            </div>
           </div>
         </div>
       </div>
 
-      <div>
-        <div class="card">
-          <h2>Home Print vs Angled.io 48h POD Comparison</h2>
-          <div class="kpi-row">
-            <div id="kpiHome" class="kpi good">
-              <div class="k-label">Print-at-Home Net</div>
-              <div id="outHomeNet" class="k-val">$0.00</div>
-            </div>
-            <div id="kpiPod" class="kpi good">
-              <div class="k-label">Angled.io POD Net</div>
-              <div id="outPodNet" class="k-val">$0.00</div>
-            </div>
-            <div class="kpi">
-              <div class="k-label">Winner</div>
-              <div id="outWinner" class="k-val" style="font-size:15px;">—</div>
-            </div>
-          </div>
-
-          <table class="breakdown">
-            <thead><tr><th>Cost Line (Print at Home)</th><th>USD</th></tr></thead>
-            <tbody id="printBody"></tbody>
-          </table>
-
-          <div class="actions">
-            <button id="quotePngBtn" class="btn btn-dark" type="button">Download Client Quote PNG</button>
-          </div>
-        </div>
-
-        <div class="upsell">
-          <h3>Maker Pricing Sheet + Top 15 3D POD Winning SKU Blueprints ($19 once)</h3>
-          <p>Includes batch Etsy/TikTok pricing calculator, AMS purge-reduction checklist, and 15 demand-verified desk &amp; collector SKU specs ready for Slant 3D / Angled.io 48h fulfillment.</p>
-          <div class="actions">
-            <a class="btn btn-primary" data-polar-maker href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Maker POD Kit — $19</a>
-          </div>
-        </div>
-      </div>
-    </div>
+      <section class="aeo-answer" aria-label="Direct Answer">
+        <strong class="aeo-tag">Quick Answer · True 3D Print Unit Cost Formula</strong>
+        <p>True home print cost equals <strong><code>((Model_Grams + AMS_Purge_Grams) / 1000 × Spool_Price + Electricity + Depreciation) / (1 - Failure_Rate) + Packaging + Channel_Fees</code></strong>. Drop a sliced <code>.gcode</code> file above to parse grams &amp; print hours locally. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+      </section>
+    </main>
 
     <canvas id="quoteCanvas" width="960" height="540" style="display:none;"></canvas>
 
     <footer class="foot">
       <div><strong data-brand-name>Mutafy</strong> · 100% browser-local .gcode parsing</div>
-      <div><a href="../profit/">← Shopee / TikTok / 1688 Profit Calculator</a></div>
+      <div><a href="../profit/">Shopee / TikTok / 1688 Profit Calculator</a></div>
     </footer>
+  </div>
+
+  <div class="mobile-sticky-bar" aria-live="polite">
+    <div class="msb-meta">
+      <span class="msb-lbl">Home Net vs POD Net</span>
+      <span class="msb-val" id="dMsbVal">$14.13 · POD $12.67</span>
+    </div>
+    <a class="btn btn-primary btn-sm" href="#printSummaryCard">View Quote</a>
   </div>
 
   <script src="../assets/math.js"></script>
@@ -152,6 +199,8 @@
       const usd = n => "$" + Number(n).toFixed(2);
 
       function recalc() {
+        const sell = Math.max(0.01, val("sellPrice"));
+        const pack = val("packShip");
         const r = MutafyMath.calc3DPrintProfit({
           modelGrams: val("modelGrams"),
           amsPurgeGrams: val("amsPurgeGrams"),
@@ -161,8 +210,8 @@
           kwhRate: val("kwhRate"),
           machineHourlyDep: val("machineDep"),
           failRatePct: val("failRatePct"),
-          packagingShipping: val("packShip"),
-          sellPrice: val("sellPrice"),
+          packagingShipping: pack,
+          sellPrice: sell,
           channelFeePct: val("chanFeePct"),
           channelFixedFee: 0.45,
           angledPodUnitCost: val("podCost"),
@@ -173,13 +222,32 @@
         $("outWinner").textContent = r.betterFulfillment;
         $("kpiHome").className = "kpi " + (r.homeNetProfit > 0 ? "good" : "bad");
         $("kpiPod").className = "kpi " + (r.podNetProfit > 0 ? "good" : "bad");
+        $("dTotalGrams").textContent = `${r.totalGrams}g incl. AMS purge`;
+
+        const p1 = Math.max(0, (r.failureAdjustedPrintCost / sell) * 100);
+        const p2 = Math.max(0, (pack / sell) * 100);
+        const p3 = Math.max(0, (r.channelFees / sell) * 100);
+        const p4 = Math.max(0, r.homeMarginPct);
+        const tot = Math.max(1, p1 + p2 + p3 + p4);
+        $("dWfPrint").style.width = ((p1 / tot) * 100).toFixed(1) + "%";
+        $("dWfShip").style.width = ((p2 / tot) * 100).toFixed(1) + "%";
+        $("dWfChan").style.width = ((p3 / tot) * 100).toFixed(1) + "%";
+        $("dWfProf").style.width = ((p4 / tot) * 100).toFixed(1) + "%";
+        $("dWfProf").className = "wf-seg " + (r.homeNetProfit >= 0 ? "profit" : "loss");
+        $("dLgPrint").textContent = Math.round(p1) + "%";
+        $("dLgShip").textContent = Math.round(p2) + "%";
+        $("dLgChan").textContent = Math.round(p3) + "%";
+        $("dLgProf").textContent = r.homeMarginPct.toFixed(0) + "%";
+
+        $("dMsbVal").textContent = `Home ${usd(r.homeNetProfit)} · POD ${usd(r.podNetProfit)}`;
+        $("dMsbVal").className = "msb-val" + (r.homeNetProfit < 0 ? " bad" : "");
 
         const rows = [
           [`Filament (${r.totalGrams}g incl. AMS purge)`, usd(r.filamentCost)],
           ["Electricity", usd(r.electricityCost)],
           ["Machine Depreciation", usd(r.depreciationCost)],
           ["Failure-Adjusted Print Cost", usd(r.failureAdjustedPrintCost)],
-          ["Box + Postage", usd(val("packShip"))],
+          ["Box + Postage", usd(pack)],
           ["Etsy / TikTok Channel Fees", usd(r.channelFees)],
         ];
         $("printBody").innerHTML = rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("") +
@@ -214,9 +282,9 @@
         if (!lastRes) return;
         const c = $("quoteCanvas");
         const ctx = c.getContext("2d");
-        ctx.fillStyle = "#0f172a";
+        ctx.fillStyle = "#0f1419";
         ctx.fillRect(0, 0, c.width, c.height);
-        ctx.fillStyle = "#34d399";
+        ctx.fillStyle = "#5eead4";
         ctx.font = "bold 18px sans-serif";
         ctx.fillText(brandName.toUpperCase() + " · 3D PRINT QUOTE & MARGIN SHEET", 48, 62);
         ctx.fillStyle = "#ffffff";
@@ -231,7 +299,7 @@
         ].forEach((l, i) => ctx.fillText(l, 48, 210 + i * 56));
         ctx.fillStyle = "#94a3b8";
         ctx.font = "16px sans-serif";
-        ctx.fillText("Quoted free · " + brandName + " 3D Print Profit Calculator", 48, 495);
+        ctx.fillText("Quoted free · https://mutafy-lab.github.io/3d-print/", 48, 495);
         const a = document.createElement("a");
         a.download = "3d-print-profit-quote.png";
         a.href = c.toDataURL("image/png");
