@@ -663,7 +663,12 @@
         if (highlight) $("homeSampleBtn").textContent = "6 SKUs Audited (2 Losing)";
       }
 
-      document.querySelectorAll("[data-hpreset]").forEach(b => b.addEventListener("click", () => setPreset(b.dataset.hpreset)));
+      document.querySelectorAll("[data-hpreset]").forEach(b => b.addEventListener("click", () => {
+        const key = b.dataset.hpreset;
+        setPreset(key);
+        const cur = (MutafyFX.MARKET_PRESETS[key] || {}).currency;
+        if (cur) MutafyFX.setPreferredCurrency(cur, { silent: true });
+      }));
       bindPair("hSellNum", "hSellRange");
       bindPair("hCogsNum", "hCogsRange");
       bindPair("hAdNum", "hAdRange");
@@ -678,9 +683,18 @@
         renderQuickFx();
       });
 
-      MutafyFX.onUpdate(() => { recalcHero(); renderQuickFx(); });
+      // Bidirectional Topbar FX <-> Hero Calculator Sync!
+      MutafyFX.onUpdate(ev => {
+        if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
+          setPreset(ev.preset);
+        } else {
+          recalcHero();
+        }
+        renderQuickFx();
+      });
       initQuickFx();
-      setPreset("shopee_my");
+      const initPreset = MutafyFX.CURRENCY_TO_PRESET[MutafyFX.getPreferredCurrency()] || "shopee_my";
+      setPreset(initPreset);
       renderSampleCatalog(false);
     })();
   </script>

@@ -1,6 +1,6 @@
 /**
- * Pan-Asia & Global Cross-Border FX + SEA Marketplace Preset Engine + Universal Global FX Drawer
- * + Unified Currency-to-Capital-Cityscape Theme Switcher (Active on ALL 13 Pages!).
+ * Pan-Asia & Global Cross-Border FX + 14-Market Preset Engine + Universal Global FX Drawer
+ * + Bidirectional Currency <-> Capital Cityscape <-> Calculator Sync (All 13 Pages!).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -28,6 +28,7 @@
     GBP: { code: "GBP", symbol: "£",   name: "British Pound",       capital: "London",       flag: "🇬🇧", decimals: 2, perUsd: 0.79 }
   };
 
+  // Every single one of the 14 currencies maps cleanly to a locally calibrated 2026 marketplace preset!
   const MARKET_PRESETS = {
     shopee_my: {
       id: "shopee_my", name: "Shopee MY", short: "Shopee MY", region: "Malaysia", flag: "🇲🇾", currency: "MYR",
@@ -55,7 +56,7 @@
     },
     shopee_ph: {
       id: "shopee_ph", name: "Shopee PH", short: "Shopee PH", region: "Philippines", flag: "🇵🇭", currency: "PHP",
-      badge: "Shopee PH · 12% VAT + Withholding",
+      badge: "Shopee PH · 12% VAT + ₱5 Fee",
       fxFromCny: 8.07, duty: 12, commission: 6.5, txn: 2.24, prog: 4.5, aff: 0, flat: 5, tax: 12,
       pack: 25, ad: 55, ret: 6, sell: 599, cogs: 195, sellMax: 3000, cogsMax: 1800, adMax: 600, step: 10
     },
@@ -64,6 +65,42 @@
       badge: "Shopee VN · 10% VAT + Freeship Xtra",
       fxFromCny: 3500, duty: 10, commission: 4.0, txn: 4.91, prog: 6.0, aff: 0, flat: 0, tax: 10,
       pack: 12000, ad: 28000, ret: 5, sell: 249000, cogs: 82000, sellMax: 1500000, cogsMax: 900000, adMax: 300000, step: 5000
+    },
+    shopee_tw: {
+      id: "shopee_tw", name: "Shopee TW", short: "Shopee TW", region: "Taiwan", flag: "🇹🇼", currency: "TWD",
+      badge: "Shopee TW 蝦皮 · 5% VAT + 免運",
+      fxFromCny: 4.50, duty: 5, commission: 5.5, txn: 2.0, prog: 5.0, aff: 0, flat: 0, tax: 5,
+      pack: 22, ad: 45, ret: 3, sell: 499, cogs: 165, sellMax: 2500, cogsMax: 1500, adMax: 500, step: 10
+    },
+    hktv_hk: {
+      id: "hktv_hk", name: "HKTVmall HK", short: "HKTVmall HK", region: "Hong Kong", flag: "🇭🇰", currency: "HKD",
+      badge: "HKTVmall / Cross-Border HK · 0% VAT",
+      fxFromCny: 1.07, duty: 0, commission: 8.0, txn: 2.5, prog: 2.0, aff: 0, flat: 0, tax: 0,
+      pack: 12, ad: 18, ret: 3, sell: 148, cogs: 46, sellMax: 800, cogsMax: 450, adMax: 150, step: 2
+    },
+    rakuten_jp: {
+      id: "rakuten_jp", name: "Rakuten / Mercari JP", short: "Mercari JP", region: "Japan", flag: "🇯🇵", currency: "JPY",
+      badge: "Japan Marketplace · 10% Tax on Fees",
+      fxFromCny: 21.4, duty: 10, commission: 10.0, txn: 3.0, prog: 1.0, aff: 0, flat: 0, tax: 10,
+      pack: 210, ad: 320, ret: 2, sell: 2980, cogs: 920, sellMax: 15000, cogsMax: 8000, adMax: 3000, step: 50
+    },
+    coupang_kr: {
+      id: "coupang_kr", name: "Coupang / Naver KR", short: "Coupang KR", region: "South Korea", flag: "🇰🇷", currency: "KRW",
+      badge: "Coupang / Naver KR · 10% VAT on Fees",
+      fxFromCny: 198, duty: 10, commission: 8.8, txn: 3.0, prog: 2.0, aff: 0, flat: 0, tax: 10,
+      pack: 2500, ad: 3500, ret: 4, sell: 29900, cogs: 9500, sellMax: 150000, cogsMax: 80000, adMax: 30000, step: 500
+    },
+    taobao_cn: {
+      id: "taobao_cn", name: "Taobao / Douyin CN", short: "Douyin CN", region: "China", flag: "🇨🇳", currency: "CNY",
+      badge: "Douyin / Taobao CN · 5% Comm + 0.6% Txn",
+      fxFromCny: 1.00, duty: 0, commission: 5.0, txn: 0.6, prog: 2.0, aff: 10.0, flat: 0, tax: 0,
+      pack: 3.50, ad: 8.00, ret: 6, sell: 69.90, cogs: 18.00, sellMax: 350, cogsMax: 200, adMax: 80, step: 1
+    },
+    amazon_in: {
+      id: "amazon_in", name: "Amazon / Flipkart IN", short: "Amazon IN", region: "India", flag: "🇮🇳", currency: "INR",
+      badge: "India Marketplace · 18% GST on Fees",
+      fxFromCny: 11.75, duty: 18, commission: 9.0, txn: 2.0, prog: 3.0, aff: 0, flat: 25, tax: 18,
+      pack: 45, ad: 95, ret: 7, sell: 899, cogs: 280, sellMax: 4500, cogsMax: 2500, adMax: 800, step: 10
     },
     tiktok_my: {
       id: "tiktok_my", name: "TikTok MY", short: "TikTok MY", region: "Malaysia", flag: "🇲🇾", currency: "MYR",
@@ -77,12 +114,35 @@
       fxFromCny: 0.14, duty: 15, commission: 6.0, txn: 2.9, prog: 0.0, aff: 15.0, flat: 0.30, tax: 0,
       pack: 4.50, ad: 4.00, ret: 4, sell: 29.99, cogs: 6.50, sellMax: 150, cogsMax: 80, adMax: 40, step: 0.5
     },
+    tiktok_uk: {
+      id: "tiktok_uk", name: "TikTok UK", short: "TikTok UK", region: "United Kingdom", flag: "🇬🇧", currency: "GBP",
+      badge: "TikTok UK · 20% VAT + 10% Affiliate",
+      fxFromCny: 0.11, duty: 20, commission: 9.0, txn: 2.5, prog: 0.0, aff: 10.0, flat: 0.30, tax: 20,
+      pack: 3.20, ad: 3.50, ret: 5, sell: 24.99, cogs: 5.80, sellMax: 120, cogsMax: 65, adMax: 35, step: 0.5
+    },
     lazada_my: {
       id: "lazada_my", name: "Lazada MY", short: "Lazada MY", region: "Malaysia", flag: "🇲🇾", currency: "MYR",
       badge: "Lazada MY · 8% SST on Fees",
       fxFromCny: 0.62, duty: 10, commission: 7.0, txn: 3.5, prog: 5.0, aff: 0, flat: 0.00, tax: 8,
       pack: 2.20, ad: 4.50, ret: 4, sell: 49.90, cogs: 16.00, sellMax: 250, cogsMax: 150, adMax: 60, step: 0.5
     }
+  };
+
+  const CURRENCY_TO_PRESET = {
+    MYR: "shopee_my",
+    SGD: "shopee_sg",
+    IDR: "shopee_id",
+    THB: "shopee_th",
+    PHP: "shopee_ph",
+    VND: "shopee_vn",
+    TWD: "shopee_tw",
+    HKD: "hktv_hk",
+    JPY: "rakuten_jp",
+    KRW: "coupang_kr",
+    CNY: "taobao_cn",
+    INR: "amazon_in",
+    USD: "tiktok_us",
+    GBP: "tiktok_uk"
   };
 
   let liveRates = {};
@@ -126,14 +186,18 @@
     }
   }
 
-  function setPreferredCurrency(code) {
+  function setPreferredCurrency(code, opts) {
     if (!CURRENCIES[code]) return;
+    const silent = opts && opts.silent;
     try { localStorage.setItem("mutafy_currency", code); } catch (_) {}
     const sel = document.getElementById("globalCurSel");
     if (sel && sel.value !== code) sel.value = code;
     syncCityTheme(code);
     renderGlobalFxDrawer();
-    listeners.forEach(fn => { try { fn({ type: "currency", code, rateSource, rateUpdated }); } catch (_) {} });
+    if (!silent) {
+      const preset = CURRENCY_TO_PRESET[code] || "shopee_my";
+      listeners.forEach(fn => { try { fn({ type: "currency", code, preset, rateSource, rateUpdated }); } catch (_) {} });
+    }
   }
 
   function onUpdate(fn) {
@@ -178,7 +242,6 @@
       .catch(() => false);
   }
 
-  // Inject universal Topbar Currency+City Theme Switcher & Quick FX Converter Drawer on EVERY page
   function renderGlobalFxDrawer() {
     const outEl = document.getElementById("gFxResult");
     const chipsEl = document.getElementById("gFxMiniChips");
@@ -189,7 +252,7 @@
     const spread = Number((document.getElementById("gFxSpread") || {}).value || 0.5);
     const val = convert(amt, from, to, from === to ? 0 : spread);
     outEl.textContent = `${formatMoney(amt, from)} = ${formatMoney(val, to)} (${to})`;
-    const quickList = ["MYR", "SGD", "IDR", "THB", "PHP", "VND", "TWD", "JPY", "KRW", "CNY", "USD", "GBP"];
+    const quickList = ["MYR", "SGD", "IDR", "THB", "PHP", "VND", "TWD", "HKD", "JPY", "KRW", "CNY", "INR", "USD", "GBP"];
     chipsEl.innerHTML = quickList.map(c => {
       const m = CURRENCIES[c];
       const v = convert(amt, from, c, c === from ? 0 : spread);
@@ -219,7 +282,7 @@
     if (!sel && cluster) {
       const wrap = document.createElement("div");
       wrap.className = "cur-select-wrap";
-      wrap.title = "Switch currency & capital cityscape theme";
+      wrap.title = "Switch currency, cityscape & calculator";
       sel = document.createElement("select");
       sel.id = "globalCurSel";
       sel.setAttribute("aria-label", "Currency and capital theme");
@@ -236,7 +299,6 @@
       sel.addEventListener("change", () => setPreferredCurrency(sel.value));
     }
 
-    // Add quick "FX ⇄" drawer toggle button right beside currency switcher on EVERY page
     if (cluster && !document.getElementById("gFxToggleBtn")) {
       const btn = document.createElement("button");
       btn.id = "gFxToggleBtn";
@@ -307,6 +369,7 @@
   return {
     CURRENCIES,
     MARKET_PRESETS,
+    CURRENCY_TO_PRESET,
     convert,
     formatMoney,
     getPreferredCurrency,

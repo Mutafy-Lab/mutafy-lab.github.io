@@ -426,7 +426,11 @@
         a.click();
       }
 
-      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => loadPreset(b.dataset.preset)));
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+        loadPreset(b.dataset.preset);
+        const cur = (MutafyFX.MARKET_PRESETS[b.dataset.preset] || {}).currency;
+        if (cur) MutafyFX.setPreferredCurrency(cur, { silent: true });
+      }));
       document.querySelectorAll("input").forEach(inp => inp.addEventListener("input", recalc));
       $("applyLandedBtn").addEventListener("click", () => {
         const landed = MutafyMath.calc1688LandedCost({
@@ -461,13 +465,23 @@
         document.querySelectorAll("[data-apify-link]").forEach(el => el.href = b.apify_actor_url);
       }).catch(() => {});
 
-      MutafyFX.onUpdate(() => recalc());
+      MutafyFX.onUpdate(ev => {
+        if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
+          loadPreset(ev.preset);
+        } else {
+          recalc();
+        }
+      });
       const qp = new URLSearchParams(window.location.search);
       const overrides = {};
       if (qp.get("sell") && Number.isFinite(Number(qp.get("sell")))) overrides.sell = Number(qp.get("sell"));
       if (qp.get("cogs") && Number.isFinite(Number(qp.get("cogs")))) overrides.cogs = Number(qp.get("cogs"));
       if (qp.get("ad") && Number.isFinite(Number(qp.get("ad")))) overrides.ad = Number(qp.get("ad"));
-      loadPreset(qp.get("preset") || "shopee_my", overrides);
+      const startPreset = qp.get("preset") || MutafyFX.CURRENCY_TO_PRESET[MutafyFX.getPreferredCurrency()] || "shopee_my";
+      loadPreset(startPreset, overrides);
+      if (qp.get("preset") && MutafyFX.MARKET_PRESETS[qp.get("preset")]) {
+        MutafyFX.setPreferredCurrency(MutafyFX.MARKET_PRESETS[qp.get("preset")].currency, { silent: true });
+      }
     })();
   </script>
   <script src="../assets/theme-loader.js"></script>

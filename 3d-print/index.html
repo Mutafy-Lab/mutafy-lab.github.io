@@ -186,6 +186,8 @@
   </div>
 
   <script src="../assets/math.js"></script>
+  <script src="../assets/cityscapes.js"></script>
+  <script src="../assets/fx.js"></script>
   <script>
     (function () {
       const PRINTERS = {
@@ -197,7 +199,13 @@
       let lastRes = null;
       const $ = id => document.getElementById(id);
       const val = id => Number($(id).value || 0);
-      const usd = n => "$" + Number(n).toFixed(2);
+      const usd = n => {
+        if (window.MutafyFX) {
+          const cur = MutafyFX.getPreferredCurrency();
+          return MutafyFX.formatMoney(MutafyFX.convert(n, "USD", cur, 0), cur);
+        }
+        return "$" + Number(n).toFixed(2);
+      };
 
       function recalc() {
         const sell = Math.max(0.01, val("sellPrice"));
@@ -313,11 +321,10 @@
         document.querySelectorAll("[data-polar-maker]").forEach(el => el.href = b.polar_maker_kit_checkout);
       }).catch(() => {});
 
+      if (window.MutafyFX) MutafyFX.onUpdate(() => recalc());
       recalc();
     })();
   </script>
-  <script src="../assets/cityscapes.js"></script>
-  <script src="../assets/fx.js"></script>
   <script src="../assets/theme-loader.js"></script>
 </body>
 </html>

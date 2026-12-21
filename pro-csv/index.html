@@ -67,10 +67,17 @@
         <div class="form-grid" style="margin-bottom:14px;">
           <label class="field">Marketplace Preset
             <select id="presetSel">
-              <option value="shopee_my">Shopee MY (7.5% comm + 3.5% txn + 5.5% prog + RM0.50 + 8% SST)</option>
-              <option value="tiktok_my">TikTok Shop MY (6.5% comm + 3.5% txn + 3% prog + 12% aff + RM0.50 + 8% SST)</option>
-              <option value="tiktok_us">TikTok Shop US (6% comm + 2.9% txn + 15% aff + $0.30)</option>
-              <option value="lazada_my">Lazada MY (7% comm + 3.5% txn + 5% prog + 8% SST)</option>
+              <option value="shopee_my">🇲🇾 Shopee MY (RM · 8% SST + RM0.50)</option>
+              <option value="shopee_sg">🇸🇬 Shopee SG (S$ · 9% GST + S$0.30)</option>
+              <option value="shopee_id">🇮🇩 Shopee ID (Rp · 11% PPN + Rp 1,250)</option>
+              <option value="shopee_th">🇹🇭 Shopee TH (฿ · 7% VAT)</option>
+              <option value="shopee_ph">🇵🇭 Shopee PH (₱ · 12% VAT + ₱5)</option>
+              <option value="shopee_vn">🇻🇳 Shopee VN (₫ · 10% VAT)</option>
+              <option value="shopee_tw">🇹🇼 Shopee TW (NT$ · 5% VAT)</option>
+              <option value="tiktok_my">🇲🇾 TikTok Shop MY (RM · 12% Aff + 8% SST)</option>
+              <option value="tiktok_us">🇺🇸 TikTok Shop US ($ · 15% Aff)</option>
+              <option value="tiktok_uk">🇬🇧 TikTok Shop UK (£ · 20% VAT)</option>
+              <option value="lazada_my">🇲🇾 Lazada MY (RM · 8% SST)</option>
             </select>
           </label>
           <label class="field">Avg Ad Spend / Order<input id="adSpend" type="number" step="0.1" value="4.00" /></label>
@@ -166,19 +173,20 @@
 
       function recompute() {
         const key = $("presetSel").value;
-        const p = PRESETS[key];
+        const p = (window.MutafyFX && MutafyFX.MARKET_PRESETS[key]) || { currency: "MYR", commission: 7.5, txn: 3.5, prog: 5.5, aff: 0, flat: 0.50, tax: 8 };
+        const curSym = (window.MutafyFX && MutafyFX.CURRENCIES[p.currency]) ? MutafyFX.CURRENCIES[p.currency].symbol : "RM";
         const ad = Number($("adSpend").value || 0);
         const pack = Number($("packShip").value || 0);
         const ret = Number($("retPct").value || 0);
         audited = rawRows.map(row => {
           const r = MutafyMath.calcMarketplaceProfit({
             platform: key, sellPrice: row.sell, cogs: row.cogs,
-            commissionPct: p.comm, txnFeePct: p.txn, programmePct: p.prog,
+            commissionPct: p.commission, txnFeePct: p.txn, programmePct: p.prog,
             affiliatePct: p.aff, flatSupportFee: p.flat, feeTaxPct: p.tax,
             shippingPackaging: pack, adSpendPerOrder: ad, returnRatePct: ret,
           });
           const status = r.netProfit < 0 ? "LOSING" : (r.netMarginPct < 15 ? "THIN" : "HEALTHY");
-          return { sku: row.sku, cur: p.cur, status, ...r };
+          return { sku: row.sku, cur: curSym, status, ...r };
         });
         render();
       }
@@ -255,6 +263,14 @@
       $("clearBtn").addEventListener("click", () => { rawRows = []; recompute(); });
       $("exportCsvBtn").addEventListener("click", exportCsv);
       ["presetSel", "adSpend", "packShip", "retPct"].forEach(id => $(id).addEventListener("change", recompute));
+      if (window.MutafyFX) {
+        MutafyFX.onUpdate(ev => {
+          if (ev && ev.type === "currency" && ev.preset) {
+            const opt = $("presetSel").querySelector(`option[value="${ev.preset}"]`);
+            if (opt) { $("presetSel").value = ev.preset; recompute(); }
+          }
+        });
+      }
       document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
         filterMode = b.dataset.filter;
         document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("active", x === b));
