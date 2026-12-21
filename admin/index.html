@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Mutafy Admin — Traffic, Sources & Click Optimization Dashboard</title>
+  <style>
+    :root {
+      --bg: #0f141b;
+      --surface: #171e29;
+      --surface-2: #1f2937;
+      --border: #2c384a;
+      --text: #f3f6fb;
+      --muted: #98a6b8;
+      --accent: #38bdf8;
+      --green: #34d399;
+      --amber: #fbbf24;
+      --rose: #fb7185;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 20px 18px 48px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 12px; padding-bottom: 16px; border-bottom: 1px solid var(--border); margin-bottom: 20px;
+    }
+    h1 { margin: 0; font-size: 1.35rem; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .badge { font-size: 0.72rem; padding: 3px 9px; border-radius: 999px; background: rgba(52,211,153,0.16); color: var(--green); border: 1px solid rgba(52,211,153,0.35); font-weight: 600; }
+    .controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input, button {
+      font: inherit; color: var(--text); background: var(--surface); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 12px; font-size: 0.88rem;
+    }
+    button { cursor: pointer; font-weight: 600; transition: background 0.15s, border-color 0.15s; }
+    button:hover { background: var(--surface-2); border-color: var(--accent); }
+    button.primary { background: #0284c7; border-color: #38bdf8; color: #fff; }
+    button.primary:hover { background: #0369a1; }
+    .auth-box {
+      max-width: 520px; margin: 64px auto; padding: 28px; background: var(--surface);
+      border: 1px solid var(--border); border-radius: var(--radius);
+    }
+    .auth-box h2 { margin: 0 0 8px; font-size: 1.2rem; }
+    .auth-box p { margin: 0 0 16px; color: var(--muted); font-size: 0.9rem; }
+    .auth-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .auth-row input { flex: 1 1 220px; }
+    .err { color: var(--rose); font-size: 0.85rem; margin-top: 10px; min-height: 1.2em; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .kpi {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 15px 16px;
+    }
+    .kpi .lbl { color: var(--muted); font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .kpi .val { font-size: 1.65rem; font-weight: 700; margin-top: 4px; font-variant-numeric: tabular-nums; }
+    .kpi .sub { color: var(--muted); font-size: 0.78rem; margin-top: 3px; }
+    .kpi.rev .val { color: var(--green); }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-bottom: 16px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 16px 18px; overflow: hidden;
+    }
+    .card h3 { margin: 0 0 12px; font-size: 0.98rem; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .card h3 span { color: var(--muted); font-size: 0.78rem; font-weight: 500; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+    th, td { text-align: left; padding: 8px 6px; border-bottom: 1px solid rgba(44,56,74,0.65); }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.03em; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    .bar-wrap { display: flex; flex-direction: column; gap: 9px; }
+    .funnel-row { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 0.84rem; }
+    .funnel-track { grid-column: 1 / -1; height: 9px; background: #0b1016; border-radius: 999px; overflow: hidden; }
+    .funnel-fill { height: 100%; background: linear-gradient(90deg, #0284c7, #34d399); border-radius: 999px; min-width: 2px; }
+    .day-chart { display: flex; align-items: flex-end; gap: 8px; height: 140px; padding-top: 12px; }
+    .day-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 4px; height: 100%; justify-content: flex-end; }
+    .day-bar { width: 100%; max-width: 42px; background: linear-gradient(180deg, #38bdf8, #0369a1); border-radius: 6px 6px 2px 2px; min-height: 3px; position: relative; }
+    .day-val { font-size: 0.72rem; color: var(--text); font-variant-numeric: tabular-nums; }
+    .day-lbl { font-size: 0.7rem; color: var(--muted); }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill { background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; padding: 5px 11px; font-size: 0.8rem; }
+    .pill strong { color: var(--accent); }
+    .utm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; margin-bottom: 10px; }
+    .utm-out { display: flex; gap: 8px; align-items: center; }
+    .utm-out input { flex: 1; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.8rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; color: var(--muted); }
+    .scroll-x { overflow-x: auto; }
+    .tag { display: inline-block; padding: 2px 7px; border-radius: 6px; font-size: 0.73rem; font-weight: 600; background: #1e293b; color: #cbd5e1; }
+    .tag.rev { background: rgba(52,211,153,0.18); color: #34d399; }
+    .tag.tab { background: rgba(56,189,248,0.18); color: #38bdf8; }
+    .tag.photo { background: rgba(251,191,36,0.18); color: #fbbf24; }
+    .hidden { display: none !important; }
+    @media (max-width: 640px) {
+      .grid-2 { grid-template-columns: 1fr; }
+      h1 { font-size: 1.15rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>Mutafy Traffic &amp; Conversion Admin <span class="badge" id="status-badge">LOCKED</span></h1>
+      <div class="controls hidden" id="dash-controls">
+        <select id="days-select" aria-label="Date window">
+          <option value="1">Today (24h)</option>
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+        <button id="btn-refresh" class="primary">Refresh</button>
+        <button id="btn-export">Export CSV</button>
+        <button id="btn-logout">Lock</button>
+      </div>
+    </header>
+
+    <section id="auth-section" class="auth-box">
+      <h2>Unlock Mutafy Admin Dashboard</h2>
+      <p>Enter your Admin Key (stored on PrimeMan at <code>.secrets/analytics_admin_key</code>). Stored only in this browser's localStorage.</p>
+      <div class="auth-row">
+        <input id="api-input" type="url" placeholder="Collector API URL (auto-detected)" />
+      </div>
+      <div class="auth-row" style="margin-top:8px;">
+        <input id="key-input" type="password" placeholder="Admin key..." autocomplete="off" />
+        <button id="btn-unlock" class="primary">Unlock</button>
+      </div>
+      <div class="err" id="auth-err"></div>
+    </section>
+
+    <main id="dash-main" class="hidden">
+      <div class="kpis" id="kpi-grid"></div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3>Traffic Sources &amp; Attribution <span>UTM + Referrer → Revenue Clicks</span></h3>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr><th>Source</th><th>Campaign</th><th class="num">Visits</th><th class="num">Uniq</th><th class="num">Clicks</th><th class="num">$ CTA</th><th class="num">CTR</th></tr>
+              </thead>
+              <tbody id="tb-sources"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Conversion Funnel <span>Visitor progression</span></h3>
+          <div class="bar-wrap" id="funnel-bars"></div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3>Top Clicks &amp; Interactions <span>What visitors click most</span></h3>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr><th>Type</th><th>Target</th><th class="num">Hits</th><th class="num">Uniq</th></tr>
+              </thead>
+              <tbody id="tb-clicks"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <h3>Top Landing &amp; Product Pages <span>By pageviews &amp; revenue clicks</span></h3>
+          <div class="scroll-x">
+            <table>
+              <thead>
+                <tr><th>Path</th><th class="num">Views</th><th class="num">Uniq</th><th class="num">Clicks</th><th class="num">$ CTA</th></tr>
+              </thead>
+              <tbody id="tb-pages"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+
+      <div class="grid-2">
+        <section class="card">
+          <h3>Daily Pageviews <span>UTC day trend</span></h3>
+          <div class="day-chart" id="day-chart"></div>
+        </section>
+
+        <section class="card">
+          <h3>Audience &amp; Live GTM Engine <span>FX · Language · Device · Outbound DB</span></h3>
+          <div style="margin-bottom:10px;"><strong style="font-size:0.8rem;color:var(--muted);">CURRENCIES</strong><div class="pill-row" id="fx-pills" style="margin-top:6px;"></div></div>
+          <div style="margin-bottom:10px;"><strong style="font-size:0.8rem;color:var(--muted);">LANGUAGES &amp; DEVICES</strong><div class="pill-row" id="lang-pills" style="margin-top:6px;"></div></div>
+          <div><strong style="font-size:0.8rem;color:var(--muted);">LIVE GTM ENGINE (PRIMEMAN)</strong><div class="pill-row" id="gtm-pills" style="margin-top:6px;"></div></div>
+        </section>
+      </div>
+
+      <section class="card" style="margin-bottom:16px;">
+        <h3>1-Click Tracked UTM Link Builder <span>Tag every post, DM, email &amp; repo link</span></h3>
+        <div class="utm-grid">
+          <input id="utm-path" value="/" placeholder="/ or /source/water-bottle/" />
+          <input id="utm-source" value="reddit" placeholder="utm_source (x, reddit, xhs, email)" />
+          <input id="utm-medium" value="social" placeholder="utm_medium (social, email, bio)" />
+          <input id="utm-campaign" value="launch_dec" placeholder="utm_campaign" />
+        </div>
+        <div class="utm-out">
+          <input id="utm-result" readonly />
+          <button id="btn-copy-utm" class="primary">Copy Link</button>
+        </div>
+      </section>
+
+      <section class="card">
+        <h3>Live Event Stream <span>Latest 50 privacy-safe events (0 raw IPs stored)</span></h3>
+        <div class="scroll-x">
+          <table>
+            <thead>
+              <tr><th>UTC Time</th><th>Event</th><th>Target</th><th>Path</th><th>Source</th><th>FX / Lang</th><th>Device</th></tr>
+            </thead>
+            <tbody id="tb-recent"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+      const $ = id => document.getElementById(id);
+      let apiBase = "";
+      let adminKey = "";
+
+      function esc(s) {
+        return String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+      }
+
+      async function detectApiBase() {
+        const qp = new URLSearchParams(window.location.search);
+        if (qp.get("api")) return qp.get("api").replace(/\/+$/, "");
+        if (/trycloudflare\.com|127\.0\.0\.1|localhost/.test(window.location.hostname)) {
+          return window.location.origin;
+        }
+        try {
+          const r = await fetch("../analytics-config.json", { cache: "no-store" });
+          if (r.ok) {
+            const cfg = await r.json();
+            if (cfg.collector_url) return cfg.collector_url.replace(/\/+$/, "");
+          }
+        } catch (e) {}
+        return localStorage.getItem("mfy_admin_api") || "";
+      }
+
+      function updateUtm() {
+        const p = ($("utm-path").value || "/").trim();
+        const path = p.startsWith("/") ? p : "/" + p;
+        const u = new URL("https://mutafy-lab.github.io" + path);
+        if ($("utm-source").value.trim()) u.searchParams.set("utm_source", $("utm-source").value.trim());
+        if ($("utm-medium").value.trim()) u.searchParams.set("utm_medium", $("utm-medium").value.trim());
+        if ($("utm-campaign").value.trim()) u.searchParams.set("utm_campaign", $("utm-campaign").value.trim());
+        $("utm-result").value = u.toString();
+      }
+
+      function render(data) {
+        const s = data.summary || {};
+        const kpis = [
+          { lbl: "Pageviews", val: s.total_pageviews || 0, sub: `${s.unique_sessions || 0} sessions` },
+          { lbl: "Unique Visitors", val: s.unique_visitors || 0, sub: `${s.mobile_pct || 0}% mobile` },
+          { lbl: "Total Clicks", val: s.total_clicks || 0, sub: `${s.total_interactions || 0} interactions` },
+          { lbl: "$ Revenue CTA Clicks", val: s.revenue_clicks || 0, sub: `Polar ${s.polar_clicks||0} · USDC ${s.usdc_clicks||0} · Email ${s.email_clicks||0}`, cls: "rev" },
+          { lbl: "Revenue Click Rate", val: `${s.revenue_ctr_pct || 0}%`, sub: "$ CTA / unique visitors", cls: "rev" },
+          { lbl: "Photo Matches Run", val: s.photo_matches || 0, sub: "MediaPipe on-device vision" },
+        ];
+        $("kpi-grid").innerHTML = kpis.map(k =>
+          `<div class="kpi ${k.cls || ""}"><div class="lbl">${esc(k.lbl)}</div><div class="val">${esc(k.val)}</div><div class="sub">${esc(k.sub)}</div></div>`
+        ).join("");
+
+        const srcs = data.sources || [];
+        $("tb-sources").innerHTML = srcs.length ? srcs.map(r =>
+          `<tr><td><strong>${esc(r.source_label)}</strong></td><td class="mono">${esc(r.utm_campaign || "—")}</td><td class="num">${r.pageviews}</td><td class="num">${r.unique_visitors}</td><td class="num">${r.clicks}</td><td class="num" style="color:var(--green);font-weight:700">${r.revenue_clicks}</td><td class="num">${r.ctr_pct}%</td></tr>`
+        ).join("") : `<tr><td colspan="7" class="mono">No traffic recorded yet in this window.</td></tr>`;
+
+        const fun = data.funnel || [];
+        $("funnel-bars").innerHTML = fun.map(f =>
+          `<div class="funnel-row"><div>${esc(f.step)}</div><div class="mono">${f.visitors} (${f.pct_of_landed}%)</div><div class="funnel-track"><div class="funnel-fill" style="width:${Math.min(100, f.pct_of_landed)}%"></div></div></div>`
+        ).join("");
+
+        const clicks = data.top_clicks || [];
+        $("tb-clicks").innerHTML = clicks.length ? clicks.map(r => {
+          const cls = /^cta_/.test(r.target) ? "rev" : r.event_type === "tab" ? "tab" : r.event_type === "photo" ? "photo" : "";
+          return `<tr><td><span class="tag ${cls}">${esc(r.event_type)}</span></td><td>${esc(r.target)} <span class="mono">${esc(r.label !== r.target ? "· " + r.label : "")}</span></td><td class="num">${r.hits}</td><td class="num">${r.unique_visitors}</td></tr>`;
+        }).join("") : `<tr><td colspan="4" class="mono">No clicks recorded yet.</td></tr>`;
+
+        const pages = data.top_pages || [];
+        $("tb-pages").innerHTML = pages.length ? pages.map(r =>
+          `<tr><td class="mono">${esc(r.path)}</td><td class="num">${r.pageviews}</td><td class="num">${r.unique_visitors}</td><td class="num">${r.clicks}</td><td class="num" style="color:var(--green)">${r.revenue_clicks}</td></tr>`
+        ).join("") : `<tr><td colspan="5" class="mono">No pageviews yet.</td></tr>`;
+
+        const days = data.by_day || [];
+        const maxPv = Math.max(1, ...days.map(d => d.pageviews || 0));
+        $("day-chart").innerHTML = days.length ? days.map(d => {
+          const h = Math.max(4, Math.round(((d.pageviews || 0) / maxPv) * 100));
+          return `<div class="day-col"><div class="day-val">${d.pageviews}</div><div class="day-bar" style="height:${h}%" title="${esc(d.day_utc)}: ${d.pageviews} views, ${d.clicks} clicks"></div><div class="day-lbl">${esc((d.day_utc||"").slice(5))}</div></div>`;
+        }).join("") : `<div class="mono">Waiting for first visits...</div>`;
+
+        $("fx-pills").innerHTML = (data.fx_breakdown || []).map(x => `<span class="pill"><strong>${esc(x.code)}</strong> ${x.visitors}v</span>`).join("") || `<span class="mono">—</span>`;
+        $("lang-pills").innerHTML = [
+          ...(data.lang_breakdown || []).map(x => `<span class="pill"><strong>${esc(x.code.toUpperCase())}</strong> ${x.visitors}v</span>`),
+          ...(data.device_breakdown || []).map(x => `<span class="pill"><strong>${esc(x.device)}</strong> ${x.visitors}v</span>`)
+        ].join("") || `<span class="mono">—</span>`;
+
+        const g = data.gtm_live || {};
+        $("gtm-pills").innerHTML = [
+          `<span class="pill">Outbound Sent: <strong>${g.outbound_sent || 0}</strong></span>`,
+          `<span class="pill">Outbound Ready: <strong>${g.outbound_ready || 0}</strong></span>`,
+          `<span class="pill">Companies Ingested: <strong>${g.companies_total || 0}</strong></span>`,
+          `<span class="pill">MX-Verified Contacts: <strong>${g.contacts_mx_verified || 0}</strong></span>`,
+          `<span class="pill">Scouted Opportunities: <strong>${g.opportunities_total || 0}</strong></span>`,
+        ].join("");
+
+        const rec = data.recent_events || [];
+        $("tb-recent").innerHTML = rec.length ? rec.map(r => {
+          const src = r.utm_source ? `${r.utm_source}${r.utm_medium ? "/" + r.utm_medium : ""}` : (r.referrer_host || "direct");
+          return `<tr><td class="mono">${esc((r.ts_utc||"").replace("T"," ").replace("Z",""))}</td><td><span class="tag">${esc(r.event_type)}</span></td><td class="mono">${esc(r.target)}</td><td class="mono">${esc(r.path)}</td><td>${esc(src)}</td><td class="mono">${esc(r.fx_code || "-")} / ${esc(r.lang_code || "-")}</td><td>${esc(r.device)}</td></tr>`;
+        }).join("") : `<tr><td colspan="7" class="mono">No events yet.</td></tr>`;
+
+        $("status-badge").textContent = "LIVE · " + (data.generated_utc || "").slice(11, 19) + "Z";
+      }
+
+      async function loadStats() {
+        $("auth-err").textContent = "";
+        const days = $("days-select").value || "7";
+        try {
+          const r = await fetch(`${apiBase}/api/admin/stats?days=${encodeURIComponent(days)}`, {
+            headers: { "X-Admin-Key": adminKey },
+            cache: "no-store"
+          });
+          if (r.status === 401) {
+            $("auth-err").textContent = "Invalid admin key.";
+            $("auth-section").classList.remove("hidden");
+            $("dash-main").classList.add("hidden");
+            $("dash-controls").classList.add("hidden");
+            return;
+          }
+          if (!r.ok) throw new Error("HTTP " + r.status);
+          const data = await r.json();
+          localStorage.setItem("mfy_admin_key", adminKey);
+          localStorage.setItem("mfy_admin_api", apiBase);
+          $("auth-section").classList.add("hidden");
+          $("dash-main").classList.remove("hidden");
+          $("dash-controls").classList.remove("hidden");
+          render(data);
+        } catch (e) {
+          $("auth-err").textContent = "Connection error: " + e.message;
+        }
+      }
+
+      $("btn-unlock").addEventListener("click", () => {
+        apiBase = ($("api-input").value || "").trim().replace(/\/+$/, "");
+        adminKey = ($("key-input").value || "").trim();
+        if (!apiBase || !adminKey) { $("auth-err").textContent = "Enter both Collector API URL and Admin Key."; return; }
+        loadStats();
+      });
+      $("btn-refresh").addEventListener("click", loadStats);
+      $("days-select").addEventListener("change", loadStats);
+      $("btn-export").addEventListener("click", async () => {
+        const days = $("days-select").value || "30";
+        const r = await fetch(`${apiBase}/api/admin/export.csv?days=${encodeURIComponent(days)}`, { headers: { "X-Admin-Key": adminKey } });
+        if (!r.ok) return;
+        const blob = await r.blob();
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = `mutafy-traffic-${days}d.csv`;
+        a.click();
+      });
+      $("btn-logout").addEventListener("click", () => {
+        localStorage.removeItem("mfy_admin_key");
+        adminKey = "";
+        $("key-input").value = "";
+        $("auth-section").classList.remove("hidden");
+        $("dash-main").classList.add("hidden");
+        $("dash-controls").classList.add("hidden");
+        $("status-badge").textContent = "LOCKED";
+      });
+      ["utm-path", "utm-source", "utm-medium", "utm-campaign"].forEach(id => $(id).addEventListener("input", updateUtm));
+      $("btn-copy-utm").addEventListener("click", () => {
+        navigator.clipboard.writeText($("utm-result").value).then(() => {
+          $("btn-copy-utm").textContent = "Copied!";
+          setTimeout(() => { $("btn-copy-utm").textContent = "Copy Link"; }, 1400);
+        });
+      });
+
+      updateUtm();
+      detectApiBase().then(base => {
+        apiBase = base;
+        $("api-input").value = base;
+        const hashKey = new URLSearchParams(window.location.hash.replace(/^#/, "")).get("key");
+        if (hashKey) {
+          adminKey = hashKey;
+          history.replaceState(null, "", window.location.pathname + window.location.search);
+        } else {
+          adminKey = localStorage.getItem("mfy_admin_key") || "";
+        }
+        if (apiBase && adminKey) loadStats();
+      });
+    })();
+  </script>
+</body>
+</html>

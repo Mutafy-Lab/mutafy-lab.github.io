@@ -1,5 +1,5 @@
 /**
- * Brand binder & unified currency-cityscape theme bridge for Mutafy.
+ * Brand binder, unified currency-cityscape theme bridge & privacy-safe telemetry loader for Mutafy.
  * Selecting a currency in the topbar switches BOTH the live converter AND the capital cityscape palette.
  */
 (function () {
@@ -8,7 +8,7 @@
   function basePrefix() {
     const p = window.location.pathname;
     if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost)\/?/.test(p)) {
+    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|admin)\/?/.test(p)) {
       return "../";
     }
     return "./";
@@ -24,4 +24,11 @@
       document.querySelectorAll("[data-apify-link]").forEach(el => { el.href = b.apify_actor_url; });
     })
     .catch(() => {});
+
+  if (!/^\/admin(\/|$)/.test(window.location.pathname) && !window.__MUTAFY_TELEMETRY_LOADED__) {
+    const s = document.createElement("script");
+    s.src = pref + "assets/telemetry.js";
+    s.async = true;
+    document.head.appendChild(s);
+  }
 })();
