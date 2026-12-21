@@ -500,8 +500,9 @@
                   </label>
                 </div>
                 <div class="actions" style="margin-top:12px;">
-                  <button id="s2SubmitBtn" class="btn btn-primary" type="submit" style="flex:1;">Unlock $2 Audit &amp; Sourcing Match</button>
-                  <button id="s2CopyUsdcBtn" class="btn btn-ghost" type="button">Copy $2 Base USDC</button>
+                  <a id="s2DirectPay" class="btn btn-primary" data-polar-csv href="https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV" target="_blank" rel="noopener" style="flex:1;text-align:center;">Pay $2 Card / Checkout →</a>
+                  <button id="s2SubmitBtn" class="btn btn-jade" type="submit">Email Brief</button>
+                  <button id="s2CopyUsdcBtn" class="btn btn-ghost" type="button">$2 USDC</button>
                 </div>
                 <div id="s2Msg" style="display:none;" class="setup-status-box" aria-live="polite"></div>
               </form>
@@ -1341,19 +1342,20 @@
           return;
         }
         try { localStorage.setItem("mutafy_setup_pref", JSON.stringify({ email, market, ts: Date.now() })); } catch (_) {}
+        const payHref = ($("s2DirectPay") && $("s2DirectPay").href) || "https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV";
         const wallet = "0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E";
         const skuVal = ($("skuQuery") && $("skuQuery").value) || "Catalog Audit";
         const addrVal = ($("skuShipAddr") && $("skuShipAddr").value) || market;
         const mailSubj = encodeURIComponent(`Mutafy $2 Audit & Direct Sourcing Request (${skuVal})`);
-        const mailBody = encodeURIComponent(`Hi Mutafy Audit Desk,\n\nEmail: ${email}\nPrimary Market: ${market}\nDeliver To: ${addrVal}\nTarget SKU / Product: ${skuVal}\n\nPlease send my $2 audit invoice / Base USDC confirmation & factory options.`);
+        const mailBody = encodeURIComponent(`Hi Mutafy Audit Desk,\n\nEmail: ${email}\nPrimary Market: ${market}\nDeliver To: ${addrVal}\nTarget SKU / Product: ${skuVal}\n\nPlease send my direct factory options.`);
         msg.style.display = "block";
         msg.style.background = "var(--jade-soft)";
         msg.style.borderColor = "var(--jade-border)";
         msg.innerHTML = `
-          <strong>Ready for ${email}:</strong><br/>
-          1) <a href="mailto:mutafy-agent@agentmail.to?subject=${mailSubj}&body=${mailBody}" style="color:var(--accent);font-weight:800;">Send Audit Brief to Mutafy Desk →</a><br/>
-          2) Instant <strong>$2 Base Mainnet USDC</strong>: <code style="font-size:11.5px;word-break:break-all;">${wallet}</code>
-          (<a href="https://basescan.org/address/${wallet}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:700;">Verify on BaseScan</a>)
+          <strong>Audit ready for ${email}:</strong><br/>
+          1) <a href="${payHref}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">Pay $2 Now via Polar Card Checkout →</a><br/>
+          2) <a href="mailto:mutafy-agent@agentmail.to?subject=${mailSubj}&body=${mailBody}" style="color:var(--ink);font-weight:700;">Email Audit Brief to mutafy-agent@agentmail.to</a><br/>
+          3) Or send <strong>$2 Base USDC</strong> to <code style="font-size:11px;word-break:break-all;">${wallet}</code>
         `;
       });
 
