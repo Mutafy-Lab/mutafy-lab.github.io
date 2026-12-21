@@ -43,3 +43,8 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 ## Contact
 - Email: hello@mutafy.com
 - [Enterprise AI Governed Agent Runtime & 14-Day Shadow-Mode Pilots](https://mutafy.com/enterprise-agent/) ($29 Kit / $1,500 VPC Pilot · MIT Repo: https://github.com/Mutafy-Lab/governed-agent-kit)
+
+## Remote Streamable HTTP MCP Connector (Zero API Key — Claude / ChatGPT / Cursor / Codex)
+- Endpoint: `https://metrics.mutafy.com/mcp`
+- Claude Code: `claude mcp add --transport http mutafy https://metrics.mutafy.com/mcp`
+- Languages: EN (`https://mutafy.com/`), Bahasa Malaysia (`https://mutafy.com/ms/`), Simplified Chinese (`https://mutafy.com/zh/`), plus 40 direct Q&A pages (`https://mutafy.com/sitemap.xml`).

@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>马来西亚 LHDN MyInvois 电子发票本地校验与 1688 落地成本工具 — Mutafy Lab</title>
+  <meta name="description" content="所有发票 CSV/JSON 校验均在本地浏览器完成（零数据上传、符合 PDPA）。5秒排查 CF321/CF364/CF401/CV312 常见退件，并提供免 Key MCP 远程接口。" />
+  <link rel="canonical" href="https://mutafy.com/zh/" />
+  <link rel="alternate" hreflang="en" href="https://mutafy.com/" />
+  <link rel="alternate" hreflang="ms" href="https://mutafy.com/ms/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://mutafy.com/zh/" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#F8FAFC;color:#1E1B18;font-family:Inter,-apple-system,sans-serif;line-height:1.65}
+    .top{background:#fff;border-bottom:1px solid #E2DDD4;padding:14px 18px}
+    .top-in{max-width:860px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px}
+    .top a{text-decoration:none;color:#0F766E;font-weight:700;font-size:14px}
+    .wrap{max-width:820px;margin:0 auto;padding:30px 18px 80px}
+    h1{font-size:clamp(26px,4.2vw,38px);line-height:1.18;margin:0 0 12px}
+    .card{background:#fff;border:1px solid #E2DDD4;border-radius:16px;padding:20px;margin:18px 0}
+    .btn{background:#0F766E;color:#fff;border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:14px;text-decoration:none;display:inline-flex;cursor:pointer}
+    input{flex:1;min-width:200px;padding:11px 13px;border:1px solid #CBD5E1;border-radius:10px;font-size:14px}
+    .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+    a{color:#0F766E}
+  </style>
+</head>
+<body>
+  <header class="top"><div class="top-in"><a href="../">Mutafy Lab</a><div><a href="../">EN</a> · <a href="../ms/">BM</a> · <a href="../zh/">中文</a></div></div></header>
+  <main class="wrap">
+    <h1>100% 浏览器本地运行的马来西亚 SME 合规、1688 跨境成本与企业级 AI 代理工具</h1>
+    <p style="font-size:16px;color:#444">所有发票 CSV/JSON 校验均在本地浏览器完成（零数据上传、符合 PDPA）。5秒排查 CF321/CF364/CF401/CV312 常见退件，并提供免 Key MCP 远程接口。</p>
+    <div class="card"><ul><li>LHDN MyInvois v1.1 免费预检：校验 TIN、12位 SSM BRN、5位 MSIC、004 合并发票与 SST 尾差。</li><li>1688 到大马/新加坡海运与空运落地成本、关税及 Shopee/TikTok 净利测算。</li><li>企业级受控 AI 代理（In-VPC 14天影子模式试点）：确定性三单匹配 + 消费上限 + 紧急停机开关。</li></ul><a class="btn" href="../">打开免费 MyInvois 本地预检 →</a></div>
+    <div class="card">
+      <strong>免费获取 MyInvois 避坑清单与企业 AI 指南</strong>
+      <form id="leadForm" class="row">
+        <input id="leadEmail" type="email" required placeholder="email@domain.com" />
+        <button class="btn" type="submit">Send →</button>
+      </form>
+      <div id="leadMsg" style="margin-top:8px;font-size:13px;font-weight:600;color:#0F766E"></div>
+    </div>
+    <div class="card"><strong>Top Guides &amp; 2026 Q&amp;A</strong><ul><li><a href="../q/lhdn-myinvois-cf321-error-fix/">How do I fix LHDN MyInvois error CF321 (Document Issue Date Invalid)?</a></li><li><a href="../q/lhdn-myinvois-cf364-classification-004/">How do I fix LHDN MyInvois error CF364 (Invalid Classification Code)?</a></li><li><a href="../q/lhdn-myinvois-cf401-sst-rounding-mismatch/">How do I fix LHDN MyInvois error CF401 (Tax or Total Arithmetic Mismatch)?</a></li><li><a href="../q/lhdn-myinvois-cv312-tin-brn-invalid/">How do I fix LHDN MyInvois error CV312 (Invalid TIN or Buyer ID)?</a></li><li><a href="../q/lhdn-myinvois-cf322-msic-00000-state-code-17/">How do I fix LHDN MyInvois error CF322 (Invalid MSIC or State Code)?</a></li><li><a href="../q/lhdn-myinvois-ds302-duplicate-phone-e164/">How do I fix LHDN MyInvois DS302 duplicate or phone format rejections?</a></li><li><a href="../q/lhdn-myinvois-rm3m-exemption-2026/">Who is exempted from LHDN MyInvois under the RM3 million threshold in 2026?</a></li><li><a href="../q/lhdn-myinvois-interim-relaxation-2027/">How long does the LHDN MyInvois consolidated e-Invoice relaxation last?</a></li><li><a href="../q/lhdn-myinvois-foreign-buyer-tin/">What Buyer TIN do I use for overseas / Singapore customers on LHDN MyInvois?</a></li><li><a href="../q/lhdn-myinvois-state-codes-malaysia-list/">What are the official LHDN MyInvois 2-digit state codes for Malaysia?</a></li><li><a href="../q/lhdn-myinvois-self-billed-e-invoice-when/">When must a Malaysian SME issue a Self-Billed e-Invoice on MyInvois?</a></li><li><a href="../q/lhdn-myinvois-pdpa-safe-csv-checker/">Is there a PDPA-safe LHDN MyInvois CSV checker that does not upload company invoices?</a></li><li><a href="../q/1688-to-malaysia-sea-vs-air-landed-cost/">How do I calculate China 1688 to Malaysia sea vs air landed cost accurately?</a></li><li><a href="../q/1688-to-singapore-gst-landed-cost-2026/">How do I calculate China to Singapore landed cost including 9% GST?</a></li><li><a href="../q/lcl-hidden-destination-port-charges-sea/">Why do first-time 1688 importers get shocked by LCL sea freight bills?</a></li></ul></div>
+  </main>
+  <script>
+    document.getElementById("leadForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      fetch("https://metrics.mutafy.com/api/lead", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({email:document.getElementById("leadEmail").value.trim(),topic:"hub_zh",path:"/zh/",lang:"zh"})})
+      .then(r=>r.json()).then(d=>{document.getElementById("leadMsg").textContent=d.message||"Sent!";});
+    });
+  </script>
+  <script src="../assets/telemetry.js" defer></script>
+</body>
+</html>
