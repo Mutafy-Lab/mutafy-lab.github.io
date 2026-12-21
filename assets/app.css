@@ -1059,16 +1059,15 @@ body.h-mode {
 /* Browser-Local Product Photo Upload & Visual Match Zone */
 .photo-dropzone {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
   padding: 10px 12px;
   border-radius: 14px;
   border: 1.5px dashed var(--border-strong);
   background: rgba(255, 253, 249, 0.72);
   transition: border-color 0.18s ease, background 0.18s ease;
   margin-bottom: 10px;
-  flex-wrap: wrap;
 }
 
 .photo-dropzone.is-dragover {
