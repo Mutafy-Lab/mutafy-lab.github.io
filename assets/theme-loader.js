@@ -7,7 +7,8 @@
 
   function basePrefix() {
     const p = window.location.pathname;
-    if (/\/(profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost)\/?/.test(p)) {
+    if (/\/source\/[^/]+\/?/.test(p)) return "../../";
+    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost)\/?/.test(p)) {
       return "../";
     }
     return "./";
