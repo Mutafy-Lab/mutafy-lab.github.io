@@ -1,0 +1,27 @@
+{
+  "service": "Mutafy Lab Keyless Agent API",
+  "domain": "mutafy.com",
+  "api_base": "https://metrics.mutafy.com",
+  "auth_required": false,
+  "keyless_daily_limit": 15,
+  "docs": "https://mutafy.com/keyless.md",
+  "llms_txt": "https://mutafy.com/llms.txt",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/v1/myinvois/validate",
+      "description": "Validate a Malaysia LHDN MyInvois v1.1 invoice row (TIN, SSM BRN, MSIC 2008, Classification 001-045, SST rounding, state codes, 72h UTC window)."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/sourcing/landed-cost",
+      "description": "Calculate China-to-SEA (MY/SG/ID/TH/PH/VN) sea vs air landed cost, duty, platform fees, and net margin."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/aeo/check",
+      "description": "Audit any public HTTPS URL for /llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and canonical tags."
+    }
+  ],
+  "contact": "hello@mutafy.com"
+}
