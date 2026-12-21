@@ -1,53 +1,53 @@
 {
-  "active_theme": "clean-swiss",
+  "active_theme": "kiln-washi",
   "themes": {
-    "clean-swiss": {
-      "label": "Editorial Fintech (Default)",
-      "bg": "#f6f6f3",
+    "kiln-washi": {
+      "label": "Sunlit Washi (Default)",
+      "bg": "#faf8f4",
       "surface": "#ffffff",
-      "surface_alt": "#f0efe9",
-      "ink": "#0f1419",
-      "muted": "#525866",
-      "border": "#e3e3dc",
-      "accent": "#0d7c5f",
-      "accent_hover": "#095e48",
-      "radius": "16px"
+      "surface_alt": "#f4efe7",
+      "ink": "#2d2520",
+      "muted": "#665b52",
+      "border": "#e8e0d5",
+      "accent": "#e85a34",
+      "accent_hover": "#ce4723",
+      "radius": "18px"
+    },
+    "celadon-jade": {
+      "label": "Celadon Jade",
+      "bg": "#f4faf7",
+      "surface": "#ffffff",
+      "surface_alt": "#e7f4ee",
+      "ink": "#182b24",
+      "muted": "#4b665b",
+      "border": "#cde5da",
+      "accent": "#0e9b78",
+      "accent_hover": "#0a7c60",
+      "radius": "18px"
+    },
+    "porcelain-indigo": {
+      "label": "Porcelain Sky",
+      "bg": "#f5f8fc",
+      "surface": "#ffffff",
+      "surface_alt": "#e9f0f9",
+      "ink": "#1b2738",
+      "muted": "#516176",
+      "border": "#d6e2f0",
+      "accent": "#2d6be4",
+      "accent_hover": "#1e52bd",
+      "radius": "18px"
     },
     "alchemy-obsidian": {
-      "label": "Alchemy Obsidian (Dark)",
-      "bg": "#0b0f17",
-      "surface": "#131a26",
-      "surface_alt": "#1b2434",
-      "ink": "#f8fafc",
-      "muted": "#9aa6b8",
-      "border": "#263248",
-      "accent": "#10b981",
-      "accent_hover": "#059669",
-      "radius": "14px"
-    },
-    "emerald-mint": {
-      "label": "Stripe Cobalt",
-      "bg": "#f7f8fc",
-      "surface": "#ffffff",
-      "surface_alt": "#eef1f8",
-      "ink": "#0a2540",
-      "muted": "#425466",
-      "border": "#dde3ee",
-      "accent": "#0f62fe",
-      "accent_hover": "#0043ce",
-      "radius": "14px"
-    },
-    "warm-terracotta": {
-      "label": "Warm Clay Editorial",
-      "bg": "#faf6f1",
-      "surface": "#ffffff",
-      "surface_alt": "#f2eae0",
-      "ink": "#1f1a17",
-      "muted": "#665a52",
-      "border": "#e5dacd",
-      "accent": "#c2410c",
-      "accent_hover": "#9a3412",
-      "radius": "14px"
+      "label": "Roasted Kiln Dark",
+      "bg": "#181310",
+      "surface": "#231c18",
+      "surface_alt": "#2e2520",
+      "ink": "#faf6f0",
+      "muted": "#b8aba0",
+      "border": "#3f332c",
+      "accent": "#f2784b",
+      "accent_hover": "#e05f30",
+      "radius": "16px"
     }
   }
 }

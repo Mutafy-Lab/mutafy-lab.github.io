@@ -1,10 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://mutafy-lab.github.io/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/profit/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/3d-print/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/pro-csv/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/shopee-my/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/tiktok-shop/</loc></url>
-  <url><loc>https://mutafy-lab.github.io/1688-landed-cost/</loc></url>
+  <url><loc>https://mutafy-lab.github.io/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/profit/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/currency-converter/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/3d-print/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/pro-csv/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-my/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-sg/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-id/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-th/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-ph/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/shopee-vn/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/tiktok-shop/</loc><lastmod>2026-12-21</lastmod></url>
+  <url><loc>https://mutafy-lab.github.io/1688-landed-cost/</loc><lastmod>2026-12-21</lastmod></url>
 </urlset>

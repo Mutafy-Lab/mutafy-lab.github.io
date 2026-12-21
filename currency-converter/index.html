@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pan-Asia Currency Converter &amp; 1688 RMB FX Spread Calculator (14 Currencies) — Mutafy</title>
+  <meta name="description" content="Convert CNY/RMB, MYR, SGD, IDR, THB, PHP, VND, TWD, HKD, JPY, KRW, INR, USD, and GBP with real Alipay+, Wise, bank TT, and credit card FX spreads. Zero login." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/currency-converter/" />
+  <link rel="alternate" type="text/markdown" href="https://mutafy-lab.github.io/llms-full.txt" />
+  <meta property="og:site_name" content="Mutafy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pan-Asia 14-Currency &amp; 1688 RMB FX Converter — Mutafy" />
+  <meta property="og:description" content="Compare Wise/Alipay+ (0.5%) vs Local Bank TT (1.8%) vs Card (3.2%) FX spreads across 14 Asian and global currencies." />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mutafy Pan-Asia 14-Currency & 1688 RMB FX Converter",
+        "url": "https://mutafy-lab.github.io/currency-converter/",
+        "applicationCategory": "FinanceApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Which Asian currencies does Mutafy Currency Converter support?", "acceptedAnswer": {"@type": "Answer", "text": "Mutafy supports 14 currencies: MYR (Malaysia), SGD (Singapore), IDR (Indonesia), THB (Thailand), PHP (Philippines), VND (Vietnam), TWD (Taiwan), HKD (Hong Kong), JPY (Japan), KRW (South Korea), CNY (China 1688 RMB), INR (India), USD, and GBP."}},
+          {"@type": "Question", "name": "Why should 1688 importers include FX spread in landed cost?", "acceptedAnswer": {"@type": "Answer", "text": "Google mid-market rates understate real payment costs by 0.5% on Alipay+/Wise, 1.5%-2.0% on local bank TT wires, and 3.0%-3.5% on overseas credit cards."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
+        </span>
+        <span data-brand-name>Mutafy</span>
+        <span class="brand-tag">ASIA · 2026</span>
+      </a>
+      <div class="nav-cluster">
+        <nav class="nav" aria-label="Primary">
+          <a href="../">Overview</a>
+          <a href="../profit/">Profit</a>
+          <a class="active" href="./">FX Asia</a>
+          <a href="../3d-print/">3D Print</a>
+          <a class="nav-cta" href="../pro-csv/">CSV Audit</a>
+        </nav>
+        <div class="cur-select-wrap">
+          <select id="globalCurSel" aria-label="Home display currency"></select>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>14 Asian &amp; Global Currencies · 1688 Bank Spread Auditor</div>
+      <h1>Pan-Asia Currency &amp; <span class="h1-accent">1688 RMB</span> Converter</h1>
+      <p class="lead">Convert factory quotes, supplier invoices, and retail prices across Southeast Asia and East Asia while exposing real Wise/Alipay+, bank TT, and credit-card FX spreads.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Instant Pair Converter</h2>
+          <div class="form-grid">
+            <label class="field">Amount<input id="fxAmt" type="number" step="1" min="0" value="100" /></label>
+            <label class="field">FX Spread (%)
+              <select id="fxSpreadSel">
+                <option value="0">Mid-Market Rate (0.0%)</option>
+                <option value="0.5" selected>Alipay+ / Wise (+0.5%)</option>
+                <option value="1.8">Local Bank Wire TT (+1.8%)</option>
+                <option value="3.2">Credit Card Overseas (+3.2%)</option>
+              </select>
+            </label>
+            <label class="field">From Currency<select id="fxFromSel"></select></label>
+            <label class="field">To Currency<select id="fxToSel"></select></label>
+          </div>
+          <div class="actions">
+            <button id="swapFxBtn" class="btn btn-ghost" type="button">Swap Currencies</button>
+            <a id="sendProfitBtn" class="btn btn-primary" href="../profit/">Use in Profit Calculator</a>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Real Payment Cost Comparison</h2>
+          <div class="kpi-row" style="grid-template-columns:1fr 1fr;">
+            <div class="kpi good">
+              <div class="k-label">Converted Total</div>
+              <div id="fxMainOut" class="k-val">RM 61.74</div>
+              <div id="fxRateLine" class="k-sub">1 CNY = 0.6143 MYR</div>
+            </div>
+            <div class="kpi warn">
+              <div class="k-label">FX Spread Cost</div>
+              <div id="fxSpreadLoss" class="k-val">RM 0.31</div>
+              <div id="fxSourceMeta" class="k-sub">Baseline FX</div>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="breakdown" style="margin-bottom:0;">
+              <thead><tr><th>Payment Rail</th><th>Spread</th><th>You Actually Pay</th></tr></thead>
+              <tbody id="railCompareBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <section class="fx-bridge-band" style="margin-top:26px;">
+        <h2 style="margin-bottom:4px;">All 14 Asian &amp; Global Currencies at a Glance</h2>
+        <p style="margin:0;font-size:14px;color:var(--muted);">Live side-by-side matrix for your entered amount above.</p>
+        <div class="fx-grid-rates" id="all14Grid"></div>
+      </section>
+
+      <section class="aeo-answer" aria-label="Direct Answer">
+        <strong class="aeo-tag">Quick Answer · Cross-Border Asian FX Formula</strong>
+        <p>Real cross-border landed payment cost equals <strong><code>Amount × Mid_Market_Rate × (1 + Rail_Spread_Pct)</code></strong>. Paying a ¥10,000 1688 invoice via credit card (+3.2% spread) costs ~¥320 more than mid-market vs ~¥50 via Alipay+/Wise (+0.5%). Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div><strong data-brand-name>Mutafy</strong> · Pan-Asia 14-Currency Converter (browser-local, zero login)</div>
+      <div><a href="../profit/">Profit Calculator</a> · <a href="../1688-landed-cost/">1688 Landed Cost Guide</a></div>
+    </footer>
+  </div>
+
+  <script src="../assets/fx.js"></script>
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const codes = Object.keys(MutafyFX.CURRENCIES);
+
+      function populate() {
+        const opts = codes.map(c => {
+          const m = MutafyFX.CURRENCIES[c];
+          return `<option value="${c}">${m.flag} ${c} — ${m.name}</option>`;
+        }).join("");
+        $("fxFromSel").innerHTML = opts;
+        $("fxToSel").innerHTML = opts;
+        $("fxFromSel").value = "CNY";
+        $("fxToSel").value = MutafyFX.getPreferredCurrency() === "CNY" ? "MYR" : MutafyFX.getPreferredCurrency();
+      }
+
+      function render() {
+        const amt = Math.max(0, Number($("fxAmt").value || 0));
+        const from = $("fxFromSel").value || "CNY";
+        const to = $("fxToSel").value || "MYR";
+        const spread = Number($("fxSpreadSel").value || 0);
+
+        const mid = MutafyFX.convert(amt, from, to, 0);
+        const total = MutafyFX.convert(amt, from, to, from === to ? 0 : spread);
+        const loss = Math.max(0, total - mid);
+        const unit = MutafyFX.convert(1, from, to, 0);
+        const meta = MutafyFX.getRateMeta();
+
+        $("fxMainOut").textContent = MutafyFX.formatMoney(total, to);
+        $("fxRateLine").textContent = `1 ${from} = ${unit >= 10 ? unit.toFixed(2) : unit.toFixed(4)} ${to}`;
+        $("fxSpreadLoss").textContent = MutafyFX.formatMoney(loss, to);
+        $("fxSourceMeta").textContent = meta.source === "live" || meta.source === "live-cached"
+          ? `Live FX (${meta.updated})`
+          : "Baseline FX (Offline ready)";
+
+        const rails = [
+          ["Mid-Market Reference", 0],
+          ["Wise / Alipay+ Business", 0.5],
+          ["Local Bank Wire (TT)", 1.8],
+          ["Credit Card Overseas FX", 3.2]
+        ];
+        $("railCompareBody").innerHTML = rails.map(([name, sp]) => {
+          const v = MutafyFX.convert(amt, from, to, from === to ? 0 : sp);
+          return `<tr><td>${name}</td><td>+${sp.toFixed(1)}%</td><td class="num">${MutafyFX.formatMoney(v, to)}</td></tr>`;
+        }).join("");
+
+        $("all14Grid").innerHTML = codes.map(c => {
+          const m = MutafyFX.CURRENCIES[c];
+          const v = MutafyFX.convert(amt, from, c, c === from ? 0 : spread);
+          return `<div class="fx-chip">
+            <div class="fc-top"><span>${m.flag} ${c}</span><span>${m.symbol}</span></div>
+            <div class="fc-val">${MutafyFX.formatMoney(v, c)}</div>
+          </div>`;
+        }).join("");
+
+        const presetMap = { MYR: "shopee_my", SGD: "shopee_sg", IDR: "shopee_id", THB: "shopee_th", PHP: "shopee_ph", VND: "shopee_vn", USD: "tiktok_us" };
+        const pr = presetMap[to] || "shopee_my";
+        $("sendProfitBtn").href = `../profit/?preset=${pr}&cogs=${total.toFixed(MutafyFX.CURRENCIES[to].decimals)}`;
+      }
+
+      populate();
+      ["fxAmt", "fxFromSel", "fxToSel", "fxSpreadSel"].forEach(id => {
+        $(id).addEventListener("input", render);
+        $(id).addEventListener("change", render);
+      });
+      $("swapFxBtn").addEventListener("click", () => {
+        const a = $("fxFromSel").value;
+        $("fxFromSel").value = $("fxToSel").value;
+        $("fxToSel").value = a;
+        render();
+      });
+      MutafyFX.onUpdate(ev => {
+        if (ev.type === "currency" && ev.code !== $("fxFromSel").value) {
+          $("fxToSel").value = ev.code;
+        }
+        render();
+      });
+      render();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

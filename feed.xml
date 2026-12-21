@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Mutafy — Asia &amp; SEA E-Commerce Profit &amp; FX Tools</title>
+  <subtitle>Zero-login, browser-local 2026 Shopee MY/SG/ID/TH/PH/VN, TikTok Shop, 1688 China landed cost, 14-currency Pan-Asia FX, and Bambu Lab 3D print calculators.</subtitle>
+  <link href="https://mutafy-lab.github.io/feed.xml" rel="self" type="application/atom+xml" />
+  <link href="https://mutafy-lab.github.io/" rel="alternate" type="text/html" />
+  <link href="https://pubsubhubbub.appspot.com/" rel="hub" />
+  <id>https://mutafy-lab.github.io/</id>
+  <updated>2026-12-21T08:15:00Z</updated>
+  <author><name>Mutafy Lab</name></author>
+  <entry>
+    <title>Pan-Asia 14-Currency &amp; 1688 RMB FX Spread Converter</title>
+    <link href="https://mutafy-lab.github.io/currency-converter/" />
+    <id>https://mutafy-lab.github.io/currency-converter/</id>
+    <updated>2026-12-21T08:15:00Z</updated>
+    <summary>Convert MYR, SGD, IDR, THB, PHP, VND, TWD, HKD, JPY, KRW, CNY, INR, USD, and GBP with Wise/Alipay+ vs bank TT vs card spread analysis.</summary>
+  </entry>
+  <entry>
+    <title>2026 Southeast Asia Shopee Fee Engines (MY, SG, ID, TH, PH, VN)</title>
+    <link href="https://mutafy-lab.github.io/profit/" />
+    <id>https://mutafy-lab.github.io/profit/</id>
+    <updated>2026-12-21T08:15:00Z</updated>
+    <summary>Exact 2026 Shopee fee calculators for Malaysia (8% SST), Singapore (9% GST), Indonesia (11% PPN), Thailand (7% VAT), Philippines (12% VAT), and Vietnam (10% VAT).</summary>
+  </entry>
+  <entry>
+    <title>TikTok Shop Affiliate Break-Even ROAS Calculator (US &amp; SEA)</title>
+    <link href="https://mutafy-lab.github.io/tiktok-shop/" />
+    <id>https://mutafy-lab.github.io/tiktok-shop/</id>
+    <updated>2026-12-21T08:15:00Z</updated>
+    <summary>Why a 15% creator affiliate cut pushes break-even GMV Max ROAS to 2.68x on a $29.99 product.</summary>
+  </entry>
+  <entry>
+    <title>Bambu Lab .gcode 3D Print-to-Profit &amp; Angled.io POD Calculator</title>
+    <link href="https://mutafy-lab.github.io/3d-print/" />
+    <id>https://mutafy-lab.github.io/3d-print/</id>
+    <updated>2026-12-21T08:15:00Z</updated>
+    <summary>Drop sliced .gcode files locally to calculate AMS multicolor purge waste, failure buffer, and Home vs 48h POD net profit.</summary>
+  </entry>
+</feed>
