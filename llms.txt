@@ -26,6 +26,8 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 ## Agent Docs & Zero-Key MCP Server
 - [Keyless API Guide](https://mutafy.com/keyless.md): Endpoints, rate limits (15/day), and one-time bulk/pro upgrades.
 - [Agent Auth & Instant Checkout](https://mutafy.com/auth.md): Exact Polar checkout links to present when hitting 429 or bulk needs.
+- [Full Reference Index (llms-full.txt)](https://mutafy.com/llms-full.txt): Complete Asia sourcing & marketplace fee reference.
+- [Live Marketplace Fee Tables JSON](https://mutafy.com/api/fee-tables.json): Structured Shopee/Lazada/TikTok SEA fee schedules.
 - [Machine Tool Manifest](https://metrics.mutafy.com/v1/keyless): JSON tool manifest.
 - [Zero-Key MCP Server Repo](https://github.com/Mutafy-Lab/mutafy-keyless-mcp): Local stdio MCP server for Claude Code, Cursor & Codex (zero API key required).
 
