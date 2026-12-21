@@ -26,6 +26,11 @@
       "method": "POST",
       "path": "/v1/hardware/bom-cost",
       "description": "Estimate JLCPCB 5-unit vs Shenzhen 500-unit landed hardware BOM cost, retail margin, and MY SIRIM / SG IMDA / FCC compliance requirements."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/invoicenow/validate",
+      "description": "Validate a Singapore IRAS InvoiceNow (Peppol BIS 3.0) invoice row: ACRA UEN, 0195:SGUEN Peppol Participant ID, GST 9% SR/ZR/OS rounding, and totals."
     }
   ],
   "contact": "hello@mutafy.com"

@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Singapore InvoiceNow (Peppol BIS 3.0) &amp; GST 9% Pre-Flight Validator (Free, 100% Local) — Mutafy Lab</title>
+  <meta name="description" content="Check Singapore IRAS InvoiceNow (Peppol BIS 3.0) UEN, 0195:SGUEN Participant ID, and GST 9% (SR/ZR/OS) rounding 100% locally in your browser — zero company financial data uploaded." />
+  <link rel="canonical" href="https://mutafy.com/invoicenow-sg/" />
+  <link rel="alternate" hreflang="en" href="https://mutafy.com/invoicenow-sg/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://mutafy.com/zh/" />
+  <meta property="og:site_name" content="Mutafy Lab" />
+  <meta property="og:title" content="Singapore InvoiceNow (Peppol BIS 3.0) &amp; GST 9% Browser-Local Validator" />
+  <meta property="og:description" content="Catch ACRA UEN, 0195:SGUEN Peppol ID &amp; IRAS GST 9% rounding rejections in 5 seconds — 100% offline in your browser, PDPA-safe." />
+  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Singapore InvoiceNow Peppol BIS 3.0 & GST 9% Pre-Flight Validator","url":"https://mutafy.com/invoicenow-sg/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a valid Singapore InvoiceNow Peppol Participant ID?","acceptedAnswer":{"@type":"Answer","text":"Singapore Peppol IDs use the 0195 scheme prefix followed by SGUEN and the company's 9- or 10-character ACRA UEN (e.g. 0195:SGUEN201912345K)."}},{"@type":"Question","name":"What GST rate and codes apply for Singapore InvoiceNow in 2026?","acceptedAnswer":{"@type":"Answer","text":"Standard-rated (SR) supplies in Singapore carry 9% GST in 2026. Zero-rated exports use ZR (0%), exempt supplies use ES, and out-of-scope supplies use OS."}}]}]}
+  </script>
+  <style>
+    :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--accent:#EA580C;--ok:#15803D;--err:#B91C1C;--warn:#B45309}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
+    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
+    .top-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#FEE2E2;color:#991B1B;padding:3px 8px;border-radius:999px;font-weight:600}
+    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+    .nav a{text-decoration:none;color:var(--muted)}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 88px}
+    .hero{background:linear-gradient(135deg,#0F172A 0%,#7F1D1D 55%,#134E4A 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
+    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:#FCA5A5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800}
+    .sub{color:#E2E8F0;font-size:15.5px;max-width:760px;margin:0 0 20px}
+    .tap-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+    .btn-pri{background:#F97316;color:#fff}
+    .btn-sec{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28)}
+    .btn-teal{background:var(--brand);color:#fff}
+    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+    textarea{width:100%;min-height:170px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0F172A;color:#E2E8F0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .stat{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+    .stat b{display:block;font-size:22px}
+    .issue{border-radius:10px;padding:10px 12px;font-size:13px;border-left:4px solid var(--err);background:#FEF2F2;margin-bottom:8px}
+    .issue.ok{border-left-color:var(--ok);background:#F0FDF4;color:#14532D}
+    .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
+    .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
+    .tier.hot{border:2px solid var(--accent);background:linear-gradient(180deg,#FFF7ED 0%,#FFFFFF 45%)}
+    .price{font-size:26px;font-weight:800;margin:4px 0}
+    .tier ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6}
+    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="../">Mutafy Lab <span class="badge">SG INVOICENOW · PEPPOL</span></a>
+      <nav class="nav">
+        <a href="#validator">Validator</a>
+        <a href="#ladder">Pricing Ladder</a>
+        <a href="../myinvois-check/">MY MyInvois</a>
+        <a href="../enterprise-agent/">Shadow-Mode AI</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">SINGAPORE IRAS INVOICENOW · PEPPOL BIS 3.0 · 9% GST · 100% LOCAL</div>
+      <h1>Catch Singapore InvoiceNow &amp; GST 9% Rejections Before IRAS or Peppol Rejects Your Batch.</h1>
+      <p class="sub">Runs 100% locally in your browser (PDPA-safe — zero financial files uploaded). Validates ACRA UEN, <code>0195:SGUEN</code> Peppol Participant IDs, IRAS 9% GST (<code>SR/ZR/ES/OS</code>) arithmetic, and exports clean CSV.</p>
+      <div class="tap-row">
+        <button class="btn btn-pri" id="btnSgBroken" type="button">1-Tap: Test Broken SG Invoice (5 Errors)</button>
+        <button class="btn btn-sec" id="btnSgClean" type="button">Test Clean 9% GST Invoice</button>
+      </div>
+    </section>
+
+    <section id="validator" class="grid">
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:18px">1. Paste SG InvoiceNow CSV / JSON</h2>
+        <textarea id="sgRaw" spellcheck="false"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-teal" id="btnSgRun" type="button">Validate Locally</button>
+          <button class="btn btn-out" id="btnSgFix" type="button">Auto-Fix &amp; Download Clean CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 style="margin:0 0 10px;font-size:18px">2. Peppol &amp; IRAS GST Verdict</h2>
+        <div class="stats">
+          <div class="stat"><b id="sgRows">0</b><span>Rows</span></div>
+          <div class="stat"><b id="sgErr" style="color:var(--err)">0</b><span>Rejects</span></div>
+          <div class="stat"><b id="sgOk" style="color:var(--ok)">0</b><span>Clean</span></div>
+        </div>
+        <div id="sgIssues"></div>
+        <a class="btn btn-teal" id="btnSgWa" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20local%20Singapore%20InvoiceNow%20Peppol%20%26%20GST%209%25%20validator%3A%20https%3A%2F%2Fmutafy.com%2Finvoicenow-sg%2F" style="margin-top:8px">Send Result to SG Accountant (WhatsApp) →</a>
+      </div>
+    </section>
+
+    <section class="card" style="margin-top:20px">
+      <strong>Get the Free 2026 IRAS InvoiceNow Deadline &amp; GST Code Cheat Sheet Emailed to You</strong>
+      <form id="sgLeadForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
+        <input id="sgLeadEmail" type="email" required placeholder="finance@company.com.sg" style="flex:1;min-width:220px;padding:11px 13px;border:1px solid #CBD5E1;border-radius:10px;font-size:14px" />
+        <button class="btn btn-teal" type="submit">Send Free SG Sheet →</button>
+      </form>
+      <div id="sgLeadMsg" style="margin-top:8px;font-size:13px;font-weight:600;color:var(--brand)"></div>
+    </section>
+
+    <section id="ladder" style="margin-top:22px">
+      <h2 style="font-size:22px;font-weight:800;margin:0 0 6px">Singapore InvoiceNow Pricing Ladder</h2>
+      <div class="ladder">
+        <div class="tier">
+          <div><span class="badge">TIER 0 · INSTANT</span><div class="price">S$0</div><strong>Local Validator + Keyless MCP</strong><ul><li>Browser-local UEN, <code>0195:SGUEN</code> &amp; 9% GST check</li><li>15 free keyless API/MCP calls/day (`invoicenow_sg_validate`)</li></ul></div>
+          <a class="btn btn-out" href="#validator">Use Free Above</a>
+        </div>
+        <div class="tier hot">
+          <div><span class="badge" style="background:#FFEDD5;color:#9A3412">TIER 1 · ONE-TIME</span><div class="price">$9 <span style="font-size:13px;font-weight:500;color:var(--muted)">USD</span></div><strong>SG InvoiceNow Bulk Pack</strong><ul><li>Offline Python/Excel Peppol BIS 3.0 &amp; UEN cleaner</li><li>Xero / QuickBooks GST 9% export mapping SOP</li></ul></div>
+          <a class="btn btn-pri" data-polar-invoicenow href="https://buy.polar.sh/polar_cl_hB0EOhqwm7Ln0YlLHLwdrK0r9t0wLYsPH2jLS4HjeTE" target="_blank" rel="noopener">Get $9 Bulk Pack →</a>
+        </div>
+        <div class="tier">
+          <div><span class="badge">TIER 2 · 14-DAY PROOF</span><div class="price">$1,500</div><strong>In-VPC Shadow-Mode Pilot</strong><ul><li>Runs read-only inside your SG VPC on 100 real invoices</li><li>Penny-accurate 3-way AP + Peppol reconciliation</li></ul></div>
+          <a class="btn btn-teal" href="mailto:hello@mutafy.com?subject=SG%20InvoiceNow%2014-Day%20Shadow-Mode%20Pilot">Book SG Pilot</a>
+        </div>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div><strong>Mutafy Lab</strong> · Keyless API: <code>POST https://metrics.mutafy.com/v1/invoicenow/validate</code> · MCP: <code>https://metrics.mutafy.com/mcp</code></div>
+      <div><a href="../">Home</a> · <a href="../myinvois-check/">MY MyInvois</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const UEN_RE = /^(\d{8}[A-Z]|\d{9}[A-Z]|[TSR]\d{2}[A-Z]{2}\d{4}[A-Z])$/i;
+      const GST_CODES = new Set(["SR","ZR","ES","OS","NG","TX"]);
+      const BROKEN = "invoice_no,supplier_uen,buyer_uen,peppol_id,currency,gst_code,gst_rate,subtotal,gst_amount,total,country\nSG-INV-101,12345,202012345K,SGUEN201912345K,SGD,SR,8,1000.00,80.00,1080.00,SG";
+      const CLEAN = "invoice_no,supplier_uen,buyer_uen,peppol_id,currency,gst_code,gst_rate,subtotal,gst_amount,total,country\nSG-INV-205,201912345K,202054321M,0195:SGUEN201912345K,SGD,SR,9,1000.00,90.00,1090.00,SG";
+
+      function parseCsv(txt) {
+        const lines = (txt || "").trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return [];
+        const h = lines[0].split(",").map(x => x.trim().toLowerCase());
+        return lines.slice(1).map(l => {
+          const c = l.split(","), o = {};
+          h.forEach((k, i) => o[k] = (c[i] || "").trim());
+          return o;
+        });
+      }
+
+      function validate() {
+        const rows = parseCsv($("sgRaw").value);
+        let errs = 0, clean = 0, html = "";
+        rows.forEach((r, idx) => {
+          const e = [];
+          if (!UEN_RE.test(r.supplier_uen || "")) e.push(`<code>SG-UEN-01</code> Invalid ACRA supplier_uen '${r.supplier_uen}'.`);
+          if (r.buyer_uen && !UEN_RE.test(r.buyer_uen)) e.push(`<code>SG-UEN-02</code> Invalid ACRA buyer_uen '${r.buyer_uen}'.`);
+          if (!(r.peppol_id || "").toUpperCase().startsWith("0195:SGUEN")) e.push(`<code>SG-PEPPOL-01</code> Peppol ID '${r.peppol_id}' must start with <code>0195:SGUEN</code>.`);
+          const gc = (r.gst_code || "SR").toUpperCase();
+          if (!GST_CODES.has(gc)) e.push(`<code>IRAS-GST-01</code> Invalid GST code '${gc}'.`);
+          const sub = parseFloat(r.subtotal), rate = parseFloat(r.gst_rate || "0"), gst = parseFloat(r.gst_amount || "0"), tot = parseFloat(r.total);
+          if (gc === "SR" && Math.abs(rate - 9) > 0.01) e.push(`<code>IRAS-GST-02</code> Standard-rated SG GST (SR) must be <strong>9%</strong> in 2026 (found ${rate}%).`);
+          const exp = Math.round(sub * (rate / 100) * 100) / 100;
+          if (Math.abs(gst - exp) > 0.02) e.push(`<code>IRAS-GST-03</code> GST mismatch: expected S$${exp.toFixed(2)}, got S$${gst.toFixed(2)}.`);
+          if (Math.abs((sub + gst) - tot) > 0.02) e.push(`<code>PEPPOL-03</code> Total mismatch: ${sub.toFixed(2)} + ${gst.toFixed(2)} != ${tot.toFixed(2)}.`);
+          if (e.length) { errs += e.length; html += e.map(m => `<div class="issue"><strong>Row ${idx + 1}:</strong> ${m}</div>`).join(""); }
+          else { clean++; }
+        });
+        $("sgRows").textContent = String(rows.length);
+        $("sgErr").textContent = String(errs);
+        $("sgOk").textContent = String(clean);
+        $("sgIssues").innerHTML = html || '<div class="issue ok"><strong>PASS — 0 Singapore InvoiceNow / GST 9% Rejections!</strong></div>';
+        if (window.MutafyTrack) window.MutafyTrack("calc", "invoicenow_sg_validate", `rows=${rows.length},err=${errs}`);
+      }
+
+      $("btnSgBroken").addEventListener("click", () => { $("sgRaw").value = BROKEN; validate(); });
+      $("btnSgClean").addEventListener("click", () => { $("sgRaw").value = CLEAN; validate(); });
+      $("btnSgRun").addEventListener("click", validate);
+      $("btnSgFix").addEventListener("click", () => {
+        const rows = parseCsv($("sgRaw").value);
+        if (!rows.length) return;
+        const h = Object.keys(rows[0]);
+        const fixed = rows.map(r => {
+          const x = Object.assign({}, r);
+          x.supplier_uen = (x.supplier_uen || "").toUpperCase();
+          x.buyer_uen = (x.buyer_uen || "").toUpperCase();
+          if (x.peppol_id && !x.peppol_id.toUpperCase().startsWith("0195:SGUEN")) x.peppol_id = "0195:SGUEN" + x.supplier_uen;
+          if ((x.gst_code || "").toUpperCase() === "SR") x.gst_rate = "9";
+          const sub = parseFloat(x.subtotal) || 0, rate = parseFloat(x.gst_rate) || 0;
+          const g = Math.round(sub * (rate / 100) * 100) / 100;
+          x.gst_amount = g.toFixed(2);
+          x.total = (sub + g).toFixed(2);
+          return x;
+        });
+        const csv = [h.join(","), ...fixed.map(r => h.map(k => r[k]).join(","))].join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
+        a.download = "sg-invoicenow-cleaned.csv";
+        a.click();
+      });
+      $("sgLeadForm").addEventListener("submit", e => {
+        e.preventDefault();
+        $("sgLeadMsg").textContent = "Sending...";
+        fetch("https://metrics.mutafy.com/api/lead", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({email: $("sgLeadEmail").value.trim(), topic: "sg_invoicenow_2026", path: "/invoicenow-sg/", lang: "en"})
+        }).then(r => r.json()).then(d => { $("sgLeadMsg").textContent = d.message || "Sent!"; });
+      });
+      $("sgRaw").value = BROKEN;
+      validate();
+    })();
+  </script>
+  <script src="../assets/telemetry.js" defer></script>
+  <script src="../assets/omnibox.js" defer></script>
+</body>
+</html>

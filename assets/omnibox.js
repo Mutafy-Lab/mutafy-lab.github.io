@@ -12,7 +12,7 @@
   function basePrefix() {
     var p = window.location.pathname;
     if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check|myinvois-check|enterprise-agent|hardware-bom)\/?/.test(p)) {
+    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check|myinvois-check|enterprise-agent|hardware-bom|chatgpt-traffic-kit|invoicenow-sg)\/?/.test(p)) {
       return "../";
     }
     return "./";
