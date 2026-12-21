@@ -17,7 +17,29 @@
       "sea_freight_cny": 1.6,
       "duty_rate_pct": 10,
       "typical_retail_usd": 14.9,
-      "keywords": ["magnetic", "magsafe", "phone", "case", "clear", "hybrid", "iphone", "tpu", "cover", "shockproof", "casing"]
+      "keywords": [
+        "magnetic",
+        "magsafe",
+        "phone",
+        "case",
+        "clear",
+        "hybrid",
+        "iphone",
+        "tpu",
+        "cover",
+        "shockproof",
+        "casing"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "clear_gloss",
+        "aspect": "portrait",
+        "colors": [
+          "clear",
+          "white",
+          "silver"
+        ]
+      }
     },
     {
       "id": "sku-led-clip-desk-lamp",
@@ -32,7 +54,29 @@
       "sea_freight_cny": 2.4,
       "duty_rate_pct": 10,
       "typical_retail_usd": 15.9,
-      "keywords": ["led", "clip", "lamp", "light", "desk", "reading", "usb", "rechargeable", "study", "monitor", "bar"]
+      "keywords": [
+        "led",
+        "clip",
+        "lamp",
+        "light",
+        "desk",
+        "reading",
+        "usb",
+        "rechargeable",
+        "study",
+        "monitor",
+        "bar"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "white",
+          "warm"
+        ]
+      }
     },
     {
       "id": "sku-cable-organizer-box",
@@ -47,7 +91,29 @@
       "sea_freight_cny": 4.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 18.5,
-      "keywords": ["cable", "organizer", "box", "cord", "wire", "management", "power", "strip", "abs", "tray", "storage"]
+      "keywords": [
+        "cable",
+        "organizer",
+        "box",
+        "cord",
+        "wire",
+        "management",
+        "power",
+        "strip",
+        "abs",
+        "tray",
+        "storage"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "white_clean",
+        "aspect": "landscape",
+        "colors": [
+          "white",
+          "black",
+          "wood"
+        ]
+      }
     },
     {
       "id": "sku-tcg-pu-deckbox",
@@ -62,7 +128,31 @@
       "sea_freight_cny": 2.1,
       "duty_rate_pct": 10,
       "typical_retail_usd": 19.9,
-      "keywords": ["tcg", "deck", "box", "card", "pokemon", "mtg", "one piece", "pu", "leather", "magnetic", "holder", "commander"]
+      "keywords": [
+        "tcg",
+        "deck",
+        "box",
+        "card",
+        "pokemon",
+        "mtg",
+        "one piece",
+        "pu",
+        "leather",
+        "magnetic",
+        "holder",
+        "commander"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "matte_dark",
+        "aspect": "square",
+        "colors": [
+          "black",
+          "red",
+          "blue",
+          "purple"
+        ]
+      }
     },
     {
       "id": "sku-desk-mat-xl",
@@ -77,7 +167,30 @@
       "sea_freight_cny": 4.0,
       "duty_rate_pct": 10,
       "typical_retail_usd": 22.0,
-      "keywords": ["desk", "mat", "pad", "mousepad", "xl", "extended", "waterproof", "leather", "felt", "keyboard", "gaming"]
+      "keywords": [
+        "desk",
+        "mat",
+        "pad",
+        "mousepad",
+        "xl",
+        "extended",
+        "waterproof",
+        "leather",
+        "felt",
+        "keyboard",
+        "gaming"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "matte_dark",
+        "aspect": "landscape",
+        "colors": [
+          "black",
+          "gray",
+          "brown",
+          "green"
+        ]
+      }
     },
     {
       "id": "sku-alum-laptop-stand",
@@ -92,7 +205,28 @@
       "sea_freight_cny": 2.9,
       "duty_rate_pct": 10,
       "typical_retail_usd": 29.0,
-      "keywords": ["aluminum", "laptop", "stand", "riser", "foldable", "ergonomic", "macbook", "notebook", "bracket", "holder"]
+      "keywords": [
+        "aluminum",
+        "laptop",
+        "stand",
+        "riser",
+        "foldable",
+        "ergonomic",
+        "macbook",
+        "notebook",
+        "bracket",
+        "holder"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "metallic",
+        "aspect": "landscape",
+        "colors": [
+          "silver",
+          "gray",
+          "metallic"
+        ]
+      }
     },
     {
       "id": "sku-tcg-toploaders-25",
@@ -107,7 +241,30 @@
       "sea_freight_cny": 1.8,
       "duty_rate_pct": 10,
       "typical_retail_usd": 7.5,
-      "keywords": ["toploader", "top", "loader", "35pt", "pvc", "card", "sleeve", "protector", "tcg", "trading", "rigid", "pack"]
+      "keywords": [
+        "toploader",
+        "top",
+        "loader",
+        "35pt",
+        "pvc",
+        "card",
+        "sleeve",
+        "protector",
+        "tcg",
+        "trading",
+        "rigid",
+        "pack"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "clear_gloss",
+        "aspect": "portrait",
+        "colors": [
+          "clear",
+          "blue",
+          "white"
+        ]
+      }
     },
     {
       "id": "sku-tcg-binder-9p",
@@ -122,7 +279,28 @@
       "sea_freight_cny": 4.8,
       "duty_rate_pct": 10,
       "typical_retail_usd": 26.9,
-      "keywords": ["binder", "album", "9-pocket", "zipper", "card", "tcg", "folder", "360", "side-loading", "collector"]
+      "keywords": [
+        "binder",
+        "album",
+        "9-pocket",
+        "zipper",
+        "card",
+        "tcg",
+        "folder",
+        "360",
+        "side-loading",
+        "collector"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "blue",
+          "red"
+        ]
+      }
     },
     {
       "id": "sku-acrylic-magnetic-slab",
@@ -137,7 +315,30 @@
       "sea_freight_cny": 4.4,
       "duty_rate_pct": 10,
       "typical_retail_usd": 32.0,
-      "keywords": ["acrylic", "display", "case", "magnetic", "uv", "booster", "etb", "graded", "slab", "box", "clear", "showcase"]
+      "keywords": [
+        "acrylic",
+        "display",
+        "case",
+        "magnetic",
+        "uv",
+        "booster",
+        "etb",
+        "graded",
+        "slab",
+        "box",
+        "clear",
+        "showcase"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "clear_gloss",
+        "aspect": "square",
+        "colors": [
+          "clear",
+          "white",
+          "silver"
+        ]
+      }
     },
     {
       "id": "sku-gan-charger-65w",
@@ -152,7 +353,29 @@
       "sea_freight_cny": 2.0,
       "duty_rate_pct": 10,
       "typical_retail_usd": 28.0,
-      "keywords": ["gan", "charger", "65w", "fast", "usb-c", "pd", "adapter", "plug", "wall", "power", "3-port"]
+      "keywords": [
+        "gan",
+        "charger",
+        "65w",
+        "fast",
+        "usb-c",
+        "pd",
+        "adapter",
+        "plug",
+        "wall",
+        "power",
+        "3-port"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "matte_dark",
+        "aspect": "square",
+        "colors": [
+          "black",
+          "white",
+          "gray"
+        ]
+      }
     },
     {
       "id": "sku-usbc-braided-100w",
@@ -167,7 +390,29 @@
       "sea_freight_cny": 1.1,
       "duty_rate_pct": 10,
       "typical_retail_usd": 9.9,
-      "keywords": ["usb-c", "cable", "braided", "100w", "charging", "cord", "nylon", "type-c", "fast", "2m", "wire"]
+      "keywords": [
+        "usb-c",
+        "cable",
+        "braided",
+        "100w",
+        "charging",
+        "cord",
+        "nylon",
+        "type-c",
+        "fast",
+        "2m",
+        "wire"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "matte_dark",
+        "aspect": "square",
+        "colors": [
+          "black",
+          "gray",
+          "red"
+        ]
+      }
     },
     {
       "id": "sku-phone-tripod-mini",
@@ -182,7 +427,28 @@
       "sea_freight_cny": 2.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 18.0,
-      "keywords": ["tripod", "selfie", "stick", "bluetooth", "phone", "mount", "mini", "vlog", "creator", "stand", "remote"]
+      "keywords": [
+        "tripod",
+        "selfie",
+        "stick",
+        "bluetooth",
+        "phone",
+        "mount",
+        "mini",
+        "vlog",
+        "creator",
+        "stand",
+        "remote"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "gray"
+        ]
+      }
     },
     {
       "id": "sku-neck-handheld-fan",
@@ -197,7 +463,29 @@
       "sea_freight_cny": 2.5,
       "duty_rate_pct": 10,
       "typical_retail_usd": 22.0,
-      "keywords": ["fan", "handheld", "portable", "mini", "turbo", "cooling", "pocket", "usb", "rechargeable", "summer"]
+      "keywords": [
+        "fan",
+        "handheld",
+        "portable",
+        "mini",
+        "turbo",
+        "cooling",
+        "pocket",
+        "usb",
+        "rechargeable",
+        "summer"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "white",
+          "pink",
+          "blue",
+          "mint"
+        ]
+      }
     },
     {
       "id": "sku-phone-lanyard-crossbody",
@@ -212,7 +500,28 @@
       "sea_freight_cny": 0.9,
       "duty_rate_pct": 10,
       "typical_retail_usd": 8.9,
-      "keywords": ["lanyard", "phone", "strap", "crossbody", "woven", "cord", "patch", "neck", "sling"]
+      "keywords": [
+        "lanyard",
+        "phone",
+        "strap",
+        "crossbody",
+        "woven",
+        "cord",
+        "patch",
+        "neck",
+        "sling"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "beige",
+          "pink",
+          "green"
+        ]
+      }
     },
     {
       "id": "sku-insulated-tumbler-40oz",
@@ -227,7 +536,32 @@
       "sea_freight_cny": 5.6,
       "duty_rate_pct": 10,
       "typical_retail_usd": 29.9,
-      "keywords": ["tumbler", "insulated", "stainless", "cup", "bottle", "40oz", "straw", "handle", "vacuum", "flask", "mug"]
+      "keywords": [
+        "tumbler",
+        "insulated",
+        "stainless",
+        "cup",
+        "bottle",
+        "40oz",
+        "straw",
+        "handle",
+        "vacuum",
+        "flask",
+        "mug"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "metallic",
+        "aspect": "portrait",
+        "colors": [
+          "pink",
+          "cream",
+          "blue",
+          "green",
+          "black",
+          "silver"
+        ]
+      }
     },
     {
       "id": "sku-silicone-ice-tray",
@@ -242,7 +576,28 @@
       "sea_freight_cny": 2.3,
       "duty_rate_pct": 10,
       "typical_retail_usd": 12.9,
-      "keywords": ["silicone", "ice", "cube", "tray", "lid", "freezer", "mold", "kitchen", "stackable"]
+      "keywords": [
+        "silicone",
+        "ice",
+        "cube",
+        "tray",
+        "lid",
+        "freezer",
+        "mold",
+        "kitchen",
+        "stackable"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "pastel_soft",
+        "aspect": "landscape",
+        "colors": [
+          "blue",
+          "green",
+          "pink",
+          "white"
+        ]
+      }
     },
     {
       "id": "sku-fridge-clear-bins",
@@ -257,7 +612,27 @@
       "sea_freight_cny": 6.8,
       "duty_rate_pct": 10,
       "typical_retail_usd": 26.0,
-      "keywords": ["fridge", "organizer", "bin", "clear", "pet", "pantry", "storage", "container", "stackable", "kitchen"]
+      "keywords": [
+        "fridge",
+        "organizer",
+        "bin",
+        "clear",
+        "pet",
+        "pantry",
+        "storage",
+        "container",
+        "stackable",
+        "kitchen"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "clear_gloss",
+        "aspect": "landscape",
+        "colors": [
+          "clear",
+          "white"
+        ]
+      }
     },
     {
       "id": "sku-vacuum-storage-bags",
@@ -272,7 +647,27 @@
       "sea_freight_cny": 3.4,
       "duty_rate_pct": 10,
       "typical_retail_usd": 16.5,
-      "keywords": ["vacuum", "storage", "bag", "compression", "travel", "clothes", "space", "saver", "pump"]
+      "keywords": [
+        "vacuum",
+        "storage",
+        "bag",
+        "compression",
+        "travel",
+        "clothes",
+        "space",
+        "saver",
+        "pump"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "clear_gloss",
+        "aspect": "landscape",
+        "colors": [
+          "clear",
+          "white",
+          "blue"
+        ]
+      }
     },
     {
       "id": "sku-oil-sprayer-glass",
@@ -287,7 +682,29 @@
       "sea_freight_cny": 3.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 14.9,
-      "keywords": ["oil", "sprayer", "dispenser", "glass", "bottle", "kitchen", "air fryer", "cooking", "pour", "olive"]
+      "keywords": [
+        "oil",
+        "sprayer",
+        "dispenser",
+        "glass",
+        "bottle",
+        "kitchen",
+        "air fryer",
+        "cooking",
+        "pour",
+        "olive"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "clear_gloss",
+        "aspect": "portrait",
+        "colors": [
+          "clear",
+          "green",
+          "gold",
+          "black"
+        ]
+      }
     },
     {
       "id": "sku-lint-remover-elec",
@@ -302,7 +719,27 @@
       "sea_freight_cny": 2.4,
       "duty_rate_pct": 10,
       "typical_retail_usd": 16.9,
-      "keywords": ["lint", "remover", "fabric", "shaver", "defuzzer", "sweater", "clothes", "usb", "rechargeable"]
+      "keywords": [
+        "lint",
+        "remover",
+        "fabric",
+        "shaver",
+        "defuzzer",
+        "sweater",
+        "clothes",
+        "usb",
+        "rechargeable"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "white_clean",
+        "aspect": "square",
+        "colors": [
+          "white",
+          "green",
+          "pink"
+        ]
+      }
     },
     {
       "id": "sku-makeup-brush-set12",
@@ -317,7 +754,28 @@
       "sea_freight_cny": 1.9,
       "duty_rate_pct": 10,
       "typical_retail_usd": 18.0,
-      "keywords": ["makeup", "brush", "set", "cosmetic", "beauty", "foundation", "pouch", "synthetic", "bristle"]
+      "keywords": [
+        "makeup",
+        "brush",
+        "set",
+        "cosmetic",
+        "beauty",
+        "foundation",
+        "pouch",
+        "synthetic",
+        "bristle"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "pastel_soft",
+        "aspect": "landscape",
+        "colors": [
+          "pink",
+          "beige",
+          "gold",
+          "black"
+        ]
+      }
     },
     {
       "id": "sku-gua-sha-roller-set",
@@ -332,7 +790,29 @@
       "sea_freight_cny": 2.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 16.0,
-      "keywords": ["gua", "sha", "jade", "rose", "quartz", "facial", "roller", "massage", "skincare", "beauty"]
+      "keywords": [
+        "gua",
+        "sha",
+        "jade",
+        "rose",
+        "quartz",
+        "facial",
+        "roller",
+        "massage",
+        "skincare",
+        "beauty"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "square",
+        "colors": [
+          "green",
+          "pink",
+          "jade",
+          "gold"
+        ]
+      }
     },
     {
       "id": "sku-microfiber-hair-towel",
@@ -347,7 +827,28 @@
       "sea_freight_cny": 1.9,
       "duty_rate_pct": 10,
       "typical_retail_usd": 13.5,
-      "keywords": ["hair", "towel", "turban", "wrap", "microfiber", "quick", "dry", "bath", "fleece"]
+      "keywords": [
+        "hair",
+        "towel",
+        "turban",
+        "wrap",
+        "microfiber",
+        "quick",
+        "dry",
+        "bath",
+        "fleece"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "square",
+        "colors": [
+          "pink",
+          "cream",
+          "beige",
+          "gray"
+        ]
+      }
     },
     {
       "id": "sku-cosmetic-travel-bag",
@@ -362,7 +863,29 @@
       "sea_freight_cny": 2.6,
       "duty_rate_pct": 10,
       "typical_retail_usd": 21.0,
-      "keywords": ["cosmetic", "makeup", "travel", "bag", "pouch", "lay-flat", "organizer", "pu", "leather", "toiletry"]
+      "keywords": [
+        "cosmetic",
+        "makeup",
+        "travel",
+        "bag",
+        "pouch",
+        "lay-flat",
+        "organizer",
+        "pu",
+        "leather",
+        "toiletry"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "landscape",
+        "colors": [
+          "cream",
+          "pink",
+          "brown",
+          "beige"
+        ]
+      }
     },
     {
       "id": "sku-silicone-scalp-massager",
@@ -377,7 +900,28 @@
       "sea_freight_cny": 1.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 7.9,
-      "keywords": ["scalp", "massager", "shampoo", "brush", "silicone", "hair", "wash", "shower", "scrubber"]
+      "keywords": [
+        "scalp",
+        "massager",
+        "shampoo",
+        "brush",
+        "silicone",
+        "hair",
+        "wash",
+        "shower",
+        "scrubber"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "square",
+        "colors": [
+          "pink",
+          "purple",
+          "mint",
+          "black"
+        ]
+      }
     },
     {
       "id": "sku-pet-deshedding-brush",
@@ -392,7 +936,29 @@
       "sea_freight_cny": 1.8,
       "duty_rate_pct": 10,
       "typical_retail_usd": 13.9,
-      "keywords": ["pet", "grooming", "brush", "cat", "dog", "slicker", "deshedding", "self-cleaning", "fur", "comb"]
+      "keywords": [
+        "pet",
+        "grooming",
+        "brush",
+        "cat",
+        "dog",
+        "slicker",
+        "deshedding",
+        "self-cleaning",
+        "fur",
+        "comb"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "pink",
+          "blue",
+          "green",
+          "white"
+        ]
+      }
     },
     {
       "id": "sku-cat-water-fountain",
@@ -407,7 +973,28 @@
       "sea_freight_cny": 6.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 34.9,
-      "keywords": ["cat", "dog", "pet", "water", "fountain", "dispenser", "bowl", "filter", "quiet", "stainless"]
+      "keywords": [
+        "cat",
+        "dog",
+        "pet",
+        "water",
+        "fountain",
+        "dispenser",
+        "bowl",
+        "filter",
+        "quiet",
+        "stainless"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "white_clean",
+        "aspect": "square",
+        "colors": [
+          "white",
+          "silver",
+          "blue"
+        ]
+      }
     },
     {
       "id": "sku-retractable-dog-leash",
@@ -422,7 +1009,29 @@
       "sea_freight_cny": 2.9,
       "duty_rate_pct": 10,
       "typical_retail_usd": 18.9,
-      "keywords": ["dog", "leash", "retractable", "pet", "walk", "5m", "reflective", "collar", "harness", "lead"]
+      "keywords": [
+        "dog",
+        "leash",
+        "retractable",
+        "pet",
+        "walk",
+        "5m",
+        "reflective",
+        "collar",
+        "harness",
+        "lead"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "matte_dark",
+        "aspect": "landscape",
+        "colors": [
+          "black",
+          "blue",
+          "red",
+          "gray"
+        ]
+      }
     },
     {
       "id": "sku-slow-feeder-bowl",
@@ -437,7 +1046,29 @@
       "sea_freight_cny": 2.3,
       "duty_rate_pct": 10,
       "typical_retail_usd": 12.5,
-      "keywords": ["pet", "bowl", "slow", "feeder", "dog", "cat", "silicone", "maze", "dish", "food"]
+      "keywords": [
+        "pet",
+        "bowl",
+        "slow",
+        "feeder",
+        "dog",
+        "cat",
+        "silicone",
+        "maze",
+        "dish",
+        "food"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "pastel_soft",
+        "aspect": "square",
+        "colors": [
+          "blue",
+          "green",
+          "pink",
+          "gray"
+        ]
+      }
     },
     {
       "id": "sku-thermal-labels-4x6",
@@ -452,7 +1083,27 @@
       "sea_freight_cny": 4.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 11.5,
-      "keywords": ["thermal", "label", "shipping", "waybill", "4x6", "a6", "awb", "sticker", "roll", "fanfold", "500"]
+      "keywords": [
+        "thermal",
+        "label",
+        "shipping",
+        "waybill",
+        "4x6",
+        "a6",
+        "awb",
+        "sticker",
+        "roll",
+        "fanfold",
+        "500"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "white_clean",
+        "aspect": "landscape",
+        "colors": [
+          "white"
+        ]
+      }
     },
     {
       "id": "sku-poly-bubble-mailers-100",
@@ -467,7 +1118,29 @@
       "sea_freight_cny": 4.6,
       "duty_rate_pct": 10,
       "typical_retail_usd": 15.9,
-      "keywords": ["bubble", "mailer", "envelope", "packaging", "poly", "padded", "parcel", "bag", "courier", "shipping"]
+      "keywords": [
+        "bubble",
+        "mailer",
+        "envelope",
+        "packaging",
+        "poly",
+        "padded",
+        "parcel",
+        "bag",
+        "courier",
+        "shipping"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "pink",
+          "white",
+          "black",
+          "mint"
+        ]
+      }
     },
     {
       "id": "sku-pla-filament-1kg",
@@ -482,7 +1155,31 @@
       "sea_freight_cny": 9.8,
       "duty_rate_pct": 10,
       "typical_retail_usd": 19.9,
-      "keywords": ["pla", "filament", "3d", "printer", "spool", "1kg", "1.75mm", "matte", "bambu", "petg", "plastic"]
+      "keywords": [
+        "pla",
+        "filament",
+        "3d",
+        "printer",
+        "spool",
+        "1kg",
+        "1.75mm",
+        "matte",
+        "bambu",
+        "petg",
+        "plastic"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "matte_dark",
+        "aspect": "square",
+        "colors": [
+          "black",
+          "white",
+          "gray",
+          "red",
+          "blue"
+        ]
+      }
     },
     {
       "id": "sku-corrugated-mailer-box-50",
@@ -497,7 +1194,28 @@
       "sea_freight_cny": 11.5,
       "duty_rate_pct": 10,
       "typical_retail_usd": 24.0,
-      "keywords": ["mailer", "box", "corrugated", "kraft", "carton", "shipping", "packaging", "e-flute", "cardboard", "50"]
+      "keywords": [
+        "mailer",
+        "box",
+        "corrugated",
+        "kraft",
+        "carton",
+        "shipping",
+        "packaging",
+        "e-flute",
+        "cardboard",
+        "50"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "kraft_paper",
+        "aspect": "landscape",
+        "colors": [
+          "brown",
+          "kraft",
+          "tan"
+        ]
+      }
     },
     {
       "id": "sku-powerbank-10k-magsafe",
@@ -512,7 +1230,29 @@
       "sea_freight_cny": 4.5,
       "duty_rate_pct": 10,
       "typical_retail_usd": 36.0,
-      "keywords": ["power", "bank", "powerbank", "10000mah", "magnetic", "magsafe", "wireless", "battery", "portable", "charger"]
+      "keywords": [
+        "power",
+        "bank",
+        "powerbank",
+        "10000mah",
+        "magnetic",
+        "magsafe",
+        "wireless",
+        "battery",
+        "portable",
+        "charger"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "metallic",
+        "aspect": "portrait",
+        "colors": [
+          "silver",
+          "black",
+          "blue",
+          "pink"
+        ]
+      }
     },
     {
       "id": "sku-led-strip-rgbic-5m",
@@ -527,7 +1267,31 @@
       "sea_freight_cny": 2.4,
       "duty_rate_pct": 10,
       "typical_retail_usd": 21.0,
-      "keywords": ["led", "strip", "rgb", "rgbic", "ambient", "light", "5m", "room", "desk", "gaming", "neon"]
+      "keywords": [
+        "led",
+        "strip",
+        "rgb",
+        "rgbic",
+        "ambient",
+        "light",
+        "5m",
+        "room",
+        "desk",
+        "gaming",
+        "neon"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "matte_dark",
+        "aspect": "square",
+        "colors": [
+          "purple",
+          "blue",
+          "red",
+          "pink",
+          "black"
+        ]
+      }
     },
     {
       "id": "sku-travel-packing-cubes-6",
@@ -542,7 +1306,30 @@
       "sea_freight_cny": 3.2,
       "duty_rate_pct": 10,
       "typical_retail_usd": 22.9,
-      "keywords": ["packing", "cube", "travel", "luggage", "organizer", "compression", "mesh", "bag", "suitcase", "set"]
+      "keywords": [
+        "packing",
+        "cube",
+        "travel",
+        "luggage",
+        "organizer",
+        "compression",
+        "mesh",
+        "bag",
+        "suitcase",
+        "set"
+      ],
+      "visual_profile": {
+        "shape": "box_rigid",
+        "surface": "pastel_soft",
+        "aspect": "landscape",
+        "colors": [
+          "beige",
+          "gray",
+          "blue",
+          "pink",
+          "black"
+        ]
+      }
     }
   ]
 }

@@ -1056,6 +1056,101 @@ body.h-mode {
   font-size: 13px;
 }
 
+/* Browser-Local Product Photo Upload & Visual Match Zone */
+.photo-dropzone {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1.5px dashed var(--border-strong);
+  background: rgba(255, 253, 249, 0.72);
+  transition: border-color 0.18s ease, background 0.18s ease;
+  margin-bottom: 10px;
+  flex-wrap: wrap;
+}
+
+.photo-dropzone.is-dragover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.pdz-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1;
+}
+
+.pdz-thumb {
+  width: 48px;
+  height: 48px;
+  border-radius: 10px;
+  object-fit: cover;
+  border: 1px solid var(--border);
+  background: var(--surface-alt);
+  flex-shrink: 0;
+  display: none;
+}
+
+.pdz-thumb.has-img { display: block; }
+
+.pdz-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.pdz-text {
+  font-size: 12.5px;
+  line-height: 1.35;
+  color: var(--muted);
+  min-width: 0;
+}
+
+.pdz-text strong { color: var(--ink); display: block; font-size: 13px; }
+
+.pdz-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.vis-candidates {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.vis-cand-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.vis-cand-btn:hover { border-color: var(--accent); color: var(--accent); }
+.vis-cand-btn.active { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+
 /* Subpages over Full-Bleed Cityscape Background */
 body:not(.h-mode) .topbar-shell { background: rgba(255, 253, 249, 0.84); }
 body:not(.h-mode) .wrap { position: relative; z-index: 6; padding-top: clamp(110px, 17vh, 164px); }
@@ -1137,6 +1232,8 @@ body:not(.h-mode) section.faq details {
   }
   .h-dots-bar::-webkit-scrollbar { display: none; }
   .h-dot-btn { font-size: 11.5px; padding: 6px 10px; }
+  .photo-dropzone { flex-direction: column; align-items: stretch; }
+  .pdz-actions { width: 100%; justify-content: flex-start; }
 }
 
 button, input, select, textarea { font: inherit; }

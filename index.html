@@ -262,7 +262,26 @@
           <div class="h-split">
             <div>
               <h2 style="margin-bottom:6px;">Test Your Real Cost-Saving Potential on Any SKU</h2>
-              <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Type a product name or tap a real benchmark below. We match your item to factory-direct landed costs (ex-works + sea LCL + duty) to show how much margin you can recover.</p>
+              <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Upload or paste a product photo, or type a product name. We match it locally in your browser against direct factory landed costs (ex-works + sea LCL + duty).</p>
+
+              <!-- Browser-Local Product Photo Upload / Camera / Drag-Drop / Clipboard Paste -->
+              <div id="skuPhotoZone" class="photo-dropzone" aria-label="Upload or drop a product photo for visual SKU matching">
+                <div class="pdz-left">
+                  <div id="skuPhotoIcon" class="pdz-icon" aria-hidden="true">📷</div>
+                  <img id="skuPhotoThumb" class="pdz-thumb" alt="Uploaded product preview" />
+                  <div class="pdz-text">
+                    <strong id="skuPhotoHeading">Match by Product Photo (0 bytes uploaded)</strong>
+                    <span id="skuPhotoSub">Drop, paste (Ctrl+V), or snap a photo on mobile to rank factory matches.</span>
+                  </div>
+                </div>
+                <div class="pdz-actions">
+                  <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                    Upload Photo
+                    <input id="skuImageInput" type="file" accept="image/*" style="display:none;" />
+                  </label>
+                  <button id="skuPhotoClearBtn" class="btn btn-ghost btn-sm" type="button" style="display:none;">Clear</button>
+                </div>
+              </div>
 
               <div class="tabs" style="margin-bottom:10px;gap:5px;" aria-label="Sample SKU presets">
                 <button class="tab-btn active" type="button" data-sku-sample="Magnetic Clear Phone Case|13.90|250">Mag Phone Case</button>
@@ -294,10 +313,11 @@
             </div>
 
             <div>
-              <div id="skuMatchBanner" class="shock-bar" style="margin-top:0;margin-bottom:10px;">
+              <div id="skuMatchBanner" class="shock-bar" style="margin-top:0;margin-bottom:8px;">
                 <span id="skuMatchTitle">Matching benchmark...</span>
                 <strong id="skuMatchConf">--</strong>
               </div>
+              <div id="skuVisCandidates" class="vis-candidates" style="display:none;" aria-label="Top visual factory candidates"></div>
 
               <div class="kpi-row" style="margin-bottom:10px;">
                 <div class="kpi">
@@ -463,6 +483,7 @@
   <script src="./assets/cityscapes.js"></script>
   <script src="./assets/fx.js"></script>
   <script src="./assets/sku-matcher.js"></script>
+  <script src="./assets/sku-image-matcher.js"></script>
   <script>
     (function () {
       const $ = id => document.getElementById(id);
@@ -708,8 +729,12 @@
         });
       }
 
-      // ---------- Station 3: Live Single-SKU Sourcing & Cost-Saving Matcher ----------
-      function renderSkuComparison() {
+      // ---------- Station 3: Live Single-SKU Sourcing & Photo/Text Cost-Saving Matcher ----------
+      let activePhotoSig = null;
+      let activePhotoCandidates = [];
+      let selectedPhotoCandidateIdx = 0;
+
+      function renderSkuComparison(forcedBenchmark, forcedMeta) {
         const cur = MutafyFX.getPreferredCurrency();
         document.querySelectorAll(".sku-cur-lbl").forEach(el => { el.textContent = cur; });
         const q = ($("skuQuery").value || "").trim();
@@ -718,13 +743,30 @@
 
         if (!skuBenchmarks.skus || !skuBenchmarks.skus.length) return;
 
-        const cmp = MutafySkuMatcher.compareSkuCost(skuBenchmarks, {
-          query: q,
-          currentLandedLocal: currentCost,
-          monthlyUnits,
-          currency: cur,
-          fxConvert: MutafyFX.convert
-        });
+        let cmp;
+        if (forcedBenchmark) {
+          cmp = MutafySkuMatcher.compareSkuCost([forcedBenchmark], {
+            skuCode: forcedBenchmark.sku_code,
+            query: forcedBenchmark.title,
+            currentLandedLocal: currentCost,
+            monthlyUnits,
+            currency: cur,
+            fxConvert: MutafyFX.convert,
+            minConfidence: 0
+          });
+          if (forcedMeta && typeof forcedMeta.score === "number") {
+            cmp.confidence = forcedMeta.score;
+            cmp.matchReason = forcedMeta.reason;
+          }
+        } else {
+          cmp = MutafySkuMatcher.compareSkuCost(skuBenchmarks, {
+            query: q,
+            currentLandedLocal: currentCost,
+            monthlyUnits,
+            currency: cur,
+            fxConvert: MutafyFX.convert
+          });
+        }
 
         if (!cmp.matched) {
           $("skuMatchBanner").className = "shock-bar";
@@ -738,7 +780,7 @@
           $("skuOutMonthly").textContent = "Custom SKU review";
           $("skuKpiUnit").className = "kpi warn";
           $("skuKpiAnnual").className = "kpi warn";
-          $("skuBreakdownBody").innerHTML = `<tr><td colspan="2" style="color:var(--muted);">No direct benchmark matched "${q || "blank query"}". Try a preset above or submit your catalog in the $2 audit for manual factory matching.</td></tr>`;
+          $("skuBreakdownBody").innerHTML = `<tr><td colspan="2" style="color:var(--muted);">No direct benchmark matched "${q || "blank query"}". Try uploading a product photo, tapping a preset, or requesting a $2 manual factory match.</td></tr>`;
           return;
         }
 
@@ -749,8 +791,8 @@
         const freightLocal = MutafyFX.convert(b.sea_freight_cny, "CNY", cur, 0.5);
         const dutyLocal = Math.max(0, cmp.directLandedLocal - exWorksLocal - freightLocal);
 
-        $("skuMatchBanner").className = "shock-bar" + (cmp.unitSavingLocal > 0 ? "" : "");
-        $("skuMatchTitle").textContent = `Matched: ${b.title} (${b.sku_code})`;
+        $("skuMatchBanner").className = "shock-bar";
+        $("skuMatchTitle").textContent = (forcedMeta ? "📷 Visual Match: " : "Matched: ") + `${b.title} (${b.sku_code})`;
         $("skuMatchConf").textContent = `${confPct}% match · MOQ ${b.moq_units}`;
         $("skuOutDirect").textContent = f(cmp.directLandedLocal);
         $("skuOutHub").textContent = b.origin_hub;
@@ -771,7 +813,12 @@
           $("skuKpiAnnual").className = "kpi warn";
         }
 
+        const extraRow = activePhotoSig
+          ? [[`Photo Visual DNA (dHash #${activePhotoSig.dHash.slice(0, 8)})`, `${activePhotoSig.surface.replace("_", " ")} · ${activePhotoSig.aspect} · ${activePhotoSig.topColors[0]}`]]
+          : [];
+
         $("skuBreakdownBody").innerHTML = [
+          ...extraRow,
           ["Your Current Landed Cost", f(cmp.currentLandedLocal)],
           [`Direct Factory Ex-Works (¥${b.direct_factory_cny.toFixed(2)})`, f(exWorksLocal)],
           [`Consolidated Sea LCL (${b.unit_weight_g}g)`, f(freightLocal)],
@@ -780,6 +827,117 @@
         ].map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join("") +
           `<tr class="total"><td>Potential Monthly Savings (${monthlyUnits} units)</td><td class="num">${f(cmp.monthlySavingLocal)}</td></tr>`;
       }
+
+      function renderPhotoCandidatesBar() {
+        const box = $("skuVisCandidates");
+        if (!activePhotoSig || !activePhotoCandidates.length) {
+          box.style.display = "none";
+          box.innerHTML = "";
+          return;
+        }
+        box.style.display = "flex";
+        box.innerHTML = activePhotoCandidates.map((c, idx) => `
+          <button type="button" class="vis-cand-btn${idx === selectedPhotoCandidateIdx ? " active" : ""}" data-vis-idx="${idx}">
+            ${idx === 0 ? "★ " : ""}${c.item.sku_code} · ${Math.round(c.score * 100)}%
+          </button>
+        `).join("") + `<button type="button" class="vis-cand-btn" data-jump-photo-audit="1">None of these? $2 Manual Photo Sourcing →</button>`;
+
+        box.querySelectorAll("[data-vis-idx]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            selectedPhotoCandidateIdx = Number(btn.dataset.visIdx);
+            const chosen = activePhotoCandidates[selectedPhotoCandidateIdx];
+            if (chosen) {
+              $("skuQuery").value = chosen.item.title;
+              renderPhotoCandidatesBar();
+              renderSkuComparison(chosen.item, chosen);
+            }
+          });
+        });
+        const manualBtn = box.querySelector("[data-jump-photo-audit]");
+        if (manualBtn) manualBtn.addEventListener("click", () => goToSlide(4));
+      }
+
+      function clearPhotoMatch() {
+        activePhotoSig = null;
+        activePhotoCandidates = [];
+        selectedPhotoCandidateIdx = 0;
+        $("skuPhotoThumb").classList.remove("has-img");
+        $("skuPhotoThumb").removeAttribute("src");
+        $("skuPhotoIcon").style.display = "grid";
+        $("skuPhotoClearBtn").style.display = "none";
+        $("skuPhotoHeading").textContent = "Match by Product Photo (0 bytes uploaded)";
+        $("skuPhotoSub").textContent = "Drop, paste (Ctrl+V), or snap a photo on mobile to rank factory matches.";
+        $("skuImageInput").value = "";
+        renderPhotoCandidatesBar();
+      }
+
+      async function handleProductPhotoFile(file) {
+        if (!file || !file.type.startsWith("image/")) return;
+        if (!window.MutafyImageMatcher || !skuBenchmarks.skus.length) return;
+        try {
+          $("skuPhotoHeading").textContent = "Analyzing product photo locally...";
+          const sig = await MutafyImageMatcher.extractFromImageFile(file);
+          activePhotoSig = sig;
+          const res = MutafyImageMatcher.matchByImageSignature(skuBenchmarks, sig, {
+            hintQuery: "",
+            topK: 3
+          });
+          activePhotoCandidates = res.candidates || [];
+          selectedPhotoCandidateIdx = 0;
+
+          if (sig.thumbDataUrl) {
+            $("skuPhotoThumb").src = sig.thumbDataUrl;
+            $("skuPhotoThumb").classList.add("has-img");
+            $("skuPhotoIcon").style.display = "none";
+          }
+          $("skuPhotoClearBtn").style.display = "inline-flex";
+          $("skuPhotoHeading").textContent = `Photo DNA: ${sig.surface.replace("_", " ")} · ${sig.aspect} · ${sig.topColors.slice(0, 2).join("/")}`;
+          $("skuPhotoSub").textContent = `Local hash #${sig.dHash.slice(0, 8)} · Tap any top match below or refine with text`;
+
+          if (activePhotoCandidates.length) {
+            const top = activePhotoCandidates[0];
+            $("skuQuery").value = top.item.title;
+            renderPhotoCandidatesBar();
+            renderSkuComparison(top.item, top);
+          } else {
+            renderPhotoCandidatesBar();
+            renderSkuComparison();
+          }
+        } catch (err) {
+          $("skuPhotoHeading").textContent = "Could not read image — try JPG, PNG, or WebP";
+        }
+      }
+
+      $("skuImageInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (file) handleProductPhotoFile(file);
+      });
+      $("skuPhotoClearBtn").addEventListener("click", () => {
+        clearPhotoMatch();
+        renderSkuComparison();
+      });
+      const photoZone = $("skuPhotoZone");
+      ["dragenter", "dragover"].forEach(ev => photoZone.addEventListener(ev, e => {
+        e.preventDefault(); photoZone.classList.add("is-dragover");
+      }));
+      ["dragleave", "drop"].forEach(ev => photoZone.addEventListener(ev, e => {
+        e.preventDefault(); photoZone.classList.remove("is-dragover");
+      }));
+      photoZone.addEventListener("drop", e => {
+        const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+        if (file) handleProductPhotoFile(file);
+      });
+      window.addEventListener("paste", e => {
+        if (currentSlide !== 2) return;
+        const items = e.clipboardData && e.clipboardData.items;
+        if (!items) return;
+        for (const it of items) {
+          if (it.type && it.type.startsWith("image/")) {
+            const f = it.getAsFile();
+            if (f) { handleProductPhotoFile(f); break; }
+          }
+        }
+      });
 
       // ---------- Station 4: Bulk Catalog SKU Cost-Saving Auditor ----------
       function renderCatalogAudit() {
@@ -875,6 +1033,7 @@
 
       document.querySelectorAll("[data-sku-sample]").forEach(btn => {
         btn.addEventListener("click", () => {
+          clearPhotoMatch();
           document.querySelectorAll("[data-sku-sample]").forEach(b => b.classList.toggle("active", b === btn));
           const [q, myrCost, units] = btn.dataset.skuSample.split("|");
           const cur = MutafyFX.getPreferredCurrency();
@@ -886,8 +1045,32 @@
         });
       });
 
-      ["skuQuery", "skuCurrentCost", "skuMonthlyUnits"].forEach(id => {
-        $(id).addEventListener("input", renderSkuComparison);
+      $("skuQuery").addEventListener("input", () => {
+        if (activePhotoSig && activePhotoCandidates.length) {
+          // Re-rank visual candidates using user's refinement hint!
+          const res = MutafyImageMatcher.matchByImageSignature(skuBenchmarks, activePhotoSig, {
+            hintQuery: $("skuQuery").value.trim(),
+            topK: 3
+          });
+          activePhotoCandidates = res.candidates || [];
+          selectedPhotoCandidateIdx = 0;
+          renderPhotoCandidatesBar();
+          if (activePhotoCandidates.length) {
+            renderSkuComparison(activePhotoCandidates[0].item, activePhotoCandidates[0]);
+            return;
+          }
+        }
+        renderSkuComparison();
+      });
+      ["skuCurrentCost", "skuMonthlyUnits"].forEach(id => {
+        $(id).addEventListener("input", () => {
+          if (activePhotoSig && activePhotoCandidates[selectedPhotoCandidateIdx]) {
+            const c = activePhotoCandidates[selectedPhotoCandidateIdx];
+            renderSkuComparison(c.item, c);
+          } else {
+            renderSkuComparison();
+          }
+        });
       });
 
       // ---------- Station 5: $2 Audit & Sourcing Match ----------
