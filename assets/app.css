@@ -273,6 +273,176 @@ nav.nav a.active {
   outline: none;
 }
 
+.fx-drawer-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--accent-border);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.fx-drawer-btn:hover, .fx-drawer-btn.active {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+/* Universal Collapsible Quick FX Converter Bar (Available on EVERY Page) */
+.global-fx-drawer {
+  border-top: 1px solid var(--border);
+  background: color-mix(in srgb, var(--surface) 92%, var(--accent-soft));
+  box-shadow: 0 10px 26px -14px rgba(45, 37, 32, 0.18);
+}
+
+.gfx-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 22px 14px;
+}
+
+.gfx-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.gfx-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gfx-controls input, .gfx-controls select {
+  min-height: 36px;
+  padding: 6px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gfx-controls input { width: 96px; font-family: var(--font-mono); }
+
+.gfx-res {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gfx-chips {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 10px;
+}
+
+.gfx-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 0.14s ease, transform 0.12s ease;
+}
+
+.gfx-chip strong { color: var(--ink); font-family: var(--font-mono); }
+.gfx-chip:hover { border-color: var(--accent); transform: translateY(-1px); }
+.gfx-chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+.gfx-chip.active strong { color: var(--accent); }
+
+/* 2D Capital Cityscape Atmospheric Panorama Card (Changes Dynamically with Currency!) */
+.city-horizon-card {
+  position: relative;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--sky-a, #ffe0cc) 42%, var(--surface)) 0%, color-mix(in srgb, var(--sky-b, #d4f3e7) 26%, var(--surface)) 100%);
+  margin-bottom: 22px;
+  box-shadow: var(--shadow-sm);
+  min-height: 118px;
+}
+
+.city-horizon-meta {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 16px 0;
+  flex-wrap: wrap;
+}
+
+.city-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink);
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(6px);
+  padding: 4px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.city-landmarks {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.72);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.city-horizon-card .city-svg {
+  display: block;
+  width: 100%;
+  height: 152px;
+  margin-top: -16px;
+}
+
+@media (max-width: 640px) {
+  .city-horizon-card .city-svg { height: 96px; margin-top: -8px; }
+  .city-landmarks { display: none; }
+}
+
+.city-footer-silhouette {
+  margin-top: 44px;
+  margin-bottom: -24px;
+  opacity: 0.42;
+  pointer-events: none;
+  overflow: hidden;
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.city-footer-silhouette .city-svg {
+  display: block;
+  width: 100%;
+  height: 112px;
+}
+
 @media (max-width: 760px) {
   .topbar-shell { position: static; }
   .topbar-inner { padding: 10px 16px; gap: 10px; }

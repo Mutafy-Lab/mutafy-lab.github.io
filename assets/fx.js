@@ -1,7 +1,6 @@
 /**
- * Pan-Asia & Global Cross-Border FX + SEA Marketplace Preset Engine.
- * Zero-key live FX refresh via open.er-api.com with instant offline baseline fallback.
- * Supports 14 currencies: MYR, SGD, IDR, THB, PHP, VND, TWD, HKD, JPY, KRW, CNY, INR, USD, GBP.
+ * Pan-Asia & Global Cross-Border FX + SEA Marketplace Preset Engine + Universal Global FX Drawer
+ * + Unified Currency-to-Capital-Cityscape Theme Switcher (Active on ALL 13 Pages!).
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -13,23 +12,22 @@
   "use strict";
 
   const CURRENCIES = {
-    MYR: { code: "MYR", symbol: "RM",  name: "Malaysian Ringgit",   flag: "🇲🇾", decimals: 2, perUsd: 4.46 },
-    SGD: { code: "SGD", symbol: "S$",  name: "Singapore Dollar",    flag: "🇸🇬", decimals: 2, perUsd: 1.35 },
-    IDR: { code: "IDR", symbol: "Rp",  name: "Indonesian Rupiah",   flag: "🇮🇩", decimals: 0, perUsd: 16150 },
-    THB: { code: "THB", symbol: "฿",   name: "Thai Baht",           flag: "🇹🇭", decimals: 2, perUsd: 34.40 },
-    PHP: { code: "PHP", symbol: "₱",   name: "Philippine Peso",     flag: "🇵🇭", decimals: 2, perUsd: 58.60 },
-    VND: { code: "VND", symbol: "₫",   name: "Vietnamese Dong",     flag: "🇻🇳", decimals: 0, perUsd: 25400 },
-    TWD: { code: "TWD", symbol: "NT$", name: "New Taiwan Dollar",   flag: "🇹🇼", decimals: 0, perUsd: 32.60 },
-    HKD: { code: "HKD", symbol: "HK$", name: "Hong Kong Dollar",    flag: "🇭🇰", decimals: 2, perUsd: 7.78 },
-    JPY: { code: "JPY", symbol: "¥",   name: "Japanese Yen",        flag: "🇯🇵", decimals: 0, perUsd: 155.0 },
-    KRW: { code: "KRW", symbol: "₩",   name: "South Korean Won",    flag: "🇰🇷", decimals: 0, perUsd: 1435 },
-    CNY: { code: "CNY", symbol: "¥",   name: "Chinese Yuan (1688)", flag: "🇨🇳", decimals: 2, perUsd: 7.26 },
-    INR: { code: "INR", symbol: "₹",   name: "Indian Rupee",        flag: "🇮🇳", decimals: 2, perUsd: 85.20 },
-    USD: { code: "USD", symbol: "$",   name: "US Dollar",           flag: "🇺🇸", decimals: 2, perUsd: 1.00 },
-    GBP: { code: "GBP", symbol: "£",   name: "British Pound",       flag: "🇬🇧", decimals: 2, perUsd: 0.79 }
+    MYR: { code: "MYR", symbol: "RM",  name: "Malaysian Ringgit",   capital: "Kuala Lumpur", flag: "🇲🇾", decimals: 2, perUsd: 4.46 },
+    SGD: { code: "SGD", symbol: "S$",  name: "Singapore Dollar",    capital: "Singapore",    flag: "🇸🇬", decimals: 2, perUsd: 1.35 },
+    IDR: { code: "IDR", symbol: "Rp",  name: "Indonesian Rupiah",   capital: "Jakarta",      flag: "🇮🇩", decimals: 0, perUsd: 16150 },
+    THB: { code: "THB", symbol: "฿",   name: "Thai Baht",           capital: "Bangkok",      flag: "🇹🇭", decimals: 2, perUsd: 34.40 },
+    PHP: { code: "PHP", symbol: "₱",   name: "Philippine Peso",     capital: "Manila",       flag: "🇵🇭", decimals: 2, perUsd: 58.60 },
+    VND: { code: "VND", symbol: "₫",   name: "Vietnamese Dong",     capital: "Hanoi",        flag: "🇻🇳", decimals: 0, perUsd: 25400 },
+    TWD: { code: "TWD", symbol: "NT$", name: "New Taiwan Dollar",   capital: "Taipei",       flag: "🇹🇼", decimals: 0, perUsd: 32.60 },
+    HKD: { code: "HKD", symbol: "HK$", name: "Hong Kong Dollar",    capital: "Hong Kong",    flag: "🇭🇰", decimals: 2, perUsd: 7.78 },
+    JPY: { code: "JPY", symbol: "¥",   name: "Japanese Yen",        capital: "Tokyo",        flag: "🇯🇵", decimals: 0, perUsd: 155.0 },
+    KRW: { code: "KRW", symbol: "₩",   name: "South Korean Won",    capital: "Seoul",        flag: "🇰🇷", decimals: 0, perUsd: 1435 },
+    CNY: { code: "CNY", symbol: "¥",   name: "Chinese Yuan (1688)", capital: "Beijing",      flag: "🇨🇳", decimals: 2, perUsd: 7.26 },
+    INR: { code: "INR", symbol: "₹",   name: "Indian Rupee",        capital: "New Delhi",    flag: "🇮🇳", decimals: 2, perUsd: 85.20 },
+    USD: { code: "USD", symbol: "$",   name: "US Dollar",           capital: "Washington",   flag: "🇺🇸", decimals: 2, perUsd: 1.00 },
+    GBP: { code: "GBP", symbol: "£",   name: "British Pound",       capital: "London",       flag: "🇬🇧", decimals: 2, perUsd: 0.79 }
   };
 
-  // Official 2026 Pan-Asia & Cross-Border Marketplace Presets
   const MARKET_PRESETS = {
     shopee_my: {
       id: "shopee_my", name: "Shopee MY", short: "Shopee MY", region: "Malaysia", flag: "🇲🇾", currency: "MYR",
@@ -114,15 +112,27 @@
 
   function getPreferredCurrency() {
     try {
+      const qp = new URLSearchParams(window.location.search).get("cur");
+      if (qp && CURRENCIES[qp.toUpperCase()]) return qp.toUpperCase();
       const saved = localStorage.getItem("mutafy_currency");
       if (saved && CURRENCIES[saved]) return saved;
     } catch (_) {}
     return "MYR";
   }
 
+  function syncCityTheme(code) {
+    if (typeof window !== "undefined" && window.MutafyCityscapes && window.MutafyCityscapes.applyCityTheme) {
+      window.MutafyCityscapes.applyCityTheme(code);
+    }
+  }
+
   function setPreferredCurrency(code) {
     if (!CURRENCIES[code]) return;
     try { localStorage.setItem("mutafy_currency", code); } catch (_) {}
+    const sel = document.getElementById("globalCurSel");
+    if (sel && sel.value !== code) sel.value = code;
+    syncCityTheme(code);
+    renderGlobalFxDrawer();
     listeners.forEach(fn => { try { fn({ type: "currency", code, rateSource, rateUpdated }); } catch (_) {} });
   }
 
@@ -142,6 +152,7 @@
           });
           rateSource = "live-cached";
           rateUpdated = parsed.date || rateUpdated;
+          renderGlobalFxDrawer();
           listeners.forEach(fn => { try { fn({ type: "rates", rateSource, rateUpdated }); } catch (_) {} });
           return Promise.resolve(true);
         }
@@ -160,29 +171,136 @@
         try {
           localStorage.setItem("mutafy_fx_cache", JSON.stringify({ ts: Date.now(), date: rateUpdated, rates: liveRates }));
         } catch (_) {}
+        renderGlobalFxDrawer();
         listeners.forEach(fn => { try { fn({ type: "rates", rateSource, rateUpdated }); } catch (_) {} });
         return true;
       })
       .catch(() => false);
   }
 
-  function mountGlobalCurrencySelect() {
-    const sel = document.getElementById("globalCurSel");
-    if (!sel) return;
-    const pref = getPreferredCurrency();
-    sel.innerHTML = Object.keys(CURRENCIES).map(code => {
-      const c = CURRENCIES[code];
-      return `<option value="${code}"${code === pref ? " selected" : ""}>${c.flag} ${code} (${c.symbol})</option>`;
+  // Inject universal Topbar Currency+City Theme Switcher & Quick FX Converter Drawer on EVERY page
+  function renderGlobalFxDrawer() {
+    const outEl = document.getElementById("gFxResult");
+    const chipsEl = document.getElementById("gFxMiniChips");
+    if (!outEl || !chipsEl) return;
+    const amt = Math.max(0, Number((document.getElementById("gFxAmt") || {}).value || 100));
+    const from = (document.getElementById("gFxFrom") || {}).value || "CNY";
+    const to = getPreferredCurrency();
+    const spread = Number((document.getElementById("gFxSpread") || {}).value || 0.5);
+    const val = convert(amt, from, to, from === to ? 0 : spread);
+    outEl.textContent = `${formatMoney(amt, from)} = ${formatMoney(val, to)} (${to})`;
+    const quickList = ["MYR", "SGD", "IDR", "THB", "PHP", "VND", "TWD", "JPY", "KRW", "CNY", "USD", "GBP"];
+    chipsEl.innerHTML = quickList.map(c => {
+      const m = CURRENCIES[c];
+      const v = convert(amt, from, c, c === from ? 0 : spread);
+      return `<button type="button" class="gfx-chip${c === to ? " active" : ""}" data-gfx-pick="${c}">${m.flag} ${c} <strong>${formatMoney(v, c)}</strong></button>`;
     }).join("");
-    sel.addEventListener("change", () => setPreferredCurrency(sel.value));
+    chipsEl.querySelectorAll("[data-gfx-pick]").forEach(btn => {
+      btn.addEventListener("click", () => setPreferredCurrency(btn.dataset.gfxPick));
+    });
+  }
+
+  function mountUniversalControls() {
+    const topInner = document.querySelector(".topbar-inner");
+    if (!topInner) return;
+
+    let cluster = topInner.querySelector(".nav-cluster");
+    if (!cluster) {
+      const nav = topInner.querySelector("nav.nav");
+      if (nav) {
+        cluster = document.createElement("div");
+        cluster.className = "nav-cluster";
+        nav.parentNode.insertBefore(cluster, nav);
+        cluster.appendChild(nav);
+      }
+    }
+
+    let sel = document.getElementById("globalCurSel");
+    if (!sel && cluster) {
+      const wrap = document.createElement("div");
+      wrap.className = "cur-select-wrap";
+      wrap.title = "Switch currency & capital cityscape theme";
+      sel = document.createElement("select");
+      sel.id = "globalCurSel";
+      sel.setAttribute("aria-label", "Currency and capital theme");
+      wrap.appendChild(sel);
+      cluster.appendChild(wrap);
+    }
+
+    const pref = getPreferredCurrency();
+    if (sel) {
+      sel.innerHTML = Object.keys(CURRENCIES).map(code => {
+        const c = CURRENCIES[code];
+        return `<option value="${code}"${code === pref ? " selected" : ""}>${c.flag} ${code} · ${c.capital}</option>`;
+      }).join("");
+      sel.addEventListener("change", () => setPreferredCurrency(sel.value));
+    }
+
+    // Add quick "FX ⇄" drawer toggle button right beside currency switcher on EVERY page
+    if (cluster && !document.getElementById("gFxToggleBtn")) {
+      const btn = document.createElement("button");
+      btn.id = "gFxToggleBtn";
+      btn.type = "button";
+      btn.className = "fx-drawer-btn";
+      btn.textContent = "FX ⇄";
+      btn.setAttribute("aria-expanded", "false");
+      btn.setAttribute("aria-controls", "globalFxDrawer");
+      cluster.appendChild(btn);
+
+      const shell = document.querySelector(".topbar-shell");
+      if (shell && !document.getElementById("globalFxDrawer")) {
+        const drawer = document.createElement("div");
+        drawer.id = "globalFxDrawer";
+        drawer.className = "global-fx-drawer";
+        drawer.hidden = true;
+        const curOpts = Object.keys(CURRENCIES).map(code => {
+          const c = CURRENCIES[code];
+          return `<option value="${code}"${code === "CNY" ? " selected" : ""}>${c.flag} ${code} (${c.symbol})</option>`;
+        }).join("");
+        drawer.innerHTML = `
+          <div class="gfx-inner">
+            <div class="gfx-top">
+              <div class="gfx-controls">
+                <input id="gFxAmt" type="number" step="1" min="0" value="100" aria-label="Convert amount" />
+                <select id="gFxFrom" aria-label="Source currency">${curOpts}</select>
+                <select id="gFxSpread" aria-label="FX spread">
+                  <option value="0">Mid 0%</option>
+                  <option value="0.5" selected>Wise/Alipay +0.5%</option>
+                  <option value="1.8">Bank TT +1.8%</option>
+                  <option value="3.2">Card +3.2%</option>
+                </select>
+              </div>
+              <div class="gfx-res" id="gFxResult">¥ 100.00 = RM 61.74 (MYR)</div>
+            </div>
+            <div class="gfx-chips" id="gFxMiniChips"></div>
+          </div>
+        `;
+        shell.appendChild(drawer);
+        ["gFxAmt", "gFxFrom", "gFxSpread"].forEach(id => {
+          const el = document.getElementById(id);
+          el.addEventListener("input", renderGlobalFxDrawer);
+          el.addEventListener("change", renderGlobalFxDrawer);
+        });
+        btn.addEventListener("click", () => {
+          const open = drawer.hidden;
+          drawer.hidden = !open;
+          btn.setAttribute("aria-expanded", open ? "true" : "false");
+          btn.classList.toggle("active", open);
+          if (open) renderGlobalFxDrawer();
+        });
+      }
+    }
+
+    syncCityTheme(pref);
+    renderGlobalFxDrawer();
   }
 
   if (typeof document !== "undefined") {
+    const boot = () => { mountUniversalControls(); fetchLiveRates(); };
     if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", () => { mountGlobalCurrencySelect(); fetchLiveRates(); });
+      document.addEventListener("DOMContentLoaded", boot);
     } else {
-      mountGlobalCurrencySelect();
-      fetchLiveRates();
+      boot();
     }
   }
 
