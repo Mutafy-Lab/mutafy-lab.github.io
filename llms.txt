@@ -3,17 +3,17 @@
 > Mutafy transmutes raw e-commerce fee tables, 1688 China sourcing quotes, and 3D print slicer files into exact true net profit — 100% free, zero-login, and browser-local.
 
 ## Core Interactive Calculators
-- [Shopee, TikTok Shop, Lazada & 1688 True Net Profit Calculator](https://mutafy-lab.github.io/profit/): Real 2026 fee stacking including Shopee MY 8% SST on platform fees, RM0.50 Platform Support Fee, TikTok creator affiliate commissions, return shrinkage, break-even Ad ROAS, and 1688 China RMB landed cost.
-- [Bambu Lab 3D Print-to-Profit & Angled.io POD Calculator](https://mutafy-lab.github.io/3d-print/): Client-side `.gcode` parser with Bambu A1 Mini/P1S/X1C presets, AMS multicolor purge waste, failed-print buffer, Etsy/TikTok fees, and Print-at-Home vs 48h POD breakeven.
-- [Pro Bulk-SKU Margin Auditor & CSV Exporter ($19 one-time)](https://mutafy-lab.github.io/pro-csv/): Audit 500–1,000+ Shopee/TikTok/1688 SKUs 100% locally in the browser with zero store OAuth login.
+- [Shopee, TikTok Shop, Lazada & 1688 True Net Profit Calculator](https://mutafy.com/profit/): Real 2026 fee stacking including Shopee MY 8% SST on platform fees, RM0.50 Platform Support Fee, TikTok creator affiliate commissions, return shrinkage, break-even Ad ROAS, and 1688 China RMB landed cost.
+- [Bambu Lab 3D Print-to-Profit & Angled.io POD Calculator](https://mutafy.com/3d-print/): Client-side `.gcode` parser with Bambu A1 Mini/P1S/X1C presets, AMS multicolor purge waste, failed-print buffer, Etsy/TikTok fees, and Print-at-Home vs 48h POD breakeven.
+- [Pro Bulk-SKU Margin Auditor & CSV Exporter ($19 one-time)](https://mutafy.com/pro-csv/): Audit 500–1,000+ Shopee/TikTok/1688 SKUs 100% locally in the browser with zero store OAuth login.
 
 ## 2026 Fee & Landed-Cost Guides
-- [Shopee Malaysia 2026 Fee & 8% SST Guide](https://mutafy-lab.github.io/shopee-my/): Worked RM 49.90 order breakdown showing Commission, 3.5% Transaction Fee, RM0.50 Platform Support Fee, and 8% SST on total Shopee fees.
-- [TikTok Shop Affiliate & Break-Even ROAS Guide](https://mutafy-lab.github.io/tiktok-shop/): Why a 15% creator affiliate cut pushes break-even Ad ROAS on a $29.99 order to 2.60x.
-- [1688 China to Malaysia / SG / UK / US Landed Cost Guide](https://mutafy-lab.github.io/1688-landed-cost/): Convert RMB factory prices into doorstep landed cost (FX spread + Sea/Air freight + MY 10% LVG / UK 20% VAT).
+- [Shopee Malaysia 2026 Fee & 8% SST Guide](https://mutafy.com/shopee-my/): Worked RM 49.90 order breakdown showing Commission, 3.5% Transaction Fee, RM0.50 Platform Support Fee, and 8% SST on total Shopee fees.
+- [TikTok Shop Affiliate & Break-Even ROAS Guide](https://mutafy.com/tiktok-shop/): Why a 15% creator affiliate cut pushes break-even Ad ROAS on a $29.99 order to 2.60x.
+- [1688 China to Malaysia / SG / UK / US Landed Cost Guide](https://mutafy.com/1688-landed-cost/): Convert RMB factory prices into doorstep landed cost (FX spread + Sea/Air freight + MY 10% LVG / UK 20% VAT).
 
 ## Machine-Readable Data & Commerce Endpoints
-- [Full Plain-Markdown Reference (`llms-full.txt`)](https://mutafy-lab.github.io/llms-full.txt): Complete formulas, 2026 fee tables, and worked examples for AI answer engines.
-- [Deterministic 2026 Fee Tables JSON (`/api/fee-tables.json`)](https://mutafy-lab.github.io/api/fee-tables.json): Structured JSON presets for agents and scripts.
-- [Universal Commerce Protocol Manifest (`/.well-known/ucp.json`)](https://mutafy-lab.github.io/.well-known/ucp.json): Machine-readable pricing and Polar checkout metadata.
-- [x402 Autonomous Payment Manifest (`/api/x402-manifest.json`)](https://mutafy-lab.github.io/api/x402-manifest.json): Zero-KYC USDC Base Mainnet (`0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E`) agentic payment endpoints.
+- [Full Plain-Markdown Reference (`llms-full.txt`)](https://mutafy.com/llms-full.txt): Complete formulas, 2026 fee tables, and worked examples for AI answer engines.
+- [Deterministic 2026 Fee Tables JSON (`/api/fee-tables.json`)](https://mutafy.com/api/fee-tables.json): Structured JSON presets for agents and scripts.
+- [Universal Commerce Protocol Manifest (`/.well-known/ucp.json`)](https://mutafy.com/.well-known/ucp.json): Machine-readable pricing and Polar checkout metadata.
+- [x402 Autonomous Payment Manifest (`/api/x402-manifest.json`)](https://mutafy.com/api/x402-manifest.json): Zero-KYC USDC Base Mainnet (`0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E`) agentic payment endpoints.

@@ -274,7 +274,7 @@
       function updateUtm() {
         const p = ($("utm-path").value || "/").trim();
         const path = p.startsWith("/") ? p : "/" + p;
-        const u = new URL("https://mutafy-lab.github.io" + path);
+        const u = new URL("https://mutafy.com" + path);
         if ($("utm-source").value.trim()) u.searchParams.set("utm_source", $("utm-source").value.trim());
         if ($("utm-medium").value.trim()) u.searchParams.set("utm_medium", $("utm-medium").value.trim());
         if ($("utm-campaign").value.trim()) u.searchParams.set("utm_campaign", $("utm-campaign").value.trim());

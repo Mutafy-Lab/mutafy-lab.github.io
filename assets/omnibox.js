@@ -132,7 +132,7 @@
     if (lead.length > 74) ctx.fillText(lead.slice(74, 148), 56, 340);
     ctx.fillStyle = "#0b1220"; ctx.fillRect(56, 420, 1088, 92);
     ctx.fillStyle = "#38bdf8"; ctx.font = "bold 26px sans-serif";
-    ctx.fillText("Try free -> https://mutafy-lab.github.io" + window.location.pathname, 84, 476);
+    ctx.fillText("Try free -> https://mutafy.com" + window.location.pathname, 84, 476);
     ctx.fillStyle = "#94a3b8"; ctx.font = "18px sans-serif";
     ctx.fillText("Zero login · Zero raw PII stored · Shareable benchmark card", 56, 578);
     var a = document.createElement("a");

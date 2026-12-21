@@ -32,6 +32,6 @@ Allow: /
 User-agent: Amazonbot
 Allow: /
 
-Sitemap: https://mutafy-lab.github.io/sitemap.xml
-# Machine-readable LLM index: https://mutafy-lab.github.io/llms.txt
-# Full citation reference: https://mutafy-lab.github.io/llms-full.txt
+Sitemap: https://mutafy.com/sitemap.xml
+# Machine-readable LLM index: https://mutafy.com/llms.txt
+# Full citation reference: https://mutafy.com/llms-full.txt
