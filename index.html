@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Mutafy — Living Asia Cityscape Commerce Studio, 14-FX Converter &amp; $2 Setup</title>
-  <meta name="description" content="Headerless horizontal commerce studio over 14 living, day-night reactive Asian capital cityscapes with clickable searchable landmarks, Shopee/TikTok profit math, 14-currency FX, and $2 setup." />
+  <title>Mutafy — Independent Unit-Economics Auditor &amp; Direct Factory Sourcing Benchmarks</title>
+  <meta name="description" content="Uncover hidden margin and direct-factory sourcing savings across every SKU. Independent browser-local profit auditing, 14-currency supplier FX spreads, and 36 verified factory SKU benchmarks." />
   <link rel="canonical" href="https://mutafy-lab.github.io/" />
-  <link rel="alternate" type="application/atom+xml" title="Mutafy SEA Fee &amp; Tool Updates" href="https://mutafy-lab.github.io/feed.xml" />
+  <link rel="alternate" type="application/atom+xml" title="Mutafy Commerce Audit &amp; Benchmark Updates" href="https://mutafy-lab.github.io/feed.xml" />
   <link rel="alternate" type="text/markdown" title="Mutafy LLM Reference" href="https://mutafy-lab.github.io/llms.txt" />
   <meta property="og:site_name" content="Mutafy" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mutafy — Living Asia Cityscape Profit Studio &amp; $2 Setup" />
-  <meta property="og:description" content="Explore 14 living day/night Asian capitals with clickable landmarks while checking Shopee/TikTok net profit, 14-currency 1688 FX, 3D print margins, and easy $2 setup." />
+  <meta property="og:title" content="Mutafy — Independent Profit Auditor &amp; Direct Sourcing Studio" />
+  <meta property="og:description" content="Audit unit economics, compare supplier FX spreads across 14 currencies, and match your SKUs against direct factory landed costs — 100% browser-local." />
   <meta property="og:url" content="https://mutafy-lab.github.io/" />
   <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
   <meta property="og:image:secure_url" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
@@ -33,7 +33,7 @@
         "@id": "https://mutafy-lab.github.io/#org",
         "name": "Mutafy",
         "url": "https://mutafy-lab.github.io/",
-        "description": "Zero-login horizontal commerce profit studio, 14-currency Pan-Asia FX converter, searchable Asian capital landmark index, and $2 starter setup."
+        "description": "Independent e-commerce profit auditor, 14-currency supplier FX comparator, direct factory SKU sourcing benchmark database, and searchable Asia architectural index."
       },
       {
         "@type": "WebSite",
@@ -49,11 +49,11 @@
       },
       {
         "@type": "ItemList",
-        "name": "Mutafy Horizontal Commerce Studio & Landmark Index",
+        "name": "Mutafy Audit & Direct Sourcing Studio",
         "itemListElement": [
-          {"@type": "ListItem", "position": 1, "name": "Shopee SEA, TikTok Shop & 1688 True Net Profit Calculator", "url": "https://mutafy-lab.github.io/profit/"},
-          {"@type": "ListItem", "position": 2, "name": "Pan-Asia 14-Currency & 1688 RMB Cross-Border FX Converter", "url": "https://mutafy-lab.github.io/currency-converter/"},
-          {"@type": "ListItem", "position": 3, "name": "Bambu Lab 3D Print-to-Profit & Angled.io POD Calculator", "url": "https://mutafy-lab.github.io/3d-print/"},
+          {"@type": "ListItem", "position": 1, "name": "Independent Unit-Economics & Margin Potential Auditor", "url": "https://mutafy-lab.github.io/profit/"},
+          {"@type": "ListItem", "position": 2, "name": "14-Currency Supplier FX Spread & Landed-Cost Comparator", "url": "https://mutafy-lab.github.io/currency-converter/"},
+          {"@type": "ListItem", "position": 3, "name": "Direct-Factory SKU Cost-Saving Benchmark API (36 Verified SKUs)", "url": "https://mutafy-lab.github.io/api/sku-benchmarks.json"},
           {"@type": "ListItem", "position": 4, "name": "Searchable 14-Capital & 58-Building Architectural Landmark Index", "url": "https://mutafy-lab.github.io/landmarks/"}
         ]
       }
@@ -62,66 +62,66 @@
   </script>
 </head>
 <body class="h-mode">
-  <!-- Headerless Compact Floating Micro-HUD (Top-Right Only — Mutafy Emblem Emerges Directly in Sky Art!) -->
+  <!-- Compact Top-Right Micro-HUD (Logo Lives Inside Each City's Illustrated Architecture!) -->
   <div id="floatingHud" class="floating-hud" aria-label="City currency, live timezone and landmark search">
     <span id="hudLocalClock" class="hud-clock" title="Live local time in selected capital">--:--</span>
     <button id="hudSkyBtn" class="hud-icon-btn" type="button" title="Toggle panoramic city skyline &amp; clickable building pins">👁 Sky</button>
     <button id="hudPhaseBtn" class="hud-icon-btn" type="button" title="Toggle Auto TZ / Day / Sunset / Night">☀/☾</button>
     <button id="hudSearchBtn" class="hud-icon-btn" type="button" title="Search 58 notable buildings &amp; 14 capitals">⌕ Landmarks</button>
-    <div class="cur-select-wrap" title="Switch currency, living cityscape &amp; calculator">
+    <div class="cur-select-wrap" title="Switch currency, living cityscape &amp; audit model">
       <select id="globalCurSel" aria-label="Currency and capital cityscape"></select>
     </div>
-    <button class="hud-icon-btn hud-setup-pill" type="button" data-jump="4">$2 Setup</button>
+    <button class="hud-icon-btn hud-setup-pill" type="button" data-jump="4">$2 Audit</button>
   </div>
 
-  <!-- LEFT & RIGHT EDGE NAVIGATION RAILS (Hover Expands Highlight + Connecting Teaser Sentence!) -->
-  <button id="edgePrev" class="edge-nav edge-nav-left is-dim" type="button" aria-label="Previous station">
+  <!-- Left & Right Edge Navigation Rails (Hover Highlights & Reveals Connecting Question!) -->
+  <button id="edgePrev" class="edge-nav edge-nav-left is-dim" type="button" aria-label="Previous question">
     <span class="en-arrow">‹</span>
     <span class="en-copy">
       <span id="edgePrevKicker" class="en-kicker">Explore</span>
-      <span id="edgePrevPrompt" class="en-prompt">Back to start</span>
+      <span id="edgePrevPrompt" class="en-prompt">How to unlock direct sourcing savings?</span>
     </span>
   </button>
 
-  <button id="edgeNext" class="edge-nav edge-nav-right" type="button" aria-label="Next station">
+  <button id="edgeNext" class="edge-nav edge-nav-right" type="button" aria-label="Next question">
     <span class="en-arrow">›</span>
     <span class="en-copy">
-      <span id="edgeNextKicker" class="en-kicker">Next</span>
-      <span id="edgeNextPrompt" class="en-prompt">What's the 1688 FX rate?</span>
+      <span id="edgeNextKicker" class="en-kicker">Next Question</span>
+      <span id="edgeNextPrompt" class="en-prompt">Are supplier FX spreads draining your margin?</span>
     </span>
   </button>
 
-  <!-- Centered Horizontal Panoramic Studio Deck Floating Over the Living Day/Night Cityscape -->
-  <main id="hDeck" class="h-deck" aria-label="Mutafy Horizontal Commerce Studio">
+  <!-- Centered Horizontal Studio Deck (Swiping on Mobile Smoothly Pans Across the Entire 16:9 Cityscape!) -->
+  <main id="hDeck" class="h-deck" aria-label="Mutafy Horizontal Profit &amp; Sourcing Audit Studio">
 
     <!-- ============================================================
-         PANEL 01: INSTANT ASIA PROFIT AUTOPSY (CENTERED IN MIDDLE)
+         STATION 1: UNIT-ECONOMICS & MARGIN POTENTIAL AUDIT
          ============================================================ -->
-    <section id="panel-profit" class="h-slide" data-slide="0" aria-label="01 Instant Profit Check">
+    <section id="panel-profit" class="h-slide" data-slide="0" aria-label="How much margin am I keeping?">
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-split">
             <div>
               <div class="h-slide-kicker">
-                <span class="h-step-num">LIVE MARGIN CHECK</span>
-                <span class="pill" id="heroChannelBadge">Shopee MY · 8% SST + RM0.50</span>
+                <span class="h-step-num">INDEPENDENT PROFIT AUDIT</span>
+                <span class="pill" id="heroChannelBadge">Malaysia Market · 8% Fee Tax</span>
               </div>
-              <h1 style="font-size:clamp(25px,3vw,40px);margin-bottom:10px;">See what Shopee &amp; TikTok <span class="h1-accent">actually leave</span> in your pocket.</h1>
-              <p class="lead" style="margin-bottom:14px;font-size:14.5px;">Switch currencies top-right to travel across 14 live-timezone capitals, tap any skyline building to explore it, and check true net margin locally.</p>
+              <h1 style="font-size:clamp(24px,3vw,39px);margin-bottom:10px;">Uncover the <span class="h1-accent">hidden profit</span> sitting inside every SKU.</h1>
+              <p class="lead" style="margin-bottom:14px;font-size:14.5px;">See what fees, taxes, ad spend, and middleman sourcing actually take from your selling price — then match your goods directly to factory benchmarks. Zero store logins.</p>
 
-              <div class="tabs market-grid" role="tablist" aria-label="Quick market presets" style="margin-bottom:14px;">
-                <button class="tab-btn active" data-hpreset="shopee_my" type="button">🇲🇾 Shopee MY</button>
-                <button class="tab-btn" data-hpreset="shopee_sg" type="button">🇸🇬 Shopee SG</button>
-                <button class="tab-btn" data-hpreset="shopee_id" type="button">🇮🇩 Shopee ID</button>
-                <button class="tab-btn" data-hpreset="shopee_th" type="button">🇹🇭 Shopee TH</button>
-                <button class="tab-btn" data-hpreset="shopee_ph" type="button">🇵🇭 Shopee PH</button>
-                <button class="tab-btn" data-hpreset="tiktok_us" type="button">🇺🇸 TikTok US</button>
+              <div class="tabs market-grid" role="tablist" aria-label="Regional market cost models" style="margin-bottom:14px;">
+                <button class="tab-btn active" data-hpreset="shopee_my" type="button">🇲🇾 Malaysia (8% Tax)</button>
+                <button class="tab-btn" data-hpreset="shopee_sg" type="button">🇸🇬 Singapore (9% Tax)</button>
+                <button class="tab-btn" data-hpreset="shopee_id" type="button">🇮🇩 Indonesia (11% Tax)</button>
+                <button class="tab-btn" data-hpreset="shopee_th" type="button">🇹🇭 Thailand (7% Tax)</button>
+                <button class="tab-btn" data-hpreset="shopee_ph" type="button">🇵🇭 Philippines (12% Tax)</button>
+                <button class="tab-btn" data-hpreset="tiktok_us" type="button">🇺🇸 US Commerce</button>
               </div>
 
               <div class="actions" style="margin-top:0;">
-                <button class="btn btn-primary" type="button" data-jump="4">Start $2 Setup</button>
-                <a id="heroOpenFullBtn" class="btn btn-ghost btn-sm" href="./profit/">Full Calculator</a>
-                <a class="btn btn-ghost btn-sm" href="./landmarks/">City Index</a>
+                <button class="btn btn-primary" type="button" data-jump="2">Compare Factory Costs</button>
+                <button class="btn btn-jade btn-sm" type="button" data-jump="4">Start $2 Audit</button>
+                <a id="heroOpenFullBtn" class="btn btn-ghost btn-sm" href="./profit/">Deep Auditor</a>
               </div>
             </div>
 
@@ -140,18 +140,18 @@
 
                 <div class="slider-row">
                   <div class="slider-top">
-                    <label class="slider-label" for="hCogsNum">Landed COGS (1688 + Freight + Duty)</label>
+                    <label class="slider-label" for="hCogsNum">Current Landed Unit Cost (Goods + Freight + Duty)</label>
                     <div class="slider-input-wrap">
                       <span class="slider-cur hcur">RM</span>
-                      <input id="hCogsNum" type="number" step="0.5" min="0" value="16.00" aria-label="Landed COGS" />
+                      <input id="hCogsNum" type="number" step="0.5" min="0" value="16.00" aria-label="Current landed unit cost" />
                     </div>
                   </div>
-                  <input id="hCogsRange" class="range" type="range" min="1" max="150" step="0.5" value="16.00" aria-label="Landed COGS slider" />
+                  <input id="hCogsRange" class="range" type="range" min="1" max="150" step="0.5" value="16.00" aria-label="Landed unit cost slider" />
                 </div>
 
                 <div class="slider-row">
                   <div class="slider-top">
-                    <label class="slider-label" for="hAdNum">Ad Spend per Order</label>
+                    <label class="slider-label" for="hAdNum">Customer Acquisition / Ad Spend per Order</label>
                     <div class="slider-input-wrap">
                       <span class="slider-cur hcur">RM</span>
                       <input id="hAdNum" type="number" step="0.5" min="0" value="5.00" aria-label="Ad spend per order" />
@@ -163,8 +163,8 @@
 
               <div class="waterfall-box" aria-live="polite">
                 <div class="wf-head">
-                  <span class="wf-title">Order Revenue Split</span>
-                  <span class="num" style="font-size:12px;color:var(--muted);" id="hFeeSummary">Fees: RM 9.43</span>
+                  <span class="wf-title">Unit Economics Breakdown</span>
+                  <span class="num" style="font-size:12px;color:var(--muted);" id="hFeeSummary">Channel Fees: RM 9.43</span>
                 </div>
                 <div class="wf-track" role="img" aria-label="Margin waterfall bar">
                   <div id="wfCogs" class="wf-seg cogs" style="width:32%"></div>
@@ -173,21 +173,21 @@
                   <div id="wfProfit" class="wf-seg profit" style="width:34%"></div>
                 </div>
                 <div class="wf-legend">
-                  <div class="wf-item"><span class="wf-dot cogs"></span>COGS <strong id="lgCogs">32%</strong></div>
+                  <div class="wf-item"><span class="wf-dot cogs"></span>Sourcing <strong id="lgCogs">32%</strong></div>
                   <div class="wf-item"><span class="wf-dot fees"></span>Fees <strong id="lgFees">19%</strong></div>
                   <div class="wf-item"><span class="wf-dot ads"></span>Ads+Ret <strong id="lgAds">15%</strong></div>
-                  <div class="wf-item"><span class="wf-dot profit"></span>Pocket <strong id="lgProfit">34%</strong></div>
+                  <div class="wf-item"><span class="wf-dot profit"></span>Kept <strong id="lgProfit">34%</strong></div>
                 </div>
               </div>
 
               <div class="kpi-row" style="margin-bottom:10px;">
                 <div id="hKpiProfit" class="kpi good">
-                  <div class="k-label">Pocket Profit</div>
+                  <div class="k-label">Net Kept / Order</div>
                   <div id="hOutProfit" class="k-val">RM 16.86</div>
                   <div id="hOutConv" class="k-sub">≈ $ 3.78 USD</div>
                 </div>
                 <div id="hKpiMargin" class="kpi good">
-                  <div class="k-label">True Margin</div>
+                  <div class="k-label">True Net Margin</div>
                   <div id="hOutMargin" class="k-val">33.8%</div>
                   <div id="hOutMin20" class="k-sub">Min 20%: RM 38.84</div>
                 </div>
@@ -199,7 +199,7 @@
               </div>
 
               <div id="hShockBar" class="shock-bar" style="margin-bottom:0;">
-                <span>Hidden tax + support + return buffer:</span>
+                <span>Silent fee tax + support + return drag:</span>
                 <strong id="hShockVal">RM 6.10 / order</strong>
               </div>
             </div>
@@ -209,39 +209,39 @@
     </section>
 
     <!-- ============================================================
-         PANEL 02: PAN-ASIA 14-CURRENCY & 1688 RMB FX STUDIO
+         STATION 2: SUPPLIER FX SPREAD & LANDED-COST AUDIT
          ============================================================ -->
-    <section id="panel-fx" class="h-slide" data-slide="1" aria-label="02 Pan-Asia Currency Converter">
+    <section id="panel-fx" class="h-slide" data-slide="1" aria-label="Am I losing money on FX?">
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">PAN-ASIA FX &amp; 1688 SPREADS</span>
-            <span class="pill blue" id="fxStatusPill">14 Asian &amp; Global Currencies · Tap any card to switch city</span>
+            <span class="h-step-num">SUPPLIER FX &amp; LANDED-COST AUDIT</span>
+            <span class="pill blue" id="fxStatusPill">14 Asian &amp; Global Currencies · Tap any country to switch market</span>
           </div>
           <div class="section-head" style="margin-bottom:10px;">
             <div>
-              <h2>Convert 1688 RMB &amp; Asia Currencies Side-by-Side</h2>
-              <p>Tap any country card to smoothly crossfade the living skyline, local timezone clock, and calculator currency.</p>
+              <h2>See How Much Supplier FX Spreads Quietly Drain Your Margin</h2>
+              <p>Compare mid-market vs transfer rails across 14 currencies before paying overseas factories. Tap any country card to switch your market.</p>
             </div>
-            <a class="btn btn-ghost btn-sm" href="./currency-converter/">Full FX Page</a>
+            <a class="btn btn-ghost btn-sm" href="./currency-converter/">Full FX Auditor</a>
           </div>
 
           <div class="fx-bar-controls" style="margin-top:8px;">
-            <label class="field">Amount
+            <label class="field">Factory Quote Amount
               <input id="qFxAmt" type="number" step="1" min="0" value="100" />
             </label>
-            <label class="field">From Currency
+            <label class="field">Quote Currency
               <select id="qFxFrom"></select>
             </label>
             <label class="field">Payment Rail FX Spread
               <select id="qFxSpread">
                 <option value="0">Mid-Market (0.0%)</option>
-                <option value="0.5" selected>Wise / Alipay+ (+0.5%)</option>
-                <option value="1.8">Local Bank TT (+1.8%)</option>
-                <option value="3.2">Credit Card (+3.2%)</option>
+                <option value="0.5" selected>Low-Spread Cross-Border (+0.5%)</option>
+                <option value="1.8">Traditional Bank Wire TT (+1.8%)</option>
+                <option value="3.2">Corporate / Credit Card (+3.2%)</option>
               </select>
             </label>
-            <button id="qFxRmbBtn" class="btn btn-primary" type="button">Reset ¥100 1688</button>
+            <button id="qFxRmbBtn" class="btn btn-primary" type="button">Reset ¥100 Quote</button>
           </div>
 
           <div class="fx-grid-rates" id="qFxGrid" aria-live="polite"></div>
@@ -250,51 +250,77 @@
     </section>
 
     <!-- ============================================================
-         PANEL 03: BAMBU LAB 3D PRINT & POD MARGIN CHECK
+         STATION 3: LIVE SKU-TO-FACTORY COST-SAVING MATCHER (REAL DATA!)
          ============================================================ -->
-    <section id="panel-3d" class="h-slide" data-slide="2" aria-label="03 Bambu Lab 3D Print Profit">
+    <section id="panel-sourcing" class="h-slide" data-slide="2" aria-label="Can I source this cheaper?">
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">MAKER &amp; 3D PRINT PROFIT</span>
-            <span class="pill good">AMS Multicolor Purge · Home vs 48h POD</span>
+            <span class="h-step-num">DIRECT SOURCING BENCHMARK MATCHER</span>
+            <span class="pill good" id="skuDbBadge">36 Verified Factory Benchmarks · Live Landed Math</span>
           </div>
           <div class="h-split">
             <div>
-              <h2 style="margin-bottom:8px;">Bambu Lab 3D Print vs Angled.io POD</h2>
-              <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Counts AMS multicolor purge waste, 12% failed prints, box/postage, and Etsy/TikTok fees in your active currency.</p>
-              <div class="form-grid">
-                <label class="field">Model Grams (g)<input id="d3Grams" type="number" step="1" value="68" /></label>
-                <label class="field">AMS Purge Waste (g)<input id="d3Purge" type="number" step="1" value="18" /></label>
-                <label class="field">Print Hours (h)<input id="d3Hours" type="number" step="0.25" value="2.5" /></label>
-                <label class="field">Retail Price (USD $)<input id="d3Sell" type="number" step="0.5" value="24.99" /></label>
+              <h2 style="margin-bottom:6px;">Test Your Real Cost-Saving Potential on Any SKU</h2>
+              <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">Type a product name or tap a real benchmark below. We match your item to factory-direct landed costs (ex-works + sea LCL + duty) to show how much margin you can recover.</p>
+
+              <div class="tabs" style="margin-bottom:10px;gap:5px;" aria-label="Sample SKU presets">
+                <button class="tab-btn active" type="button" data-sku-sample="Magnetic Clear Phone Case|13.90|250">Mag Phone Case</button>
+                <button class="tab-btn" type="button" data-sku-sample="USB Clip Desk Lamp|11.80|180">LED Clip Lamp</button>
+                <button class="tab-btn" type="button" data-sku-sample="Magnetic TCG Deck Box 100+|10.50|300">TCG Deck Box</button>
+                <button class="tab-btn" type="button" data-sku-sample="40oz Insulated Stainless Tumbler|31.00|150">40oz Tumbler</button>
+                <button class="tab-btn" type="button" data-sku-sample="4x6 Thermal Shipping Labels 500|11.50|200">4x6 Labels</button>
+                <button class="tab-btn" type="button" data-sku-sample="65W GaN Fast Wall Charger|34.00|120">65W GaN Charger</button>
               </div>
-              <div class="actions">
-                <a class="btn btn-jade" href="./3d-print/">Drop .gcode File (Full Tool)</a>
+
+              <div class="form-grid" style="grid-template-columns:1fr;gap:9px;">
+                <label class="field">Product / SKU Description to Match
+                  <input id="skuQuery" type="search" value="Magnetic Clear Phone Case" placeholder="e.g. aluminum laptop stand, cat water fountain, braided usb-c cable..." />
+                </label>
+                <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:9px;">
+                  <label class="field">Your Current Landed Cost (<span class="sku-cur-lbl">MYR</span>)
+                    <input id="skuCurrentCost" type="number" step="0.1" min="0" value="13.90" />
+                  </label>
+                  <label class="field">Monthly Volume (Units)
+                    <input id="skuMonthlyUnits" type="number" step="10" min="1" value="250" />
+                  </label>
+                </div>
+              </div>
+
+              <div class="actions" style="margin-top:12px;">
+                <button class="btn btn-primary btn-sm" type="button" data-jump="4">Request Direct Factory Match ($2)</button>
+                <a class="btn btn-ghost btn-sm" href="./api/sku-benchmarks.json" target="_blank" rel="noopener">View 36-SKU JSON</a>
               </div>
             </div>
+
             <div>
-              <div class="kpi-row">
-                <div id="d3KpiHome" class="kpi good">
-                  <div class="k-label">Print at Home Net</div>
-                  <div id="d3HomeOut" class="k-val">RM 63.01</div>
-                  <div id="d3HomePct" class="k-sub">56.5% margin</div>
-                </div>
-                <div id="d3KpiPod" class="kpi good">
-                  <div class="k-label">Angled.io POD Net</div>
-                  <div id="d3PodOut" class="k-val">RM 56.51</div>
-                  <div id="d3PodPct" class="k-sub">Zero labor</div>
-                </div>
+              <div id="skuMatchBanner" class="shock-bar" style="margin-top:0;margin-bottom:10px;">
+                <span id="skuMatchTitle">Matching benchmark...</span>
+                <strong id="skuMatchConf">--</strong>
+              </div>
+
+              <div class="kpi-row" style="margin-bottom:10px;">
                 <div class="kpi">
-                  <div class="k-label">Best Option</div>
-                  <div id="d3Winner" class="k-val" style="font-size:15px;">Print at Home</div>
-                  <div class="k-sub" id="d3GramsTotal">86g total</div>
+                  <div class="k-label">Direct Landed Cost</div>
+                  <div id="skuOutDirect" class="k-val">--</div>
+                  <div id="skuOutHub" class="k-sub">Factory hub</div>
+                </div>
+                <div id="skuKpiUnit" class="kpi good">
+                  <div class="k-label">Saving per Unit</div>
+                  <div id="skuOutUnitSave" class="k-val">--</div>
+                  <div id="skuOutSavePct" class="k-sub">--% lower</div>
+                </div>
+                <div id="skuKpiAnnual" class="kpi good">
+                  <div class="k-label">Annual Profit Lift</div>
+                  <div id="skuOutAnnual" class="k-val">--</div>
+                  <div id="skuOutMonthly" class="k-sub">-- / mo</div>
                 </div>
               </div>
+
               <div class="table-wrap">
                 <table class="breakdown" style="margin-bottom:0;">
-                  <thead><tr><th>Unit Cost Line (Converted Live)</th><th>Amount</th></tr></thead>
-                  <tbody id="d3TableBody"></tbody>
+                  <thead><tr><th>Audited Cost Component</th><th>Amount</th></tr></thead>
+                  <tbody id="skuBreakdownBody"></tbody>
                 </table>
               </div>
             </div>
@@ -304,30 +330,34 @@
     </section>
 
     <!-- ============================================================
-         PANEL 04: OFFLINE BULK-SKU CATALOG AUDITOR
+         STATION 4: BULK CATALOG AUDITOR & REAL COST-SAVING MATCH TABLE
          ============================================================ -->
-    <section id="panel-csv" class="h-slide" data-slide="3" aria-label="04 Bulk SKU Catalog Audit">
+    <section id="panel-csv" class="h-slide" data-slide="3" aria-label="Which SKUs can save me most?">
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">ZERO-OAUTH BULK SKU AUDITOR</span>
-            <span class="pill warn">Runs 100% Locally in Browser</span>
+            <span class="h-step-num">BULK CATALOG COST-SAVING AUDIT</span>
+            <span class="pill good" id="catAuditSummaryPill">Matching 6 Store SKUs Against Direct Factory Benchmarks...</span>
           </div>
-          <div class="section-head" style="margin-bottom:12px;">
+          <div class="section-head" style="margin-bottom:10px;">
             <div>
-              <h2>Spot Money-Losing SKUs Across Your Whole Store</h2>
-              <p>Run the 6-SKU Shopee sample right here or upload up to 1,000 SKUs locally without sharing Seller Centre logins.</p>
+              <h2>Spot Overpaying SKUs &amp; Recover Hidden Annual Profit</h2>
+              <p>Test our 6-SKU audit below or upload your own CSV locally (<code>sku, title, cogs, monthly_units</code>) to match direct factory costs without sharing store logins.</p>
             </div>
             <div class="actions" style="margin-top:0;">
-              <button id="homeSampleBtn" class="btn btn-dark btn-sm" type="button">Audit 6-SKU Sample</button>
-              <a class="btn btn-ghost btn-sm" href="./pro-csv/">Open 1,000-SKU Auditor</a>
+              <label class="btn btn-dark btn-sm" style="cursor:pointer;">
+                Upload My CSV
+                <input id="homeCsvUpload" type="file" accept=".csv,text/csv" style="display:none;" />
+              </label>
+              <button id="homeSampleBtn" class="btn btn-ghost btn-sm" type="button">Reset 6-SKU Audit</button>
+              <a class="btn btn-ghost btn-sm" href="./pro-csv/">Full 1,000-SKU Tool</a>
             </div>
           </div>
 
           <div class="table-wrap">
             <table class="breakdown" style="margin-bottom:0;">
               <thead>
-                <tr><th>Sample SKU</th><th>Sell Price</th><th>Landed COGS</th><th>2026 Platform Fees</th><th>Pocket Profit</th><th>Status</th></tr>
+                <tr><th>Your SKU &amp; Matched Benchmark</th><th>Current Landed</th><th>Direct Sourced</th><th>Unit Saving</th><th>Monthly Lift</th><th>Audit Status</th></tr>
               </thead>
               <tbody id="homeSampleBody"></tbody>
             </table>
@@ -337,73 +367,71 @@
     </section>
 
     <!-- ============================================================
-         PANEL 05: EASY $2 SETUP SIGNUP + SEA GUIDES + LANDMARK INDEX
+         STATION 5: $2 INDEPENDENT AUDIT & DIRECT SOURCING RESOURCE INTRO
          ============================================================ -->
-    <section id="panel-setup" class="h-slide" data-slide="4" aria-label="05 Easy $2 Setup Signup">
+    <section id="panel-setup" class="h-slide" data-slide="4" aria-label="How do I unlock my savings?">
       <div class="h-stage">
         <div class="h-split" style="align-items:stretch;">
           <div class="h-glass-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">ONE-TIME STARTER SETUP</span></div>
+              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">INDEPENDENT AUDITOR &amp; SOURCING PARTNER</span></div>
               <div class="setup-price-hero">
                 <span class="sp-big">$2</span>
                 <span class="sp-local" id="setupLocalPrice">≈ RM 8.92 one-time</span>
               </div>
-              <h2 style="font-size:23px;margin-bottom:8px;">Maximize Profit With Us — Full Setup for $2</h2>
-              <p style="font-size:13.5px;margin:0;">Skip $39/mo cloud SaaS dashboards and never hand over Seller Centre logins. One $2 setup gives you the complete offline toolkit.</p>
+              <h2 style="font-size:23px;margin-bottom:8px;">Start With a $2 Catalog Audit — Unlock Direct Factory Sourcing</h2>
+              <p style="font-size:13.5px;margin:0;">We work as your independent cost auditor first and your direct sourcing resource second. Prove the unit-cost savings across your SKUs before committing a cent to inventory.</p>
 
               <ul class="setup-checklist">
-                <li><span>✓</span><div><strong>Unlimited 1,000-SKU Offline CSV Exporter</strong> (flags every losing SKU + min 20%-margin price)</div></li>
-                <li><span>✓</span><div><strong>All 14 Asia &amp; SEA 2026 Fee + 1688 Landed Templates</strong> (MY, SG, ID, TH, PH, VN, TW, JP, KR, US, UK)</div></li>
-                <li><span>✓</span><div><strong>Zero-Permission Chrome Extension + MCP Agent Server</strong> ready for your workflow</div></li>
-                <li><span>✓</span><div><strong>100% Browser-Local Privacy</strong> (zero OAuth keys, zero cloud tracking)</div></li>
+                <li><span>✓</span><div><strong>1,000-SKU Offline Margin &amp; Overpay Audit</strong> (flags every SKU where middlemen or fee taxes erode profit)</div></li>
+                <li><span>✓</span><div><strong>Direct Factory Cost-Matching Shortlist</strong> (Shenzhen, Dongguan, Yiwu, Ningbo &amp; Guangzhou benchmark quotes)</div></li>
+                <li><span>✓</span><div><strong>14-Market Landed-Cost &amp; FX Spread Templates</strong> calibrated to local 2026 taxes and duties</div></li>
+                <li><span>✓</span><div><strong>100% Private Browser-Local Workflow</strong> (zero store OAuth tokens, zero recurring SaaS fees)</div></li>
               </ul>
             </div>
 
             <div style="font-size:12px;color:#c7b8aa;border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;">
-              Guides &amp; Index:
-              <a href="./shopee-my/" style="color:#ffb899;font-weight:700;text-decoration:none;">MY</a> ·
-              <a href="./shopee-sg/" style="color:#ffb899;font-weight:700;text-decoration:none;">SG</a> ·
-              <a href="./shopee-id/" style="color:#ffb899;font-weight:700;text-decoration:none;">ID</a> ·
-              <a href="./shopee-th/" style="color:#ffb899;font-weight:700;text-decoration:none;">TH</a> ·
-              <a href="./shopee-ph/" style="color:#ffb899;font-weight:700;text-decoration:none;">PH</a> ·
-              <a href="./shopee-vn/" style="color:#ffb899;font-weight:700;text-decoration:none;">VN</a> ·
+              Deep Tools:
+              <a href="./profit/" style="color:#ffb899;font-weight:700;text-decoration:none;">Unit Auditor</a> ·
+              <a href="./currency-converter/" style="color:#ffb899;font-weight:700;text-decoration:none;">FX Spreads</a> ·
+              <a href="./pro-csv/" style="color:#ffb899;font-weight:700;text-decoration:none;">Bulk CSV</a> ·
+              <a href="./3d-print/" style="color:#ffb899;font-weight:700;text-decoration:none;">Maker POD</a> ·
               <a href="./landmarks/" style="color:#7ae8c7;font-weight:700;text-decoration:none;">58 Landmarks</a>
             </div>
           </div>
 
           <div class="h-glass" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
             <div>
-              <h2 style="margin-bottom:6px;">Start Your $2 Setup</h2>
-              <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">Enter your email and pick your main market so we pre-bundle the exact 2026 tax and fee sheets.</p>
+              <h2 style="margin-bottom:6px;">Start Your $2 Audit &amp; Sourcing Match</h2>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">Tell us your primary sales region and email so we prepare your regional landed-cost pack and sourcing match checklist.</p>
 
               <form id="setup2Form" novalidate>
                 <div class="form-grid" style="grid-template-columns:1fr;gap:11px;">
                   <label class="field">Your Email
-                    <input id="s2Email" type="email" placeholder="you@store.com" required autocomplete="email" />
+                    <input id="s2Email" type="email" placeholder="you@brand.com" required autocomplete="email" />
                   </label>
-                  <label class="field">Primary Marketplace
+                  <label class="field">Primary Sales Market
                     <select id="s2Market">
-                      <option value="shopee_my">🇲🇾 Shopee Malaysia (RM · 8% SST)</option>
-                      <option value="shopee_sg">🇸🇬 Shopee Singapore (S$ · 9% GST)</option>
-                      <option value="shopee_id">🇮🇩 Shopee Indonesia (Rp · 11% PPN)</option>
-                      <option value="shopee_th">🇹🇭 Shopee Thailand (฿ · 7% VAT)</option>
-                      <option value="shopee_ph">🇵🇭 Shopee Philippines (₱ · 12% VAT)</option>
-                      <option value="shopee_vn">🇻🇳 Shopee Vietnam (₫ · 10% VAT)</option>
-                      <option value="shopee_tw">🇹🇼 Shopee Taiwan (NT$ · 5% VAT)</option>
-                      <option value="hktv_hk">🇭🇰 HKTVmall / Hong Kong (HK$)</option>
-                      <option value="rakuten_jp">🇯🇵 Japan Marketplace (¥ · 10% Tax)</option>
-                      <option value="coupang_kr">🇰🇷 Coupang / Naver Korea (₩)</option>
-                      <option value="taobao_cn">🇨🇳 Douyin / Taobao China (¥)</option>
-                      <option value="amazon_in">🇮🇳 Amazon / Flipkart India (₹)</option>
-                      <option value="tiktok_us">🇺🇸 TikTok Shop US / Affiliate ($)</option>
-                      <option value="tiktok_uk">🇬🇧 TikTok Shop UK (£ · 20% VAT)</option>
-                      <option value="3d_print">🖨️ Bambu Lab 3D Print &amp; Etsy POD</option>
+                      <option value="shopee_my">🇲🇾 Malaysia E-Commerce (MYR · 8% Tax)</option>
+                      <option value="shopee_sg">🇸🇬 Singapore E-Commerce (SGD · 9% Tax)</option>
+                      <option value="shopee_id">🇮🇩 Indonesia E-Commerce (IDR · 11% Tax)</option>
+                      <option value="shopee_th">🇹🇭 Thailand E-Commerce (THB · 7% Tax)</option>
+                      <option value="shopee_ph">🇵🇭 Philippines E-Commerce (PHP · 12% Tax)</option>
+                      <option value="shopee_vn">🇻🇳 Vietnam E-Commerce (VND · 10% Tax)</option>
+                      <option value="shopee_tw">🇹🇼 Taiwan E-Commerce (TWD · 5% Tax)</option>
+                      <option value="hktv_hk">🇭🇰 Hong Kong Commerce (HKD)</option>
+                      <option value="rakuten_jp">🇯🇵 Japan E-Commerce (JPY · 10% Tax)</option>
+                      <option value="coupang_kr">🇰🇷 South Korea E-Commerce (KRW)</option>
+                      <option value="taobao_cn">🇨🇳 Mainland China Domestic (CNY)</option>
+                      <option value="amazon_in">🇮🇳 India E-Commerce (INR)</option>
+                      <option value="tiktok_us">🇺🇸 US Social &amp; DTC Commerce (USD)</option>
+                      <option value="tiktok_uk">🇬🇧 UK E-Commerce (GBP · 20% VAT)</option>
+                      <option value="3d_print">🖨️ Custom Maker / On-Demand Production</option>
                     </select>
                   </label>
                 </div>
                 <div class="actions" style="margin-top:12px;">
-                  <button id="s2SubmitBtn" class="btn btn-primary" type="submit" style="flex:1;">Continue to $2 Setup</button>
+                  <button id="s2SubmitBtn" class="btn btn-primary" type="submit" style="flex:1;">Unlock $2 Audit &amp; Sourcing Match</button>
                   <a id="s2DirectPay" class="btn btn-ghost" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Direct Checkout</a>
                 </div>
                 <div id="s2Msg" style="display:none;" class="setup-status-box" aria-live="polite"></div>
@@ -411,9 +439,9 @@
             </div>
 
             <section class="aeo-answer" style="margin:0;padding:12px 14px;font-size:12.5px;" aria-label="Quick Summary">
-              <strong class="aeo-tag">Verified Reference · Mutafy 2026</strong>
-              <p><strong>Mutafy</strong> calculates <strong>2026 Shopee MY (8% SST + RM0.50), SG (9% GST), ID (11% PPN), TH (7% VAT), PH (12% VAT), VN (10% VAT)</strong>, <strong>TikTok affiliate break-even ROAS</strong>, <strong>14-currency 1688 FX</strong>, and indexes <strong>58 iconic buildings across 14 capitals</strong> — 100% browser-local.</p>
-              <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · <a href="./landmarks/">Landmarks</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./api/fee-tables.json">JSON API</a> · <a href="./feed.xml">RSS</a></div>
+              <strong class="aeo-tag">Independent Audit Reference · Mutafy 2026</strong>
+              <p><strong>Mutafy</strong> audits cross-border unit economics across <strong>14 Asian &amp; global currencies</strong>, compares supplier FX rails, matches SKUs against <strong>36 verified direct-factory landed-cost benchmarks</strong>, and indexes <strong>58 capital city landmarks</strong> — 100% browser-local with zero store login.</p>
+              <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · <a href="./api/sku-benchmarks.json">SKU Benchmarks API</a> · <a href="./landmarks/">Landmarks</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./feed.xml">RSS</a></div>
             </section>
           </div>
         </div>
@@ -421,19 +449,20 @@
     </section>
   </main>
 
-  <!-- Minimal Bottom Center Question Switcher Pill (No 01/02/03/04/05 Numbers!) -->
-  <nav class="h-dots-bar" aria-label="Studio questions">
-    <button class="h-dot-btn active" data-jump="0" type="button">What's my real profit?</button>
-    <button class="h-dot-btn" data-jump="1" type="button">What's the 1688 FX rate?</button>
-    <button class="h-dot-btn" data-jump="2" type="button">Print at home or POD?</button>
-    <button class="h-dot-btn" data-jump="3" type="button">Which SKUs lose money?</button>
-    <button class="h-dot-btn" data-jump="4" type="button">How do I start for $2?</button>
+  <!-- Minimal Bottom Center Question Switcher Pill (Auto-Centers Active Question on Mobile!) -->
+  <nav class="h-dots-bar" aria-label="Audit questions">
+    <button class="h-dot-btn active" data-jump="0" type="button">How much margin am I keeping?</button>
+    <button class="h-dot-btn" data-jump="1" type="button">Am I losing money on FX?</button>
+    <button class="h-dot-btn" data-jump="2" type="button">Can I source this cheaper?</button>
+    <button class="h-dot-btn" data-jump="3" type="button">Which SKUs can save me most?</button>
+    <button class="h-dot-btn" data-jump="4" type="button">How do I unlock my savings?</button>
   </nav>
 
   <script src="./assets/math.js"></script>
   <script src="./assets/landmarks-data.js"></script>
   <script src="./assets/cityscapes.js"></script>
   <script src="./assets/fx.js"></script>
+  <script src="./assets/sku-matcher.js"></script>
   <script>
     (function () {
       const $ = id => document.getElementById(id);
@@ -441,24 +470,65 @@
       const slides = Array.from(document.querySelectorAll(".h-slide"));
       let currentSlide = 0;
       let active = "shopee_my";
-
-      // Contextual connecting sentences between each horizontal station (zero numbers!)
-      const EDGE_COPY = [
-        { prevK: "Starter Setup", prevP: "How to maximize profit with us?", nextK: "Next Question", nextP: "What's the 1688 FX rate across 14 cities?" },
-        { prevK: "Back", prevP: "What's my real Shopee & TikTok profit?", nextK: "Next Question", nextP: "Should I 3D print at home or use POD?" },
-        { prevK: "Back", prevP: "Compare 14 Asian currencies & spreads?", nextK: "Next Question", nextP: "Which SKUs in my store lose money?" },
-        { prevK: "Back", prevP: "Print at home or outsource POD?", nextK: "Next Question", nextP: "How to maximize profit with us?" },
-        { prevK: "Back", prevP: "Audit your store catalog offline?", nextK: "Start Over", nextP: "Check another SKU's real profit?" }
+      let skuBenchmarks = { skus: [] };
+      let activeCatalogRows = [
+        { sku: "CASE-MAG-01", title: "Magnetic Clear Phone Case", cogs: 13.90, monthly_units: 250 },
+        { sku: "LED-CLIP-02", title: "USB Clip Desk Lamp", cogs: 11.80, monthly_units: 180 },
+        { sku: "CABLE-BOX-M", title: "ABS Cable Organizer Box", cogs: 16.50, monthly_units: 120 },
+        { sku: "TCG-DECKBOX", title: "Magnetic TCG Deck Box 100+", cogs: 10.50, monthly_units: 300 },
+        { sku: "DESK-MAT-XL", title: "Waterproof Desk Mat 900x400", cogs: 18.00, monthly_units: 150 },
+        { sku: "STAND-ALUM",  title: "Aluminum Foldable Laptop Stand", cogs: 22.00, monthly_units: 100 }
       ];
 
+      // Contextual connecting questions between stations (auditor & sourcing focus!)
+      const EDGE_COPY = [
+        { prevK: "Unlock Savings", prevP: "How to unlock direct factory sourcing for $2?", nextK: "Next Question", nextP: "Are supplier FX spreads draining your margin?" },
+        { prevK: "Back", prevP: "How much margin am I actually keeping?", nextK: "Next Question", nextP: "Could direct sourcing cut your unit cost by 25–45%?" },
+        { prevK: "Back", prevP: "Compare supplier FX spreads across 14 currencies?", nextK: "Next Question", nextP: "Which SKUs in my catalog can save me the most?" },
+        { prevK: "Back", prevP: "Test a single SKU against factory benchmarks?", nextK: "Next Question", nextP: "How to maximize profit & source directly with us?" },
+        { prevK: "Back", prevP: "Spot overpaying SKUs across your catalog?", nextK: "Start Over", nextP: "Audit another product's unit margin?" }
+      ];
+
+      const GENERIC_BADGES = {
+        shopee_my: "Malaysia Market · 8% Fee Tax + Flat Fee",
+        shopee_sg: "Singapore Market · 9% Fee Tax",
+        shopee_id: "Indonesia Market · 11% Fee Tax",
+        shopee_th: "Thailand Market · 7% Fee Tax",
+        shopee_ph: "Philippines Market · 12% Fee Tax",
+        shopee_vn: "Vietnam Market · 10% Fee Tax",
+        shopee_tw: "Taiwan Market · 5% Fee Tax",
+        hktv_hk: "Hong Kong Commerce Model",
+        rakuten_jp: "Japan Commerce · 10% Consumption Tax",
+        coupang_kr: "South Korea Commerce Model",
+        taobao_cn: "China Domestic Commerce Model",
+        amazon_in: "India Commerce · 18% GST on Fees",
+        tiktok_us: "US Social Commerce · Creator + Channel Cut",
+        tiktok_uk: "UK Commerce · 20% VAT + Creator Cut"
+      };
+
       function updateNavUI(idx) {
-        document.querySelectorAll(".h-dot-btn").forEach(b => b.classList.toggle("active", Number(b.dataset.jump) === idx));
+        const btns = document.querySelectorAll(".h-dot-btn");
+        btns.forEach(b => {
+          const isCur = Number(b.dataset.jump) === idx;
+          b.classList.toggle("active", isCur);
+          if (isCur && window.innerWidth <= 960) {
+            try { b.scrollIntoView({ inline: "center", block: "nearest", behavior: "smooth" }); } catch (_) {}
+          }
+        });
         const c = EDGE_COPY[idx] || EDGE_COPY[0];
         $("edgePrevKicker").textContent = c.prevK;
         $("edgePrevPrompt").textContent = c.prevP;
         $("edgeNextKicker").textContent = c.nextK;
         $("edgeNextPrompt").textContent = c.nextP;
         $("edgePrev").classList.toggle("is-dim", idx === 0);
+      }
+
+      function syncBackgroundPan() {
+        const maxScroll = Math.max(1, deck.scrollWidth - deck.clientWidth);
+        const progress = deck.scrollLeft / maxScroll;
+        if (window.MutafyCityscapes && typeof MutafyCityscapes.setPanProgress === "function") {
+          MutafyCityscapes.setPanProgress(progress);
+        }
       }
 
       function goToSlide(idx) {
@@ -489,7 +559,14 @@
         $("hudPhaseBtn").textContent = mode === "auto" ? "☀/☾" : (mode === "night" ? "☾ Night" : (mode === "sunset" ? "◐ Dusk" : "☀ Day"));
       });
 
+      let rafPan = null;
       deck.addEventListener("scroll", () => {
+        if (!rafPan) {
+          rafPan = requestAnimationFrame(() => {
+            rafPan = null;
+            syncBackgroundPan();
+          });
+        }
         const idx = Math.round(deck.scrollLeft / Math.max(1, window.innerWidth));
         if (idx !== currentSlide) { currentSlide = idx; updateNavUI(idx); }
       }, { passive: true });
@@ -511,10 +588,10 @@
         if (e.key === "/") { e.preventDefault(); MutafyCityscapes.openSearchModal(); }
       });
 
-      const hashMap = { "#panel-profit": 0, "#panel-fx": 1, "#panel-3d": 2, "#panel-csv": 3, "#panel-setup": 4, "#setup": 4 };
+      const hashMap = { "#panel-profit": 0, "#panel-fx": 1, "#panel-sourcing": 2, "#panel-csv": 3, "#panel-setup": 4, "#setup": 4 };
       if (hashMap[window.location.hash] !== undefined) setTimeout(() => goToSlide(hashMap[window.location.hash]), 60);
 
-      // ---------- Panel 01: Profit Calculator ----------
+      // ---------- Station 1: Unit Economics Auditor ----------
       function presetObj() { return MutafyFX.MARKET_PRESETS[active] || MutafyFX.MARKET_PRESETS.shopee_my; }
       function fmt(n, curCode) { return MutafyFX.formatMoney(n, curCode || presetObj().currency); }
 
@@ -535,7 +612,7 @@
         $("hOutMargin").textContent = r.netMarginPct.toFixed(1) + "%";
         $("hOutRoas").textContent = r.breakEvenRoas ? r.breakEvenRoas.toFixed(2) + "x" : "N/A";
         $("hOutMin20").textContent = r.minPrice20Pct ? ("Min 20%: " + fmt(r.minPrice20Pct, p.currency)) : "Unprofitable";
-        $("hFeeSummary").textContent = "Fees: " + fmt(r.totalMarketplaceFees, p.currency);
+        $("hFeeSummary").textContent = "Channel Fees: " + fmt(r.totalMarketplaceFees, p.currency);
 
         const homeCur = MutafyFX.getPreferredCurrency();
         const altCur = homeCur === p.currency ? (p.currency === "USD" ? "MYR" : "USD") : homeCur;
@@ -575,7 +652,7 @@
         const cmeta = MutafyFX.CURRENCIES[p.currency];
         document.querySelectorAll("[data-hpreset]").forEach(b => b.classList.toggle("active", b.dataset.hpreset === active));
         document.querySelectorAll(".hcur").forEach(el => { el.textContent = cmeta.symbol; });
-        $("heroChannelBadge").textContent = p.badge;
+        $("heroChannelBadge").textContent = GENERIC_BADGES[active] || p.badge;
 
         $("hSellRange").min = p.step; $("hSellRange").max = p.sellMax; $("hSellRange").step = p.step;
         $("hCogsRange").min = 0; $("hCogsRange").max = p.cogsMax; $("hCogsRange").step = p.step;
@@ -596,7 +673,7 @@
         $(rangeId).addEventListener("input", () => { $(numId).value = $(rangeId).value; recalcHero(); });
       }
 
-      // ---------- Panel 02: 14-Currency Interactive Matrix ----------
+      // ---------- Station 2: 14-Currency Supplier FX Matrix ----------
       const ALL_FX = Object.keys(MutafyFX.CURRENCIES);
       function initQuickFx() {
         $("qFxFrom").innerHTML = ALL_FX.map(code => {
@@ -613,8 +690,8 @@
         const curSel = MutafyFX.getPreferredCurrency();
         const meta = MutafyFX.getRateMeta();
         $("fxStatusPill").textContent = meta.source === "live" || meta.source === "live-cached"
-          ? `Live FX (${meta.updated}) · Tap any country to crossfade skyline`
-          : "14 Asian & Global Currencies · Tap any country to crossfade skyline";
+          ? `Live FX (${meta.updated}) · Tap any country to switch market`
+          : "14 Asian & Global Currencies · Tap any country to switch market";
 
         $("qFxGrid").innerHTML = ALL_FX.map(code => {
           const c = MutafyFX.CURRENCIES[code];
@@ -631,68 +708,189 @@
         });
       }
 
-      // ---------- Panel 03: Live 3D Print Studio ----------
-      function recalc3D() {
+      // ---------- Station 3: Live Single-SKU Sourcing & Cost-Saving Matcher ----------
+      function renderSkuComparison() {
         const cur = MutafyFX.getPreferredCurrency();
-        const conv = usd => MutafyFX.formatMoney(MutafyFX.convert(usd, "USD", cur, 0), cur);
-        const r = MutafyMath.calc3DPrintProfit({
-          modelGrams: Number($("d3Grams").value || 0),
-          amsPurgeGrams: Number($("d3Purge").value || 0),
-          spoolPricePerKg: 20,
-          printHours: Number($("d3Hours").value || 0),
-          printerWatts: 95, kwhRate: 0.15, machineHourlyDep: 0.25,
-          failRatePct: 12, packagingShipping: 5.20,
-          sellPrice: Number($("d3Sell").value || 24.99),
-          channelFeePct: 9.5, channelFixedFee: 0.45, angledPodUnitCost: 9.50
+        document.querySelectorAll(".sku-cur-lbl").forEach(el => { el.textContent = cur; });
+        const q = ($("skuQuery").value || "").trim();
+        const currentCost = Math.max(0, Number($("skuCurrentCost").value || 0));
+        const monthlyUnits = Math.max(1, Number($("skuMonthlyUnits").value || 100));
+
+        if (!skuBenchmarks.skus || !skuBenchmarks.skus.length) return;
+
+        const cmp = MutafySkuMatcher.compareSkuCost(skuBenchmarks, {
+          query: q,
+          currentLandedLocal: currentCost,
+          monthlyUnits,
+          currency: cur,
+          fxConvert: MutafyFX.convert
         });
-        $("d3HomeOut").textContent = conv(r.homeNetProfit);
-        $("d3HomePct").textContent = r.homeMarginPct.toFixed(1) + "% margin";
-        $("d3PodOut").textContent = conv(r.podNetProfit);
-        $("d3Winner").textContent = r.betterFulfillment;
-        $("d3GramsTotal").textContent = r.totalGrams + "g total";
-        $("d3KpiHome").className = "kpi " + (r.homeNetProfit > 0 ? "good" : "bad");
-        $("d3KpiPod").className = "kpi " + (r.podNetProfit > 0 ? "good" : "bad");
-        $("d3TableBody").innerHTML = [
-          [`Filament (${r.totalGrams}g incl. AMS purge)`, conv(r.filamentCost)],
-          ["Failure-Adjusted Print Cost (12% buffer)", conv(r.failureAdjustedPrintCost)],
-          ["Box + Postage", conv(5.20)],
-          ["Etsy / TikTok Channel Fees", conv(r.channelFees)],
+
+        if (!cmp.matched) {
+          $("skuMatchBanner").className = "shock-bar";
+          $("skuMatchTitle").textContent = "No exact preset match — eligible for custom factory sourcing audit";
+          $("skuMatchConf").textContent = "Custom Quote";
+          $("skuOutDirect").textContent = "Custom";
+          $("skuOutHub").textContent = "Manual factory search";
+          $("skuOutUnitSave").textContent = "20–40%";
+          $("skuOutSavePct").textContent = "Typical audit range";
+          $("skuOutAnnual").textContent = "Request $2";
+          $("skuOutMonthly").textContent = "Custom SKU review";
+          $("skuKpiUnit").className = "kpi warn";
+          $("skuKpiAnnual").className = "kpi warn";
+          $("skuBreakdownBody").innerHTML = `<tr><td colspan="2" style="color:var(--muted);">No direct benchmark matched "${q || "blank query"}". Try a preset above or submit your catalog in the $2 audit for manual factory matching.</td></tr>`;
+          return;
+        }
+
+        const b = cmp.benchmark;
+        const confPct = Math.round(cmp.confidence * 100);
+        const f = v => MutafyFX.formatMoney(v, cur);
+        const exWorksLocal = MutafyFX.convert(b.direct_factory_cny, "CNY", cur, 0.5);
+        const freightLocal = MutafyFX.convert(b.sea_freight_cny, "CNY", cur, 0.5);
+        const dutyLocal = Math.max(0, cmp.directLandedLocal - exWorksLocal - freightLocal);
+
+        $("skuMatchBanner").className = "shock-bar" + (cmp.unitSavingLocal > 0 ? "" : "");
+        $("skuMatchTitle").textContent = `Matched: ${b.title} (${b.sku_code})`;
+        $("skuMatchConf").textContent = `${confPct}% match · MOQ ${b.moq_units}`;
+        $("skuOutDirect").textContent = f(cmp.directLandedLocal);
+        $("skuOutHub").textContent = b.origin_hub;
+
+        if (cmp.unitSavingLocal > 0) {
+          $("skuOutUnitSave").textContent = f(cmp.unitSavingLocal);
+          $("skuOutSavePct").textContent = `${cmp.savingPct.toFixed(1)}% cost cut`;
+          $("skuOutAnnual").textContent = f(cmp.annualSavingLocal);
+          $("skuOutMonthly").textContent = `${f(cmp.monthlySavingLocal)} / mo`;
+          $("skuKpiUnit").className = "kpi good";
+          $("skuKpiAnnual").className = "kpi good";
+        } else {
+          $("skuOutUnitSave").textContent = f(0);
+          $("skuOutSavePct").textContent = "Already competitive";
+          $("skuOutAnnual").textContent = f(0);
+          $("skuOutMonthly").textContent = "Beats benchmark";
+          $("skuKpiUnit").className = "kpi warn";
+          $("skuKpiAnnual").className = "kpi warn";
+        }
+
+        $("skuBreakdownBody").innerHTML = [
+          ["Your Current Landed Cost", f(cmp.currentLandedLocal)],
+          [`Direct Factory Ex-Works (¥${b.direct_factory_cny.toFixed(2)})`, f(exWorksLocal)],
+          [`Consolidated Sea LCL (${b.unit_weight_g}g)`, f(freightLocal)],
+          [`Est. Import Duty & Tax (${b.duty_rate_pct}%)`, f(dutyLocal)],
+          ["Direct Landed Benchmark Total", f(cmp.directLandedLocal)]
         ].map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join("") +
-          `<tr class="total"><td>Home Net Profit (${cur})</td><td class="num">${conv(r.homeNetProfit)}</td></tr>`;
+          `<tr class="total"><td>Potential Monthly Savings (${monthlyUnits} units)</td><td class="num">${f(cmp.monthlySavingLocal)}</td></tr>`;
       }
 
-      // ---------- Panel 04: 6-SKU Local Catalog Sample ----------
-      function renderSampleCatalog(highlight) {
-        const skus = [
-          { sku: "LED-CLIP-02", sell: 19.90, cogs: 11.80 },
-          { sku: "CASE-MAG-01", sell: 24.90, cogs: 13.90 },
-          { sku: "CABLE-BOX-M", sell: 34.90, cogs: 16.50 },
-          { sku: "TCG-DECKBOX", sell: 39.90, cogs: 10.50 },
-          { sku: "DESK-MAT-XL", sell: 59.00, cogs: 18.00 },
-          { sku: "STAND-ALUM",  sell: 79.00, cogs: 22.00 }
-        ];
-        $("homeSampleBody").innerHTML = skus.map(s => {
-          const r = MutafyMath.calcMarketplaceProfit({
-            platform: "shopee_my", sellPrice: s.sell, cogs: s.cogs,
-            commissionPct: 7.5, txnFeePct: 3.5, programmePct: 5.5,
-            affiliatePct: 0, flatSupportFee: 0.50, feeTaxPct: 8,
-            shippingPackaging: 2.20, adSpendPerOrder: 4.50, returnRatePct: 4
-          });
-          const status = r.netProfit < 0 ? "LOSING" : (r.netMarginPct < 15 ? "THIN" : "HEALTHY");
-          const cls = status === "LOSING" ? "bad" : (status === "THIN" ? "warn" : "good");
+      // ---------- Station 4: Bulk Catalog SKU Cost-Saving Auditor ----------
+      function renderCatalogAudit() {
+        const cur = MutafyFX.getPreferredCurrency();
+        const f = v => MutafyFX.formatMoney(v, cur);
+        if (!skuBenchmarks.skus || !skuBenchmarks.skus.length) return;
+
+        // Scale default MYR sample COGS cleanly into active currency so every market sees realistic numbers!
+        const scaledRows = activeCatalogRows.map(r => {
+          const isDefault = r._custom !== true;
+          const localCogs = isDefault ? MutafyFX.convert(r.cogs, "MYR", cur, 0) : r.cogs;
+          return Object.assign({}, r, { cogs: localCogs });
+        });
+
+        const audit = MutafySkuMatcher.auditCatalogSavings(skuBenchmarks, scaledRows, {
+          currency: cur,
+          fxConvert: MutafyFX.convert
+        });
+
+        $("catAuditSummaryPill").textContent =
+          `${audit.matchedCount}/${audit.totalSkus} SKUs Matched · Potential Savings: ${f(audit.totalMonthlySaving)}/mo (${f(audit.totalAnnualSaving)}/yr)`;
+
+        $("homeSampleBody").innerHTML = audit.rows.map(r => {
+          const row = r.input;
+          if (!r.matched) {
+            return `<tr>
+              <td><strong>${row.sku}</strong><div style="font-size:11.5px;color:var(--muted);">${row.title} → Custom factory quote</div></td>
+              <td class="num">${f(r.currentLandedLocal)}</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td class="num">—</td>
+              <td><span class="pill warn">CUSTOM QUOTE</span></td>
+            </tr>`;
+          }
+          const badgeCls = r.status === "HIGH_SAVING" ? "good" : (r.status === "MODERATE_SAVING" ? "warn" : "blue");
+          const badgeTxt = r.status === "HIGH_SAVING" ? `SAVE ${Math.round(r.savingPct)}%` : (r.status === "MODERATE_SAVING" ? `SAVE ${Math.round(r.savingPct)}%` : "COMPETITIVE");
           return `<tr>
-            <td><strong>${s.sku}</strong></td>
-            <td class="num">RM ${s.sell.toFixed(2)}</td>
-            <td class="num">RM ${s.cogs.toFixed(2)}</td>
-            <td class="num">RM ${r.totalMarketplaceFees.toFixed(2)}</td>
-            <td class="num"><span class="pill ${cls}">RM ${r.netProfit.toFixed(2)}</span></td>
-            <td><span class="pill ${cls}">${status}</span></td>
+            <td><strong>${row.sku}</strong> <span style="font-size:11px;color:var(--muted);">(${row.monthly_units}/mo)</span><div style="font-size:11.5px;color:var(--muted);">↳ ${r.benchmark.title} · ${r.benchmark.origin_hub}</div></td>
+            <td class="num">${f(r.currentLandedLocal)}</td>
+            <td class="num">${f(r.directLandedLocal)}</td>
+            <td class="num"><span class="pill ${badgeCls}">${f(Math.max(0, r.unitSavingLocal))}</span></td>
+            <td class="num"><strong>${f(r.monthlySavingLocal)}</strong></td>
+            <td><span class="pill ${badgeCls}">${badgeTxt}</span></td>
           </tr>`;
-        }).join("");
-        if (highlight) $("homeSampleBtn").textContent = "6 SKUs Audited (2 Losing)";
+        }).join("") + `
+          <tr class="total">
+            <td colspan="4">Total Audited Direct-Sourcing Savings Potential (${audit.overpayingCount} overpaying SKUs)</td>
+            <td class="num">${f(audit.totalMonthlySaving)}/mo</td>
+            <td><span class="pill good">${f(audit.totalAnnualSaving)}/yr</span></td>
+          </tr>`;
       }
 
-      // ---------- Panel 05: $2 Easy Setup ----------
+      $("homeCsvUpload").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const lines = String(reader.result || "").split(/\r?\n/).filter(Boolean);
+          if (lines.length < 2) return;
+          const head = lines[0].toLowerCase().split(",").map(s => s.trim());
+          const iSku = head.findIndex(h => h.includes("sku"));
+          const iTitle = head.findIndex(h => h.includes("title") || h.includes("name") || h.includes("product"));
+          const iCogs = head.findIndex(h => h.includes("cogs") || h.includes("cost") || h.includes("landed"));
+          const iUnits = head.findIndex(h => h.includes("unit") || h.includes("qty") || h.includes("vol"));
+          const parsed = [];
+          for (let i = 1; i < Math.min(lines.length, 51); i++) {
+            const cols = lines[i].split(",").map(s => s.trim().replace(/^"|"$/g, ""));
+            const title = (iTitle >= 0 ? cols[iTitle] : cols[0]) || ("SKU-" + i);
+            const sku = (iSku >= 0 ? cols[iSku] : ("ROW-" + i)) || ("ROW-" + i);
+            const cogs = Number((iCogs >= 0 ? cols[iCogs] : cols[2]) || 0);
+            const units = Math.max(1, Number((iUnits >= 0 ? cols[iUnits] : 100) || 100));
+            if (title) parsed.push({ sku, title, cogs, monthly_units: units, _custom: true });
+          }
+          if (parsed.length) {
+            activeCatalogRows = parsed;
+            renderCatalogAudit();
+          }
+        };
+        reader.readAsText(file);
+      });
+
+      $("homeSampleBtn").addEventListener("click", () => {
+        activeCatalogRows = [
+          { sku: "CASE-MAG-01", title: "Magnetic Clear Phone Case", cogs: 13.90, monthly_units: 250 },
+          { sku: "LED-CLIP-02", title: "USB Clip Desk Lamp", cogs: 11.80, monthly_units: 180 },
+          { sku: "CABLE-BOX-M", title: "ABS Cable Organizer Box", cogs: 16.50, monthly_units: 120 },
+          { sku: "TCG-DECKBOX", title: "Magnetic TCG Deck Box 100+", cogs: 10.50, monthly_units: 300 },
+          { sku: "DESK-MAT-XL", title: "Waterproof Desk Mat 900x400", cogs: 18.00, monthly_units: 150 },
+          { sku: "STAND-ALUM",  title: "Aluminum Foldable Laptop Stand", cogs: 22.00, monthly_units: 100 }
+        ];
+        renderCatalogAudit();
+      });
+
+      document.querySelectorAll("[data-sku-sample]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-sku-sample]").forEach(b => b.classList.toggle("active", b === btn));
+          const [q, myrCost, units] = btn.dataset.skuSample.split("|");
+          const cur = MutafyFX.getPreferredCurrency();
+          const localCost = MutafyFX.convert(Number(myrCost), "MYR", cur, 0);
+          $("skuQuery").value = q;
+          $("skuCurrentCost").value = localCost.toFixed(cur === "IDR" || cur === "VND" || cur === "KRW" || cur === "JPY" ? 0 : 2);
+          $("skuMonthlyUnits").value = units;
+          renderSkuComparison();
+        });
+      });
+
+      ["skuQuery", "skuCurrentCost", "skuMonthlyUnits"].forEach(id => {
+        $(id).addEventListener("input", renderSkuComparison);
+      });
+
+      // ---------- Station 5: $2 Audit & Sourcing Match ----------
       function updateSetupLocalPrice() {
         const cur = MutafyFX.getPreferredCurrency();
         const local2 = MutafyFX.convert(2, "USD", cur, 0);
@@ -712,7 +910,7 @@
           msg.style.display = "block";
           msg.style.background = "var(--bad-bg)";
           msg.style.borderColor = "var(--bad-border)";
-          msg.textContent = "Enter a valid email address so we know where to send your $2 setup bundle.";
+          msg.textContent = "Enter a valid email address so we know where to send your $2 audit & factory benchmark pack.";
           $("s2Email").focus();
           return;
         }
@@ -721,7 +919,7 @@
         msg.style.display = "block";
         msg.style.background = "var(--jade-soft)";
         msg.style.borderColor = "var(--jade-border)";
-        msg.innerHTML = `<strong>Setup ready for ${email} (${market.toUpperCase()}):</strong> <a href="${payHref}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">Complete $2 Checkout →</a> &nbsp;|&nbsp; Or pay $2 Base USDC (<code>x402</code>).`;
+        msg.innerHTML = `<strong>Audit &amp; Sourcing Pack ready for ${email}:</strong> <a href="${payHref}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">Complete $2 Audit Checkout →</a> &nbsp;|&nbsp; Or pay $2 Base USDC (<code>x402</code>).`;
       });
 
       document.querySelectorAll("[data-hpreset]").forEach(b => b.addEventListener("click", () => {
@@ -729,13 +927,11 @@
         setPreset(key);
         const cur = (MutafyFX.MARKET_PRESETS[key] || {}).currency;
         if (cur) MutafyFX.setPreferredCurrency(cur, { silent: true });
-        renderQuickFx(); recalc3D(); updateSetupLocalPrice();
+        renderQuickFx(); renderSkuComparison(); renderCatalogAudit(); updateSetupLocalPrice();
       }));
       bindPair("hSellNum", "hSellRange");
       bindPair("hCogsNum", "hCogsRange");
       bindPair("hAdNum", "hAdRange");
-      ["d3Grams", "d3Purge", "d3Hours", "d3Sell"].forEach(id => $(id).addEventListener("input", recalc3D));
-      $("homeSampleBtn").addEventListener("click", () => renderSampleCatalog(true));
       ["qFxAmt", "qFxFrom", "qFxSpread"].forEach(id => {
         $(id).addEventListener("input", renderQuickFx);
         $(id).addEventListener("change", renderQuickFx);
@@ -747,20 +943,39 @@
       MutafyFX.onUpdate(ev => {
         if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
           setPreset(ev.preset);
+          // Re-scale sample cost input cleanly when switching country currency
+          const activeSampleBtn = document.querySelector("[data-sku-sample].active");
+          if (activeSampleBtn) {
+            const [, myrCost] = activeSampleBtn.dataset.skuSample.split("|");
+            const cur = MutafyFX.getPreferredCurrency();
+            const localCost = MutafyFX.convert(Number(myrCost), "MYR", cur, 0);
+            $("skuCurrentCost").value = localCost.toFixed(cur === "IDR" || cur === "VND" || cur === "KRW" || cur === "JPY" ? 0 : 2);
+          }
         } else {
           recalcHero();
         }
         renderQuickFx();
-        recalc3D();
+        renderSkuComparison();
+        renderCatalogAudit();
         updateSetupLocalPrice();
       });
 
+      // Load 36 verified factory SKU benchmarks and run live matching immediately!
+      fetch("./api/sku-benchmarks.json")
+        .then(r => r.json())
+        .then(data => {
+          skuBenchmarks = data;
+          $("skuDbBadge").textContent = `${(data.skus || []).length} Verified Factory Benchmarks · Live Landed Math`;
+          renderSkuComparison();
+          renderCatalogAudit();
+        })
+        .catch(() => {});
+
       updateNavUI(0);
+      syncBackgroundPan();
       initQuickFx();
       const initPreset = MutafyFX.CURRENCY_TO_PRESET[MutafyFX.getPreferredCurrency()] || "shopee_my";
       setPreset(initPreset);
-      recalc3D();
-      renderSampleCatalog(false);
       updateSetupLocalPrice();
     })();
   </script>

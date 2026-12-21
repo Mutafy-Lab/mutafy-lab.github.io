@@ -20,6 +20,7 @@
   let activeCode = "MYR";
   let clockTimer = null;
   let timeModeOverride = "auto";
+  let lastPanProgress = 0;
   const preloadedUrls = new Set();
 
   function assetPrefix() {
@@ -325,25 +326,28 @@
     stage.id = "mutafyCityBgStage";
     stage.className = "city-bg-stage phase-day";
     stage.innerHTML = `
-      <img class="city-bg-img layer-a active" alt="" loading="eager" decoding="sync" />
-      <img class="city-bg-img layer-b" alt="" loading="eager" decoding="sync" />
-      <div class="city-phase-tint"></div>
-      <!-- Living 60fps Sky & City World Animation Layer (No Floating Logo Chip — Brand Lives Inside the Architecture!) -->
-      <div class="city-anim-layer" aria-hidden="true">
-        <div class="sky-stars">
-          <span style="left:12%;top:11%;animation-delay:0s"></span><span style="left:24%;top:7%;animation-delay:0.7s"></span>
-          <span style="left:38%;top:14%;animation-delay:1.4s"></span><span style="left:52%;top:8%;animation-delay:0.4s"></span>
-          <span style="left:66%;top:12%;animation-delay:1.8s"></span><span style="left:79%;top:9%;animation-delay:1.1s"></span>
-          <span style="left:89%;top:16%;animation-delay:0.5s"></span><span style="left:44%;top:6%;animation-delay:2.1s"></span>
+      <div id="cityPanCanvas" class="city-pan-canvas">
+        <img class="city-bg-img layer-a active" alt="" loading="eager" decoding="sync" />
+        <img class="city-bg-img layer-b" alt="" loading="eager" decoding="sync" />
+        <div class="city-phase-tint"></div>
+        <!-- Living 60fps Sky & City World Animation Layer (Pans smoothly with the background on mobile!) -->
+        <div class="city-anim-layer" aria-hidden="true">
+          <div class="sky-stars">
+            <span style="left:12%;top:11%;animation-delay:0s"></span><span style="left:24%;top:7%;animation-delay:0.7s"></span>
+            <span style="left:38%;top:14%;animation-delay:1.4s"></span><span style="left:52%;top:8%;animation-delay:0.4s"></span>
+            <span style="left:66%;top:12%;animation-delay:1.8s"></span><span style="left:79%;top:9%;animation-delay:1.1s"></span>
+            <span style="left:89%;top:16%;animation-delay:0.5s"></span><span style="left:44%;top:6%;animation-delay:2.1s"></span>
+          </div>
+          <div class="sky-celestial"></div>
+          <svg class="sky-clouds" viewBox="0 0 1440 280" preserveAspectRatio="none">${buildVariedCloudsSvg()}</svg>
+          <svg id="skyFaunaSvg" class="sky-fauna" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMin slice"></svg>
+          <svg id="cityMotionSvg" class="city-motion-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
         </div>
-        <div class="sky-celestial"></div>
-        <svg class="sky-clouds" viewBox="0 0 1440 280" preserveAspectRatio="none">${buildVariedCloudsSvg()}</svg>
-        <svg id="skyFaunaSvg" class="sky-fauna" viewBox="0 0 1200 280" preserveAspectRatio="xMidYMin slice"></svg>
-        <svg id="cityMotionSvg" class="city-motion-svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
       </div>
       <div class="city-bg-veil"></div>
     `;
     document.body.insertBefore(stage, document.body.firstChild);
+    window.addEventListener("resize", () => setPanProgress(lastPanProgress), { passive: true });
 
     if (!document.getElementById("cityPinsLayer")) {
       const pinsLayer = document.createElement("div");
@@ -624,9 +628,23 @@
     return info;
   }
 
+  function setPanProgress(progress) {
+    lastPanProgress = Math.max(0, Math.min(1, Number(progress) || 0));
+    const canvas = document.getElementById("cityPanCanvas");
+    if (!canvas) return;
+    if (window.innerWidth > 960 || !document.body.classList.contains("h-mode")) {
+      canvas.style.transform = "";
+      return;
+    }
+    const maxPan = Math.max(0, canvas.offsetWidth - window.innerWidth);
+    const shift = Math.round(lastPanProgress * maxPan);
+    canvas.style.transform = `translate3d(-${shift}px, 0, 0)`;
+  }
+
   return {
     get CITIES() { return getCities(); },
     applyCityTheme,
+    setPanProgress,
     openSearchModal,
     openLandmarkModal,
     cycleTimePreview,
