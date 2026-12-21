@@ -39,7 +39,14 @@
           "white",
           "silver"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "cellular telephone",
+        "ipod",
+        "hand-held computer",
+        "wallet",
+        "remote control"
+      ]
     },
     {
       "id": "sku-led-clip-desk-lamp",
@@ -76,7 +83,14 @@
           "white",
           "warm"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "table lamp",
+        "lampshade",
+        "spotlight",
+        "torch",
+        "microphone"
+      ]
     },
     {
       "id": "sku-cable-organizer-box",
@@ -113,7 +127,14 @@
           "black",
           "wood"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "pencil box",
+        "modem",
+        "router",
+        "toaster",
+        "printer"
+      ]
     },
     {
       "id": "sku-tcg-pu-deckbox",
@@ -152,7 +173,15 @@
           "blue",
           "purple"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "wallet",
+        "pencil box",
+        "cigarette case",
+        "binder",
+        "book jacket",
+        "safe"
+      ]
     },
     {
       "id": "sku-desk-mat-xl",
@@ -190,7 +219,15 @@
           "brown",
           "green"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "mouse",
+        "computer keyboard",
+        "desk",
+        "doormat",
+        "prayer rug",
+        "laptop"
+      ]
     },
     {
       "id": "sku-alum-laptop-stand",
@@ -226,7 +263,15 @@
           "gray",
           "metallic"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "laptop",
+        "notebook",
+        "computer keyboard",
+        "tripod",
+        "monitor",
+        "folding chair"
+      ]
     },
     {
       "id": "sku-tcg-toploaders-25",
@@ -264,7 +309,14 @@
           "blue",
           "white"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "envelope",
+        "book jacket",
+        "binder",
+        "menu",
+        "comic book"
+      ]
     },
     {
       "id": "sku-tcg-binder-9p",
@@ -300,7 +352,14 @@
           "blue",
           "red"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "binder",
+        "book jacket",
+        "wallet",
+        "briefcase",
+        "notebook"
+      ]
     },
     {
       "id": "sku-acrylic-magnetic-slab",
@@ -338,7 +397,14 @@
           "white",
           "silver"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "display",
+        "aquarium",
+        "safe",
+        "television",
+        "frame"
+      ]
     },
     {
       "id": "sku-gan-charger-65w",
@@ -375,7 +441,15 @@
           "white",
           "gray"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "power plug",
+        "electric switch",
+        "modem",
+        "adapter",
+        "hard disc",
+        "iPod"
+      ]
     },
     {
       "id": "sku-usbc-braided-100w",
@@ -412,7 +486,15 @@
           "gray",
           "red"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "coil",
+        "knot",
+        "electric cord",
+        "extension cord",
+        "hose",
+        "rope"
+      ]
     },
     {
       "id": "sku-phone-tripod-mini",
@@ -448,7 +530,14 @@
           "black",
           "gray"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "tripod",
+        "monopod",
+        "selfie",
+        "crutch",
+        "walking stick"
+      ]
     },
     {
       "id": "sku-neck-handheld-fan",
@@ -485,7 +574,14 @@
           "blue",
           "mint"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "electric fan",
+        "hand blower",
+        "hair dryer",
+        "microphone",
+        "ping-pong ball"
+      ]
     },
     {
       "id": "sku-phone-lanyard-crossbody",
@@ -521,7 +617,15 @@
           "pink",
           "green"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "lanyard",
+        "necklace",
+        "strap",
+        "bolo tie",
+        "seat belt",
+        "shoelace"
+      ]
     },
     {
       "id": "sku-insulated-tumbler-40oz",
@@ -561,7 +665,16 @@
           "black",
           "silver"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "water bottle",
+        "thermos",
+        "coffee mug",
+        "cup",
+        "cocktail shaker",
+        "pop bottle",
+        "beer glass"
+      ]
     },
     {
       "id": "sku-silicone-ice-tray",
@@ -597,7 +710,14 @@
           "pink",
           "white"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "tray",
+        "waffle iron",
+        "ice lolly",
+        "soap dish",
+        "chocolate sauce"
+      ]
     },
     {
       "id": "sku-fridge-clear-bins",
@@ -632,7 +752,15 @@
           "clear",
           "white"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "crate",
+        "refrigerator",
+        "plastic bag",
+        "tub",
+        "washbasin",
+        "tray"
+      ]
     },
     {
       "id": "sku-vacuum-storage-bags",
@@ -667,7 +795,14 @@
           "white",
           "blue"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "plastic bag",
+        "pillow",
+        "sleeping bag",
+        "quilt",
+        "mailbag"
+      ]
     },
     {
       "id": "sku-oil-sprayer-glass",
@@ -704,7 +839,16 @@
           "gold",
           "black"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "wine bottle",
+        "water bottle",
+        "perfume",
+        "hair spray",
+        "pop bottle",
+        "pill bottle",
+        "beaker"
+      ]
     },
     {
       "id": "sku-lint-remover-elec",
@@ -739,7 +883,15 @@
           "green",
           "pink"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "electric shaver",
+        "hand blower",
+        "mouse",
+        "iron",
+        "hair dryer",
+        "remote control"
+      ]
     },
     {
       "id": "sku-makeup-brush-set12",
@@ -775,7 +927,14 @@
           "gold",
           "black"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "paintbrush",
+        "lipstick",
+        "face powder",
+        "hairbrush",
+        "pencil sharpener"
+      ]
     },
     {
       "id": "sku-gua-sha-roller-set",
@@ -812,7 +971,15 @@
           "jade",
           "gold"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "barbell",
+        "hairbrush",
+        "face powder",
+        "soap",
+        "spatula",
+        "comb"
+      ]
     },
     {
       "id": "sku-microfiber-hair-towel",
@@ -848,7 +1015,14 @@
           "beige",
           "gray"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "bath towel",
+        "shower cap",
+        "bonnet",
+        "handkerchief",
+        "dishrag"
+      ]
     },
     {
       "id": "sku-cosmetic-travel-bag",
@@ -885,7 +1059,15 @@
           "brown",
           "beige"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "purse",
+        "handbag",
+        "backpack",
+        "mailbag",
+        "pencil box",
+        "wallet"
+      ]
     },
     {
       "id": "sku-silicone-scalp-massager",
@@ -921,7 +1103,15 @@
           "mint",
           "black"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "hairbrush",
+        "sponge",
+        "shower cap",
+        "soap",
+        "puck",
+        "mouse"
+      ]
     },
     {
       "id": "sku-pet-deshedding-brush",
@@ -958,7 +1148,14 @@
           "green",
           "white"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "hairbrush",
+        "comb",
+        "ping-pong paddle",
+        "spatula",
+        "hand mirror"
+      ]
     },
     {
       "id": "sku-cat-water-fountain",
@@ -994,7 +1191,15 @@
           "silver",
           "blue"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "fountain",
+        "mixing bowl",
+        "soup bowl",
+        "coffee pot",
+        "water jug",
+        "washbasin"
+      ]
     },
     {
       "id": "sku-retractable-dog-leash",
@@ -1031,7 +1236,15 @@
           "red",
           "gray"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "whistle",
+        "iron",
+        "padlock",
+        "mouse",
+        "tape measure",
+        "handle"
+      ]
     },
     {
       "id": "sku-slow-feeder-bowl",
@@ -1068,7 +1281,14 @@
           "pink",
           "gray"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "mixing bowl",
+        "soup bowl",
+        "petri dish",
+        "plate",
+        "waffle iron"
+      ]
     },
     {
       "id": "sku-thermal-labels-4x6",
@@ -1103,7 +1323,15 @@
         "colors": [
           "white"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "envelope",
+        "paper towel",
+        "toilet tissue",
+        "printer",
+        "binder",
+        "carton"
+      ]
     },
     {
       "id": "sku-poly-bubble-mailers-100",
@@ -1140,7 +1368,14 @@
           "black",
           "mint"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "envelope",
+        "mailbag",
+        "plastic bag",
+        "pillow",
+        "book jacket"
+      ]
     },
     {
       "id": "sku-pla-filament-1kg",
@@ -1179,7 +1414,15 @@
           "red",
           "blue"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "coil",
+        "reel",
+        "car wheel",
+        "disk brake",
+        "tire",
+        "cassette"
+      ]
     },
     {
       "id": "sku-corrugated-mailer-box-50",
@@ -1215,7 +1458,14 @@
           "kraft",
           "tan"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "carton",
+        "crate",
+        "cardboard",
+        "safe",
+        "chest"
+      ]
     },
     {
       "id": "sku-powerbank-10k-magsafe",
@@ -1252,7 +1502,15 @@
           "blue",
           "pink"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "hard disc",
+        "cellular telephone",
+        "ipod",
+        "modem",
+        "remote control",
+        "cassette"
+      ]
     },
     {
       "id": "sku-led-strip-rgbic-5m",
@@ -1291,7 +1549,14 @@
           "pink",
           "black"
         ]
-      }
+      },
+      "imagenet_classes": [
+        "coil",
+        "reel",
+        "spotlight",
+        "christmas stocking",
+        "neon"
+      ]
     },
     {
       "id": "sku-travel-packing-cubes-6",
@@ -1328,6 +1593,304 @@
           "blue",
           "pink",
           "black"
+        ]
+      },
+      "imagenet_classes": [
+        "suitcase",
+        "backpack",
+        "mailbag",
+        "purse",
+        "briefcase",
+        "pillow"
+      ]
+    },
+    {
+      "id": "sku-mini-massage-gun",
+      "sku_code": "WELL-MSG-MINI",
+      "title": "Pocket Handheld Brushless Fascia Massage Gun (USB-C, 4 Heads)",
+      "category": "Beauty & Personal Care",
+      "origin_hub": "Shenzhen / Dongguan",
+      "unit_weight_g": 420,
+      "moq_units": 50,
+      "typical_intermediary_cny": 68.0,
+      "direct_factory_cny": 36.5,
+      "sea_freight_cny": 4.6,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 38.0,
+      "keywords": [
+        "massager",
+        "handheld",
+        "massage",
+        "gun",
+        "fascia",
+        "percussion",
+        "muscle",
+        "vibrator",
+        "electric",
+        "recovery",
+        "mini",
+        "pocket",
+        "brushless",
+        "hair dryer",
+        "hand blower",
+        "power drill",
+        "electric shaver",
+        "joystick"
+      ],
+      "imagenet_classes": [
+        "hand blower",
+        "hair dryer",
+        "power drill",
+        "joystick",
+        "microphone",
+        "electric razor",
+        "shaver",
+        "screwdriver",
+        "remote control"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "gray",
+          "silver",
+          "pink",
+          "green"
+        ]
+      }
+    },
+    {
+      "id": "sku-neck-shoulder-massager",
+      "sku_code": "WELL-NECK-01",
+      "title": "Cordless Heated Neck & Shoulder Shiatsu Kneading Massager",
+      "category": "Beauty & Personal Care",
+      "origin_hub": "Shenzhen / Ningbo",
+      "unit_weight_g": 890,
+      "moq_units": 50,
+      "typical_intermediary_cny": 88.0,
+      "direct_factory_cny": 49.0,
+      "sea_freight_cny": 7.5,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 49.0,
+      "keywords": [
+        "neck",
+        "shoulder",
+        "massager",
+        "shiatsu",
+        "heated",
+        "kneading",
+        "cordless",
+        "wellness",
+        "relax",
+        "collar",
+        "pillow"
+      ],
+      "imagenet_classes": [
+        "neck brace",
+        "stethoscope",
+        "headphone",
+        "pillow",
+        "seat belt",
+        "backpack"
+      ],
+      "visual_profile": {
+        "shape": "soft_curved",
+        "surface": "matte_dark",
+        "aspect": "landscape",
+        "colors": [
+          "gray",
+          "black",
+          "beige",
+          "cream"
+        ]
+      }
+    },
+    {
+      "id": "sku-facial-ems-wand",
+      "sku_code": "BTY-EMS-WAND",
+      "title": "Handheld Microcurrent EMS & Red LED Facial Sculpting Massager",
+      "category": "Beauty & Personal Care",
+      "origin_hub": "Shenzhen / Guangzhou",
+      "unit_weight_g": 145,
+      "moq_units": 100,
+      "typical_intermediary_cny": 45.0,
+      "direct_factory_cny": 22.8,
+      "sea_freight_cny": 2.1,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 34.0,
+      "keywords": [
+        "facial",
+        "massager",
+        "ems",
+        "microcurrent",
+        "wand",
+        "led",
+        "beauty",
+        "handheld",
+        "lifting",
+        "skincare",
+        "device",
+        "electric"
+      ],
+      "imagenet_classes": [
+        "electric toothbrush",
+        "hair dryer",
+        "lipstick",
+        "microphone",
+        "remote control",
+        "hair spray",
+        "lotion",
+        "hand blower"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "white",
+          "pink",
+          "gold",
+          "silver"
+        ]
+      }
+    },
+    {
+      "id": "sku-portable-usb-blender",
+      "sku_code": "KIT-BLEND-USB",
+      "title": "6-Blade Cordless Portable USB-C Fruit Smoothie Blender Cup (380ml)",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Foshan / Zhongshan",
+      "unit_weight_g": 460,
+      "moq_units": 50,
+      "typical_intermediary_cny": 42.0,
+      "direct_factory_cny": 22.5,
+      "sea_freight_cny": 4.4,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 26.9,
+      "keywords": [
+        "blender",
+        "portable",
+        "juicer",
+        "smoothie",
+        "cup",
+        "bottle",
+        "usb",
+        "cordless",
+        "kitchen",
+        "shake"
+      ],
+      "imagenet_classes": [
+        "water bottle",
+        "cocktail shaker",
+        "coffee mug",
+        "thermos",
+        "pitcher",
+        "measuring cup",
+        "pill bottle"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "clear_gloss",
+        "aspect": "portrait",
+        "colors": [
+          "pink",
+          "white",
+          "blue",
+          "green",
+          "clear"
+        ]
+      }
+    },
+    {
+      "id": "sku-tws-anc-earbuds",
+      "sku_code": "AUD-TWS-ANC",
+      "title": "Hybrid ANC Bluetooth 5.4 Wireless Earbuds w/ Charging Case",
+      "category": "3C & Desk Accessories",
+      "origin_hub": "Shenzhen Huaqiangbei",
+      "unit_weight_g": 95,
+      "moq_units": 100,
+      "typical_intermediary_cny": 54.0,
+      "direct_factory_cny": 28.5,
+      "sea_freight_cny": 1.6,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 32.0,
+      "keywords": [
+        "earbuds",
+        "wireless",
+        "bluetooth",
+        "anc",
+        "headphones",
+        "airpods",
+        "audio",
+        "earphone",
+        "tws",
+        "charging case"
+      ],
+      "imagenet_classes": [
+        "earphone",
+        "headphone",
+        "ipod",
+        "cellular telephone",
+        "mouse",
+        "soap dispenser",
+        "modem"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "white_clean",
+        "aspect": "square",
+        "colors": [
+          "white",
+          "black",
+          "beige"
+        ]
+      }
+    },
+    {
+      "id": "sku-electric-spin-scrubber",
+      "sku_code": "HOME-SCRUB-01",
+      "title": "Cordless Electric Spin Cleaning Scrubber Brush w/ 7 Brush Heads",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Ningbo / Yiwu",
+      "unit_weight_g": 780,
+      "moq_units": 50,
+      "typical_intermediary_cny": 58.0,
+      "direct_factory_cny": 32.0,
+      "sea_freight_cny": 6.8,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 36.0,
+      "keywords": [
+        "scrubber",
+        "cleaning",
+        "brush",
+        "spin",
+        "electric",
+        "bathroom",
+        "cordless",
+        "handheld",
+        "mop",
+        "home"
+      ],
+      "imagenet_classes": [
+        "broom",
+        "mop",
+        "vacuum",
+        "power drill",
+        "hair dryer",
+        "hand blower",
+        "plunger",
+        "swab"
+      ],
+      "visual_profile": {
+        "shape": "slim_elongated",
+        "surface": "white_clean",
+        "aspect": "portrait",
+        "colors": [
+          "white",
+          "gray",
+          "blue"
         ]
       }
     }

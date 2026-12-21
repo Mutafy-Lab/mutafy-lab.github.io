@@ -257,7 +257,7 @@
         <div class="h-glass">
           <div class="h-slide-kicker">
             <span class="h-step-num">DIRECT SOURCING BENCHMARK MATCHER</span>
-            <span class="pill good" id="skuDbBadge">36 Verified Factory Benchmarks · Live Landed Math</span>
+            <span class="pill good" id="skuDbBadge">42 Verified Factory Benchmarks · On-Device Vision AI</span>
           </div>
           <div class="h-split">
             <div>
@@ -286,7 +286,7 @@
 
               <div class="tabs" style="margin-bottom:10px;gap:5px;" aria-label="Sample SKU presets">
                 <button class="tab-btn active" type="button" data-sku-sample="Magnetic Clear Phone Case|13.90|250">Mag Phone Case</button>
-                <button class="tab-btn" type="button" data-sku-sample="USB Clip Desk Lamp|11.80|180">LED Clip Lamp</button>
+                <button class="tab-btn" type="button" data-sku-sample="Pocket Handheld Fascia Massage Gun|46.00|120">Handheld Massager</button>
                 <button class="tab-btn" type="button" data-sku-sample="Magnetic TCG Deck Box 100+|10.50|300">TCG Deck Box</button>
                 <button class="tab-btn" type="button" data-sku-sample="40oz Insulated Stainless Tumbler|31.00|150">40oz Tumbler</button>
                 <button class="tab-btn" type="button" data-sku-sample="4x6 Thermal Shipping Labels 500|11.50|200">4x6 Labels</button>
@@ -309,7 +309,7 @@
 
               <div class="actions" style="margin-top:12px;">
                 <button class="btn btn-primary btn-sm" type="button" data-jump="4">Request Direct Factory Match ($2)</button>
-                <a class="btn btn-ghost btn-sm" href="./api/sku-benchmarks.json" target="_blank" rel="noopener">View 36-SKU JSON</a>
+                <a class="btn btn-ghost btn-sm" href="./api/sku-benchmarks.json" target="_blank" rel="noopener">View 42-SKU JSON</a>
               </div>
             </div>
 
@@ -816,7 +816,7 @@
         }
 
         const extraRow = activePhotoSig
-          ? [[`Photo Visual DNA (dHash #${activePhotoSig.dHash.slice(0, 8)})`, `${activePhotoSig.surface.replace("_", " ")} · ${activePhotoSig.aspect} · ${activePhotoSig.topColors[0]}`]]
+          ? [[`On-Device Vision AI (#${activePhotoSig.dHash.slice(0, 8)})`, (activePhotoSig.predictions && activePhotoSig.predictions.length) ? activePhotoSig.predictions.slice(0, 2).map(p => `${p.label} (${Math.round(p.score * 100)}%)`).join(", ") : `${activePhotoSig.aspect} · ${activePhotoSig.topColors[0]}`]]
           : [];
 
         $("skuBreakdownBody").innerHTML = [
@@ -900,7 +900,7 @@
         $("skuPhotoSub").textContent = "Enter your landed cost below (optional), then click Match Photo.";
       }
 
-      // Step 2: Explicitly run local Visual DNA + Factory Benchmark Matching on Submit click!
+      // Step 2: Explicitly run On-Device Neural Vision AI + Semantic Factory Matching on Submit click!
       async function runPhotoMatchSubmit() {
         if (!stagedPhotoFile) {
           $("skuPhotoHeading").textContent = "Upload a product photo first";
@@ -909,12 +909,20 @@
         if (!window.MutafyImageMatcher || !skuBenchmarks.skus.length) return;
         try {
           $("skuPhotoSubmitBtn").disabled = true;
-          $("skuPhotoSubmitBtn").textContent = "Matching...";
-          $("skuPhotoHeading").textContent = "Analyzing product photo locally...";
-          const sig = await MutafyImageMatcher.extractFromImageFile(stagedPhotoFile);
+          $("skuPhotoSubmitBtn").textContent = "Scanning...";
+          $("skuPhotoHeading").textContent = "Loading on-device Vision AI (0 bytes uploaded)...";
+          const sig = await MutafyImageMatcher.extractFromImageFile(stagedPhotoFile, {
+            useNeural: true,
+            onStatus: msg => { $("skuPhotoHeading").textContent = msg; }
+          });
           activePhotoSig = sig;
+          // Use user's typed description ONLY if they changed it away from the default sample preset
+          const typed = ($("skuQuery").value || "").trim();
+          const defaultSampleTitles = new Set(["Magnetic Clear Phone Case", "Pocket Handheld Fascia Massage Gun", "Magnetic TCG Deck Box 100+", "40oz Insulated Stainless Tumbler", "4x6 Thermal Shipping Labels 500", "65W GaN Fast Wall Charger"]);
+          const userHint = defaultSampleTitles.has(typed) ? "" : typed;
+
           const res = MutafyImageMatcher.matchByImageSignature(skuBenchmarks, sig, {
-            hintQuery: "",
+            hintQuery: userHint,
             topK: 3
           });
           activePhotoCandidates = res.candidates || [];
@@ -928,20 +936,42 @@
           $("skuPhotoSubmitBtn").disabled = false;
           $("skuPhotoSubmitBtn").textContent = "Re-Match Photo";
           $("skuPhotoClearBtn").style.display = "inline-flex";
-          $("skuPhotoHeading").textContent = `Photo DNA: ${sig.surface.replace("_", " ")} · ${sig.aspect} · ${sig.topColors.slice(0, 2).join("/")}`;
-          $("skuPhotoSub").textContent = `Local hash #${sig.dHash.slice(0, 8)} · Tap any top match below or refine with text`;
 
-          if (activePhotoCandidates.length) {
+          const topDet = (sig.predictions || []).slice(0, 2).map(p => `${p.label} (${Math.round(p.score * 100)}%)`).join(", ");
+          $("skuPhotoHeading").textContent = topDet
+            ? `Vision AI Saw: ${topDet}`
+            : `Photo Scanned (hash #${sig.dHash.slice(0, 8)})`;
+
+          if (res.matched && activePhotoCandidates.length) {
             const top = activePhotoCandidates[0];
+            $("skuPhotoSub").textContent = `${top.reason} · Tap another candidate or type 1–2 words to refine.`;
             $("skuQuery").value = top.item.title;
             renderPhotoCandidatesBar();
             renderSkuComparison(top.item, top);
-            if (window.innerWidth <= 960) {
-              try { $("skuMatchBanner").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
-            }
           } else {
+            // HONEST ABSTENTION: Never force a bogus cardboard box match!
+            $("skuPhotoSub").textContent = "Not in our 42 instant benchmarks yet — type 1–2 words below to narrow down, or request a $2 custom factory photo quote.";
             renderPhotoCandidatesBar();
-            renderSkuComparison();
+            $("skuMatchBanner").className = "shock-bar";
+            $("skuMatchTitle").textContent = topDet
+              ? `📷 Vision AI saw "${sig.predictions[0].label}" — Custom Factory Quote Recommended`
+              : "📷 Unique Product Photo — Custom Factory Quote Recommended";
+            $("skuMatchConf").textContent = "Custom Match";
+            $("skuOutDirect").textContent = "Custom";
+            $("skuOutHub").textContent = "Shenzhen / Yiwu search";
+            $("skuOutUnitSave").textContent = "20–45%";
+            $("skuOutSavePct").textContent = "Typical direct cut";
+            $("skuOutAnnual").textContent = "$2 Audit";
+            $("skuOutMonthly").textContent = "Manual factory match";
+            $("skuKpiUnit").className = "kpi warn";
+            $("skuKpiAnnual").className = "kpi warn";
+            $("skuBreakdownBody").innerHTML = `
+              <tr><td>On-Device Vision AI (#${sig.dHash.slice(0, 8)})</td><td class="num">${topDet || "Unlisted object"}</td></tr>
+              <tr><td colspan="2" style="color:var(--muted);">We never guess a random catalog SKU when visual confidence is low. Type 1–2 product words (e.g. <em>"handheld massager"</em>) above to check similar benchmarks, or submit this photo in our <strong>$2 Audit</strong> for a real direct-factory quote.</td></tr>
+            `;
+          }
+          if (window.innerWidth <= 960) {
+            try { $("skuMatchBanner").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
           }
         } catch (err) {
           $("skuPhotoSubmitBtn").disabled = false;

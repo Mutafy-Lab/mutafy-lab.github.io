@@ -1,7 +1,9 @@
 /**
- * Mutafy Browser-Local Visual Image-to-SKU Matcher (UMD: Browser + Node.js)
- * Extracts perceptual color, surface finish, aspect ratio, edge geometry & 64-bit dHash
- * completely locally in HTML5 <canvas> (0 bytes uploaded!) and ranks factory SKU benchmarks.
+ * Mutafy Real Browser-Local Neural Vision Image-to-SKU Matcher (V2 — UMD: Browser + Node.js)
+ * - Runs Google MediaPipe EfficientNet-Lite0 (1,000 real ImageNet classes) 100% locally in WASM (0 bytes uploaded!)
+ * - Matches semantically against verified factory SKU benchmarks (imagenet_classes + keywords + optional user hint)
+ * - STRICT HONEST ABSTENTION: Never hallucinates a bogus benchmark (e.g. kraft box from warm skin/wood pixels)
+ *   when neural + semantic confidence is below threshold; cleanly routes to Custom Factory Photo Audit instead!
  */
 (function (root, factory) {
   if (typeof module === "object" && module.exports) {
@@ -11,6 +13,33 @@
   }
 })(typeof self !== "undefined" ? self : this, function (SkuMatcher) {
   "use strict";
+
+  const MP_BUNDLE_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/vision_bundle.mjs";
+  const MP_WASM_URL = "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm";
+  const MP_MODEL_URL = "https://storage.googleapis.com/mediapipe-models/image_classifier/efficientnet_lite0/float32/1/efficientnet_lite0.tflite";
+
+  let classifierPromise = null;
+
+  async function loadNeuralClassifier() {
+    if (typeof window === "undefined") return null;
+    if (classifierPromise) return classifierPromise;
+    classifierPromise = (async () => {
+      try {
+        const mp = await import(MP_BUNDLE_URL);
+        const vision = await mp.FilesetResolver.forVisionTasks(MP_WASM_URL);
+        const clf = await mp.ImageClassifier.createFromOptions(vision, {
+          baseOptions: { modelAssetPath: MP_MODEL_URL },
+          maxResults: 8,
+          scoreThreshold: 0.03
+        });
+        return clf;
+      } catch (err) {
+        classifierPromise = null;
+        return null;
+      }
+    })();
+    return classifierPromise;
+  }
 
   function rgbToHsl(r, g, b) {
     r /= 255; g /= 255; b /= 255;
@@ -30,70 +59,39 @@
     return { h, s, l };
   }
 
-  function classifyColorName(h, s, l) {
+  function classifyTone(h, s, l) {
     if (l >= 0.86 && s < 0.16) return "white";
     if (l <= 0.22 && s < 0.25) return "black";
     if (s < 0.14) return l > 0.62 ? "silver" : "gray";
-    if (h >= 22 && h <= 46 && l >= 0.32 && l <= 0.68 && s >= 0.2 && s <= 0.65) return "brown";
-    if (h >= 34 && h <= 56 && l > 0.68) return "cream";
     if (h >= 315 || h < 18) return l > 0.62 ? "pink" : "red";
-    if (h >= 18 && h < 50) return l > 0.6 ? "beige" : "brown";
-    if (h >= 50 && h < 75) return "gold";
-    if (h >= 75 && h < 165) return l > 0.65 ? "mint" : "green";
+    if (h >= 18 && h < 52) return l > 0.65 ? "cream" : "warm";
+    if (h >= 52 && h < 78) return "gold";
+    if (h >= 78 && h < 165) return l > 0.65 ? "mint" : "green";
     if (h >= 165 && h < 255) return "blue";
     return "purple";
   }
 
   /**
-   * Extract visual signature from raw RGBA pixel array (works in browser canvas AND Node.js tests!)
+   * Secondary pixel metadata (64-bit dHash + aspect + tone only — NEVER forces a SKU match by itself!)
    */
   function analyzeRgbaBuffer(rgba, width, height, opts) {
     const o = opts || {};
     const n = Math.max(1, width * height);
-    let lumSum = 0, satSum = 0, edgeSum = 0;
-    let fgLumSum = 0, fgSatSum = 0, fgDarkCount = 0, fgBrightCount = 0;
-    const colorCounts = {};
     const lumGrid = new Float32Array(n);
-
-    // Focus weighted foreground subject (ignore pure outer studio white backdrop!)
-    let fgCount = 0, fgMinX = width, fgMaxX = 0, fgMinY = height, fgMaxY = 0;
+    const toneCounts = {};
 
     for (let y = 0; y < height; y++) {
       for (let x = 0; x < width; x++) {
         const idx = (y * width + x) * 4;
-        const r = rgba[idx], g = rgba[idx + 1], b = rgba[idx + 2];
-        const { h, s, l } = rgbToHsl(r, g, b);
+        const { h, s, l } = rgbToHsl(rgba[idx], rgba[idx + 1], rgba[idx + 2]);
         lumGrid[y * width + x] = l;
-        lumSum += l;
-        satSum += s;
-
-        const isOuterBg = l > 0.94 && s < 0.08;
-        if (!isOuterBg) {
-          fgCount++;
-          fgLumSum += l;
-          fgSatSum += s;
-          if (l > 0.80) fgBrightCount++;
-          if (l < 0.28) fgDarkCount++;
-          if (x < fgMinX) fgMinX = x;
-          if (x > fgMaxX) fgMaxX = x;
-          if (y < fgMinY) fgMinY = y;
-          if (y > fgMaxY) fgMaxY = y;
-          const cname = classifyColorName(h, s, l);
-          colorCounts[cname] = (colorCounts[cname] || 0) + 1;
+        if (!(l > 0.94 && s < 0.08)) {
+          const t = classifyTone(h, s, l);
+          toneCounts[t] = (toneCounts[t] || 0) + 1;
         }
       }
     }
 
-    // Simple gradient magnitude for edge sharpness / rectilinear structure
-    for (let y = 1; y < height - 1; y++) {
-      for (let x = 1; x < width - 1; x++) {
-        const gx = Math.abs(lumGrid[y * width + x + 1] - lumGrid[y * width + x - 1]);
-        const gy = Math.abs(lumGrid[(y + 1) * width + x] - lumGrid[(y - 1) * width + x]);
-        edgeSum += (gx + gy);
-      }
-    }
-
-    // 64-bit perceptual difference hash (9x8 grayscale grid -> 16 hex chars)
     let bits = "";
     for (let row = 0; row < 8; row++) {
       const sy = Math.min(height - 1, Math.floor(((row + 0.5) / 8) * height));
@@ -108,69 +106,30 @@
       dHash += parseInt(bits.slice(i, i + 4), 2).toString(16);
     }
 
-    const meanLum = fgCount > 0 ? fgLumSum / fgCount : lumSum / n;
-    const meanSat = fgCount > 0 ? fgSatSum / fgCount : satSum / n;
-    const edgeDensity = edgeSum / Math.max(1, (width - 2) * (height - 2));
-    const brightRatio = fgCount > 0 ? fgBrightCount / fgCount : 1;
-    const darkRatio = fgCount > 0 ? fgDarkCount / fgCount : 0;
-
-    // Effective subject bounding aspect (falls back to image aspect if full-bleed)
     const origW = Number(o.origWidth || width);
     const origH = Number(o.origHeight || height);
-    let aspectRatio = origW / Math.max(1, origH);
-    if (fgCount > n * 0.08 && fgMaxX > fgMinX && fgMaxY > fgMinY) {
-      const boxW = (fgMaxX - fgMinX + 1) / width;
-      const boxH = (fgMaxY - fgMinY + 1) / height;
-      if (boxW < 0.92 || boxH < 0.92) {
-        aspectRatio = (boxW * origW) / Math.max(1, boxH * origH);
-      }
-    }
-
-    let aspect = "square";
-    if (aspectRatio < 0.84) aspect = "portrait";
-    else if (aspectRatio > 1.2) aspect = "landscape";
-
-    const topColors = Object.entries(colorCounts)
-      .sort((a, b) => b[1] - a[1])
-      .slice(0, 3)
-      .map(x => x[0]);
-    if (!topColors.length) topColors.push(meanLum > 0.7 ? "white" : "gray");
-
-    let surface = "matte_dark";
-    if (topColors[0] === "brown" || (topColors.includes("brown") && meanSat < 0.55)) surface = "kraft_paper";
-    else if (topColors[0] === "black" || darkRatio > 0.45 || meanLum < 0.36) surface = "matte_dark";
-    else if (brightRatio > 0.58 && meanSat < 0.14) surface = edgeDensity > 0.09 ? "clear_gloss" : "white_clean";
-    else if (topColors[0] === "silver" || (topColors[0] === "gray" && meanLum > 0.45 && meanSat < 0.16)) surface = "metallic";
-    else if (meanSat >= 0.16 && meanLum >= 0.54) surface = "pastel_soft";
-    else surface = "white_clean";
-
-    let shape = "box_rigid";
-    if (aspect === "portrait" && edgeDensity < 0.14) shape = "tall_cylinder";
-    else if (aspect === "portrait") shape = "flat_rect";
-    else if (aspect === "landscape" && edgeDensity > 0.13) shape = "box_rigid";
-    else if (aspect === "landscape") shape = "flat_rect";
-    else shape = edgeDensity > 0.12 ? "gadget_compact" : "soft_curved";
+    const aspectRatio = origW / Math.max(1, origH);
+    const aspect = aspectRatio < 0.85 ? "portrait" : (aspectRatio > 1.2 ? "landscape" : "square");
+    const topColors = Object.entries(toneCounts).sort((a, b) => b[1] - a[1]).slice(0, 2).map(x => x[0]);
+    if (!topColors.length) topColors.push("neutral");
 
     return {
       filename: o.filename || "",
       origWidth: origW,
       origHeight: origH,
       aspect,
-      aspectRatio: Number(aspectRatio.toFixed(2)),
-      shape,
-      surface,
       topColors,
-      meanLum: Number(meanLum.toFixed(2)),
-      meanSat: Number(meanSat.toFixed(2)),
-      edgeDensity: Number(edgeDensity.toFixed(3)),
-      dHash
+      dHash,
+      predictions: Array.isArray(o.predictions) ? o.predictions : [],
+      neuralActive: Boolean(o.neuralActive)
     };
   }
 
   /**
-   * Browser helper: reads File/Blob into an offscreen 48x48 canvas and extracts visual signature + thumbnail dataURL
+   * Browser helper: loads File/Blob, extracts local thumbnail + 64-bit dHash, AND runs real MediaPipe EfficientNet-Lite0!
    */
-  function extractFromImageFile(file) {
+  function extractFromImageFile(file, opts) {
+    const o = opts || {};
     return new Promise((resolve, reject) => {
       if (typeof document === "undefined" || !file) {
         reject(new Error("Browser canvas and image file required"));
@@ -181,7 +140,7 @@
       reader.onload = () => {
         const img = new Image();
         img.onerror = () => reject(new Error("Unsupported or corrupt image file"));
-        img.onload = () => {
+        img.onload = async () => {
           const w = 48, h = 48;
           const cv = document.createElement("canvas");
           cv.width = w; cv.height = h;
@@ -190,13 +149,8 @@
           ctx.fillRect(0, 0, w, h);
           ctx.drawImage(img, 0, 0, w, h);
           const pixels = ctx.getImageData(0, 0, w, h).data;
-          const sig = analyzeRgbaBuffer(pixels, w, h, {
-            filename: file.name || "",
-            origWidth: img.naturalWidth || w,
-            origHeight: img.naturalHeight || h
-          });
 
-          // Create compact 128px square preview thumbnail (stays 100% local in memory!)
+          // Compact 128px preview thumbnail (100% local in memory)
           const th = document.createElement("canvas");
           th.width = 128; th.height = 128;
           const tctx = th.getContext("2d");
@@ -204,7 +158,38 @@
           const dw = img.naturalWidth * scale;
           const dh = img.naturalHeight * scale;
           tctx.drawImage(img, (128 - dw) / 2, (128 - dh) / 2, dw, dh);
-          sig.thumbDataUrl = th.toDataURL("image/jpeg", 0.82);
+          const thumbDataUrl = th.toDataURL("image/jpeg", 0.82);
+
+          // Real on-device neural classification (EfficientNet-Lite0 via MediaPipe WASM)
+          let predictions = [];
+          let neuralActive = false;
+          if (o.useNeural !== false) {
+            try {
+              if (typeof o.onStatus === "function") o.onStatus("Loading on-device Vision AI...");
+              const clf = await loadNeuralClassifier();
+              if (clf) {
+                if (typeof o.onStatus === "function") o.onStatus("Recognizing product object locally...");
+                const result = clf.classify(img);
+                const cats = (result && result.classifications && result.classifications[0] && result.classifications[0].categories) || [];
+                predictions = cats.map(c => ({
+                  label: String(c.categoryName || c.displayName || "").replace(/_/g, " ").trim(),
+                  score: Number((c.score || 0).toFixed(4))
+                })).filter(c => c.label);
+                neuralActive = true;
+              }
+            } catch (_) {
+              neuralActive = false;
+            }
+          }
+
+          const sig = analyzeRgbaBuffer(pixels, w, h, {
+            filename: file.name || "",
+            origWidth: img.naturalWidth || w,
+            origHeight: img.naturalHeight || h,
+            predictions,
+            neuralActive
+          });
+          sig.thumbDataUrl = thumbDataUrl;
           resolve(sig);
         };
         img.src = reader.result;
@@ -214,72 +199,100 @@
   }
 
   function cleanFilenameTokens(filename) {
-    const base = String(filename || "")
+    return String(filename || "")
       .replace(/\.[^.]+$/, "")
       .replace(/[_\-]+/g, " ")
-      .replace(/\b(img|image|photo|pic|screenshot|whatsapp|pxl|dsc|dcim|untitled|copy|final|v\d+|\d{5,})\b/gi, " ")
+      .replace(/\b(img|image|photo|pic|screenshot|whatsapp|pxl|dsc|dcim|untitled|copy|final|jpeg|jpg|png|webp|v\d+|\d{4,})\b/gi, " ")
       .replace(/\s+/g, " ")
       .trim();
-    return base;
   }
 
+  /**
+   * Semantic Neural + Filename/Hint SKU Matching with STRICT HONEST ABSTENTION.
+   * Never hallucinates a match from background color pixels alone!
+   */
   function matchByImageSignature(benchmarks, sig, opts) {
     const o = opts || {};
     const list = Array.isArray(benchmarks) ? benchmarks : (benchmarks && benchmarks.skus) || [];
-    const hintText = [cleanFilenameTokens(sig && sig.filename), o.hintQuery || ""].filter(Boolean).join(" ").trim();
-    const catFilter = o.category && o.category !== "all" ? o.category : null;
+    const minConfidence = typeof o.minConfidence === "number" ? o.minConfidence : 0.24;
+    const preds = (sig && Array.isArray(sig.predictions)) ? sig.predictions : [];
+    const fileHint = cleanFilenameTokens(sig && sig.filename);
+    const userHint = String(o.hintQuery || "").trim();
+    const combinedHint = [fileHint, userHint].filter(Boolean).join(" ").trim();
 
-    const scored = list
-      .filter(item => !catFilter || item.category === catFilter)
-      .map(item => {
-        const vp = item.visual_profile || {};
-        // 1. Visual similarity score (0..1)
-        let visScore = 0;
-        if (vp.surface && sig.surface === vp.surface) visScore += 0.36;
-        else if (
-          (sig.surface === "clear_gloss" && vp.surface === "white_clean") ||
-          (sig.surface === "white_clean" && vp.surface === "clear_gloss") ||
-          (sig.surface === "metallic" && vp.surface === "matte_dark")
-        ) visScore += 0.16;
+    const scored = list.map(item => {
+      const classes = (item.imagenet_classes || []).map(c => c.toLowerCase());
+      const itemText = `${item.title} ${(item.keywords || []).join(" ")} ${classes.join(" ")}`.toLowerCase();
 
-        if (vp.aspect && sig.aspect === vp.aspect) visScore += 0.24;
-        else if (sig.aspect === "square" || vp.aspect === "square") visScore += 0.10;
+      // 1. Real Neural Vision Prediction Match (weighted by EfficientNet probability + primary class priority + multi-label agreement!)
+      let neuralScore = 0;
+      let multiBonus = 0;
+      let matchedNeuralLabel = "";
+      for (let i = 0; i < preds.length; i++) {
+        const p = preds[i];
+        const pLabel = String(p.label || "").toLowerCase();
+        const rankWeight = i === 0 ? 1.0 : (i === 1 ? 0.72 : (i === 2 ? 0.5 : 0.32));
+        const probBoost = Math.min(1.0, Math.sqrt(Math.max(0.04, p.score || 0.04)) * 1.15);
 
-        if (vp.shape && sig.shape === vp.shape) visScore += 0.20;
-        else if (
-          (sig.shape === "tall_cylinder" && vp.shape === "flat_rect") ||
-          (sig.shape === "flat_rect" && vp.shape === "box_rigid")
-        ) visScore += 0.08;
-
-        const itemColors = new Set(vp.colors || []);
-        const colorHits = (sig.topColors || []).filter(c => itemColors.has(c)).length;
-        visScore += Math.min(0.20, colorHits * 0.11);
-
-        // 2. Optional filename / user hint semantic match via SkuMatcher
-        let textScore = 0;
-        if (hintText && SkuMatcher && typeof SkuMatcher.matchSku === "function") {
-          const m = SkuMatcher.matchSku([item], hintText, { minConfidence: 0.0, topK: 1 });
-          textScore = m.confidence || 0;
+        let hit = 0;
+        const exactIdx = classes.findIndex(c => pLabel === c || pLabel.includes(c) || c.includes(pLabel));
+        if (exactIdx >= 0) {
+          const primaryMult = exactIdx === 0 ? 1.0 : (exactIdx === 1 ? 0.94 : 0.88);
+          hit = 0.88 * rankWeight * probBoost * primaryMult;
+        } else {
+          const words = pLabel.split(/[\s,\-]+/).filter(w => w.length >= 3);
+          const overlap = words.filter(w => itemText.includes(w)).length;
+          if (overlap > 0) {
+            hit = Math.min(0.75, (overlap / Math.max(1, words.length)) * 0.65 * rankWeight * probBoost);
+          }
         }
+        if (hit > neuralScore) {
+          if (neuralScore > 0.12) multiBonus += 0.04;
+          neuralScore = hit;
+          matchedNeuralLabel = p.label;
+        } else if (hit > 0.12) {
+          multiBonus += 0.04;
+        }
+      }
+      neuralScore = Math.min(0.95, neuralScore + Math.min(0.10, multiBonus));
 
-        // Monotonic visual + semantic fusion: matching filename/hint keywords strictly boosts visual score!
-        const combined = Math.min(0.98, (visScore * 0.72) + (textScore * 0.42));
+      // 2. Semantic Text Match from informative filename or user refinement hint
+      let textScore = 0;
+      if (combinedHint && SkuMatcher && typeof SkuMatcher.matchSku === "function") {
+        const m = SkuMatcher.matchSku([item], combinedHint, { minConfidence: 0.0, topK: 1 });
+        textScore = m.confidence || 0;
+      }
 
-        return {
-          item,
-          score: Number(combined.toFixed(4)),
-          visualScore: Number(visScore.toFixed(3)),
-          textScore: Number(textScore.toFixed(3)),
-          reason: textScore >= 0.28
-            ? `Visual (${sig.surface.replace("_", " ")}, ${sig.topColors[0]}) + keyword match`
-            : `Visual match (${sig.surface.replace("_", " ")} · ${sig.aspect} · ${sig.topColors[0]})`
-        };
-      })
-      .sort((a, b) => b.score - a.score)
-      .slice(0, o.topK || 3);
+      // 3. Tiny tie-breaker ONLY if a genuine neural or semantic signal exists (max +0.06 — NEVER creates a match alone!)
+      let tieBreak = 0;
+      if (neuralScore > 0.1 || textScore > 0.15) {
+        const vp = item.visual_profile || {};
+        if (vp.aspect && sig && sig.aspect === vp.aspect) tieBreak += 0.03;
+        if (vp.colors && sig && (sig.topColors || []).some(c => vp.colors.includes(c))) tieBreak += 0.03;
+      }
+
+      const finalScore = Math.min(0.98, Number((Math.max(neuralScore, textScore) + (Math.min(neuralScore, textScore) * 0.25) + tieBreak).toFixed(4)));
+      const reason = neuralScore >= textScore && matchedNeuralLabel
+        ? `Vision AI saw "${matchedNeuralLabel}"`
+        : (combinedHint ? `Matched "${combinedHint}"` : "No semantic match");
+
+      return {
+        item,
+        score: finalScore,
+        neuralScore: Number(neuralScore.toFixed(3)),
+        textScore: Number(textScore.toFixed(3)),
+        matchedNeuralLabel,
+        reason
+      };
+    })
+    .filter(x => x.score >= minConfidence)
+    .sort((a, b) => b.score - a.score)
+    .slice(0, o.topK || 3);
 
     return {
       matched: scored.length > 0,
+      status: scored.length > 0 ? "VISUAL_MATCHED" : "CUSTOM_PHOTO_AUDIT_NEEDED",
+      detectedLabels: preds.slice(0, 3),
       signature: sig,
       best: scored[0] ? scored[0].item : null,
       confidence: scored[0] ? scored[0].score : 0,
@@ -288,6 +301,7 @@
   }
 
   return {
+    loadNeuralClassifier,
     analyzeRgbaBuffer,
     extractFromImageFile,
     matchByImageSignature,
