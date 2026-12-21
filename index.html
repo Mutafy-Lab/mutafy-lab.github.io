@@ -275,10 +275,11 @@
                   </div>
                 </div>
                 <div class="pdz-actions">
-                  <label class="btn btn-primary btn-sm" style="cursor:pointer;">
+                  <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
                     Upload Photo
                     <input id="skuImageInput" type="file" accept="image/*" style="display:none;" />
                   </label>
+                  <button id="skuPhotoSubmitBtn" class="btn btn-primary btn-sm" type="button" disabled>Match Photo</button>
                   <button id="skuPhotoClearBtn" class="btn btn-ghost btn-sm" type="button" style="display:none;">Clear</button>
                 </div>
               </div>
@@ -730,6 +731,7 @@
       }
 
       // ---------- Station 3: Live Single-SKU Sourcing & Photo/Text Cost-Saving Matcher ----------
+      let stagedPhotoFile = null;
       let activePhotoSig = null;
       let activePhotoCandidates = [];
       let selectedPhotoCandidateIdx = 0;
@@ -858,25 +860,58 @@
       }
 
       function clearPhotoMatch() {
+        stagedPhotoFile = null;
         activePhotoSig = null;
         activePhotoCandidates = [];
         selectedPhotoCandidateIdx = 0;
         $("skuPhotoThumb").classList.remove("has-img");
         $("skuPhotoThumb").removeAttribute("src");
         $("skuPhotoIcon").style.display = "grid";
+        $("skuPhotoSubmitBtn").disabled = true;
+        $("skuPhotoSubmitBtn").textContent = "Match Photo";
         $("skuPhotoClearBtn").style.display = "none";
         $("skuPhotoHeading").textContent = "Match by Product Photo (0 bytes uploaded)";
-        $("skuPhotoSub").textContent = "Drop, paste (Ctrl+V), or snap a photo on mobile to rank factory matches.";
+        $("skuPhotoSub").textContent = "Upload, drop, or paste (Ctrl+V) a photo, then click Match Photo.";
         $("skuImageInput").value = "";
         renderPhotoCandidatesBar();
       }
 
-      async function handleProductPhotoFile(file) {
+      // Step 1: Upload / stage photo preview only (waits for explicit Match Photo submit!)
+      function stageProductPhotoFile(file) {
         if (!file || !file.type.startsWith("image/")) return;
+        stagedPhotoFile = file;
+        activePhotoSig = null;
+        activePhotoCandidates = [];
+        selectedPhotoCandidateIdx = 0;
+        renderPhotoCandidatesBar();
+
+        const reader = new FileReader();
+        reader.onload = () => {
+          $("skuPhotoThumb").src = reader.result;
+          $("skuPhotoThumb").classList.add("has-img");
+          $("skuPhotoIcon").style.display = "none";
+        };
+        reader.readAsDataURL(file);
+
+        $("skuPhotoSubmitBtn").disabled = false;
+        $("skuPhotoSubmitBtn").textContent = "Match Photo";
+        $("skuPhotoClearBtn").style.display = "inline-flex";
+        $("skuPhotoHeading").textContent = `Photo ready: ${file.name || "Pasted image"}`;
+        $("skuPhotoSub").textContent = "Enter your landed cost below (optional), then click Match Photo.";
+      }
+
+      // Step 2: Explicitly run local Visual DNA + Factory Benchmark Matching on Submit click!
+      async function runPhotoMatchSubmit() {
+        if (!stagedPhotoFile) {
+          $("skuPhotoHeading").textContent = "Upload a product photo first";
+          return;
+        }
         if (!window.MutafyImageMatcher || !skuBenchmarks.skus.length) return;
         try {
+          $("skuPhotoSubmitBtn").disabled = true;
+          $("skuPhotoSubmitBtn").textContent = "Matching...";
           $("skuPhotoHeading").textContent = "Analyzing product photo locally...";
-          const sig = await MutafyImageMatcher.extractFromImageFile(file);
+          const sig = await MutafyImageMatcher.extractFromImageFile(stagedPhotoFile);
           activePhotoSig = sig;
           const res = MutafyImageMatcher.matchByImageSignature(skuBenchmarks, sig, {
             hintQuery: "",
@@ -890,6 +925,8 @@
             $("skuPhotoThumb").classList.add("has-img");
             $("skuPhotoIcon").style.display = "none";
           }
+          $("skuPhotoSubmitBtn").disabled = false;
+          $("skuPhotoSubmitBtn").textContent = "Re-Match Photo";
           $("skuPhotoClearBtn").style.display = "inline-flex";
           $("skuPhotoHeading").textContent = `Photo DNA: ${sig.surface.replace("_", " ")} · ${sig.aspect} · ${sig.topColors.slice(0, 2).join("/")}`;
           $("skuPhotoSub").textContent = `Local hash #${sig.dHash.slice(0, 8)} · Tap any top match below or refine with text`;
@@ -899,19 +936,25 @@
             $("skuQuery").value = top.item.title;
             renderPhotoCandidatesBar();
             renderSkuComparison(top.item, top);
+            if (window.innerWidth <= 960) {
+              try { $("skuMatchBanner").scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (_) {}
+            }
           } else {
             renderPhotoCandidatesBar();
             renderSkuComparison();
           }
         } catch (err) {
+          $("skuPhotoSubmitBtn").disabled = false;
+          $("skuPhotoSubmitBtn").textContent = "Match Photo";
           $("skuPhotoHeading").textContent = "Could not read image — try JPG, PNG, or WebP";
         }
       }
 
       $("skuImageInput").addEventListener("change", e => {
         const file = e.target.files && e.target.files[0];
-        if (file) handleProductPhotoFile(file);
+        if (file) stageProductPhotoFile(file);
       });
+      $("skuPhotoSubmitBtn").addEventListener("click", runPhotoMatchSubmit);
       $("skuPhotoClearBtn").addEventListener("click", () => {
         clearPhotoMatch();
         renderSkuComparison();
@@ -925,7 +968,7 @@
       }));
       photoZone.addEventListener("drop", e => {
         const file = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
-        if (file) handleProductPhotoFile(file);
+        if (file) stageProductPhotoFile(file);
       });
       window.addEventListener("paste", e => {
         if (currentSlide !== 2) return;
@@ -934,7 +977,7 @@
         for (const it of items) {
           if (it.type && it.type.startsWith("image/")) {
             const f = it.getAsFile();
-            if (f) { handleProductPhotoFile(f); break; }
+            if (f) { stageProductPhotoFile(f); break; }
           }
         }
       });
