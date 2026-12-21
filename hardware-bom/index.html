@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Hardware BOM to Shenzhen Factory Landed Cost &amp; SIRIM/IMDA/FCC Calculator (Free) — Mutafy Lab</title>
+  <meta name="description" content="Forked a HeyPCB or KiCad hardware design? Estimate JLCPCB 5-unit prototype vs 100-unit vs 500-unit Shenzhen landed cost (USD/MYR/SGD), retail margin, and Malaysia SIRIM / Singapore IMDA / FCC radio certification costs in 1 tap." />
+  <link rel="canonical" href="https://mutafy.com/hardware-bom/" />
+  <link rel="alternate" hreflang="en" href="https://mutafy.com/hardware-bom/" />
+  <link rel="alternate" hreflang="ms" href="https://mutafy.com/ms/" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://mutafy.com/zh/" />
+  <meta property="og:site_name" content="Mutafy Lab" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Hardware BOM → Shenzhen Landed Cost &amp; SIRIM/IMDA/FCC Estimator" />
+  <meta property="og:description" content="1-tap Smart Ring, Passive NFC Stand, or ESP32 Desk Ticker BOM calculator. See real JLCPCB vs Shenzhen 500-unit math &amp; radio cert traps before spending $1 on tooling." />
+  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {"@type": "WebApplication", "name": "Mutafy Hardware BOM to Shenzhen Factory Cost Studio", "url": "https://mutafy.com/hardware-bom/", "applicationCategory": "BusinessApplication", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}},
+      {"@type": "FAQPage", "mainEntity": [
+        {"@type": "Question", "name": "How much does it cost to manufacture an open-source smart ring vs a passive NFC gadget?", "acceptedAnswer": {"@type": "Answer", "text": "A flexible-PCB BLE smart ring needs waterproof potting, custom RF testing ($3k-$8k if not using pre-certified modules/ODM), and MY SIRIM / SG IMDA registration, making Shenzhen pre-certified ODM ($11-$24 FOB) far safer than scratch tooling. A passive NFC + 3D-printed counter stand needs $0 radio certification and costs $4-$7 BOM."}},
+        {"@type": "Question", "name": "What is the cheapest way to test hardware demand at $0 upfront inventory?", "acceptedAnswer": {"@type": "Answer", "text": "Pre-sell 20+ units first using a landing page, then fund JLCPCB no-MOQ PCBA (5-50 boards) and on-demand 3D-printed enclosures directly from prepaid orders."}}
+      ]}
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--accent:#EA580C;--ok:#15803D;--warn:#B45309;--err:#B91C1C}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
+    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
+    .top-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#CCFBF1;color:#115E59;padding:3px 8px;border-radius:999px;font-weight:600}
+    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+    .nav a{text-decoration:none;color:var(--muted)}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 88px}
+    .hero{background:linear-gradient(135deg,#0F172A 0%,#1E293B 55%,#115E59 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
+    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5EEAD4;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800}
+    .sub{color:#CBD5E1;font-size:15.5px;max-width:760px;margin:0 0 20px}
+    .tap-row{display:flex;gap:10px;flex-wrap:wrap}
+    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+    .btn-pri{background:#F97316;color:#fff}
+    .btn-sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
+    .btn-teal{background:var(--brand);color:#fff}
+    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:20px;align-items:start}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+    .card h2{margin:0 0 12px;font-size:18px;font-weight:800}
+    .f-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    @media(max-width:520px){.f-grid{grid-template-columns:1fr}}
+    label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+    input,select{width:100%;padding:10px 12px;border:1px solid #CBD5E1;border-radius:10px;font-size:14px;background:#fff}
+    .tbl-wrap{overflow-x:auto;max-width:100%}
+    table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
+    th,td{padding:10px 10px;border-bottom:1px solid var(--line);text-align:left}
+    th{background:#F8FAFC;font-weight:700}
+    .comp-box{margin-top:16px;border-radius:12px;padding:14px;font-size:13.5px;border-left:4px solid var(--ok);background:#F0FDF4}
+    .comp-box.warn{border-left-color:var(--warn);background:#FFFBEB}
+    .comp-box.err{border-left-color:var(--err);background:#FEF2F2}
+    .lead-card{margin-top:22px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px}
+    .pay-card{margin-top:20px;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border:1px solid #FDBA74;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="../">Mutafy Lab <span class="badge">HARDWARE BOM STUDIO</span></a>
+      <nav class="nav">
+        <a href="#calc">BOM Calculator</a>
+        <a href="#audit">$19 Factory Audit</a>
+        <a href="../3d-print/">3D Print Profit</a>
+        <a href="../keyless.md">Keyless API / MCP</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">HEYPCB · KICAD · JLCPCB · SHENZHEN ODM · SIRIM / IMDA / FCC</div>
+      <h1>Know What Your Hardware BOM Actually Costs — Before Spending RM20,000 on Tooling.</h1>
+      <p class="sub">Forked an open-source smart ring, NFC stand, or ESP32 gadget? Tap a preset below or enter your BOM parts cost to compare 5-unit JLCPCB prototyping vs 500-unit Shenzhen landed cost (USD/MYR/SGD) plus Malaysia SIRIM, Singapore IMDA, and FCC traps.</p>
+      <div class="tap-row">
+        <button class="btn btn-pri" type="button" data-preset="nfc_stand">1-Tap: Passive NFC Clinic/Cafe Stand ($0 RF Cert)</button>
+        <button class="btn btn-sec" type="button" data-preset="eink_cube">ESP32 E-Ink Desk Ticker</button>
+        <button class="btn btn-sec" type="button" data-preset="smart_ring">Open-Source Smart Ring (Flex PCB)</button>
+      </div>
+    </section>
+
+    <section id="calc" class="grid">
+      <div class="card">
+        <h2>1. Hardware BOM &amp; Radio Inputs</h2>
+        <div class="f-grid">
+          <div><label for="bomUsd">BOM Electronic Parts (USD / unit)</label><input id="bomUsd" type="number" step="0.5" value="2.8" /></div>
+          <div><label for="encUsd">Enclosure / 3D Print / Case (USD)</label><input id="encUsd" type="number" step="0.5" value="2.5" /></div>
+          <div><label for="layers">PCB Layers</label><select id="layers"><option value="2">2-Layer Rigid FR4</option><option value="4" selected>4-Layer Rigid FR4</option></select></div>
+          <div><label for="flex">Flexible / Rigid-Flex PCB?</label><select id="flex"><option value="0" selected>No (Standard Rigid)</option><option value="1">Yes (Wearable Flex PCB)</option></select></div>
+          <div><label for="uniq">Unique BOM Parts Count</label><input id="uniq" type="number" value="6" /></div>
+          <div><label for="retailUsd">Target Retail Price (USD)</label><input id="retailUsd" type="number" step="1" value="39" /></div>
+        </div>
+        <div style="margin-top:12px">
+          <label for="radio">Wireless / Radio Architecture (Drives SIRIM / IMDA / FCC Cost)</label>
+          <select id="radio">
+            <option value="nfc_passive" selected>Passive NFC Tag / No Active Radio ($0 RF Cert)</option>
+            <option value="ble_precertified">Pre-Certified BLE / Wi-Fi Module (ESP32 / XIAO nRF52)</option>
+            <option value="ble_custom_rf">Custom Chip-Down RF Antenna (Requires $3k–$8k Lab Tests)</option>
+          </select>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn btn-teal" id="btnRecalc" type="button">Recalculate Landed Cost</button>
+          <a class="btn btn-out" id="btnWaHw" target="_blank" rel="noopener" href="https://wa.me/?text=Hardware%20BOM%20Cost%20Studio%3A%20https%3A%2F%2Fmutafy.com%2Fhardware-bom%2F">Share Breakdown on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. JLCPCB Prototype vs Shenzhen Scale Breakdown</h2>
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>Batch Tier</th><th>Unit Landed</th><th>MYR / SGD</th><th>Batch Cash</th><th>Net Margin</th></tr></thead>
+            <tbody id="tierBody"></tbody>
+          </table>
+        </div>
+        <div id="compBox" class="comp-box"></div>
+      </div>
+    </section>
+
+    <section class="lead-card">
+      <strong>Get the Free 2026 Hardware Pre-Sell &amp; SIRIM/IMDA/JLCPCB Checklist Emailed to You</strong>
+      <p style="margin:4px 0 10px;font-size:13.5px;color:var(--muted)">Instant delivery from <code>hello@mutafy.com</code> — includes JLCPCB Basic-library tips, Shenzhen ODM MOQ checklist, and Keyless API (`POST https://metrics.mutafy.com/v1/hardware/bom-cost`).</p>
+      <form id="hwLeadForm" style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="hwLeadEmail" type="email" required placeholder="founder@company.com" style="flex:1;min-width:220px" />
+        <button class="btn btn-teal" type="submit">Send Free Hardware Guide →</button>
+      </form>
+      <div id="hwLeadMsg" style="margin-top:8px;font-size:13px;font-weight:600;color:var(--brand)"></div>
+    </section>
+
+    <section id="audit" class="pay-card">
+      <div style="max-width:650px">
+        <span class="badge" style="background:#FFEDD5;color:#9A3412">ONE-TIME $19 · ZERO TOOLING RISK</span>
+        <h2 style="margin:8px 0 6px;font-size:21px">Have a KiCad / HeyPCB BOM or Product Idea? Get a Shenzhen DFM &amp; Verified Factory Quote Audit.</h2>
+        <p style="margin:0;color:var(--muted);font-size:14.5px">We review your BOM for LCSC stock-outs, compare JLCPCB PCBA vs 3 vetted Shenzhen ODM/contract factory floors, and map exact MY SIRIM / SG IMDA / FCC compliance steps so you don't burn cash on the wrong mold.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-pri" data-polar-hardware href="https://buy.polar.sh/polar_cl_v9CSSfmorLjr8EqkOOOvR5GGNmDqT3oVsIxas1sTmCU" target="_blank" rel="noopener">Get $19 Factory Quote Audit →</a>
+        <a class="btn btn-out" href="mailto:hello@mutafy.com?subject=Hardware%20BOM%20Audit">Email hello@mutafy.com</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div><strong>Mutafy Lab</strong> · Hardware BOM &amp; Asia Factory Unit Economics · Keyless Remote MCP: <code>https://metrics.mutafy.com/mcp</code></div>
+      <div><a href="../">Mutafy Home</a> · <a href="../ms/">BM</a> · <a href="../zh/">中文</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const PRESETS = {
+        nfc_stand: { bom: 2.8, enc: 2.5, layers: "2", flex: "0", uniq: 4, retail: 39, radio: "nfc_passive" },
+        eink_cube: { bom: 9.5, enc: 3.5, layers: "4", flex: "0", uniq: 14, retail: 69, radio: "ble_precertified" },
+        smart_ring: { bom: 14.0, enc: 6.0, layers: "4", flex: "1", uniq: 22, retail: 149, radio: "ble_custom_rf" }
+      };
+
+      function calc() {
+        const bom = Math.max(0.5, parseFloat($("bomUsd").value) || 0);
+        const enc = Math.max(0, parseFloat($("encUsd").value) || 0);
+        const layers = parseInt($("layers").value, 10) || 4;
+        const isFlex = $("flex").value === "1";
+        const uniq = Math.max(1, parseInt($("uniq").value, 10) || 10);
+        const retail = Math.max(0, parseFloat($("retailUsd").value) || 0);
+        const radio = $("radio").value;
+
+        const pcbBase = (isFlex ? 8.5 : 2.2) * (layers >= 4 ? 1.4 : 1.0);
+        const setupProto = 18 + uniq * 1.5;
+
+        const rows = [
+          ["JLCPCB Proto (5u)", 5, 1.15, 1.4, setupProto, 6.5],
+          ["Small Batch (100u)", 100, 0.88, 0.85, setupProto + 90, 2.2],
+          ["Shenzhen Scale (500u)", 500, 0.68, 0.55, 250, 1.1]
+        ].map(([name, qty, bd, ed, setup, ship]) => {
+          const uPcb = pcbBase * (qty <= 10 ? 1.0 : (qty <= 100 ? 0.55 : 0.28));
+          const u = +(bom * bd + enc * ed + uPcb + setup / qty + ship).toFixed(2);
+          const myr = (u * 4.45).toFixed(0), sgd = (u * 1.35).toFixed(1);
+          const cash = (u * qty).toFixed(0);
+          const margin = retail > 0 ? (((retail * 0.86 - u) / retail) * 100).toFixed(1) + "%" : "—";
+          return `<tr><td><strong>${name}</strong></td><td><strong>$${u.toFixed(2)}</strong></td><td>RM${myr} / S$${sgd}</td><td>$${cash}</td><td><strong>${margin}</strong></td></tr>`;
+        });
+        $("tierBody").innerHTML = rows.join("");
+
+        const box = $("compBox");
+        if (radio === "nfc_passive") {
+          box.className = "comp-box";
+          box.innerHTML = "<strong>✓ FAST TRACK ($0 RF Cert):</strong> Passive NFC / non-radio hardware skips FCC RF labs, Malaysia SIRIM radio cert (RM0), and Singapore IMDA registration (S$0). Pre-sell 20+ units first and fund production 100% from prepaid cash.";
+        } else if (radio === "ble_precertified") {
+          box.className = "comp-box warn";
+          box.innerHTML = "<strong>⚡ LEAN COMPLIANT (Pre-Certified Module):</strong> Using an FCC/CE-certified ESP32 or XIAO nRF52 module avoids $5k+ custom RF lab testing. <strong>MY SIRIM:</strong> ~RM450–RM850 (using module reports + MY Sdn Bhd). <strong>SG IMDA:</strong> S$0 ESER + S$50 Class Dealer Licence.";
+        } else {
+          box.className = "comp-box err";
+          box.innerHTML = "<strong>⚠ HIGH CAPEX TRAP (Custom RF):</strong> Chip-down custom BLE/ring antennas require $3,000–$8,000 FCC/CE RF lab tests + RM1,200–RM3,000 MY SIRIM + waterproof potting tooling. <strong>Better $0 move:</strong> White-label a pre-certified Shenzhen ODM ($11–$24 FOB) after pre-order validation!";
+        }
+        $("btnWaHw").href = "https://wa.me/?text=" + encodeURIComponent(`Hardware BOM Landed Cost & SIRIM/IMDA Check ($${bom} BOM, ${radio}): https://mutafy.com/hardware-bom/?utm_source=whatsapp&utm_medium=share`);
+        if (window.MutafyTrack) window.MutafyTrack("calc", "hardware_bom_" + radio, `bom=${bom},retail=${retail}`);
+      }
+
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.getAttribute("data-preset")];
+          $("bomUsd").value = p.bom; $("encUsd").value = p.enc; $("layers").value = p.layers;
+          $("flex").value = p.flex; $("uniq").value = p.uniq; $("retailUsd").value = p.retail; $("radio").value = p.radio;
+          calc();
+        });
+      });
+      $("btnRecalc").addEventListener("click", calc);
+      ["bomUsd","encUsd","layers","flex","uniq","retailUsd","radio"].forEach(id => $(id).addEventListener("change", calc));
+
+      $("hwLeadForm").addEventListener("submit", e => {
+        e.preventDefault();
+        $("hwLeadMsg").textContent = "Sending...";
+        fetch("https://metrics.mutafy.com/api/lead", {
+          method: "POST",
+          headers: {"Content-Type": "application/json"},
+          body: JSON.stringify({email: $("hwLeadEmail").value.trim(), topic: "hardware_bom_guide", path: "/hardware-bom/", lang: "en"})
+        }).then(r => r.json()).then(d => { $("hwLeadMsg").textContent = d.message || "Sent!"; })
+          .catch(() => { $("hwLeadMsg").textContent = "Saved — check hello@mutafy.com."; });
+      });
+
+      calc();
+    })();
+  </script>
+  <script src="../assets/telemetry.js" defer></script>
+  <script src="../assets/omnibox.js" defer></script>
+</body>
+</html>

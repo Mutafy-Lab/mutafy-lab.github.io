@@ -48,3 +48,4 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 - Endpoint: `https://metrics.mutafy.com/mcp`
 - Claude Code: `claude mcp add --transport http mutafy https://metrics.mutafy.com/mcp`
 - Languages: EN (`https://mutafy.com/`), Bahasa Malaysia (`https://mutafy.com/ms/`), Simplified Chinese (`https://mutafy.com/zh/`), plus 40 direct Q&A pages (`https://mutafy.com/sitemap.xml`).
+- [Hardware BOM to Shenzhen Landed Cost & SIRIM/IMDA/FCC Studio](https://mutafy.com/hardware-bom/) (Keyless `POST https://metrics.mutafy.com/v1/hardware/bom-cost` & MCP `hardware_bom_cost` · $19 Factory Audit)

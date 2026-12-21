@@ -21,6 +21,11 @@
       "method": "POST",
       "path": "/v1/aeo/check",
       "description": "Audit any public HTTPS URL for /llms.txt, AI crawler robots.txt rules, Schema.org JSON-LD, and canonical tags."
+    },
+    {
+      "method": "POST",
+      "path": "/v1/hardware/bom-cost",
+      "description": "Estimate JLCPCB 5-unit vs Shenzhen 500-unit landed hardware BOM cost, retail margin, and MY SIRIM / SG IMDA / FCC compliance requirements."
     }
   ],
   "contact": "hello@mutafy.com"

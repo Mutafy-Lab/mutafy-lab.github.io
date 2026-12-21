@@ -34,3 +34,8 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 - **Zero-Key MCP Server:** https://github.com/Mutafy-Lab/mutafy-keyless-mcp
 - **Machine Manifest:** https://metrics.mutafy.com/v1/keyless
 - **Contact:** hello@mutafy.com
+
+### 4. Estimate Hardware BOM → JLCPCB vs Shenzhen Landed Cost & SIRIM/IMDA Compliance
+```bash
+curl -X POST https://metrics.mutafy.com/v1/hardware/bom-cost -H "Content-Type: application/json" -d '{"bom_parts_usd":2.8,"enclosure_usd":2.5,"radio_type":"nfc_passive","retail_usd":39}'
+```
