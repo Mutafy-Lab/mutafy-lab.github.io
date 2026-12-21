@@ -86,8 +86,8 @@
   <button id="edgeNext" class="edge-nav edge-nav-right" type="button" aria-label="Next station">
     <span class="en-arrow">›</span>
     <span class="en-copy">
-      <span id="edgeNextKicker" class="en-kicker">Next · 02 Asia FX</span>
-      <span id="edgeNextPrompt" class="en-prompt">Compare 14 Asian currencies &amp; 1688 spreads?</span>
+      <span id="edgeNextKicker" class="en-kicker">Next</span>
+      <span id="edgeNextPrompt" class="en-prompt">What's the 1688 FX rate?</span>
     </span>
   </button>
 
@@ -103,7 +103,7 @@
           <div class="h-split">
             <div>
               <div class="h-slide-kicker">
-                <span class="h-step-num">01 / 05 · LIVE MARGIN CHECK</span>
+                <span class="h-step-num">LIVE MARGIN CHECK</span>
                 <span class="pill" id="heroChannelBadge">Shopee MY · 8% SST + RM0.50</span>
               </div>
               <h1 style="font-size:clamp(25px,3vw,40px);margin-bottom:10px;">See what Shopee &amp; TikTok <span class="h1-accent">actually leave</span> in your pocket.</h1>
@@ -215,8 +215,8 @@
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">02 / 05 · PAN-ASIA FX &amp; 1688 SPREADS</span>
-            <span class="pill blue" id="fxStatusPill">14 Asian &amp; Global Currencies · Tap any card to crossfade skyline</span>
+            <span class="h-step-num">PAN-ASIA FX &amp; 1688 SPREADS</span>
+            <span class="pill blue" id="fxStatusPill">14 Asian &amp; Global Currencies · Tap any card to switch city</span>
           </div>
           <div class="section-head" style="margin-bottom:10px;">
             <div>
@@ -256,7 +256,7 @@
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">03 / 05 · MAKER &amp; 3D PRINT PROFIT</span>
+            <span class="h-step-num">MAKER &amp; 3D PRINT PROFIT</span>
             <span class="pill good">AMS Multicolor Purge · Home vs 48h POD</span>
           </div>
           <div class="h-split">
@@ -310,7 +310,7 @@
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">04 / 05 · ZERO-OAUTH BULK SKU AUDITOR</span>
+            <span class="h-step-num">ZERO-OAUTH BULK SKU AUDITOR</span>
             <span class="pill warn">Runs 100% Locally in Browser</span>
           </div>
           <div class="section-head" style="margin-bottom:12px;">
@@ -344,7 +344,7 @@
         <div class="h-split" style="align-items:stretch;">
           <div class="h-glass-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">05 / 05 · ONE-TIME STARTER SETUP</span></div>
+              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">ONE-TIME STARTER SETUP</span></div>
               <div class="setup-price-hero">
                 <span class="sp-big">$2</span>
                 <span class="sp-local" id="setupLocalPrice">≈ RM 8.92 one-time</span>
@@ -421,13 +421,13 @@
     </section>
   </main>
 
-  <!-- Minimal Bottom Center Station Switcher Pill -->
-  <nav class="h-dots-bar" aria-label="Studio stations">
-    <button class="h-dot-btn active" data-jump="0" type="button">01 Profit</button>
-    <button class="h-dot-btn" data-jump="1" type="button">02 Asia FX</button>
-    <button class="h-dot-btn" data-jump="2" type="button">03 3D Print</button>
-    <button class="h-dot-btn" data-jump="3" type="button">04 CSV</button>
-    <button class="h-dot-btn" data-jump="4" type="button">05 $2 Setup</button>
+  <!-- Minimal Bottom Center Question Switcher Pill (No 01/02/03/04/05 Numbers!) -->
+  <nav class="h-dots-bar" aria-label="Studio questions">
+    <button class="h-dot-btn active" data-jump="0" type="button">What's my real profit?</button>
+    <button class="h-dot-btn" data-jump="1" type="button">What's the 1688 FX rate?</button>
+    <button class="h-dot-btn" data-jump="2" type="button">Print at home or POD?</button>
+    <button class="h-dot-btn" data-jump="3" type="button">Which SKUs lose money?</button>
+    <button class="h-dot-btn" data-jump="4" type="button">How do I start for $2?</button>
   </nav>
 
   <script src="./assets/math.js"></script>
@@ -442,13 +442,13 @@
       let currentSlide = 0;
       let active = "shopee_my";
 
-      // Contextual connecting sentences between each horizontal station!
+      // Contextual connecting sentences between each horizontal station (zero numbers!)
       const EDGE_COPY = [
-        { prevK: "Loop · 05 Setup", prevP: "How to maximize profit with us? ($2)", nextK: "Next · 02 Asia FX", nextP: "Check 14 Asian currencies & 1688 spreads?" },
-        { prevK: "Back · 01 Profit", prevP: "Check Shopee & TikTok true net profit?", nextK: "Next · 03 3D Print", nextP: "Pricing Bambu prints with AMS purge?" },
-        { prevK: "Back · 02 Asia FX", prevP: "Compare 14 Asian currencies & spreads?", nextK: "Next · 04 CSV Audit", nextP: "Want to spot losing SKUs in bulk?" },
-        { prevK: "Back · 03 3D Print", prevP: "Check Bambu 3D print vs 48h POD?", nextK: "Next · 05 $2 Setup", nextP: "How to maximize profit with us?" },
-        { prevK: "Back · 04 CSV Audit", prevP: "Audit your store catalog offline?", nextK: "Loop · 01 Profit", nextP: "Test another SKU margin live?" }
+        { prevK: "Starter Setup", prevP: "How to maximize profit with us?", nextK: "Next Question", nextP: "What's the 1688 FX rate across 14 cities?" },
+        { prevK: "Back", prevP: "What's my real Shopee & TikTok profit?", nextK: "Next Question", nextP: "Should I 3D print at home or use POD?" },
+        { prevK: "Back", prevP: "Compare 14 Asian currencies & spreads?", nextK: "Next Question", nextP: "Which SKUs in my store lose money?" },
+        { prevK: "Back", prevP: "Print at home or outsource POD?", nextK: "Next Question", nextP: "How to maximize profit with us?" },
+        { prevK: "Back", prevP: "Audit your store catalog offline?", nextK: "Start Over", nextP: "Check another SKU's real profit?" }
       ];
 
       function updateNavUI(idx) {
@@ -482,8 +482,7 @@
       $("hudSkyBtn").addEventListener("click", () => {
         const on = document.body.classList.toggle("sky-view");
         $("hudSkyBtn").textContent = on ? "✕ Studio" : "👁 Sky";
-        $("hudSkyBtn").style.background = on ? "var(--accent)" : "";
-        $("hudSkyBtn").style.color = on ? "#ffffff" : "";
+        $("hudSkyBtn").classList.toggle("is-active", on);
       });
       $("hudPhaseBtn").addEventListener("click", () => {
         const mode = MutafyCityscapes.cycleTimePreview();

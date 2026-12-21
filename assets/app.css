@@ -103,15 +103,13 @@ body {
   object-fit: cover;
   object-position: center 30%;
   opacity: 0;
-  transform: scale(1.035);
-  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+  transition: opacity 0.26s ease-out, filter 0.45s ease;
   pointer-events: none;
-  will-change: opacity, transform;
+  will-change: opacity;
 }
 
 .city-bg-img.active {
   opacity: 1;
-  transform: scale(1);
 }
 
 /* Real-time Day / Dawn / Sunset / Night Atmospheric Reactivity */
@@ -187,70 +185,7 @@ body {
   opacity: 0.92;
 }
 
-/* Mutafy Logo Emerging Organically Inside the Upper-Left Sky Art (Zero HUD Collision!) */
-.sky-brand-emerge {
-  position: absolute;
-  left: 22px;
-  top: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 6px 15px 6px 8px;
-  border-radius: 999px;
-  background: rgba(255, 253, 249, 0.42);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.56);
-  box-shadow: 0 4px 18px rgba(45, 37, 32, 0.08);
-  animation: skyFloat 7s ease-in-out infinite;
-}
-
-.city-bg-stage.phase-night .sky-brand-emerge {
-  background: rgba(20, 28, 52, 0.52);
-  border-color: rgba(255, 240, 210, 0.28);
-}
-
-.sbe-seal {
-  width: 28px;
-  height: 28px;
-  border-radius: 8px;
-  background: var(--accent);
-  color: #fffdf9;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 14px;
-  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 40%, transparent);
-}
-
-.sbe-word {
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.03em;
-  color: var(--ink);
-  opacity: 0.9;
-}
-
-.sbe-sub {
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--muted);
-  border-left: 1px solid var(--border-strong);
-  padding-left: 9px;
-}
-
-.city-bg-stage.phase-night .sbe-word { color: #fff8eb; }
-.city-bg-stage.phase-night .sbe-sub { color: #d5dcf2; border-color: rgba(255,255,255,0.22); }
-
-@keyframes skyFloat {
-  0%, 100% { transform: translateY(0px); }
-  50% { transform: translateY(-4px); }
-}
-
+/* Varied Multi-Depth Clouds, Varied Bird Flocks, Multi-Size Lanterns & Living City Motion! */
 .sky-clouds {
   position: absolute;
   top: 0;
@@ -259,8 +194,9 @@ body {
   height: 260px;
 }
 
-.cloud-slow { animation: driftClouds 56s linear infinite; }
-.cloud-fast { animation: driftClouds 38s linear infinite; }
+.cloud-xs { animation: driftClouds 84s linear infinite; }
+.cloud-lg { animation: driftClouds 58s linear infinite; }
+.cloud-md { animation: driftClouds 38s linear infinite; }
 
 @keyframes driftClouds {
   0% { transform: translateX(0); }
@@ -269,47 +205,196 @@ body {
 
 .sky-fauna {
   position: absolute;
-  top: 12px;
+  top: 10px;
   left: 0;
   width: 100%;
-  height: 260px;
+  height: 280px;
   color: var(--ink);
 }
 
 .city-bg-stage.phase-night .sky-fauna { color: #ffe6bf; }
 
-.anim-bird-1 { animation: glideAcross 24s linear infinite; }
-.anim-bird-2 { animation: glideAcross 31s linear infinite -11s; }
-.anim-bird-3 { animation: glideAcross 19s linear infinite -6s; }
+.b-solo-lg { animation: glideHigh 26s linear infinite; }
+.b-pair-md { animation: glideMid 32s linear infinite -12s; }
+.b-flock-sm { animation: glideLow 21s linear infinite -6s; }
 
-@keyframes glideAcross {
-  0%   { transform: translate(-60px, 68px) scale(0.95); opacity: 0; }
-  8%   { opacity: 0.85; }
-  35%  { transform: translate(420px, 42px) scale(1.02); }
-  68%  { transform: translate(840px, 62px) scale(0.92); }
-  92%  { opacity: 0.85; }
-  100% { transform: translate(1260px, 34px) scale(0.88); opacity: 0; }
+@keyframes glideHigh {
+  0%   { transform: translate(-80px, 52px) scale(1.08); opacity: 0; }
+  8%   { opacity: 0.84; }
+  38%  { transform: translate(430px, 28px) scale(1.0); }
+  72%  { transform: translate(860px, 46px) scale(0.92); }
+  92%  { opacity: 0.84; }
+  100% { transform: translate(1280px, 22px) scale(0.86); opacity: 0; }
 }
 
-.anim-float-1 { animation: lanternRise 18s ease-in-out infinite; }
-.anim-float-2 { animation: lanternRise 23s ease-in-out infinite -7s; }
+@keyframes glideMid {
+  0%   { transform: translate(-60px, 98px) scale(0.92); opacity: 0; }
+  10%  { opacity: 0.72; }
+  50%  { transform: translate(620px, 72px) scale(0.86); }
+  90%  { opacity: 0.72; }
+  100% { transform: translate(1260px, 86px) scale(0.8); opacity: 0; }
+}
 
-@keyframes lanternRise {
-  0%   { transform: translate(0, 70px); opacity: 0; }
-  18%  { opacity: 0.9; }
-  82%  { opacity: 0.85; }
-  100% { transform: translate(34px, -110px); opacity: 0; }
+@keyframes glideLow {
+  0%   { transform: translate(1240px, 118px) scaleX(-1); opacity: 0; }
+  10%  { opacity: 0.65; }
+  50%  { transform: translate(620px, 90px) scaleX(-1); }
+  90%  { opacity: 0.65; }
+  100% { transform: translate(-80px, 108px) scaleX(-1); opacity: 0; }
+}
+
+.anim-lantern.l-lg { animation: lanternSway 17s ease-in-out infinite; }
+.anim-lantern.l-md { animation: lanternSway 22s ease-in-out infinite -6s; }
+.anim-lantern.l-md2 { animation: lanternSway 20s ease-in-out infinite -13s; }
+.anim-lantern.l-sm { animation: lanternSway 26s ease-in-out infinite -9s; }
+.anim-lantern.l-xs { animation: lanternSway 30s ease-in-out infinite -4s; }
+
+@keyframes lanternSway {
+  0%   { transform: translate(0, 48px); opacity: 0; }
+  15%  { opacity: 0.92; }
+  50%  { transform: translate(24px, -68px); }
+  85%  { opacity: 0.88; }
+  100% { transform: translate(-12px, -195px); opacity: 0; }
 }
 
 .anim-petal { animation: petalFall 14s ease-in-out infinite; }
-.anim-p2 { animation-delay: -5s; animation-duration: 17s; }
-.anim-p3 { animation-delay: -9s; animation-duration: 15s; }
+.anim-petal.p-md { animation-delay: -4s; animation-duration: 16s; }
+.anim-petal.p-sm { animation-delay: -8s; animation-duration: 19s; }
+.anim-petal.p-md2 { animation-delay: -11s; animation-duration: 15s; }
+.anim-petal.p-xs { animation-delay: -2s; animation-duration: 21s; }
 
 @keyframes petalFall {
   0%   { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
   15%  { opacity: 0.9; }
-  85%  { opacity: 0.85; }
-  100% { transform: translate(90px, 190px) rotate(140deg); opacity: 0; }
+  85%  { opacity: 0.82; }
+  100% { transform: translate(96px, 210px) rotate(160deg); opacity: 0; }
+}
+
+/* Full-Viewport Living City Motion Layer (Merlion Spray, Ferries, Trains, Buses, Walkers, Fountains, Beacons!) */
+.city-motion-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: rgba(45, 34, 28, 0.72);
+}
+
+.city-bg-stage.phase-night .city-motion-svg {
+  color: rgba(255, 232, 198, 0.72);
+}
+
+.water-jet-main {
+  stroke-dasharray: 22 10;
+  animation: waterStream 0.85s linear infinite;
+}
+
+.water-jet-mist {
+  stroke-dasharray: 8 12;
+  animation: waterStream 0.65s linear infinite;
+}
+
+@keyframes waterStream {
+  0% { stroke-dashoffset: 32; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.splash-drop { animation: splashPop 0.9s ease-out infinite; }
+.splash-drop.sd2 { animation-delay: 0.3s; }
+.splash-drop.sd3 { animation-delay: 0.6s; }
+
+@keyframes splashPop {
+  0% { transform: translate(0, 0) scale(0.7); opacity: 0.95; }
+  60% { transform: translate(6px, -10px) scale(1.1); opacity: 0.85; }
+  100% { transform: translate(12px, 4px) scale(0.4); opacity: 0; }
+}
+
+.splash-ring {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ringExpand 1.4s ease-out infinite;
+}
+
+@keyframes ringExpand {
+  0% { transform: scale(0.5); opacity: 0.85; }
+  100% { transform: scale(1.65); opacity: 0; }
+}
+
+.flyer-wheel {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: wheelSpin 38s linear infinite;
+}
+
+@keyframes wheelSpin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.water-ripples line { animation: ripplePulse 3.6s ease-in-out infinite; }
+.water-ripples .wr2 { animation-delay: 1.2s; }
+.water-ripples .wr3 { animation-delay: 2.3s; }
+
+@keyframes ripplePulse {
+  0%, 100% { transform: translateX(0); opacity: 0.28; }
+  50% { transform: translateX(18px); opacity: 0.76; }
+}
+
+.spire-beacon { animation: beaconFlash 2.2s ease-in-out infinite; }
+.spire-beacon.b2 { animation-delay: 0.7s; }
+.spire-beacon.b3 { animation-delay: 1.4s; }
+
+@keyframes beaconFlash {
+  0%, 100% { opacity: 0.18; }
+  50% { opacity: 0.95; }
+}
+
+.flame-glow { animation: flamePulse 2.8s ease-in-out infinite; }
+@keyframes flamePulse {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 0.65; }
+}
+
+.glide-boat { animation: cruiseRight 34s linear infinite; }
+.glide-ferry { animation: cruiseRight 42s linear infinite -10s; }
+.glide-bus { animation: cruiseRight 22s linear infinite -4s; }
+.glide-train { animation: cruiseRight 15s linear infinite -3s; }
+.glide-cable { animation: cableGlide 24s ease-in-out infinite alternate; }
+
+@keyframes cruiseRight {
+  0% { transform: translateX(-200px); opacity: 0; }
+  6% { opacity: 0.92; }
+  92% { opacity: 0.92; }
+  100% { transform: translateX(1760px); opacity: 0; }
+}
+
+@keyframes cableGlide {
+  0% { transform: translate(520px, 60px); }
+  100% { transform: translate(780px, -24px); }
+}
+
+.city-walker.walk-r { animation: strollRight 32s linear infinite; }
+.city-walker.walk-r-mid { animation: strollRight 40s linear infinite -18s; }
+.city-walker.walk-l-slow { animation: strollLeft 38s linear infinite -9s; }
+.city-walker.walk-l-fast { animation: strollLeft 26s linear infinite -4s; }
+
+@keyframes strollRight {
+  0%   { transform: translate(-40px, 848px); opacity: 0; }
+  5%   { opacity: 0.85; }
+  25%  { transform: translate(390px, 845px); }
+  50%  { transform: translate(810px, 848px); }
+  75%  { transform: translate(1220px, 845px); }
+  95%  { opacity: 0.85; }
+  100% { transform: translate(1640px, 848px); opacity: 0; }
+}
+
+@keyframes strollLeft {
+  0%   { transform: translate(1640px, 854px) scaleX(-1); opacity: 0; }
+  5%   { opacity: 0.78; }
+  25%  { transform: translate(1200px, 851px) scaleX(-1); }
+  50%  { transform: translate(790px, 854px) scaleX(-1); }
+  75%  { transform: translate(380px, 851px) scaleX(-1); }
+  95%  { opacity: 0.78; }
+  100% { transform: translate(-40px, 854px) scaleX(-1); opacity: 0; }
 }
 
 /* Soft luminous washi veil */
@@ -351,16 +436,21 @@ body {
   white-space: nowrap;
 }
 
-/* Hide skyline pins on vertical subpages so they never overlap article headings */
-body:not(.h-mode) .city-pins-layer {
-  display: none;
-}
-
-/* Hide pins that sit behind the centered studio card until Sky View is enabled (zero clipped labels!) */
-body.h-mode:not(.sky-view) .city-pin.is-behind-card {
+/* Hide skyline pins when Studio card is open (every landmark is already clickable in the sky ribbon above!); reveal all pins smoothly in Sky View! */
+body:not(.h-mode) .city-pins-layer,
+body.h-mode:not(.sky-view) .city-pins-layer {
   opacity: 0;
   pointer-events: none;
-  transform: translate(-50%, -50%) scale(0.85);
+}
+
+.city-pins-layer {
+  transition: opacity 0.28s ease;
+}
+
+.hud-icon-btn.is-active {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
 }
 
 body.sky-view .h-deck {
@@ -991,21 +1081,20 @@ body:not(.h-mode) section.faq details {
   .h-stage { margin: 0; }
   .h-glass, .h-glass-dark { padding: 16px; border-radius: 20px; }
   .edge-nav { display: none; }
-  .sky-brand-emerge { top: 10px; left: 10px; padding: 5px 10px 5px 6px; animation: none; }
-  .sky-brand-emerge .sbe-sub { display: none; }
-  .sky-brand-emerge .sbe-word { font-size: 15px; }
   .floating-hud {
     top: 10px;
+    left: 10px;
     right: 10px;
-    padding: 3px 6px;
-    gap: 4px;
-    max-width: calc(100vw - 128px);
+    padding: 4px 8px;
+    gap: 5px;
+    max-width: none;
+    justify-content: space-between;
     flex-wrap: nowrap;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .floating-hud::-webkit-scrollbar { display: none; }
-  .hud-icon-btn { min-height: 30px; padding: 0 8px; font-size: 11px; }
+  .hud-icon-btn { min-height: 30px; padding: 0 9px; font-size: 11px; }
   .hud-clock { display: none; }
   .sky-landmarks-ribbon {
     top: 56px;
@@ -1015,9 +1104,8 @@ body:not(.h-mode) section.faq details {
     max-width: none;
     padding: 4px 8px;
   }
-  .city-float-badge { display: none; }
   .h-dots-bar { max-width: calc(100vw - 16px); overflow-x: auto; padding: 5px 8px; gap: 3px; }
-  .h-dot-btn { font-size: 11.5px; padding: 5px 8px; }
+  .h-dot-btn { font-size: 11.5px; padding: 5px 9px; }
 }
 
 button, input, select, textarea { font: inherit; }
