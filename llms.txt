@@ -40,3 +40,4 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 
 ## Contact
 - Email: hello@mutafy.com
+- [Enterprise AI Governed Agent Runtime & 14-Day Shadow-Mode Pilots](https://mutafy.com/enterprise-agent/) ($29 Kit / $1,500 VPC Pilot · MIT Repo: https://github.com/Mutafy-Lab/governed-agent-kit)
