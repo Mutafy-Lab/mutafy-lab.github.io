@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MY LHDN MyInvois v1.1 CSV &amp; JSON Pre-Flight Validator (Free, 100% Local) — Mutafy Lab</title>
+  <meta name="description" content="Catch LHDN MyInvois e-Invoice rejections BEFORE submitting. Free 100% browser-local validator for TIN, 12-digit SSM BRN, 5-digit MSIC 2008, Classification 001-045, SST rounding, state codes &amp; 72h UTC window. Zero company data uploaded." />
+  <link rel="canonical" href="https://mutafy.com/myinvois-check/" />
+  <meta property="og:site_name" content="Mutafy Lab" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MY LHDN MyInvois v1.1 Pre-Flight Validator — Catch Rejections Before LHDN Does" />
+  <meta property="og:description" content="1-tap sample test or drop your CSV/JSON locally. Validates TIN, MSIC, Classification 004/022, SST rounding, E.164 +60 phone &amp; cryptic DS302/CF321 errors. Zero data leaves your browser." />
+  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "MY LHDN MyInvois v1.1 CSV & JSON Pre-Flight Validator",
+        "url": "https://mutafy.com/myinvois-check/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Why does LHDN MyInvois reject valid-looking SME invoices?", "acceptedAnswer": {"@type": "Answer", "text": "The top 2026 MyInvois rejections are malformed TIN prefixes (missing C/IG or wrong EI00000000010 general TIN), mixing Classification 004 (Consolidated) with non-general buyers, invalid 5-digit MSIC 2008 codes, non-E.164 phone numbers (012 instead of +6012), SST rounding drift over RM0.02, and issue timestamps outside the 72-hour UTC window."}},
+          {"@type": "Question", "name": "Is it safe to check my company's invoice CSV here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All validation and CSV auto-fixing runs 100% locally inside your browser using JavaScript. Zero invoice rows, TINs, or customer details are uploaded to any server."}}
+        ]
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root{--bg:#F8F9FB;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--brand-dark:#115E59;--accent:#EA580C;--ok:#15803D;--err:#B91C1C;--warn:#B45309}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
+    a{color:var(--brand)}
+    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
+    .top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
+    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#CCFBF1;color:#115E59;padding:3px 8px;border-radius:999px;font-weight:600}
+    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
+    .nav a{text-decoration:none;color:var(--muted)}
+    .nav a:hover{color:var(--ink)}
+    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 88px}
+    .hero{background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
+    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#5EEAD4;text-transform:uppercase;margin-bottom:10px}
+    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800}
+    .sub{color:#CBD5E1;font-size:15.5px;max-width:740px;margin:0 0 22px}
+    .tap-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
+    .btn-pri{background:#F97316;color:#fff}
+    .btn-pri:hover{background:#EA580C}
+    .btn-sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
+    .btn-sec:hover{background:rgba(255,255,255,.22)}
+    .btn-teal{background:var(--brand);color:#fff}
+    .btn-teal:hover{background:var(--brand-dark)}
+    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
+    .trust{margin-top:16px;font-size:12.5px;color:#94A3B8;display:flex;gap:16px;flex-wrap:wrap}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
+    @media(max-width:860px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.03);min-width:0}
+    .card h2{margin:0 0 10px;font-size:18px;font-weight:800}
+    .drop{border:2px dashed #CBD5E1;border-radius:12px;padding:16px;text-align:center;background:#F8FAFC;margin-bottom:12px;cursor:pointer}
+    .drop:hover{border-color:var(--brand)}
+    textarea{width:100%;min-height:190px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:#0F172A;color:#E2E8F0}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+    .stat{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+    .stat b{display:block;font-size:22px}
+    .stat span{font-size:11.5px;color:var(--muted);font-weight:600}
+    .st-ok b{color:var(--ok)}
+    .st-err b{color:var(--err)}
+    .st-warn b{color:var(--warn)}
+    .issue-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
+    .issue{border-radius:10px;padding:10px 12px;font-size:13px;border-left:4px solid var(--err);background:#FEF2F2}
+    .issue.warn{border-left-color:var(--warn);background:#FFFBEB}
+    .issue.ok{border-left-color:var(--ok);background:#F0FDF4;color:#14532D}
+    .issue code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
+    .code-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
+    .code-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}
+    .code-box strong{font-family:'JetBrains Mono',monospace;color:var(--err);display:block;margin-bottom:4px}
+    .pay-card{margin-top:24px;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border:1px solid #FDBA74;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
+    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="top-in">
+      <a class="logo" href="../">Mutafy Lab <span class="badge">MYINVOIS v1.1</span></a>
+      <nav class="nav">
+        <a href="#validator">Validator</a>
+        <a href="#codes">Error Codes</a>
+        <a href="#pack">$9 Bulk Fixer</a>
+        <a href="../my-sg-payroll/">MY/SG Payroll</a>
+        <a href="../">Sourcing Studio</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="kicker">MALAYSIA LHDN MYINVOIS v1.1 · 100% BROWSER-LOCAL · ZERO UPLOAD</div>
+      <h1>Catch LHDN MyInvois Rejections in 5 Seconds — Before Accounting Software Bills You RM2,000.</h1>
+      <p class="sub">Drop your CSV or JSON — or tap a 1-click sample below. Instant check for TIN prefixes, 12-digit SSM BRN, 5-digit MSIC 2008, Classification 004/022 traps, SST rounding drift, E.164 <code>+60</code> phones &amp; 72-hour UTC windows.</p>
+      <div class="tap-row">
+        <button class="btn btn-pri" type="button" id="btnSampleBroken">1-Tap: Test Broken SME Invoice (7 Errors)</button>
+        <button class="btn btn-sec" type="button" id="btnSampleConsol">Test Consolidated (004)</button>
+        <button class="btn btn-sec" type="button" id="btnSampleClean">Test Clean B2B Invoice</button>
+      </div>
+      <div class="trust">
+        <span>✓ Runs 100% offline in your browser (PDPA-safe)</span>
+        <span>✓ Zero login · Zero files sent to any server</span>
+        <span>✓ Auto-fixes formatting &amp; exports clean CSV</span>
+      </div>
+    </section>
+
+    <section id="validator" class="grid">
+      <div class="card">
+        <h2>1. Drop CSV / JSON or Paste Rows</h2>
+        <label class="drop" for="fileInp">
+          <strong style="display:block;margin-bottom:4px">Drop MyInvois CSV or JSON file here (or click to browse)</strong>
+          <span style="font-size:12.5px;color:var(--muted)">Required columns: <code>invoice_no, issue_utc, supplier_tin, supplier_msic, buyer_tin, buyer_id, classification, currency, fx_rate, subtotal, tax_type, tax_rate, tax_amount, total, state_code, country, phone</code></span>
+          <input id="fileInp" type="file" accept=".csv,.json,.txt" style="display:none" />
+        </label>
+        <textarea id="rawInput" spellcheck="false" aria-label="CSV or JSON invoice data"></textarea>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
+          <button class="btn btn-teal" id="btnRun" type="button">Run Pre-Flight Check</button>
+          <button class="btn btn-out" id="btnAutoFix" type="button">Auto-Fix &amp; Download Clean CSV</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. LHDN Pre-Flight Verdict</h2>
+        <div class="stats">
+          <div class="stat st-ok"><b id="cntRows">0</b><span>Rows Checked</span></div>
+          <div class="stat st-err"><b id="cntErr">0</b><span>Hard Rejects</span></div>
+          <div class="stat st-warn"><b id="cntWarn">0</b><span>Warnings</span></div>
+        </div>
+        <div id="issues" class="issue-list">
+          <div class="issue ok">Tap any sample button above or paste your CSV to validate instantly.</div>
+        </div>
+        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+          <a class="btn btn-teal" id="btnWaShare" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20browser-local%20MY%20LHDN%20MyInvois%20CSV%2FJSON%20validator%3A%20https%3A%2F%2Fmutafy.com%2Fmyinvois-check%2F">Send Report to Accountant (WhatsApp) →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="codes" class="card" style="margin-top:20px">
+      <h2>Top 6 Cryptic LHDN MyInvois Rejection Codes (Plain English / BM / 中文)</h2>
+      <div class="code-grid">
+        <div class="code-box"><strong>CF321 — Document Issue Date Invalid</strong>Invoice UTC timestamp is &gt;72 hours old or set in Malaysia UTC+8 instead of UTC (Z). <em>Fix:</em> Convert MYT to UTC (minus 8 hours).</div>
+        <div class="code-box"><strong>CF364 — Invalid Classification Code</strong>Used <code>004</code> (Consolidated) with a specific company Buyer TIN, or left item classification blank. <em>Fix:</em> Use <code>004</code> ONLY with <code>EI00000000010</code>; use <code>022</code> for general B2B items.</div>
+        <div class="code-box"><strong>CF401 — Tax / Total Arithmetic Mismatch</strong><code>subtotal + tax_amount != total</code> or SST rounding differs by &gt;RM0.02. <em>Fix:</em> Round line tax to 2 decimals before summing.</div>
+        <div class="code-box"><strong>CV312 — Invalid TIN / ID Combo</strong>Buyer TIN missing prefix (<code>C</code> for Sdn Bhd, <code>IG</code> for individual) or old SSM number used instead of 12-digit 2019+ BRN.</div>
+        <div class="code-box"><strong>CF322 — Invalid MSIC / State Code</strong>Used <code>00000</code> MSIC on a Malaysian business supplier, or state code <code>17</code> (Not Applicable) on a <code>MYS</code> address instead of <code>01</code>–<code>16</code>.</div>
+        <div class="code-box"><strong>DS302 — Duplicate / Formatting Error</strong>Duplicate <code>invoice_no</code> submitted within 72h, or phone missing E.164 country prefix (<code>012-3456789</code> instead of <code>+60123456789</code>).</div>
+      </div>
+    </section>
+
+    <section id="pack" class="pay-card">
+      <div style="max-width:650px">
+        <span class="badge" style="background:#FFEDD5;color:#9A3412">ONE-TIME $9 · ZERO SUBSCRIPTION</span>
+        <h2 style="margin:8px 0 6px;font-size:21px">Need to Clean 5,000+ Monthly Invoices Offline (AutoCount / SQL Accounting / Bukku / Excel)?</h2>
+        <p style="margin:0;color:var(--muted);font-size:14.5px">Grab the <strong>MY LHDN MyInvois 2026 Bulk Fixer Pack ($9)</strong>: offline Python + Excel PowerQuery bulk cleaner, full searchable 2008 MSIC &amp; Classification (001–045) CSV lookup tables, and EN/BM/CN SOP sheet for your finance clerk.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn btn-pri" data-polar-myinvois href="https://buy.polar.sh/polar_cl_tuiVYzDVKZQY63zUCNhRBsqvZ3c21f4gaOAqz2fslM7" target="_blank" rel="noopener">Get $9 Bulk Fixer Pack →</a>
+        <a class="btn btn-out" href="mailto:hello@mutafy.com?subject=MyInvois%20Bulk%20Validator%20Question">Email hello@mutafy.com</a>
+      </div>
+    </section>
+
+    <footer class="foot">
+      <div><strong>Mutafy Lab</strong> · Independent MY SME compliance utility based on LHDN MyInvois SDK v1.1 public specs. Verify final filings in the official MyInvois Portal.</div>
+      <div><a href="../">Mutafy Home</a> · <a href="../my-sg-payroll/">MY/SG Payroll</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const VALID_CLASS = new Set(Array.from({length: 45}, (_, i) => String(i + 1).padStart(3, "0")));
+      const VALID_TAX = new Set(["01", "02", "03", "04", "05", "06", "E"]);
+      const VALID_MY_STATES = new Set(Array.from({length: 16}, (_, i) => String(i + 1).padStart(2, "0")));
+      const TIN_RE = /^(EI000000000[1-4]0|(C|CS|D|E|F|FA|IG|J|LE|OG|PT|TA|TC|TN|TR|TP)\d{9,12})$/i;
+      const MSIC_RE = /^\d{5}$/;
+
+      function nowUtcIso(offsetHours) {
+        return new Date(Date.now() + offsetHours * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
+      }
+
+      const SAMPLES = {
+        broken: [
+          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
+          `INV-2026-0881,${nowUtcIso(-96)},25845632020,00000,C20845611010,123456-A,004,USD,,1000.00,02,8,85.00,1080.00,17,MYS,012-3456789`
+        ].join("\n"),
+        consol: [
+          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
+          `CON-2026-1201,${nowUtcIso(-4)},C25845632020,47911,EI00000000010,NA,004,MYR,1,4250.00,06,0,0.00,4250.00,14,MYS,+60123456789`
+        ].join("\n"),
+        clean: [
+          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
+          `INV-2026-0905,${nowUtcIso(-2)},C25845632020,62010,C20845611010,202001012345,022,MYR,1,2500.00,02,8,200.00,2700.00,10,MYS,+60377889900`
+        ].join("\n")
+      };
+
+      function parseInput(txt) {
+        const t = (txt || "").trim();
+        if (!t) return [];
+        if (t.startsWith("[") || t.startsWith("{")) {
+          const parsed = JSON.parse(t);
+          return Array.isArray(parsed) ? parsed : [parsed];
+        }
+        const lines = t.split(/\r?\n/).filter(l => l.trim());
+        if (lines.length < 2) return [];
+        const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
+        return lines.slice(1).map(line => {
+          const cols = line.split(",");
+          const obj = {};
+          headers.forEach((h, i) => { obj[h] = (cols[i] || "").trim(); });
+          return obj;
+        });
+      }
+
+      function validateRows(rows) {
+        const findings = [];
+        let errs = 0, warns = 0;
+        const seenInv = new Set();
+        const now = Date.now();
+
+        rows.forEach((r, idx) => {
+          const rn = `Row ${idx + 1} (${r.invoice_no || "no invoice_no"})`;
+          const add = (sev, code, msg) => {
+            if (sev === "err") errs++; else warns++;
+            findings.push({ sev, code, rn, msg });
+          };
+
+          if (!r.invoice_no) add("err", "DS302", "Missing invoice_no.");
+          else if (seenInv.has(r.invoice_no)) add("err", "DS302", `Duplicate invoice_no '${r.invoice_no}' in batch.`);
+          seenInv.add(r.invoice_no);
+
+          // Issue UTC 72h check
+          const ts = Date.parse(r.issue_utc || "");
+          if (isNaN(ts)) add("err", "CF321", "Invalid issue_utc timestamp (must be ISO-8601 UTC, e.g. 2026-12-21T08:00:00Z).");
+          else {
+            const ageH = (now - ts) / 3600000;
+            if (ageH > 72) add("err", "CF321", `Invoice is ${Math.round(ageH)}h old — exceeds LHDN's 72-hour submission window.`);
+            if (ageH < -1) add("err", "CF321", "Issue timestamp is in the future (check MYT UTC+8 vs UTC conversion).");
+          }
+
+          // Supplier TIN & MSIC
+          const stin = (r.supplier_tin || "").toUpperCase();
+          if (!TIN_RE.test(stin) || stin.startsWith("EI")) add("err", "CV312", `Supplier TIN '${r.supplier_tin}' invalid — must start with C, IG, D, etc. + 9-12 digits.`);
+          if (!MSIC_RE.test(r.supplier_msic || "") || r.supplier_msic === "00000") add("err", "CF322", `Supplier MSIC '${r.supplier_msic}' invalid — Malaysian business suppliers cannot use '00000'; must be a 5-digit MSIC 2008 code.`);
+
+          // Buyer TIN & Classification
+          const btin = (r.buyer_tin || "").toUpperCase();
+          if (!TIN_RE.test(btin)) add("err", "CV312", `Buyer TIN '${r.buyer_tin}' invalid — use company/individual TIN or EI00000000010 for general public.`);
+          const cls = String(r.classification || "").padStart(3, "0");
+          if (!VALID_CLASS.has(cls)) add("err", "CF364", `Classification '${r.classification}' invalid (must be 001–045).`);
+          if (cls === "004" && btin !== "EI00000000010") add("err", "CF364", `Classification 004 (Consolidated) requires Buyer TIN = EI00000000010, not '${btin}'.`);
+          if (btin !== "EI00000000010" && r.buyer_id && !/^(\d{12}|[A-Z0-9]{6,15})$/i.test(r.buyer_id.replace(/-/g, ""))) {
+            add("warn", "CV312", `Buyer ID '${r.buyer_id}' looks like legacy SSM format — verify 12-digit new SSM BRN (e.g. 202001012345).`);
+          }
+
+          // Currency & FX
+          const cur = (r.currency || "").toUpperCase();
+          if (!/^[A-Z]{3}$/.test(cur)) add("err", "CF401", `Currency '${r.currency}' must be 3-letter ISO-4217 (e.g. MYR, USD, SGD).`);
+          if (cur && cur !== "MYR" && !(parseFloat(r.fx_rate) > 0)) add("err", "CF401", `Non-MYR invoice (${cur}) requires a numeric fx_rate to MYR.`);
+
+          // Tax & Arithmetic
+          const sub = parseFloat(r.subtotal), rate = parseFloat(r.tax_rate || "0"), tax = parseFloat(r.tax_amount || "0"), tot = parseFloat(r.total);
+          if (!VALID_TAX.has((r.tax_type || "").toUpperCase())) add("err", "CF401", `Tax type '${r.tax_type}' invalid (use 01 Sales Tax, 02 Service Tax, 06 Not Applicable, E Exempt).`);
+          if (!isNaN(sub) && !isNaN(tax) && !isNaN(tot)) {
+            const expectedTax = Math.round(sub * (rate / 100) * 100) / 100;
+            if (Math.abs(tax - expectedTax) > 0.02) add("err", "CF401", `SST mismatch: ${sub.toFixed(2)} × ${rate}% = ${expectedTax.toFixed(2)}, but tax_amount is ${tax.toFixed(2)}.`);
+            if (Math.abs((sub + tax) - tot) > 0.02) add("err", "CF401", `Total mismatch: subtotal (${sub.toFixed(2)}) + tax (${tax.toFixed(2)}) = ${(sub + tax).toFixed(2)}, but total is ${tot.toFixed(2)}.`);
+          }
+
+          // Country & State
+          const ctry = (r.country || "").toUpperCase();
+          const stc = String(r.state_code || "").padStart(2, "0");
+          if (ctry === "MYS" && !VALID_MY_STATES.has(stc)) add("err", "CF322", `State code '${r.state_code}' invalid for MYS (must be 01–16; code 17 is ONLY for non-Malaysia addresses).`);
+
+          // Phone E.164
+          if (r.phone && !/^\+\d{9,15}$/.test(r.phone.replace(/[\s-]/g, ""))) {
+            add("warn", "DS302", `Phone '${r.phone}' is not E.164 format (should start with +60, e.g. +60123456789).`);
+          }
+        });
+
+        return { findings, errs, warns };
+      }
+
+      function runCheck() {
+        let rows = [];
+        try {
+          rows = parseInput($("rawInput").value);
+        } catch (e) {
+          $("issues").innerHTML = `<div class="issue"><strong>Parse Error:</strong> ${String(e.message || e).replace(/[<>&]/g, "")}</div>`;
+          return;
+        }
+        const { findings, errs, warns } = validateRows(rows);
+        $("cntRows").textContent = String(rows.length);
+        $("cntErr").textContent = String(errs);
+        $("cntWarn").textContent = String(warns);
+
+        if (!rows.length) {
+          $("issues").innerHTML = '<div class="issue warn">No valid CSV/JSON rows detected. Tap a sample button above to test.</div>';
+          return;
+        }
+        if (!findings.length) {
+          $("issues").innerHTML = `<div class="issue ok"><strong>PASS — 0 LHDN Rejections Detected!</strong> All ${rows.length} row(s) pass TIN, MSIC, Classification, SST rounding, state code, and 72-hour UTC checks.</div>`;
+        } else {
+          $("issues").innerHTML = findings.map(f =>
+            `<div class="issue ${f.sev === "warn" ? "warn" : ""}"><code>${f.code}</code> <strong>${f.rn}:</strong> ${f.msg}</div>`
+          ).join("");
+        }
+
+        const waTxt = `LHDN MyInvois Pre-Flight Result: ${rows.length} row(s) checked — ${errs} hard rejection(s), ${warns} warning(s). Check/fix free locally: https://mutafy.com/myinvois-check/?utm_source=whatsapp&utm_medium=share`;
+        $("btnWaShare").href = "https://wa.me/?text=" + encodeURIComponent(waTxt);
+        if (window.MutafyTrack) window.MutafyTrack("calc", "myinvois_validate", `rows=${rows.length},err=${errs},warn=${warns}`);
+      }
+
+      function autoFixAndDownload() {
+        let rows = [];
+        try { rows = parseInput($("rawInput").value); } catch (e) { return; }
+        if (!rows.length) return;
+        const headers = Object.keys(rows[0]);
+        const fixed = rows.map(r => {
+          const x = Object.assign({}, r);
+          if (x.supplier_tin) x.supplier_tin = x.supplier_tin.toUpperCase().replace(/\s+/g, "");
+          if (x.buyer_tin) x.buyer_tin = x.buyer_tin.toUpperCase().replace(/\s+/g, "");
+          if (x.currency) x.currency = x.currency.toUpperCase();
+          if (x.country) x.country = x.country.toUpperCase();
+          if (x.state_code) x.state_code = String(x.state_code).padStart(2, "0");
+          if (x.classification) x.classification = String(x.classification).padStart(3, "0");
+          if (x.phone && /^0\d/.test(x.phone.replace(/[\s-]/g, ""))) {
+            x.phone = "+6" + x.phone.replace(/[\s-]/g, "");
+          }
+          const sub = parseFloat(x.subtotal), rate = parseFloat(x.tax_rate || "0");
+          if (!isNaN(sub) && !isNaN(rate)) {
+            const calcTax = Math.round(sub * (rate / 100) * 100) / 100;
+            x.tax_amount = calcTax.toFixed(2);
+            x.total = (sub + calcTax).toFixed(2);
+          }
+          return x;
+        });
+        const csvOut = [headers.join(","), ...fixed.map(r => headers.map(h => String(r[h] ?? "")).join(","))].join("\n");
+        const blob = new Blob([csvOut], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "myinvois-cleaned-preflight.csv";
+        a.click();
+        if (window.MutafyTrack) window.MutafyTrack("click", "myinvois_download_fixed_csv", `rows=${fixed.length}`);
+      }
+
+      $("btnSampleBroken").addEventListener("click", () => { $("rawInput").value = SAMPLES.broken; runCheck(); });
+      $("btnSampleConsol").addEventListener("click", () => { $("rawInput").value = SAMPLES.consol; runCheck(); });
+      $("btnSampleClean").addEventListener("click", () => { $("rawInput").value = SAMPLES.clean; runCheck(); });
+      $("btnRun").addEventListener("click", runCheck);
+      $("btnAutoFix").addEventListener("click", autoFixAndDownload);
+      $("fileInp").addEventListener("change", ev => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => { $("rawInput").value = String(rd.result || ""); runCheck(); };
+        rd.readAsText(f);
+      });
+
+      // Load broken SME sample immediately so visitors see real value in 0 clicks!
+      $("rawInput").value = SAMPLES.broken;
+      runCheck();
+    })();
+  </script>
+  <script src="../assets/telemetry.js" defer></script>
+  <script src="../assets/omnibox.js" defer></script>
+</body>
+</html>

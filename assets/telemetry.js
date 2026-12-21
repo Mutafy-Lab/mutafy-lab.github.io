@@ -11,7 +11,7 @@
   function basePrefix() {
     var p = window.location.pathname;
     if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check)\/?/.test(p)) {
+    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check|myinvois-check)\/?/.test(p)) {
       return "../";
     }
     return "./";
@@ -126,6 +126,7 @@
     var landmark = el.getAttribute && (el.getAttribute("data-landmark") || el.getAttribute("data-landmark-id"));
 
     if (/buy\.polar\.sh|polar\.sh\/checkout/i.test(href) || el.hasAttribute("data-polar-csv") || el.hasAttribute("data-polar-maker")) {
+      if (/polar_cl_tuiVYzDV/.test(href) || /myinvois-check/.test(window.location.pathname)) return ["click", "cta_polar_myinvois_9usd", txt || "Pay $9 MyInvois Pack"];
       if (/polar_cl_r5dRSSvB/.test(href) || /health-check/.test(window.location.pathname)) return ["click", "cta_polar_health_9usd", txt || "Pay $9 Health Pack"];
       if (/polar_cl_Vlpw4Kl8/.test(href) || /aeo-audit/.test(window.location.pathname)) return ["click", "cta_polar_aeo_9usd", txt || "Pay $9 AEO Pack"];
       if (/polar_cl_4PAC9GQn/.test(href) || /\/actors/.test(window.location.pathname)) return ["click", "cta_polar_actor_19usd", txt || "Pay $19 Actor Bundle"];
@@ -134,7 +135,7 @@
       if (/polar_cl_Nez7A41t/.test(href) || /scrapling-mcp/.test(window.location.pathname)) return ["click", "cta_polar_mcp_19usd", txt || "Pay $19 Scrapling MCP"];
       return ["click", "cta_polar_2usd", txt || "Pay $2 Polar Checkout"];
     }
-    if (/^mailto:mutafy-agent@/i.test(href)) {
+    if (/^mailto:(mutafy-agent@|hello@mutafy\.com)/i.test(href)) {
       return ["click", "cta_email_brief", txt || "Email Brief"];
     }
     if (/usdc|copy-usdc|wallet/i.test(id) || /usdc|0x5e82/i.test(txt)) {

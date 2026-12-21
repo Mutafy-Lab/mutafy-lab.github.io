@@ -17,3 +17,5 @@
 - [Deterministic 2026 Fee Tables JSON (`/api/fee-tables.json`)](https://mutafy.com/api/fee-tables.json): Structured JSON presets for agents and scripts.
 - [Universal Commerce Protocol Manifest (`/.well-known/ucp.json`)](https://mutafy.com/.well-known/ucp.json): Machine-readable pricing and Polar checkout metadata.
 - [x402 Autonomous Payment Manifest (`/api/x402-manifest.json`)](https://mutafy.com/api/x402-manifest.json): Zero-KYC USDC Base Mainnet (`0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E`) agentic payment endpoints.
+
+- [MY LHDN MyInvois v1.1 CSV/JSON Pre-Flight Validator](https://mutafy.com/myinvois-check/): Free 100% browser-local LHDN e-Invoice validator for TIN, 12-digit SSM BRN, 5-digit MSIC 2008, Classification 001-045, SST rounding, state codes, E.164 +60 phones & 72h UTC window.
