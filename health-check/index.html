@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MY &amp; SG Pre-Health Check, Blood-Test Explainer &amp; Screening Price Comparator — Mutafy Health</title>
-  <meta name="description" content="100% browser-local MY &amp; SG pre-health check: decode HbA1c/lipid/uric-acid ranges, compare Pathlab vs BP vs Minmed vs Raffles 2026 screening prices, verify NPRA MAL/HSA/BPOM codes, and generate free white-label clinic links." />
+  <title>PreCheckLab — MY &amp; SG Pre-Health Check, Blood-Test Explainer &amp; Screening Price Comparator</title>
+  <meta name="description" content="Independent 100% browser-local MY &amp; SG pre-health check: decode HbA1c/lipid/uric-acid ranges, compare Pathlab vs BP vs Minmed vs Raffles 2026 screening prices, verify NPRA MAL/HSA/BPOM codes, and generate free white-label clinic links." />
   <link rel="canonical" href="https://mutafy-lab.github.io/health-check/" />
   <meta property="og:title" content="MY &amp; SG Pre-Health Check &amp; 2026 Screening Price Comparator" />
   <meta property="og:description" content="Decode blood test ranges locally (0 PII uploaded), compare RM94-S$410 screening packages, verify NPRA/HSA/BPOM registration codes, or co-brand free for your clinic." />
@@ -60,14 +60,12 @@
 <body>
   <div class="topbar-shell">
     <div class="topbar-inner">
-      <a class="brand" href="../"><span data-brand-name>Mutafy</span></a>
+      <a class="brand" href="./"><strong>PreCheckLab</strong> <span style="font-size:11px;opacity:.7;font-weight:500;">MY · SG Independent Health</span></a>
       <nav class="nav" aria-label="Primary">
-        <a href="../">Sourcing</a>
-        <a class="active" href="./">MY/SG Health</a>
-        <a href="../aeo-audit/">AEO Audit</a>
-        <a href="../my-sg-payroll/">MY/SG Payroll</a>
-        <a href="../3d-print/">3D Print</a>
-        <a href="../scrapling-mcp/">Scrapling MCP</a>
+        <a class="active" href="#pBio">Biomarker Decoder</a>
+        <a href="#pPrice" onclick="document.querySelector('[data-htab=pPrice]').click()">2026 Screening Prices</a>
+        <a href="#pReg" onclick="document.querySelector('[data-htab=pReg]').click()">NPRA / HSA Verify</a>
+        <a href="#pClinic" onclick="document.querySelector('[data-htab=pClinic]').click()">For Clinics (Free)</a>
       </nav>
     </div>
   </div>
@@ -308,7 +306,7 @@
         const c = $("bioCanvas"); const ctx = c.getContext("2d");
         ctx.fillStyle = "#0f172a"; ctx.fillRect(0, 0, 1200, 630);
         ctx.fillStyle = "#34d399"; ctx.font = "bold 22px sans-serif";
-        ctx.fillText("MUTAFY HEALTH · 2026 MY & SG PRE-HEALTH CHECK GUIDE (ZERO PII)", 54, 72);
+        ctx.fillText("PRECHECKLAB · 2026 MY & SG INDEPENDENT PRE-HEALTH CHECK GUIDE (ZERO PII)", 54, 72);
         ctx.fillStyle = "#ffffff"; ctx.font = "bold 40px sans-serif";
         ctx.fillText("Know Your Screening Prices & Registry Codes First", 54, 145);
         ctx.fillStyle = "#cbd5e1"; ctx.font = "24px sans-serif";
