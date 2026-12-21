@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shopee MY, TikTok Shop &amp; 1688 True Net Profit Calculator — Mutafy</title>
+  <meta name="description" content="Calculate real Shopee MY (with 8% SST + RM0.50 support fee), TikTok Shop (with affiliate % &amp; break-even ROAS), Lazada, and 1688 China landed cost profit. Zero login." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/profit/" />
+  <link rel="alternate" type="text/markdown" href="https://mutafy-lab.github.io/llms-full.txt" />
+  <meta property="og:site_name" content="Mutafy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Shopee MY, TikTok Shop &amp; 1688 True Net Profit Calculator — Mutafy" />
+  <meta property="og:description" content="2026 true net profit calculator with 8% SST on Shopee fees, RM0.50 support fee, TikTok affiliate ROAS, 1688 landed cost, and browser-local CSV audit." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mutafy Shopee, TikTok Shop & 1688 True Net Profit Calculator",
+        "url": "https://mutafy-lab.github.io/profit/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": [
+          {"@type": "Offer", "name": "Free Interactive Calculator + 5-SKU CSV Preview", "price": "0", "priceCurrency": "USD"},
+          {"@type": "Offer", "name": "Pro 500-SKU Bulk CSV Auditor", "price": "19.00", "priceCurrency": "USD"}
+        ]
+      },
+      {
+        "@type": "HowTo",
+        "name": "How to calculate true Shopee MY and TikTok Shop net profit from a 1688 quote",
+        "step": [
+          {"@type": "HowToStep", "text": "Enter the 1688 RMB unit price, FX rate, freight per unit, and destination LVG/VAT % to compute doorstep landed COGS."},
+          {"@type": "HowToStep", "text": "Select Shopee MY, TikTok Shop MY, TikTok Shop US, or Lazada MY to apply 2026 commission, transaction, programme, support fee, and 8% SST."},
+          {"@type": "HowToStep", "text": "Review exact pocket net profit, break-even Ad ROAS, minimum selling price for 20% margin, and side-by-side platform arbitrage."}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Does Mutafy require connecting my Shopee or TikTok Seller Centre account?", "acceptedAnswer": {"@type": "Answer", "text": "No. Mutafy runs 100% locally in your browser with zero OAuth and zero data uploaded to any server."}},
+          {"@type": "Question", "name": "What fees are included in Mutafy's Shopee Malaysia calculator?", "acceptedAnswer": {"@type": "Answer", "text": "Marketplace commission, 3.5% transaction fee, Free Shipping/Cashback/Live Xtra programme fees, RM0.50 Platform Support Fee, 8% SST on total Shopee fees, packaging, ads, and return shrinkage."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+      <nav class="nav">
+        <a href="../">All Tools</a>
+        <a class="active" href="./">Shopee / TikTok / 1688 Profit</a>
+        <a href="../3d-print/">Bambu 3D Print Profit</a>
+      </nav>
+    </header>
+
+    <div class="eyebrow">2026 Fee Stack · Zero OAuth · Side-by-Side Platform Arbitrage</div>
+    <h1>Shopee, TikTok Shop &amp; 1688 True Net Profit</h1>
+    <p class="lead">Your dashboard hides 8% SST on fees, RM0.50 platform support fees, Live Xtra/voucher deductions, creator affiliate cuts, and return shrinkage. See your real pocket profit in 5 seconds.</p>
+    <section class="aeo-answer" aria-label="Direct Answer">
+      <strong class="aeo-tag">Quick Answer · True 2026 Net Margin Formula</strong>
+      <p><strong>True Net Profit</strong> equals Selling Price minus Landed COGS (1688 RMB + FX + freight + LVG/VAT), Marketplace Fees (Commission + Txn + Programme + Flat Support Fee + <strong>8% SST on fees</strong> + Creator Affiliate %), Packaging, Ad Spend, and Return Shrinkage. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+    </section>
+
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" data-preset="shopee_my" type="button">Shopee MY (RM)</button>
+      <button class="tab-btn" data-preset="tiktok_my" type="button">TikTok Shop MY (RM)</button>
+      <button class="tab-btn" data-preset="tiktok_us" type="button">TikTok Shop US ($)</button>
+      <button class="tab-btn" data-preset="lazada_my" type="button">Lazada MY (RM)</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>1. 1688 China Landed Cost (Optional Auto-Fill)</h2>
+          <div class="form-grid">
+            <label class="field">1688 Factory Price (RMB ¥)<input id="rmbPrice" type="number" step="0.1" value="18" /></label>
+            <label class="field">FX Rate (1 RMB → Dest)<input id="fxRate" type="number" step="0.01" value="0.62" /></label>
+            <label class="field">Sea/Air Freight / Unit<input id="freightUnit" type="number" step="0.1" value="2.80" /></label>
+            <label class="field">Duty / LVG / VAT (%)<input id="dutyPct" type="number" step="0.5" value="10" /></label>
+          </div>
+          <div class="actions">
+            <button id="applyLandedBtn" class="btn btn-ghost" type="button">Apply Landed Cost (<span id="landedPreview">RM 15.53</span>) to COGS ↓</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2>2. Order Price &amp; 2026 Marketplace Fee Stack</h2>
+          <div class="form-grid">
+            <label class="field">Selling Price (<span class="cur">RM</span>)<input id="sellPrice" type="number" step="0.1" value="49.90" /></label>
+            <label class="field">Unit Landed COGS (<span class="cur">RM</span>)<input id="cogs" type="number" step="0.1" value="16.00" /></label>
+            <label class="field">Platform Commission (%)<input id="commissionPct" type="number" step="0.1" value="7.5" /></label>
+            <label class="field">Payment / Txn Fee (%)<input id="txnFeePct" type="number" step="0.1" value="3.5" /></label>
+            <label class="field">Free Ship / Cashback / Live (%)<input id="programmePct" type="number" step="0.1" value="5.5" /></label>
+            <label class="field">Affiliate Creator Cut (%)<input id="affiliatePct" type="number" step="0.5" value="0" /></label>
+            <label class="field">Flat Support Fee (<span class="cur">RM</span>)<input id="flatSupportFee" type="number" step="0.05" value="0.50" /></label>
+            <label class="field">SST / Tax on Fees (%)<input id="feeTaxPct" type="number" step="0.5" value="8" /></label>
+            <label class="field">Packaging + Seller Ship (<span class="cur">RM</span>)<input id="shippingPackaging" type="number" step="0.1" value="2.20" /></label>
+            <label class="field">Ad Spend / Order (<span class="cur">RM</span>)<input id="adSpendPerOrder" type="number" step="0.1" value="5.00" /></label>
+            <label class="field">Return / Damaged Rate (%)<input id="returnRatePct" type="number" step="0.5" value="4" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>True Net Profit Autopsy</h2>
+          <div class="kpi-row">
+            <div id="kpiProfit" class="kpi good">
+              <div class="k-label">Net Profit / Order</div>
+              <div id="outProfit" class="k-val">RM 0.00</div>
+            </div>
+            <div id="kpiMargin" class="kpi good">
+              <div class="k-label">True Net Margin</div>
+              <div id="outMargin" class="k-val">0.0%</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Break-Even ROAS</div>
+              <div id="outRoas" class="k-val">0.0x</div>
+            </div>
+          </div>
+
+          <table class="breakdown">
+            <thead><tr><th>Line Item</th><th>Amount</th></tr></thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+
+          <div style="font-size:13px;color:var(--muted);margin-bottom:10px;">
+            Min. selling price for <strong>20% net margin</strong>: <strong id="outMin20">—</strong>
+          </div>
+
+          <div class="actions">
+            <button id="downloadPngBtn" class="btn btn-dark" type="button">Download Margin Autopsy PNG</button>
+            <button id="copySummaryBtn" class="btn btn-ghost" type="button">Copy Breakdown</button>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2>Side-by-Side Platform Arbitrage (Same COGS)</h2>
+          <table class="breakdown">
+            <thead><tr><th>Channel</th><th>Total Fees</th><th>Net Profit</th><th>Margin</th></tr></thead>
+            <tbody id="compareBody"></tbody>
+          </table>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2>3. Browser-Local Bulk-SKU CSV Auditor (Zero OAuth)</h2>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Drop a CSV with columns <code>sku,sell_price,cogs</code>. Everything runs 100% inside your browser — preview first 5 SKUs free.</p>
+          <label class="dropzone" for="csvInput">
+            <strong>Click to upload CSV</strong> (or test with sample 6-SKU catalog below)
+            <input id="csvInput" type="file" accept=".csv,text/csv" style="display:none;" />
+          </label>
+          <div class="actions">
+            <button id="sampleCsvBtn" class="btn btn-ghost" type="button">Run Sample 6-SKU Audit</button>
+          </div>
+          <div id="csvOut" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="upsell">
+          <h3>Unlock Unlimited 500-SKU CSV Export + 1688 Margin Templates ($19 once)</h3>
+          <p>Zero monthly fees, zero store API login. Flag every negative-margin SKU in your Shopee &amp; TikTok catalog in 2 seconds — plus direct link to our $2/1K 1688 &amp; Xiaohongshu Data Actors.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Pro Bulk-SKU Pack — $19</a>
+            <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#475569;">Pull Live 1688 Prices (Apify)</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="pngCanvas" width="960" height="540" style="display:none;"></canvas>
+
+    <footer class="foot">
+      <div><strong data-brand-name>Mutafy</strong> · Estimates use standard 2026 fee templates; verify category-specific promos in Seller Centre.</div>
+      <div><a href="../3d-print/">Try Bambu 3D Print Profit Calculator →</a></div>
+    </footer>
+  </div>
+
+  <script src="../assets/math.js"></script>
+  <script>
+    (function () {
+      const PRESETS = {
+        shopee_my: { cur: "RM", fx: 0.62, duty: 10, commission: 7.5, txn: 3.5, prog: 5.5, aff: 0, flat: 0.50, tax: 8, pack: 2.20, ad: 5.00, sell: 49.90, cogs: 16.00 },
+        tiktok_my: { cur: "RM", fx: 0.62, duty: 10, commission: 6.5, txn: 3.5, prog: 3.0, aff: 12.0, flat: 0.50, tax: 8, pack: 2.20, ad: 4.00, sell: 49.90, cogs: 16.00 },
+        tiktok_us: { cur: "$",  fx: 0.14, duty: 15, commission: 6.0, txn: 2.9, prog: 0.0, aff: 15.0, flat: 0.30, tax: 0, pack: 4.50, ad: 4.00, sell: 29.99, cogs: 6.50  },
+        lazada_my: { cur: "RM", fx: 0.62, duty: 10, commission: 7.0, txn: 3.5, prog: 5.0, aff: 0, flat: 0.00, tax: 8, pack: 2.20, ad: 4.50, sell: 49.90, cogs: 16.00 },
+      };
+      let activePreset = "shopee_my";
+      let brandName = "Mutafy";
+      let lastRes = null;
+
+      const $ = id => document.getElementById(id);
+      const val = id => Number($(id).value || 0);
+      const fmt = n => PRESETS[activePreset].cur + " " + Number(n).toFixed(2);
+
+      function loadPreset(key) {
+        activePreset = key;
+        const p = PRESETS[key];
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.dataset.preset === key));
+        document.querySelectorAll(".cur").forEach(el => el.textContent = p.cur);
+        $("fxRate").value = p.fx;
+        $("dutyPct").value = p.duty;
+        $("sellPrice").value = p.sell;
+        $("cogs").value = p.cogs;
+        $("commissionPct").value = p.commission;
+        $("txnFeePct").value = p.txn;
+        $("programmePct").value = p.prog;
+        $("affiliatePct").value = p.aff;
+        $("flatSupportFee").value = p.flat;
+        $("feeTaxPct").value = p.tax;
+        $("shippingPackaging").value = p.pack;
+        $("adSpendPerOrder").value = p.ad;
+        recalc();
+      }
+
+      function recalc() {
+        const landed = MutafyMath.calc1688LandedCost({
+          rmbPrice: val("rmbPrice"),
+          fxRateToDest: val("fxRate"),
+          freightPerUnitDest: val("freightUnit"),
+          dutyTaxPct: val("dutyPct"),
+        });
+        $("landedPreview").textContent = fmt(landed.totalLandedDest);
+
+        const res = MutafyMath.calcMarketplaceProfit({
+          platform: activePreset,
+          sellPrice: val("sellPrice"),
+          cogs: val("cogs"),
+          commissionPct: val("commissionPct"),
+          txnFeePct: val("txnFeePct"),
+          programmePct: val("programmePct"),
+          affiliatePct: val("affiliatePct"),
+          flatSupportFee: val("flatSupportFee"),
+          feeTaxPct: val("feeTaxPct"),
+          shippingPackaging: val("shippingPackaging"),
+          adSpendPerOrder: val("adSpendPerOrder"),
+          returnRatePct: val("returnRatePct"),
+        });
+        lastRes = res;
+
+        $("outProfit").textContent = fmt(res.netProfit);
+        $("outMargin").textContent = res.netMarginPct.toFixed(1) + "%";
+        $("outRoas").textContent = res.breakEvenRoas ? res.breakEvenRoas.toFixed(2) + "x" : "N/A";
+        $("outMin20").textContent = res.minPrice20Pct ? fmt(res.minPrice20Pct) : "Unprofitable fee stack";
+
+        const stateClass = res.netProfit > 0 ? (res.netMarginPct >= 15 ? "good" : "warn") : "bad";
+        $("kpiProfit").className = "kpi " + stateClass;
+        $("kpiMargin").className = "kpi " + stateClass;
+
+        const rows = [
+          ["Selling Price", fmt(res.sellPrice)],
+          ["Unit Landed COGS", "-" + fmt(res.cogs)],
+          ["Platform Commission", "-" + fmt(res.commissionFee)],
+          ["Payment / Txn Fee", "-" + fmt(res.txnFee)],
+          ["Free Ship / Cashback / Live", "-" + fmt(res.programmeFee)],
+          ["Flat Platform Support Fee", "-" + fmt(res.flatSupportFee)],
+          ["SST / Tax on Platform Fees", "-" + fmt(res.sstOnFees)],
+          ["Affiliate Creator Commission", "-" + fmt(res.affiliateFee)],
+          ["Packaging & Seller Shipping", "-" + fmt(res.shippingPackaging)],
+          ["Ad Spend / Order", "-" + fmt(res.adSpendPerOrder)],
+          ["Expected Return Shrinkage", "-" + fmt(res.returnLossPerOrder)],
+        ];
+        $("breakdownBody").innerHTML = rows.map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join("") +
+          `<tr class="total"><td>True Net Profit</td><td>${fmt(res.netProfit)} (${res.netMarginPct.toFixed(1)}%)</td></tr>`;
+
+        // Side-by-side platform arbitrage using current sell price & COGS
+        const cmpKeys = PRESETS[activePreset].cur === "$" ? ["tiktok_us"] : ["shopee_my", "tiktok_my", "lazada_my"];
+        const cmpNames = { shopee_my: "Shopee MY", tiktok_my: "TikTok Shop MY", lazada_my: "Lazada MY", tiktok_us: "TikTok Shop US" };
+        $("compareBody").innerHTML = cmpKeys.map(k => {
+          const p = PRESETS[k];
+          const c = MutafyMath.calcMarketplaceProfit({
+            platform: k, sellPrice: val("sellPrice"), cogs: val("cogs"),
+            commissionPct: p.commission, txnFeePct: p.txn, programmePct: p.prog,
+            affiliatePct: p.aff, flatSupportFee: p.flat, feeTaxPct: p.tax,
+            shippingPackaging: val("shippingPackaging"), adSpendPerOrder: val("adSpendPerOrder"),
+            returnRatePct: val("returnRatePct"),
+          });
+          const badge = c.netProfit >= 0 ? "good" : "bad";
+          return `<tr><td><strong>${cmpNames[k]}</strong></td><td>${fmt(c.totalMarketplaceFees)}</td><td><span class="pill ${badge}">${fmt(c.netProfit)}</span></td><td>${c.netMarginPct.toFixed(1)}%</td></tr>`;
+        }).join("");
+      }
+
+      function runCsvAudit(text) {
+        const lines = String(text || "").trim().split(/\r?\n/).filter(Boolean);
+        if (lines.length < 2) return;
+        const parsed = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(s => s.trim());
+          if (cols.length < 3) continue;
+          const sku = cols[0];
+          const sp = Number(cols[1]);
+          const cg = Number(cols[2]);
+          if (!Number.isFinite(sp) || !Number.isFinite(cg)) continue;
+          const r = MutafyMath.calcMarketplaceProfit({
+            platform: activePreset, sellPrice: sp, cogs: cg,
+            commissionPct: val("commissionPct"), txnFeePct: val("txnFeePct"),
+            programmePct: val("programmePct"), affiliatePct: val("affiliatePct"),
+            flatSupportFee: val("flatSupportFee"), feeTaxPct: val("feeTaxPct"),
+            shippingPackaging: val("shippingPackaging"), adSpendPerOrder: val("adSpendPerOrder"),
+            returnRatePct: val("returnRatePct"),
+          });
+          parsed.push({ sku, ...r });
+        }
+        const losers = parsed.filter(x => x.netProfit < 0).length;
+        const preview = parsed.slice(0, 5);
+        const locked = Math.max(0, parsed.length - 5);
+        $("csvOut").innerHTML = `
+          <div style="font-size:13px;margin-bottom:8px;">Audited <strong>${parsed.length} SKUs</strong> locally · <span class="pill ${losers ? "bad" : "good"}">${losers} losing money</span></div>
+          <table class="breakdown">
+            <thead><tr><th>SKU</th><th>Price</th><th>Net Profit</th><th>Margin</th></tr></thead>
+            <tbody>${preview.map(x => `<tr><td>${x.sku}</td><td>${fmt(x.sellPrice)}</td><td><span class="pill ${x.netProfit >= 0 ? "good" : "bad"}">${fmt(x.netProfit)}</span></td><td>${x.netMarginPct.toFixed(1)}%</td></tr>`).join("")}</tbody>
+          </table>
+          ${locked > 0 ? `<div style="font-size:12px;color:var(--warn);">+ ${locked} more SKUs ready — unlock unlimited 500-SKU CSV export below ($19 once).</div>` : ""}
+        `;
+      }
+
+      function downloadPng() {
+        if (!lastRes) return;
+        const c = $("pngCanvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(brandName.toUpperCase() + " · 2026 TRUE NET PROFIT AUTOPSY", 48, 62);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 40px sans-serif";
+        ctx.fillText(`Net Profit: ${fmt(lastRes.netProfit)} (${lastRes.netMarginPct.toFixed(1)}%)`, 48, 128);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "22px sans-serif";
+        const lines = [
+          `Channel: ${activePreset.toUpperCase()}   |   Sell Price: ${fmt(lastRes.sellPrice)}   |   COGS: ${fmt(lastRes.cogs)}`,
+          `Total Marketplace Fees (incl. SST + Support + Affiliate): -${fmt(lastRes.totalMarketplaceFees)}`,
+          `Packaging/Ship: -${fmt(lastRes.shippingPackaging)}   |   Ads: -${fmt(lastRes.adSpendPerOrder)}   |   Return Loss: -${fmt(lastRes.returnLossPerOrder)}`,
+          `Break-Even Ad ROAS: ${lastRes.breakEvenRoas ? lastRes.breakEvenRoas.toFixed(2) + "x" : "N/A"}   |   Min Price for 20% Margin: ${lastRes.minPrice20Pct ? fmt(lastRes.minPrice20Pct) : "N/A"}`,
+        ];
+        lines.forEach((l, i) => ctx.fillText(l, 48, 200 + i * 54));
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "16px sans-serif";
+        ctx.fillText("Audited free (zero login) · " + brandName + " Commerce Calculators", 48, 495);
+        const a = document.createElement("a");
+        a.download = `margin-autopsy-${activePreset}.png`;
+        a.href = c.toDataURL("image/png");
+        a.click();
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => loadPreset(b.dataset.preset)));
+      document.querySelectorAll("input").forEach(inp => inp.addEventListener("input", recalc));
+      $("applyLandedBtn").addEventListener("click", () => {
+        const landed = MutafyMath.calc1688LandedCost({
+          rmbPrice: val("rmbPrice"), fxRateToDest: val("fxRate"),
+          freightPerUnitDest: val("freightUnit"), dutyTaxPct: val("dutyPct"),
+        });
+        $("cogs").value = landed.totalLandedDest.toFixed(2);
+        recalc();
+      });
+      $("downloadPngBtn").addEventListener("click", downloadPng);
+      $("copySummaryBtn").addEventListener("click", () => {
+        if (!lastRes || !navigator.clipboard) return;
+        navigator.clipboard.writeText(`${brandName} (${activePreset}): Sell ${fmt(lastRes.sellPrice)} | Fees ${fmt(lastRes.totalMarketplaceFees)} | Net ${fmt(lastRes.netProfit)} (${lastRes.netMarginPct.toFixed(1)}%) | BE-ROAS ${lastRes.breakEvenRoas || "N/A"}x`);
+      });
+      $("csvInput").addEventListener("change", e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        file.text().then(runCsvAudit);
+      });
+      $("sampleCsvBtn").addEventListener("click", () => {
+        runCsvAudit("sku,sell_price,cogs\nCASE-MAG-01,29.90,14.50\nDESK-MAT-XL,59.00,19.00\nLED-CLIP-02,19.90,11.80\nSTAND-ALUM,79.00,24.00\nCABLE-BOX,34.90,16.90\nTRAVEL-POUCH,44.90,15.20");
+      });
+
+      fetch("../brand.json").then(r => r.json()).then(b => {
+        brandName = b.brand_name;
+        document.querySelectorAll("[data-brand-name]").forEach(el => el.textContent = b.brand_name);
+        document.querySelectorAll("[data-polar-csv]").forEach(el => el.href = b.polar_pro_csv_checkout);
+        document.querySelectorAll("[data-apify-link]").forEach(el => el.href = b.apify_actor_url);
+      }).catch(() => {});
+
+      const qpPreset = new URLSearchParams(window.location.search).get("preset");
+      loadPreset(PRESETS[qpPreset] ? qpPreset : "shopee_my");
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

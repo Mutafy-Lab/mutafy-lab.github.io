@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>1688 China to Malaysia, Singapore, UK &amp; US Landed Cost Calculator | Mutafy</title>
+  <meta name="description" content="Convert 1688.com RMB factory quotes into doorstep landed cost including FX bank spread, Sea CBM / Air freight, Malaysia 10% LVG, UK 20% VAT, and Shopee/TikTok resell profit." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/1688-landed-cost/" />
+  <link rel="alternate" type="text/markdown" href="https://mutafy-lab.github.io/llms-full.txt" />
+  <meta property="og:site_name" content="Mutafy" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="1688 China Import Duty &amp; Landed Cost Calculator — Mutafy" />
+  <meta property="og:description" content="Free zero-login formula converting 1688 RMB factory prices into MYR, SGD, GBP, or USD doorstep landed cost." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Mutafy", "item": "https://mutafy-lab.github.io/"},
+          {"@type": "ListItem", "position": 2, "name": "1688 Landed Cost Calculator", "item": "https://mutafy-lab.github.io/1688-landed-cost/"}
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "How do you calculate 1688 China to Malaysia doorstep landed cost?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply the 1688 RMB unit price by your FX rate plus bank spread (usually 1.5%), add Sea CBM or Air KG freight per unit to get CIF value, and multiply CIF by Malaysia's 10% LVG/SST import tax."}},
+          {"@type": "Question", "name": "How much does a 20 RMB 1688 product cost landed in Malaysia?", "acceptedAnswer": {"@type": "Answer", "text": "At 0.62 MYR/RMB (RM 12.40 FOB) plus RM 2.60 freight (RM 15.00 CIF) and 10% LVG (RM 1.50), true doorstep landed cost is RM 16.50 before marketplace fees."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">All Tools</a>
+        <a href="../profit/?preset=shopee_my">Open 1688 + Margin Calc</a>
+        <a href="../shopee-my/">Shopee MY</a>
+        <a href="../tiktok-shop/">TikTok Shop</a>
+      </nav>
+    </header>
+
+    <main>
+      <div class="eyebrow">1688 RMB (¥) → Doorstep Landed Cost → Marketplace Profit</div>
+      <h1>1688 China Import Duty &amp; Landed Cost Calculator</h1>
+
+      <section class="aeo-answer" aria-label="Direct Answer">
+        <strong class="aeo-tag">Direct Answer · 1688 Landed Cost Formula</strong>
+        <p>True doorstep landed cost from <strong>1688.com</strong> equals <strong><code>(RMB × FX × (1 + FX_Spread) + Freight_Per_Unit) × (1 + Duty_or_LVG_Pct)</code></strong>. For example, a <strong>¥20 item</strong> imported to Malaysia at 0.62 MYR/RMB (RM 12.40 FOB) + RM 2.60 freight (RM 15.00 CIF) + <strong>10% LVG (RM 1.50)</strong> lands at <strong>RM 16.50/unit</strong> — 33% higher than raw RMB conversion.</p>
+        <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · Corridor JSON: <a href="../api/fee-tables.json">/api/fee-tables.json</a></div>
+      </section>
+
+      <article class="card" style="margin-bottom:20px;">
+        <h2>Standard 1688 Cross-Border Corridor Presets</h2>
+        <table class="breakdown">
+          <thead><tr><th>Corridor</th><th>Typical FX (from 1 RMB)</th><th>Standard Import Tax / LVG / VAT</th></tr></thead>
+          <tbody>
+            <tr><td>China (1688) → Malaysia</td><td>0.62 MYR</td><td>10% LVG / SST</td></tr>
+            <tr><td>China (1688) → Singapore</td><td>0.19 SGD</td><td>9% GST</td></tr>
+            <tr><td>China (1688) → United Kingdom</td><td>0.11 GBP</td><td>20% UK VAT</td></tr>
+            <tr><td>China (1688) → United States</td><td>0.14 USD</td><td>15%+ Tariff (varies by HS)</td></tr>
+          </tbody>
+        </table>
+        <div class="actions">
+          <a class="btn btn-primary" href="../profit/?preset=shopee_my">Open Free 1688 Landed Cost Calculator →</a>
+          <a class="btn btn-ghost" data-apify-link href="https://apify.com/store?search=1688" target="_blank" rel="noopener">Pull Live 1688 Supplier Tiers (Apify)</a>
+        </div>
+      </article>
+
+      <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <details open><summary>How much does a 20 RMB 1688 product cost landed in Malaysia?</summary><p>At 0.62 MYR/RMB (RM 12.40 FOB) plus RM 2.60 freight (RM 15.00 CIF) and 10% LVG (RM 1.50), doorstep landed cost is <strong>RM 16.50</strong>.</p></details>
+      </section>
+    </main>
+
+    <footer class="foot">
+      <div><strong data-brand-name>Mutafy</strong> · Cross-border China sourcing &amp; landed-cost utilities</div>
+      <div><a href="../3d-print/">Try Bambu 3D Print Calculator →</a></div>
+    </footer>
+  </div>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

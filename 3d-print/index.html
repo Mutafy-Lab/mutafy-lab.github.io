@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Bambu Lab 3D Print Cost &amp; Etsy / TikTok / POD Profit Calculator — Mutafy</title>
+  <meta name="description" content="Drop a Bambu Studio .gcode file or enter grams. Stacks AMS multicolor purge waste, failed prints, Etsy/TikTok fees, and Print-at-Home vs Angled.io 48h POD breakeven." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/3d-print/" />
+  <link rel="alternate" type="text/markdown" href="https://mutafy-lab.github.io/llms-full.txt" />
+  <meta property="og:site_name" content="Mutafy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Bambu Lab 3D Print Cost &amp; Etsy/POD Profit Calculator — Mutafy" />
+  <meta property="og:description" content="Browser-local .gcode parser with AMS purge waste, 12% failure buffer, Etsy/TikTok fees, and Print-at-Home vs Angled.io 48h POD comparison." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        "name": "Mutafy Bambu Lab 3D Print-to-Profit Calculator",
+        "url": "https://mutafy-lab.github.io/3d-print/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "How do you price a Bambu Lab multicolor 3D print for Etsy or TikTok Shop?", "acceptedAnswer": {"@type": "Answer", "text": "Add model filament grams plus AMS purge waste grams, electricity (95W-145W), machine depreciation ($0.25-$0.50/hr), divide by (1 - failed print rate), then add packaging, shipping, and Etsy/TikTok channel fees (~9.5% + $0.45)."}},
+          {"@type": "Question", "name": "When is outsourcing to Slant 3D Angled.io POD more profitable than printing at home?", "acceptedAnswer": {"@type": "Answer", "text": "Whenever Angled.io's all-in print-and-ship unit quote is lower than your failure-adjusted home print cost plus box, postage, and labor — Mutafy compares both net profits side-by-side automatically."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+      <nav class="nav">
+        <a href="../">All Tools</a>
+        <a href="../profit/">Shopee / TikTok / 1688 Profit</a>
+        <a class="active" href="./">Bambu 3D Print Profit</a>
+      </nav>
+    </header>
+
+    <div class="eyebrow">Bambu A1 / P1S / X1C Presets · AMS Purge Waste · Home vs Angled.io POD</div>
+    <h1>Bambu Lab 3D Print-to-Profit Calculator</h1>
+    <p class="lead">Slicer filament cost is only half the story. Add AMS multicolor purge waste, failed-print shrinkage, box/bubble wrap, and Etsy/TikTok fees — and compare printing at home vs zero-labor 48h POD.</p>
+    <section class="aeo-answer" aria-label="Direct Answer">
+      <strong class="aeo-tag">Quick Answer · True 3D Print Unit Cost Formula</strong>
+      <p>True home print cost equals <strong><code>((Model_Grams + AMS_Purge_Grams) / 1000 × Spool_Price + Electricity + Depreciation) / (1 - Failure_Rate) + Packaging + Channel_Fees</code></strong>. Drop a sliced <code>.gcode</code> file below to parse grams &amp; print hours locally. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+    </section>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-printer="a1_mini" type="button">Bambu A1 Mini (95W)</button>
+      <button class="tab-btn" data-printer="p1s" type="button">Bambu P1S (120W)</button>
+      <button class="tab-btn" data-printer="x1c" type="button">Bambu X1C (145W)</button>
+    </div>
+
+    <div class="grid-2">
+      <div>
+        <div class="card">
+          <h2>1. Drop Sliced .gcode File (Optional Auto-Fill)</h2>
+          <label class="dropzone" for="gcodeInput">
+            <strong>Click to upload Bambu Studio / OrcaSlicer .gcode</strong> (reads filament grams &amp; print hours locally)
+            <input id="gcodeInput" type="file" accept=".gcode,.txt" style="display:none;" />
+          </label>
+          <div id="gcodeMsg" style="font-size:12px;color:var(--muted);margin-top:8px;">100% browser-local parsing — files never leave your computer.</div>
+        </div>
+
+        <div class="card" style="margin-top:16px;">
+          <h2>2. Print, AMS Waste &amp; Selling Channel Inputs</h2>
+          <div class="form-grid">
+            <label class="field">Model Filament (grams)<input id="modelGrams" type="number" step="1" value="68" /></label>
+            <label class="field">AMS Multicolor Purge Waste (g)<input id="amsPurgeGrams" type="number" step="1" value="18" /></label>
+            <label class="field">Filament Spool Cost ($ / kg)<input id="spoolPrice" type="number" step="0.5" value="20" /></label>
+            <label class="field">Print Time (hours)<input id="printHours" type="number" step="0.25" value="2.5" /></label>
+            <label class="field">Printer Avg Draw (Watts)<input id="printerWatts" type="number" step="5" value="95" /></label>
+            <label class="field">Electricity ($ / kWh)<input id="kwhRate" type="number" step="0.01" value="0.15" /></label>
+            <label class="field">Machine Wear ($ / hr)<input id="machineDep" type="number" step="0.05" value="0.30" /></label>
+            <label class="field">Failed Print Buffer (%)<input id="failRatePct" type="number" step="1" value="12" /></label>
+            <label class="field">Selling Price ($)<input id="sellPrice" type="number" step="0.5" value="24.99" /></label>
+            <label class="field">Box + Postage ($)<input id="packShip" type="number" step="0.25" value="5.20" /></label>
+            <label class="field">Etsy / TikTok Fee (%)<input id="chanFeePct" type="number" step="0.5" value="9.5" /></label>
+            <label class="field">Angled.io POD Landed Quote ($)<input id="podCost" type="number" step="0.5" value="9.50" /></label>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="card">
+          <h2>Home Print vs Angled.io 48h POD Comparison</h2>
+          <div class="kpi-row">
+            <div id="kpiHome" class="kpi good">
+              <div class="k-label">Print-at-Home Net</div>
+              <div id="outHomeNet" class="k-val">$0.00</div>
+            </div>
+            <div id="kpiPod" class="kpi good">
+              <div class="k-label">Angled.io POD Net</div>
+              <div id="outPodNet" class="k-val">$0.00</div>
+            </div>
+            <div class="kpi">
+              <div class="k-label">Winner</div>
+              <div id="outWinner" class="k-val" style="font-size:15px;">—</div>
+            </div>
+          </div>
+
+          <table class="breakdown">
+            <thead><tr><th>Cost Line (Print at Home)</th><th>USD</th></tr></thead>
+            <tbody id="printBody"></tbody>
+          </table>
+
+          <div class="actions">
+            <button id="quotePngBtn" class="btn btn-dark" type="button">Download Client Quote PNG</button>
+          </div>
+        </div>
+
+        <div class="upsell">
+          <h3>Maker Pricing Sheet + Top 15 3D POD Winning SKU Blueprints ($19 once)</h3>
+          <p>Includes batch Etsy/TikTok pricing calculator, AMS purge-reduction checklist, and 15 demand-verified desk &amp; collector SKU specs ready for Slant 3D / Angled.io 48h fulfillment.</p>
+          <div class="actions">
+            <a class="btn btn-primary" data-polar-maker href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Get Maker POD Kit — $19</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <canvas id="quoteCanvas" width="960" height="540" style="display:none;"></canvas>
+
+    <footer class="foot">
+      <div><strong data-brand-name>Mutafy</strong> · 100% browser-local .gcode parsing</div>
+      <div><a href="../profit/">← Shopee / TikTok / 1688 Profit Calculator</a></div>
+    </footer>
+  </div>
+
+  <script src="../assets/math.js"></script>
+  <script>
+    (function () {
+      const PRINTERS = {
+        a1_mini: { watts: 95, dep: 0.25 },
+        p1s:     { watts: 120, dep: 0.35 },
+        x1c:     { watts: 145, dep: 0.50 },
+      };
+      let brandName = "Mutafy";
+      let lastRes = null;
+      const $ = id => document.getElementById(id);
+      const val = id => Number($(id).value || 0);
+      const usd = n => "$" + Number(n).toFixed(2);
+
+      function recalc() {
+        const r = MutafyMath.calc3DPrintProfit({
+          modelGrams: val("modelGrams"),
+          amsPurgeGrams: val("amsPurgeGrams"),
+          spoolPricePerKg: val("spoolPrice"),
+          printHours: val("printHours"),
+          printerWatts: val("printerWatts"),
+          kwhRate: val("kwhRate"),
+          machineHourlyDep: val("machineDep"),
+          failRatePct: val("failRatePct"),
+          packagingShipping: val("packShip"),
+          sellPrice: val("sellPrice"),
+          channelFeePct: val("chanFeePct"),
+          channelFixedFee: 0.45,
+          angledPodUnitCost: val("podCost"),
+        });
+        lastRes = r;
+        $("outHomeNet").textContent = `${usd(r.homeNetProfit)} (${r.homeMarginPct.toFixed(0)}%)`;
+        $("outPodNet").textContent = `${usd(r.podNetProfit)} (${r.podMarginPct.toFixed(0)}%)`;
+        $("outWinner").textContent = r.betterFulfillment;
+        $("kpiHome").className = "kpi " + (r.homeNetProfit > 0 ? "good" : "bad");
+        $("kpiPod").className = "kpi " + (r.podNetProfit > 0 ? "good" : "bad");
+
+        const rows = [
+          [`Filament (${r.totalGrams}g incl. AMS purge)`, usd(r.filamentCost)],
+          ["Electricity", usd(r.electricityCost)],
+          ["Machine Depreciation", usd(r.depreciationCost)],
+          ["Failure-Adjusted Print Cost", usd(r.failureAdjustedPrintCost)],
+          ["Box + Postage", usd(val("packShip"))],
+          ["Etsy / TikTok Channel Fees", usd(r.channelFees)],
+        ];
+        $("printBody").innerHTML = rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join("") +
+          `<tr class="total"><td>Home Net Profit / Unit</td><td>${usd(r.homeNetProfit)} (${r.homeMarginPct.toFixed(1)}%)</td></tr>` +
+          `<tr><td><strong>Angled.io POD Net Profit (0 Labor)</strong></td><td><strong>${usd(r.podNetProfit)} (${r.podMarginPct.toFixed(1)}%)</strong></td></tr>`;
+      }
+
+      document.querySelectorAll(".tab-btn").forEach(b => b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(x => x.classList.toggle("active", x === b));
+        const p = PRINTERS[b.dataset.printer];
+        $("printerWatts").value = p.watts;
+        $("machineDep").value = p.dep;
+        recalc();
+      }));
+      document.querySelectorAll("input").forEach(i => i.addEventListener("input", recalc));
+
+      $("gcodeInput").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        f.slice(0, 65536).text().then(head => {
+          const parsed = MutafyMath.parseGcodeMetadata(head);
+          if (parsed.grams) $("modelGrams").value = parsed.grams;
+          if (parsed.hours) $("printHours").value = parsed.hours;
+          $("gcodeMsg").textContent = (parsed.grams || parsed.hours)
+            ? `Parsed ${f.name}: ${parsed.grams ?? "?"}g, ${parsed.hours ?? "?"}h`
+            : `Read ${f.name} — no standard Bambu/Orca header comments found; enter values manually.`;
+          recalc();
+        });
+      });
+
+      $("quotePngBtn").addEventListener("click", () => {
+        if (!lastRes) return;
+        const c = $("quoteCanvas");
+        const ctx = c.getContext("2d");
+        ctx.fillStyle = "#0f172a";
+        ctx.fillRect(0, 0, c.width, c.height);
+        ctx.fillStyle = "#34d399";
+        ctx.font = "bold 18px sans-serif";
+        ctx.fillText(brandName.toUpperCase() + " · 3D PRINT QUOTE & MARGIN SHEET", 48, 62);
+        ctx.fillStyle = "#ffffff";
+        ctx.font = "bold 38px sans-serif";
+        ctx.fillText(`Home Net: ${usd(lastRes.homeNetProfit)}  |  POD Net: ${usd(lastRes.podNetProfit)}`, 48, 128);
+        ctx.fillStyle = "#cbd5e1";
+        ctx.font = "22px sans-serif";
+        [
+          `Filament Used (incl. AMS purge): ${lastRes.totalGrams}g (${usd(lastRes.filamentCost)})`,
+          `Failure-Adjusted Print Cost: ${usd(lastRes.failureAdjustedPrintCost)}  |  Channel Fees: ${usd(lastRes.channelFees)}`,
+          `Suggested Retail: ${usd(val("sellPrice"))}  |  Recommended Fulfillment: ${lastRes.betterFulfillment}`,
+        ].forEach((l, i) => ctx.fillText(l, 48, 210 + i * 56));
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "16px sans-serif";
+        ctx.fillText("Quoted free · " + brandName + " 3D Print Profit Calculator", 48, 495);
+        const a = document.createElement("a");
+        a.download = "3d-print-profit-quote.png";
+        a.href = c.toDataURL("image/png");
+        a.click();
+      });
+
+      fetch("../brand.json").then(r => r.json()).then(b => {
+        brandName = b.brand_name;
+        document.querySelectorAll("[data-brand-name]").forEach(el => el.textContent = b.brand_name);
+        document.querySelectorAll("[data-polar-maker]").forEach(el => el.href = b.polar_maker_kit_checkout);
+      }).catch(() => {});
+
+      recalc();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

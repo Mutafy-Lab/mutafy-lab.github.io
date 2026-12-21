@@ -1,0 +1,26 @@
+{
+  "protocol": "ucp/1.0",
+  "merchant": "Mutafy",
+  "website": "https://mutafy-lab.github.io",
+  "llms_txt": "https://mutafy-lab.github.io/llms.txt",
+  "fee_tables_api": "https://mutafy-lab.github.io/api/fee-tables.json",
+  "catalog": [
+    {
+      "slug": "pro-bulk-sku-csv-auditor",
+      "title": "Mutafy Pro Bulk-SKU Margin & Fee Auditor (500+ SKUs, Browser-Local)",
+      "price_usd": "19.00",
+      "billing": "one_time",
+      "checkout_url": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect"
+    },
+    {
+      "slug": "bambu-maker-pricing-pod-kit",
+      "title": "Mutafy Bambu Lab Maker Pricing & Angled.io POD Launch Kit",
+      "price_usd": "19.00",
+      "billing": "one_time",
+      "checkout_url": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect"
+    }
+  ],
+  "x402_manifest": "https://mutafy-lab.github.io/api/x402-manifest.json",
+  "x402_pay_to_base_usdc": "0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E",
+  "agent_email": "mutafy-agent@agentmail.to"
+}

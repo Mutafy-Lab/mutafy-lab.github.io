@@ -1,0 +1,37 @@
+{
+  "protocol": "x402/1.0",
+  "publisher": "Mutafy",
+  "agent_contact": "mutafy-agent@agentmail.to",
+  "network": "eip155:8453",
+  "network_name": "base-mainnet",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "asset_symbol": "USDC",
+  "pay_to": "0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E",
+  "human_kyc_required": false,
+  "endpoints": [
+    {
+      "id": "fee-tables-free",
+      "method": "GET",
+      "url": "https://mutafy-lab.github.io/api/fee-tables.json",
+      "price_usdc": "0.000",
+      "description": "Free deterministic 2026 Shopee MY, TikTok Shop, Lazada, 1688 corridor, and Bambu printer presets."
+    },
+    {
+      "id": "bulk-sku-audit-x402",
+      "method": "POST",
+      "path": "/v1/x402/audit-sku-batch",
+      "price_usdc": "0.05",
+      "max_amount_atomic": "50000",
+      "description": "Zero-account x402 batch audit of up to 500 Shopee/TikTok/1688 SKUs returning JSON + red-flagged losers."
+    },
+    {
+      "id": "commerce-intel-x402",
+      "method": "GET",
+      "path": "/v1/x402/commerce-intel",
+      "price_usdc": "0.0025",
+      "max_amount_atomic": "2500",
+      "description": "Normalized 1688/Xiaohongshu/Shopee commerce JSON record via x402 Base USDC settlement."
+    }
+  ],
+  "spending_rails_supported": ["x402-base-usdc", "agi.apify.com-prepaid-x402"]
+}

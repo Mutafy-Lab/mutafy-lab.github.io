@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "publisher": "Mutafy",
+  "updated_date": "2026-12-19",
+  "marketplaces": {
+    "shopee_my": {
+      "currency": "MYR",
+      "symbol": "RM",
+      "commission_pct": 7.5,
+      "txn_fee_pct": 3.5,
+      "programme_pct": 5.5,
+      "affiliate_pct": 0.0,
+      "flat_support_fee": 0.50,
+      "fee_tax_pct": 8.0,
+      "notes": "8% SST applies to the sum of marketplace commission, transaction fee, programme fees, and RM0.50 Platform Support Fee."
+    },
+    "tiktok_my": {
+      "currency": "MYR",
+      "symbol": "RM",
+      "commission_pct": 6.5,
+      "txn_fee_pct": 3.5,
+      "programme_pct": 3.0,
+      "affiliate_pct": 12.0,
+      "flat_support_fee": 0.50,
+      "fee_tax_pct": 8.0
+    },
+    "tiktok_us": {
+      "currency": "USD",
+      "symbol": "$",
+      "commission_pct": 6.0,
+      "txn_fee_pct": 2.9,
+      "programme_pct": 0.0,
+      "affiliate_pct": 15.0,
+      "flat_support_fee": 0.30,
+      "fee_tax_pct": 0.0
+    },
+    "lazada_my": {
+      "currency": "MYR",
+      "symbol": "RM",
+      "commission_pct": 7.0,
+      "txn_fee_pct": 3.5,
+      "programme_pct": 5.0,
+      "affiliate_pct": 0.0,
+      "flat_support_fee": 0.00,
+      "fee_tax_pct": 8.0
+    }
+  },
+  "import_corridors_1688": {
+    "CN_to_MY": { "fx_from_rmb": 0.62, "duty_or_lvg_pct": 10.0, "currency": "MYR" },
+    "CN_to_SG": { "fx_from_rmb": 0.19, "duty_or_lvg_pct": 9.0, "currency": "SGD" },
+    "CN_to_UK": { "fx_from_rmb": 0.11, "duty_or_lvg_pct": 20.0, "currency": "GBP" },
+    "CN_to_US": { "fx_from_rmb": 0.14, "duty_or_lvg_pct": 15.0, "currency": "USD" }
+  },
+  "bambu_printers": {
+    "a1_mini": { "avg_watts": 95, "hourly_depreciation_usd": 0.25 },
+    "p1s": { "avg_watts": 120, "hourly_depreciation_usd": 0.35 },
+    "x1c": { "avg_watts": 145, "hourly_depreciation_usd": 0.50 }
+  }
+}

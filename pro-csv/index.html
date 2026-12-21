@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pro Bulk-SKU Margin Auditor &amp; CSV Exporter ($19 Pack) — Mutafy</title>
+  <meta name="description" content="Audit 500+ Shopee, TikTok Shop, and 1688 SKUs 100% locally in your browser with zero store OAuth login. Export full audited CSV with red-flagged losers and minimum 20% margin prices." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/pro-csv/" />
+  <link rel="alternate" type="text/markdown" href="https://mutafy-lab.github.io/llms-full.txt" />
+  <meta property="og:site_name" content="Mutafy" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Pro Bulk-SKU Margin Auditor &amp; CSV Exporter — Mutafy" />
+  <meta property="og:description" content="Audit 500+ Shopee, TikTok Shop, and 1688 SKUs 100% locally in your browser with zero store OAuth login." />
+  <meta name="twitter:card" content="summary" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Mutafy Pro Bulk-SKU Margin Auditor",
+        "url": "https://mutafy-lab.github.io/pro-csv/",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web",
+        "offers": {"@type": "Offer", "price": "19.00", "priceCurrency": "USD"}
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Does Mutafy Pro Bulk-SKU Auditor upload my catalog CSV to any server?", "acceptedAnswer": {"@type": "Answer", "text": "No. All CSV parsing, 2026 fee math, and audited CSV export execute 100% inside your browser locally."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="../"><span class="brand-mark">M</span><span data-brand-name>Mutafy</span></a>
+      <nav class="nav">
+        <a href="../">All Tools</a>
+        <a href="../profit/">Profit Calculator</a>
+        <a href="../3d-print/">Bambu 3D Print</a>
+        <a class="active" href="./">Pro Bulk-SKU Auditor</a>
+      </nav>
+    </header>
+
+    <div class="eyebrow">Pro Deliverable · 100% Offline Browser-Local · Zero Store OAuth</div>
+    <h1>Bulk-SKU Margin Auditor &amp; CSV Exporter</h1>
+    <p class="lead">Upload up to 1,000+ SKUs (<code>sku,sell_price,cogs</code>). Flags every money-losing SKU after 2026 SST, support fees, affiliate cuts, and return shrinkage — then downloads a clean audited CSV ready for Excel/Google Sheets.</p>
+    <section class="aeo-answer" aria-label="Direct Answer">
+      <strong class="aeo-tag">Quick Answer · Zero-OAuth Bulk Margin Audit</strong>
+      <p><strong>Mutafy Pro Bulk-SKU Auditor ($19 one-time)</strong> processes up to 1,000+ Shopee MY, TikTok Shop, and Lazada SKUs offline in your browser, outputting exact net profit, 8% SST on fees, break-even ROAS, and minimum 20%-margin price per SKU. Updated <time datetime="2026-12-19">2026-12-19</time>.</p>
+    </section>
+
+    <div class="card" style="margin-bottom:18px;">
+      <h2>1. Channel Fee Profile &amp; Upload CSV</h2>
+      <div class="form-grid" style="margin-bottom:14px;">
+        <label class="field">Marketplace Preset
+          <select id="presetSel">
+            <option value="shopee_my">Shopee MY (7.5% comm + 3.5% txn + 5.5% prog + RM0.50 + 8% SST)</option>
+            <option value="tiktok_my">TikTok Shop MY (6.5% comm + 3.5% txn + 3% prog + 12% aff + RM0.50 + 8% SST)</option>
+            <option value="tiktok_us">TikTok Shop US (6% comm + 2.9% txn + 15% aff + $0.30)</option>
+            <option value="lazada_my">Lazada MY (7% comm + 3.5% txn + 5% prog + 8% SST)</option>
+          </select>
+        </label>
+        <label class="field">Avg Ad Spend / Order<input id="adSpend" type="number" step="0.1" value="4.00" /></label>
+        <label class="field">Packaging + Seller Ship / Order<input id="packShip" type="number" step="0.1" value="2.20" /></label>
+        <label class="field">Return Rate (%)<input id="retPct" type="number" step="0.5" value="4" /></label>
+      </div>
+
+      <label class="dropzone" for="bulkFile">
+        <strong>Click to upload your SKU catalog CSV</strong> (columns: <code>sku,sell_price,cogs</code>)
+        <input id="bulkFile" type="file" accept=".csv,text/csv" style="display:none;" />
+      </label>
+      <div class="actions">
+        <button id="demoBtn" class="btn btn-ghost" type="button">Load 12-SKU Demo Catalog</button>
+        <button id="exportCsvBtn" class="btn btn-primary" type="button" disabled>Download Full Audited CSV ↓</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px;">
+        <h2 style="margin:0;">Audit Results</h2>
+        <div class="tabs" style="margin:0;">
+          <button class="tab-btn active" data-filter="all" type="button">All SKUs</button>
+          <button class="tab-btn" data-filter="losers" type="button">Losing Money Only</button>
+          <button class="tab-btn" data-filter="winners" type="button">Healthy (&gt;=15%)</button>
+        </div>
+      </div>
+
+      <div class="kpi-row">
+        <div class="kpi"><div class="k-label">SKUs Audited</div><div id="kTotal" class="k-val">0</div></div>
+        <div id="kLoserBox" class="kpi bad"><div class="k-label">Money-Losing SKUs</div><div id="kLosers" class="k-val">0</div></div>
+        <div class="kpi good"><div class="k-label">Avg Net Margin</div><div id="kAvgMargin" class="k-val">0.0%</div></div>
+      </div>
+
+      <div style="overflow-x:auto;">
+        <table class="breakdown">
+          <thead>
+            <tr><th>SKU</th><th>Sell Price</th><th>COGS</th><th>Total Fees</th><th>Net Profit</th><th>Margin</th><th>Min Price (20%)</th><th>Status</th></tr>
+          </thead>
+          <tbody id="auditBody"><tr><td colspan="8" style="text-align:center;color:var(--muted);">Upload a CSV or click "Load 12-SKU Demo Catalog" above.</td></tr></tbody>
+        </table>
+      </div>
+    </div>
+
+    <footer class="foot">
+      <div><strong data-brand-name>Mutafy</strong> · Pro Bulk-SKU Auditor (zero cloud upload, 100% browser-local)</div>
+    </footer>
+  </div>
+
+  <script src="../assets/math.js"></script>
+  <script src="../assets/theme-loader.js"></script>
+  <script>
+    (function () {
+      const PRESETS = {
+        shopee_my: { cur: "RM", comm: 7.5, txn: 3.5, prog: 5.5, aff: 0, flat: 0.50, tax: 8 },
+        tiktok_my: { cur: "RM", comm: 6.5, txn: 3.5, prog: 3.0, aff: 12.0, flat: 0.50, tax: 8 },
+        tiktok_us: { cur: "$",  comm: 6.0, txn: 2.9, prog: 0.0, aff: 15.0, flat: 0.30, tax: 0 },
+        lazada_my: { cur: "RM", comm: 7.0, txn: 3.5, prog: 5.0, aff: 0, flat: 0.00, tax: 8 },
+      };
+      let rawRows = [];
+      let audited = [];
+      let filterMode = "all";
+      const $ = id => document.getElementById(id);
+
+      function parseCsv(text) {
+        const lines = String(text || "").trim().split(/\r?\n/).filter(Boolean);
+        const out = [];
+        for (let i = 1; i < lines.length; i++) {
+          const cols = lines[i].split(",").map(s => s.trim());
+          if (cols.length < 3) continue;
+          const sp = Number(cols[1]), cg = Number(cols[2]);
+          if (Number.isFinite(sp) && Number.isFinite(cg)) out.push({ sku: cols[0], sell: sp, cogs: cg });
+        }
+        return out;
+      }
+
+      function recompute() {
+        const key = $("presetSel").value;
+        const p = PRESETS[key];
+        const ad = Number($("adSpend").value || 0);
+        const pack = Number($("packShip").value || 0);
+        const ret = Number($("retPct").value || 0);
+        audited = rawRows.map(row => {
+          const r = MutafyMath.calcMarketplaceProfit({
+            platform: key, sellPrice: row.sell, cogs: row.cogs,
+            commissionPct: p.comm, txnFeePct: p.txn, programmePct: p.prog,
+            affiliatePct: p.aff, flatSupportFee: p.flat, feeTaxPct: p.tax,
+            shippingPackaging: pack, adSpendPerOrder: ad, returnRatePct: ret,
+          });
+          const status = r.netProfit < 0 ? "LOSING" : (r.netMarginPct < 15 ? "THIN" : "HEALTHY");
+          return { sku: row.sku, cur: p.cur, status, ...r };
+        });
+        render();
+      }
+
+      function render() {
+        const losers = audited.filter(x => x.status === "LOSING").length;
+        const avgM = audited.length ? audited.reduce((a, b) => a + b.netMarginPct, 0) / audited.length : 0;
+        $("kTotal").textContent = String(audited.length);
+        $("kLosers").textContent = String(losers);
+        $("kAvgMargin").textContent = avgM.toFixed(1) + "%";
+        $("exportCsvBtn").disabled = audited.length === 0;
+
+        const list = audited.filter(x => {
+          if (filterMode === "losers") return x.status === "LOSING";
+          if (filterMode === "winners") return x.status === "HEALTHY";
+          return true;
+        });
+        if (!list.length) {
+          $("auditBody").innerHTML = `<tr><td colspan="8" style="text-align:center;color:var(--muted);">No matching SKUs.</td></tr>`;
+          return;
+        }
+        $("auditBody").innerHTML = list.map(x => `
+          <tr>
+            <td><strong>${x.sku}</strong></td>
+            <td>${x.cur} ${x.sellPrice.toFixed(2)}</td>
+            <td>${x.cur} ${x.cogs.toFixed(2)}</td>
+            <td>${x.cur} ${x.totalMarketplaceFees.toFixed(2)}</td>
+            <td><span class="pill ${x.netProfit >= 0 ? "good" : "bad"}">${x.cur} ${x.netProfit.toFixed(2)}</span></td>
+            <td>${x.netMarginPct.toFixed(1)}%</td>
+            <td>${x.minPrice20Pct ? (x.cur + " " + x.minPrice20Pct.toFixed(2)) : "N/A"}</td>
+            <td><span class="pill ${x.status === "HEALTHY" ? "good" : (x.status === "LOSING" ? "bad" : "")}">${x.status}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      function exportCsv() {
+        const header = ["sku", "platform", "sell_price", "cogs", "total_fees", "sst_on_fees", "net_profit", "net_margin_pct", "break_even_roas", "min_price_20pct", "status"];
+        const lines = [header.join(",")].concat(
+          audited.map(x => [
+            x.sku, x.platform, x.sellPrice, x.cogs, x.totalMarketplaceFees, x.sstOnFees,
+            x.netProfit, x.netMarginPct, x.breakEvenRoas ?? "", x.minPrice20Pct ?? "", x.status
+          ].join(","))
+        );
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8" });
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(blob);
+        a.download = "audited-sku-margins.csv";
+        a.click();
+      }
+
+      $("bulkFile").addEventListener("change", e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        f.text().then(t => { rawRows = parseCsv(t); recompute(); });
+      });
+      $("demoBtn").addEventListener("click", () => {
+        rawRows = parseCsv(
+          "sku,sell_price,cogs\nCASE-MAG-01,24.90,14.50\nDESK-MAT-XL,59.00,18.00\nLED-CLIP-02,19.90,11.80\nSTAND-ALUM,79.00,22.00\nCABLE-BOX,34.90,16.90\nTRAVEL-POUCH,44.90,15.20\nKEYCAP-SET,89.00,29.00\nTCG-DECKBOX,39.90,10.50\nUSB-HUB-7P,49.00,26.00\nPHONE-GRIP,15.90,8.20\nDESK-LAMP,119.00,41.00\nMAG-MOUNT,29.90,15.80"
+        );
+        recompute();
+      });
+      $("exportCsvBtn").addEventListener("click", exportCsv);
+      ["presetSel", "adSpend", "packShip", "retPct"].forEach(id => $(id).addEventListener("change", recompute));
+      document.querySelectorAll("[data-filter]").forEach(b => b.addEventListener("click", () => {
+        filterMode = b.dataset.filter;
+        document.querySelectorAll("[data-filter]").forEach(x => x.classList.toggle("active", x === b));
+        render();
+      }));
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+{
+  "active_theme": "clean-swiss",
+  "themes": {
+    "clean-swiss": {
+      "label": "Clean Swiss (Default)",
+      "bg": "#f8f9fb",
+      "surface": "#ffffff",
+      "surface_alt": "#f1f4f8",
+      "ink": "#0f172a",
+      "muted": "#475569",
+      "border": "#e2e8f0",
+      "accent": "#0f62fe",
+      "accent_hover": "#0043ce",
+      "radius": "12px"
+    },
+    "alchemy-obsidian": {
+      "label": "Alchemy Obsidian (Gold Accent)",
+      "bg": "#0b0f17",
+      "surface": "#131926",
+      "surface_alt": "#1b2436",
+      "ink": "#f8fafc",
+      "muted": "#94a3b8",
+      "border": "#263248",
+      "accent": "#d97706",
+      "accent_hover": "#b45309",
+      "radius": "10px"
+    },
+    "emerald-mint": {
+      "label": "Emerald Mint (Fintech)",
+      "bg": "#f4faf7",
+      "surface": "#ffffff",
+      "surface_alt": "#e6f4ed",
+      "ink": "#062c22",
+      "muted": "#3d6358",
+      "border": "#cbe4d8",
+      "accent": "#059669",
+      "accent_hover": "#047857",
+      "radius": "14px"
+    },
+    "warm-terracotta": {
+      "label": "Warm Editorial",
+      "bg": "#fbf8f4",
+      "surface": "#ffffff",
+      "surface_alt": "#f3ece3",
+      "ink": "#1f1a17",
+      "muted": "#665a52",
+      "border": "#e5dacd",
+      "accent": "#c2410c",
+      "accent_hover": "#9a3412",
+      "radius": "10px"
+    }
+  }
+}
