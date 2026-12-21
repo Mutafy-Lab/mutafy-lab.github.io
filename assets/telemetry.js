@@ -11,7 +11,7 @@
   function basePrefix() {
     var p = window.location.pathname;
     if (/\/source\/[^/]+\/?/.test(p)) return "../../";
-    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors)\/?/.test(p)) {
+    if (/\/(source|profit|3d-print|pro-csv|currency-converter|landmarks|shopee-my|shopee-sg|shopee-id|shopee-th|shopee-ph|shopee-vn|tiktok-shop|1688-landed-cost|aeo-audit|my-sg-payroll|scrapling-mcp|actors|health-check)\/?/.test(p)) {
       return "../";
     }
     return "./";
@@ -126,6 +126,7 @@
     var landmark = el.getAttribute && (el.getAttribute("data-landmark") || el.getAttribute("data-landmark-id"));
 
     if (/buy\.polar\.sh|polar\.sh\/checkout/i.test(href) || el.hasAttribute("data-polar-csv") || el.hasAttribute("data-polar-maker")) {
+      if (/polar_cl_r5dRSSvB/.test(href) || /health-check/.test(window.location.pathname)) return ["click", "cta_polar_health_9usd", txt || "Pay $9 Health Pack"];
       if (/polar_cl_Vlpw4Kl8/.test(href) || /aeo-audit/.test(window.location.pathname)) return ["click", "cta_polar_aeo_9usd", txt || "Pay $9 AEO Pack"];
       if (/polar_cl_4PAC9GQn/.test(href) || /\/actors/.test(window.location.pathname)) return ["click", "cta_polar_actor_19usd", txt || "Pay $19 Actor Bundle"];
       if (/polar_cl_41xlGoCn/.test(href) || /3d-print/.test(window.location.pathname)) return ["click", "cta_polar_3d_9usd", txt || "Pay $9 3D Maker Kit"];

@@ -134,13 +134,25 @@
       <div class="kpis" id="kpi-grid"></div>
 
       <section class="card" style="margin-bottom:16px;">
-        <h3>Multi-Test Experiment Leaderboard <span>Compare all 6 live test runs side-by-side by $ CTA CTR</span></h3>
+        <h3>Multi-Test Experiment Leaderboard &amp; 7-Day Kill / Scale Engine <span>Kill &lt;1% CTR after 30+ visitors · Double down &gt;=3% CTR</span></h3>
         <div class="scroll-x">
           <table>
             <thead>
-              <tr><th>Experiment</th><th class="num">Views</th><th class="num">Uniq</th><th class="num">Clicks</th><th class="num">$ CTA</th><th class="num">$ CTR</th></tr>
+              <tr><th>Experiment</th><th class="num">Views</th><th class="num">Uniq</th><th class="num">Clicks</th><th class="num">$ CTA</th><th class="num">$ CTR</th><th>Verdict</th></tr>
             </thead>
             <tbody id="tb-experiments"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" style="margin-bottom:16px;">
+        <h3>Live Human Chat Inbox <span>Zero-login visitor discussions &amp; WhatsApp/Telegram/LINE/Email handles</span></h3>
+        <div class="scroll-x">
+          <table>
+            <thead>
+              <tr><th>UTC</th><th>Thread</th><th>Sender</th><th>Page</th><th>Handle</th><th>Message</th></tr>
+            </thead>
+            <tbody id="tb-chats"></tbody>
           </table>
         </div>
       </section>
@@ -284,9 +296,16 @@
         ).join("");
 
         const exps = data.experiments || [];
-        $("tb-experiments").innerHTML = exps.length ? exps.map(r =>
-          `<tr><td><strong>${esc(r.experiment)}</strong></td><td class="num">${r.pageviews}</td><td class="num">${r.unique_visitors}</td><td class="num">${r.clicks}</td><td class="num" style="color:var(--green);font-weight:700">${r.revenue_clicks}</td><td class="num">${r.ctr_pct}%</td></tr>`
-        ).join("") : `<tr><td colspan="6" class="mono">Waiting for experiment visits...</td></tr>`;
+        $("tb-experiments").innerHTML = exps.length ? exps.map(r => {
+          const v = r.verdict || "COLLECTING";
+          const cls = v === "DOUBLE DOWN" ? "rev" : v === "KILL" ? "" : "tab";
+          return `<tr><td><strong>${esc(r.experiment)}</strong></td><td class="num">${r.pageviews}</td><td class="num">${r.unique_visitors}</td><td class="num">${r.clicks}</td><td class="num" style="color:var(--green);font-weight:700">${r.revenue_clicks}</td><td class="num">${r.ctr_pct}%</td><td><span class="tag ${cls}">${esc(v)}</span></td></tr>`;
+        }).join("") : `<tr><td colspan="7" class="mono">Waiting for experiment visits...</td></tr>`;
+
+        const chats = data.recent_chats || [];
+        $("tb-chats").innerHTML = chats.length ? chats.map(c =>
+          `<tr><td class="mono">${esc((c.ts_utc||"").replace("T"," ").replace("Z",""))}</td><td class="mono">${esc(c.thread_id)}</td><td><span class="tag ${c.sender==='user'?'photo':'tab'}">${esc(c.sender)}</span></td><td class="mono">${esc(c.path)}</td><td class="mono">${esc(c.contact_handle || "—")}</td><td>${esc(c.message)}</td></tr>`
+        ).join("") : `<tr><td colspan="6" class="mono">No visitor chats yet — live widget active on all pages.</td></tr>`;
 
         const srcs = data.sources || [];
         $("tb-sources").innerHTML = srcs.length ? srcs.map(r =>
