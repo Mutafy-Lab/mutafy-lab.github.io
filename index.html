@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Mutafy — Asia &amp; SEA E-Commerce Profit, Currency Converter &amp; 3D Print Calculators</title>
-  <meta name="description" content="Calculate real pocket profit across Shopee MY/SG/ID/TH/PH/VN, TikTok Shop, Lazada, 1688 China landed freight, 14 Asian currencies, and Bambu 3D print waste. Zero login, 100% browser-local." />
+  <title>Mutafy — Horizontal Asia Commerce Profit Studio, 14-Currency FX &amp; $2 Setup</title>
+  <meta name="description" content="Horizontal interactive commerce studio over 14 Asian capital cityscapes. Check Shopee MY/SG/ID/TH/PH/VN fees, TikTok affiliate ROAS, 1688 RMB FX, Bambu 3D print profit, and sign up for a $2 setup." />
   <link rel="canonical" href="https://mutafy-lab.github.io/" />
   <link rel="alternate" type="application/atom+xml" title="Mutafy SEA Fee &amp; Tool Updates" href="https://mutafy-lab.github.io/feed.xml" />
   <link rel="alternate" type="text/markdown" title="Mutafy LLM Reference" href="https://mutafy-lab.github.io/llms.txt" />
   <meta property="og:site_name" content="Mutafy" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mutafy — Asia &amp; SEA True Net Profit + Live FX Calculators" />
-  <meta property="og:description" content="Soft, instant browser-local profit calculators for Shopee MY/SG/ID/TH/PH/VN, TikTok Shop affiliate ROAS, 1688 RMB landed cost, 14 Asian currencies, and Bambu Lab 3D printing." />
+  <meta property="og:title" content="Mutafy — Horizontal Asia Profit Studio &amp; $2 Setup" />
+  <meta property="og:description" content="Glide across 5 live tools over 14 Asian capital skylines: Shopee SEA &amp; TikTok profit, 14-currency 1688 FX, Bambu 3D print, offline CSV audit, and easy $2 setup." />
   <meta property="og:url" content="https://mutafy-lab.github.io/" />
   <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card.png" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,7 +26,7 @@
         "@id": "https://mutafy-lab.github.io/#org",
         "name": "Mutafy",
         "url": "https://mutafy-lab.github.io/",
-        "description": "Zero-login, browser-local profit calculators, Pan-Asia currency converter, and structured cross-border commerce fee tables."
+        "description": "Zero-login, browser-local horizontal profit studio, 14-currency Pan-Asia FX converter, and $2 starter setup for cross-border sellers."
       },
       {
         "@type": "WebSite",
@@ -37,447 +37,395 @@
       },
       {
         "@type": "ItemList",
-        "name": "Mutafy Asia & SEA Commerce Calculators",
+        "name": "Mutafy Horizontal Commerce Studio Tools",
         "itemListElement": [
           {"@type": "ListItem", "position": 1, "name": "Shopee MY/SG/ID/TH/PH/VN, TikTok Shop & 1688 True Net Profit Calculator", "url": "https://mutafy-lab.github.io/profit/"},
           {"@type": "ListItem", "position": 2, "name": "Pan-Asia 14-Currency & 1688 RMB Cross-Border FX Converter", "url": "https://mutafy-lab.github.io/currency-converter/"},
           {"@type": "ListItem", "position": 3, "name": "Bambu Lab 3D Print-to-Profit & Angled.io POD Calculator", "url": "https://mutafy-lab.github.io/3d-print/"},
-          {"@type": "ListItem", "position": 4, "name": "Pro Bulk-SKU Margin Auditor & CSV Exporter ($19 one-time)", "url": "https://mutafy-lab.github.io/pro-csv/"}
+          {"@type": "ListItem", "position": 4, "name": "Pro Bulk-SKU Margin Auditor & $2 Starter Setup", "url": "https://mutafy-lab.github.io/pro-csv/"}
         ]
       }
     ]
   }
   </script>
 </head>
-<body class="has-sticky-bar">
+<body class="h-mode">
+  <!-- Sticky Frosted Topbar with Horizontal Station Pills + Currency/Cityscape Switcher -->
   <div class="topbar-shell">
     <div class="topbar-inner">
-      <a class="brand" href="./">
+      <a class="brand" href="#panel-profit" data-jump="0">
         <span class="brand-mark" aria-hidden="true">
           <svg width="17" height="17" viewBox="0 0 16 16" fill="none"><path d="M2 13V3h2.6l3.4 5.4L11.4 3H14v10h-2.4V7.1L8.8 11.4H7.2L4.4 7.1V13H2z" fill="currentColor"/></svg>
         </span>
         <span data-brand-name>Mutafy</span>
-        <span class="brand-tag">ASIA · 2026</span>
+        <span class="brand-tag">ASIA · 14 FX</span>
       </a>
       <div class="nav-cluster">
-        <nav class="nav" aria-label="Primary">
-          <a class="active" href="./">Overview</a>
-          <a href="./profit/">Profit</a>
-          <a href="./currency-converter/">FX Asia</a>
-          <a href="./3d-print/">3D Print</a>
-          <a class="nav-cta" href="./pro-csv/">CSV Audit</a>
+        <nav class="nav" aria-label="Horizontal studio panels">
+          <a class="active" href="#panel-profit" data-jump="0">01 Profit</a>
+          <a href="#panel-fx" data-jump="1">02 Asia FX</a>
+          <a href="#panel-3d" data-jump="2">03 3D Print</a>
+          <a href="#panel-csv" data-jump="3">04 CSV Audit</a>
+          <a class="nav-cta" href="#panel-setup" data-jump="4">$2 Setup</a>
         </nav>
-        <div class="cur-select-wrap" title="Display pocket profit in your home currency">
-          <select id="globalCurSel" aria-label="Home display currency"></select>
+        <div class="cur-select-wrap" title="Switch currency, background cityscape & calculator">
+          <select id="globalCurSel" aria-label="Currency and capital cityscape theme"></select>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="wrap">
-    <main>
-      <!-- Artistic Soft-Vibrant Asian Split Conversion Hero -->
-      <section class="hero-split" aria-label="Instant Pan-Asia Net Profit Calculator">
-        <div>
-          <div class="eyebrow"><span class="eyebrow-dot"></span>Built for SEA &amp; Asia Sellers · 14 Currencies · Zero Login</div>
-          <h1>See what Shopee &amp; TikTok <span class="h1-accent">actually leave</span> in your pocket.</h1>
-          <p class="lead">From Malaysia 8% SST and Singapore 9% GST to Indonesia 11% PPN, Thailand 7% VAT, Philippines 12% VAT, and 1688 RMB landed cost — audit any SKU locally in seconds.</p>
+  <!-- Horizontal Panoramic Deck Floating Over the Live Full-Bleed Capital Cityscape -->
+  <main id="hDeck" class="h-deck" aria-label="Mutafy Horizontal Commerce Studio">
 
-          <div class="proof-strip" aria-label="Verified 2026 Asian commerce benchmarks">
-            <div class="proof-tile">
-              <div class="pt-num">6 SEA</div>
-              <div class="pt-lbl">Shopee &amp; TikTok fee engines</div>
+    <!-- ============================================================
+         PANEL 01: INSTANT ASIA PROFIT AUTOPSY
+         ============================================================ -->
+    <section id="panel-profit" class="h-slide" data-slide="0" aria-label="01 Instant Profit Check">
+      <div class="h-stage">
+        <div class="h-glass">
+          <div class="h-split">
+            <div>
+              <div class="h-slide-kicker">
+                <span class="h-step-num">01 / 05 · LIVE MARGIN CHECK</span>
+                <span class="pill" id="heroChannelBadge">Shopee MY · 8% SST + RM0.50</span>
+              </div>
+              <h1 style="font-size:clamp(26px,3.2vw,42px);margin-bottom:10px;">See what Shopee &amp; TikTok <span class="h1-accent">actually leave</span> in your pocket.</h1>
+              <p class="lead" style="margin-bottom:16px;font-size:15px;">Pick any Asian currency above to switch the city skyline, fee table, and calculator together. Zero store login, 100% browser-local.</p>
+
+              <div class="tabs market-grid" role="tablist" aria-label="Quick market presets" style="margin-bottom:14px;">
+                <button class="tab-btn active" data-hpreset="shopee_my" type="button">🇲🇾 Shopee MY</button>
+                <button class="tab-btn" data-hpreset="shopee_sg" type="button">🇸🇬 Shopee SG</button>
+                <button class="tab-btn" data-hpreset="shopee_id" type="button">🇮🇩 Shopee ID</button>
+                <button class="tab-btn" data-hpreset="shopee_th" type="button">🇹🇭 Shopee TH</button>
+                <button class="tab-btn" data-hpreset="shopee_ph" type="button">🇵🇭 Shopee PH</button>
+                <button class="tab-btn" data-hpreset="tiktok_us" type="button">🇺🇸 TikTok US</button>
+              </div>
+
+              <div class="actions" style="margin-top:0;">
+                <button class="btn btn-primary" type="button" data-jump="4">Get $2 Full Setup</button>
+                <button class="btn btn-ghost" type="button" data-jump="1">Next: 14-FX Converter →</button>
+                <a id="heroOpenFullBtn" class="btn btn-ghost btn-sm" href="./profit/">Full Page</a>
+              </div>
             </div>
-            <div class="proof-tile jade">
-              <div class="pt-num">14 FX</div>
-              <div class="pt-lbl">Live Asian currencies + RMB</div>
-            </div>
-            <div class="proof-tile blue">
-              <div class="pt-num">0 B</div>
-              <div class="pt-lbl">Seller data sent to servers</div>
-            </div>
-          </div>
 
-          <div class="actions">
-            <a id="heroOpenFullBtn" class="btn btn-primary" href="./profit/">Open Full Calculator</a>
-            <a class="btn btn-ghost" href="./currency-converter/">Asia FX Converter</a>
-          </div>
+            <!-- Interactive Margin Autopsy Right Half -->
+            <div>
+              <div class="slider-stack" style="margin-bottom:12px;">
+                <div class="slider-row">
+                  <div class="slider-top">
+                    <label class="slider-label" for="hSellNum">Selling Price</label>
+                    <div class="slider-input-wrap">
+                      <span class="slider-cur hcur">RM</span>
+                      <input id="hSellNum" type="number" step="0.5" min="1" value="49.90" aria-label="Selling price" />
+                    </div>
+                  </div>
+                  <input id="hSellRange" class="range" type="range" min="10" max="250" step="0.5" value="49.90" aria-label="Selling price slider" />
+                </div>
 
-          <ul class="trust-list">
-            <li><span class="trust-check">✓</span> Zero Seller Centre OAuth</li>
-            <li><span class="trust-check">✓</span> Instant MYR / SGD / IDR / THB / PHP / VND</li>
-            <li><span class="trust-check">✓</span> Export PNG &amp; CSV audits</li>
-          </ul>
-        </div>
+                <div class="slider-row">
+                  <div class="slider-top">
+                    <label class="slider-label" for="hCogsNum">Landed COGS (1688 + Freight + Duty)</label>
+                    <div class="slider-input-wrap">
+                      <span class="slider-cur hcur">RM</span>
+                      <input id="hCogsNum" type="number" step="0.5" min="0" value="16.00" aria-label="Landed COGS" />
+                    </div>
+                  </div>
+                  <input id="hCogsRange" class="range" type="range" min="1" max="150" step="0.5" value="16.00" aria-label="Landed COGS slider" />
+                </div>
 
-        <!-- Live Above-the-Fold Multi-Market Interactive Calculator Card -->
-        <div class="calc-hero-card" aria-label="Live Margin Autopsy">
-          <div class="calc-hero-head">
-            <div class="calc-hero-title">Live Asia Margin Autopsy</div>
-            <span class="live-badge" id="heroChannelBadge">Shopee MY · 8% SST + RM0.50</span>
-          </div>
-
-          <div class="tabs market-grid" role="tablist" aria-label="Asia marketplace presets">
-            <button class="tab-btn active" data-hpreset="shopee_my" type="button" role="tab" aria-selected="true">🇲🇾 Shopee MY</button>
-            <button class="tab-btn" data-hpreset="shopee_sg" type="button" role="tab" aria-selected="false">🇸🇬 Shopee SG</button>
-            <button class="tab-btn" data-hpreset="shopee_id" type="button" role="tab" aria-selected="false">🇮🇩 Shopee ID</button>
-            <button class="tab-btn" data-hpreset="shopee_th" type="button" role="tab" aria-selected="false">🇹🇭 Shopee TH</button>
-            <button class="tab-btn" data-hpreset="shopee_ph" type="button" role="tab" aria-selected="false">🇵🇭 Shopee PH</button>
-            <button class="tab-btn" data-hpreset="tiktok_us" type="button" role="tab" aria-selected="false">🇺🇸 TikTok US</button>
-          </div>
-
-          <div class="slider-stack">
-            <div class="slider-row">
-              <div class="slider-top">
-                <label class="slider-label" for="hSellNum">Selling Price</label>
-                <div class="slider-input-wrap">
-                  <span class="slider-cur hcur">RM</span>
-                  <input id="hSellNum" type="number" step="0.5" min="1" value="49.90" aria-label="Selling price" />
+                <div class="slider-row">
+                  <div class="slider-top">
+                    <label class="slider-label" for="hAdNum">Ad Spend per Order</label>
+                    <div class="slider-input-wrap">
+                      <span class="slider-cur hcur">RM</span>
+                      <input id="hAdNum" type="number" step="0.5" min="0" value="5.00" aria-label="Ad spend per order" />
+                    </div>
+                  </div>
+                  <input id="hAdRange" class="range" type="range" min="0" max="60" step="0.5" value="5.00" aria-label="Ad spend slider" />
                 </div>
               </div>
-              <input id="hSellRange" class="range" type="range" min="10" max="250" step="0.5" value="49.90" aria-label="Selling price slider" />
-            </div>
 
-            <div class="slider-row">
-              <div class="slider-top">
-                <label class="slider-label" for="hCogsNum">Landed COGS (1688 + Freight + Duty)</label>
-                <div class="slider-input-wrap">
-                  <span class="slider-cur hcur">RM</span>
-                  <input id="hCogsNum" type="number" step="0.5" min="0" value="16.00" aria-label="Landed COGS" />
+              <div class="waterfall-box" style="margin-bottom:12px;" aria-live="polite">
+                <div class="wf-head">
+                  <span class="wf-title">Order Revenue Split</span>
+                  <span class="num" style="font-size:12px;color:var(--muted);" id="hFeeSummary">Fees: RM 9.43</span>
+                </div>
+                <div class="wf-track" role="img" aria-label="Margin waterfall bar">
+                  <div id="wfCogs" class="wf-seg cogs" style="width:32%"></div>
+                  <div id="wfFees" class="wf-seg fees" style="width:19%"></div>
+                  <div id="wfAds" class="wf-seg ads" style="width:15%"></div>
+                  <div id="wfProfit" class="wf-seg profit" style="width:34%"></div>
+                </div>
+                <div class="wf-legend">
+                  <div class="wf-item"><span class="wf-dot cogs"></span>COGS <strong id="lgCogs">32%</strong></div>
+                  <div class="wf-item"><span class="wf-dot fees"></span>Fees <strong id="lgFees">19%</strong></div>
+                  <div class="wf-item"><span class="wf-dot ads"></span>Ads+Ret <strong id="lgAds">15%</strong></div>
+                  <div class="wf-item"><span class="wf-dot profit"></span>Pocket <strong id="lgProfit">34%</strong></div>
                 </div>
               </div>
-              <input id="hCogsRange" class="range" type="range" min="1" max="150" step="0.5" value="16.00" aria-label="Landed COGS slider" />
-            </div>
 
-            <div class="slider-row">
-              <div class="slider-top">
-                <label class="slider-label" for="hAdNum">Ad Spend per Order</label>
-                <div class="slider-input-wrap">
-                  <span class="slider-cur hcur">RM</span>
-                  <input id="hAdNum" type="number" step="0.5" min="0" value="5.00" aria-label="Ad spend per order" />
+              <div class="kpi-row" style="margin-bottom:10px;">
+                <div id="hKpiProfit" class="kpi good">
+                  <div class="k-label">Pocket Profit</div>
+                  <div id="hOutProfit" class="k-val">RM 16.86</div>
+                  <div id="hOutConv" class="k-sub">≈ $ 3.78 USD</div>
+                </div>
+                <div id="hKpiMargin" class="kpi good">
+                  <div class="k-label">True Margin</div>
+                  <div id="hOutMargin" class="k-val">33.8%</div>
+                  <div id="hOutMin20" class="k-sub">Min 20%: RM 38.84</div>
+                </div>
+                <div class="kpi">
+                  <div class="k-label">Break-Even ROAS</div>
+                  <div id="hOutRoas" class="k-val">2.28x</div>
+                  <div class="k-sub">Pre-ad floor</div>
                 </div>
               </div>
-              <input id="hAdRange" class="range" type="range" min="0" max="60" step="0.5" value="5.00" aria-label="Ad spend slider" />
-            </div>
-          </div>
 
-          <!-- Animated Segmented Margin Waterfall Bar -->
-          <div class="waterfall-box" aria-live="polite">
-            <div class="wf-head">
-              <span class="wf-title">Where every order coin goes</span>
-              <span class="num" style="font-size:12px;color:var(--muted);" id="hFeeSummary">Fees: RM 9.43</span>
-            </div>
-            <div class="wf-track" role="img" aria-label="Margin waterfall breakdown bar">
-              <div id="wfCogs" class="wf-seg cogs" style="width:32%"></div>
-              <div id="wfFees" class="wf-seg fees" style="width:19%"></div>
-              <div id="wfAds" class="wf-seg ads" style="width:15%"></div>
-              <div id="wfProfit" class="wf-seg profit" style="width:34%"></div>
-            </div>
-            <div class="wf-legend">
-              <div class="wf-item"><span class="wf-dot cogs"></span>COGS <strong id="lgCogs">32%</strong></div>
-              <div class="wf-item"><span class="wf-dot fees"></span>Fees <strong id="lgFees">19%</strong></div>
-              <div class="wf-item"><span class="wf-dot ads"></span>Ads+Ret <strong id="lgAds">15%</strong></div>
-              <div class="wf-item"><span class="wf-dot profit"></span>Pocket <strong id="lgProfit">34%</strong></div>
-            </div>
-          </div>
-
-          <div class="kpi-row" style="margin-bottom:12px;">
-            <div id="hKpiProfit" class="kpi good">
-              <div class="k-label">Pocket Profit</div>
-              <div id="hOutProfit" class="k-val">RM 16.86</div>
-              <div id="hOutConv" class="k-sub">≈ $ 3.78 USD</div>
-            </div>
-            <div id="hKpiMargin" class="kpi good">
-              <div class="k-label">True Margin</div>
-              <div id="hOutMargin" class="k-val">33.8%</div>
-              <div class="k-sub" id="hOutMin20">Min 20%: RM 38.84</div>
-            </div>
-            <div class="kpi">
-              <div class="k-label">Break-Even ROAS</div>
-              <div id="hOutRoas" class="k-val">2.28x</div>
-              <div class="k-sub">Pre-ad floor</div>
-            </div>
-          </div>
-
-          <div id="hShockBar" class="shock-bar">
-            <span>Hidden tax + support + return buffer:</span>
-            <strong id="hShockVal">RM 6.10 / order</strong>
-          </div>
-
-          <div class="actions" style="margin-top:0;">
-            <a id="hCarryLink" class="btn btn-dark" style="flex:1;" href="./profit/?preset=shopee_my">Inspect Full Breakdown</a>
-            <a class="btn btn-ghost" href="./pro-csv/">Audit 500 SKUs</a>
-          </div>
-        </div>
-      </section>
-
-      <!-- ManyKiln-Inspired Porcelain-Blue Pan-Asia Currency & 1688 FX Bridge Band -->
-      <section class="fx-bridge-band" aria-label="Pan-Asia Cross-Border Currency Converter">
-        <div class="section-head" style="margin-bottom:8px;">
-          <div>
-            <span class="pill blue" id="fxStatusPill">Pan-Asia Live FX · 14 Currencies</span>
-            <h2 style="margin-top:8px;">Cross-Border Asia Currency &amp; 1688 RMB Converter</h2>
-            <p>Convert any 1688 RMB quote or selling price across Malaysia, Singapore, Indonesia, Thailand, Philippines, Vietnam, Taiwan, Japan, Korea, Hong Kong, India, and USD in one glance.</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="./currency-converter/">Full 14-Currency Studio</a>
-        </div>
-
-        <div class="fx-bar-controls">
-          <label class="field">Amount
-            <input id="qFxAmt" type="number" step="1" min="0" value="100" />
-          </label>
-          <label class="field">From Currency
-            <select id="qFxFrom"></select>
-          </label>
-          <label class="field">Bank / Card FX Spread
-            <select id="qFxSpread">
-              <option value="0">Mid-market (0.0%)</option>
-              <option value="0.5" selected>Wise / Alipay+ (+0.5%)</option>
-              <option value="1.8">Local Bank TT (+1.8%)</option>
-              <option value="3.2">Credit Card (+3.2%)</option>
-            </select>
-          </label>
-          <button id="qFxRmbBtn" class="btn btn-primary" type="button">Test ¥100 1688</button>
-        </div>
-
-        <div class="fx-grid-rates" id="qFxGrid" aria-live="polite"></div>
-      </section>
-
-      <!-- Section 3: SEA Country Fee Guides (6 Markets) -->
-      <section class="section-block" aria-label="Southeast Asia Marketplace Fee Guides">
-        <div class="section-head">
-          <div>
-            <h2>2026 Southeast Asia Marketplace Fee Engines</h2>
-            <p>Every local tax and surcharge pre-calibrated — tap your market to launch the exact fee breakdown.</p>
-          </div>
-          <a class="btn btn-ghost btn-sm" href="./profit/">Compare All Channels</a>
-        </div>
-
-        <div class="grid-6">
-          <a class="country-card" href="./shopee-my/">
-            <div>
-              <div class="cc-title">🇲🇾 Shopee Malaysia (MYR)</div>
-              <div class="cc-sub">8% SST on fees · RM0.50 support fee</div>
-            </div>
-            <span class="pill warn">18.9%</span>
-          </a>
-          <a class="country-card" href="./shopee-sg/">
-            <div>
-              <div class="cc-title">🇸🇬 Shopee Singapore (SGD)</div>
-              <div class="cc-sub">9% GST on fees · S$0.30 platform fee</div>
-            </div>
-            <span class="pill blue">15.2%</span>
-          </a>
-          <a class="country-card" href="./shopee-id/">
-            <div>
-              <div class="cc-title">🇮🇩 Shopee Indonesia (IDR)</div>
-              <div class="cc-sub">11% PPN · Gratis Ongkir Xtra + Rp 1,250</div>
-            </div>
-            <span class="pill">15.3%</span>
-          </a>
-          <a class="country-card" href="./shopee-th/">
-            <div>
-              <div class="cc-title">🇹🇭 Shopee Thailand (THB)</div>
-              <div class="cc-sub">7% VAT · Free Ship + Cashback tiers</div>
-            </div>
-            <span class="pill good">13.7%</span>
-          </a>
-          <a class="country-card" href="./shopee-ph/">
-            <div>
-              <div class="cc-title">🇵🇭 Shopee Philippines (PHP)</div>
-              <div class="cc-sub">12% VAT · BIR withholding + ₱5 fee</div>
-            </div>
-            <span class="pill bad">15.8%</span>
-          </a>
-          <a class="country-card" href="./shopee-vn/">
-            <div>
-              <div class="cc-title">🇻🇳 Shopee Vietnam (VND)</div>
-              <div class="cc-sub">10% VAT · Freeship Xtra + 4.91% payment</div>
-            </div>
-            <span class="pill warn">16.4%</span>
-          </a>
-        </div>
-      </section>
-
-      <!-- Section 4: The 3 Hidden Margin Leaks (With Custom Editorial Pastel Spot Art) -->
-      <section class="section-block" aria-label="Three hidden margin leaks">
-        <div class="section-head">
-          <div>
-            <h2>Three hidden leaks that quietly erase seller profit</h2>
-            <p>Basic calculators only deduct base commission. Mutafy layers tax-on-fees, affiliate cuts, and landed freight visually.</p>
-          </div>
-        </div>
-
-        <div class="grid-3">
-          <article class="leak-card">
-            <div>
-              <div class="spot-art peach" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <rect x="4" y="8" width="20" height="15" rx="4" fill="#FAD4C5" stroke="#E85A34" stroke-width="1.8"/>
-                  <path d="M9 8V6a5 5 0 0110 0v2" stroke="#E85A34" stroke-width="1.8" stroke-linecap="round"/>
-                  <circle cx="14" cy="15.5" r="3" fill="#E85A34"/>
-                </svg>
-              </div>
-              <span class="pill warn">SEA Tax-on-Fees</span>
-              <div class="leak-num" style="margin-top:10px;">-18.9%</div>
-              <h3 style="margin-top:6px;">8%–12% SST / GST / PPN Stack</h3>
-              <p>On a RM 49.90 Shopee MY order, commission + txn + programme + RM0.50 support fee + 8% SST eats RM 9.43 before ads or returns.</p>
-              <div class="pigment-bar" aria-hidden="true">
-                <span style="background:#e85a34;"></span><span style="background:#f2a93b;"></span><span style="background:#fad4c5;"></span><span style="background:#e8e0d5;"></span><span style="background:#2d2520;"></span>
+              <div id="hShockBar" class="shock-bar" style="margin-bottom:0;">
+                <span>Hidden tax + support + return buffer:</span>
+                <strong id="hShockVal">RM 6.10 / order</strong>
               </div>
             </div>
-            <a class="btn btn-ghost btn-sm" href="./profit/?preset=shopee_my&sell=49.90&cogs=16.00&ad=5.00">Test Shopee MY Order</a>
-          </article>
-
-          <article class="leak-card">
-            <div>
-              <div class="spot-art sakura" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <circle cx="14" cy="14" r="10" fill="#FCD6E0" stroke="#D6335C" stroke-width="1.8"/>
-                  <path d="M10 17l3.2-4.5 2.8 2.5L19 10" stroke="#D6335C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                </svg>
-              </div>
-              <span class="pill bad">TikTok Affiliate Trap</span>
-              <div class="leak-num" style="margin-top:10px;color:var(--sakura);">2.68x ROAS</div>
-              <h3 style="margin-top:6px;">15% Creator Commission Squeeze</h3>
-              <p>A viral $29.99 TikTok Shop item with a 15% creator cut leaves $11.21 pre-ad profit — any GMV Max campaign under 2.68x loses cash.</p>
-              <div class="pigment-bar" aria-hidden="true">
-                <span style="background:#d6335c;"></span><span style="background:#f598b0;"></span><span style="background:#fdeef2;"></span><span style="background:#e89b2d;"></span><span style="background:#2d2520;"></span>
-              </div>
-            </div>
-            <a class="btn btn-ghost btn-sm" href="./profit/?preset=tiktok_us&sell=29.99&cogs=6.50&ad=4.00">Test TikTok ROAS</a>
-          </article>
-
-          <article class="leak-card">
-            <div>
-              <div class="spot-art sky" aria-hidden="true">
-                <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
-                  <path d="M5 17l3-7h12l3 7H5z" fill="#CDE0FA" stroke="#2D6BE4" stroke-width="1.8" stroke-linejoin="round"/>
-                  <path d="M4 21c2 1.4 4 1.4 6 0s4-1.4 6 0 4 1.4 6 0" stroke="#2D6BE4" stroke-width="1.8" stroke-linecap="round"/>
-                </svg>
-              </div>
-              <span class="pill blue">1688 China Sourcing</span>
-              <div class="leak-num" style="margin-top:10px;color:var(--porcelain);">+33.1%</div>
-              <h3 style="margin-top:6px;">Factory RMB vs Doorstep Landed</h3>
-              <p>A ¥20 factory quote (RM 12.40 FOB) lands at RM 16.50 in Malaysia once FX spread, sea/air CBM freight, and 10% LVG are stacked.</p>
-              <div class="pigment-bar" aria-hidden="true">
-                <span style="background:#2d6be4;"></span><span style="background:#8fb5f7;"></span><span style="background:#ebf2fa;"></span><span style="background:#14a37f;"></span><span style="background:#2d2520;"></span>
-              </div>
-            </div>
-            <a class="btn btn-ghost btn-sm" href="./1688-landed-cost/">Open 1688 Corridor Guide</a>
-          </article>
+          </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- Section 5: Interactive Bulk-SKU Funnel Preview + Kiln-Dark Pro Pack -->
-      <section class="section-block" aria-label="Bulk SKU Catalog Auditor Preview">
-        <div class="card">
-          <div class="section-head" style="margin-bottom:14px;">
+    <!-- ============================================================
+         PANEL 02: PAN-ASIA 14-CURRENCY & 1688 RMB FX STUDIO
+         ============================================================ -->
+    <section id="panel-fx" class="h-slide" data-slide="1" aria-label="02 Pan-Asia Currency Converter">
+      <div class="h-stage">
+        <div class="h-glass">
+          <div class="h-slide-kicker">
+            <span class="h-step-num">02 / 05 · PAN-ASIA FX &amp; 1688 SPREADS</span>
+            <span class="pill blue" id="fxStatusPill">14 Asian &amp; Global Currencies · Tap any card to switch city</span>
+          </div>
+          <div class="section-head" style="margin-bottom:10px;">
             <div>
-              <span class="pill good">Product-Led Audit · Zero Store Login</span>
-              <h2 style="margin-top:8px;">Spot losing SKUs across your entire catalog in 2 seconds</h2>
-              <p>Test our 6-SKU Shopee MY sample right here, or upload up to 1,000+ SKUs offline in the Pro CSV Auditor.</p>
+              <h2>Convert 1688 RMB &amp; Asia Currencies Side-by-Side</h2>
+              <p>Click any country tile below to transform the full-screen capital skyline and sync every calculator to that market.</p>
             </div>
             <div class="actions" style="margin-top:0;">
-              <button id="homeSampleBtn" class="btn btn-dark" type="button">Run 6-SKU Sample</button>
-              <a class="btn btn-primary" href="./pro-csv/">Open CSV Auditor</a>
+              <button class="btn btn-ghost btn-sm" type="button" data-jump="2">Next: 3D Print →</button>
+              <a class="btn btn-ghost btn-sm" href="./currency-converter/">Full FX Page</a>
+            </div>
+          </div>
+
+          <div class="fx-bar-controls" style="margin-top:8px;">
+            <label class="field">Amount
+              <input id="qFxAmt" type="number" step="1" min="0" value="100" />
+            </label>
+            <label class="field">From Currency
+              <select id="qFxFrom"></select>
+            </label>
+            <label class="field">Payment Rail FX Spread
+              <select id="qFxSpread">
+                <option value="0">Mid-Market (0.0%)</option>
+                <option value="0.5" selected>Wise / Alipay+ (+0.5%)</option>
+                <option value="1.8">Local Bank TT (+1.8%)</option>
+                <option value="3.2">Credit Card (+3.2%)</option>
+              </select>
+            </label>
+            <button id="qFxRmbBtn" class="btn btn-primary" type="button">Reset ¥100 1688</button>
+          </div>
+
+          <div class="fx-grid-rates" id="qFxGrid" aria-live="polite"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PANEL 03: BAMBU LAB 3D PRINT & POD MARGIN CHECK
+         ============================================================ -->
+    <section id="panel-3d" class="h-slide" data-slide="2" aria-label="03 Bambu Lab 3D Print Profit">
+      <div class="h-stage">
+        <div class="h-glass">
+          <div class="h-slide-kicker">
+            <span class="h-step-num">03 / 05 · MAKER &amp; 3D PRINT PROFIT</span>
+            <span class="pill good">AMS Multicolor Purge · Home vs 48h POD</span>
+          </div>
+          <div class="h-split">
+            <div>
+              <h2 style="margin-bottom:8px;">Bambu Lab 3D Print vs Angled.io POD</h2>
+              <p style="margin:0 0 14px;font-size:14px;color:var(--muted);">Slicers ignore AMS multicolor purge waste, 12% failed prints, box/postage, and Etsy/TikTok fees. Results auto-convert to your selected currency.</p>
+              <div class="form-grid">
+                <label class="field">Model Grams (g)<input id="d3Grams" type="number" step="1" value="68" /></label>
+                <label class="field">AMS Purge Waste (g)<input id="d3Purge" type="number" step="1" value="18" /></label>
+                <label class="field">Print Hours (h)<input id="d3Hours" type="number" step="0.25" value="2.5" /></label>
+                <label class="field">Retail Price (USD $)<input id="d3Sell" type="number" step="0.5" value="24.99" /></label>
+              </div>
+              <div class="actions">
+                <a class="btn btn-jade" href="./3d-print/">Drop .gcode File (Full Tool)</a>
+                <button class="btn btn-ghost" type="button" data-jump="3">Next: Bulk CSV →</button>
+              </div>
+            </div>
+            <div>
+              <div class="kpi-row">
+                <div id="d3KpiHome" class="kpi good">
+                  <div class="k-label">Print at Home Net</div>
+                  <div id="d3HomeOut" class="k-val">RM 63.01</div>
+                  <div id="d3HomePct" class="k-sub">56.5% margin</div>
+                </div>
+                <div id="d3KpiPod" class="kpi good">
+                  <div class="k-label">Angled.io POD Net</div>
+                  <div id="d3PodOut" class="k-val">RM 56.51</div>
+                  <div id="d3PodPct" class="k-sub">Zero labor</div>
+                </div>
+                <div class="kpi">
+                  <div class="k-label">Best Option</div>
+                  <div id="d3Winner" class="k-val" style="font-size:15px;">Print at Home</div>
+                  <div class="k-sub" id="d3GramsTotal">86g total</div>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table class="breakdown" style="margin-bottom:0;">
+                  <thead><tr><th>Unit Cost Line (Converted Live)</th><th>Amount</th></tr></thead>
+                  <tbody id="d3TableBody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         PANEL 04: OFFLINE BULK-SKU CATALOG AUDITOR
+         ============================================================ -->
+    <section id="panel-csv" class="h-slide" data-slide="3" aria-label="04 Bulk SKU Catalog Audit">
+      <div class="h-stage">
+        <div class="h-glass">
+          <div class="h-slide-kicker">
+            <span class="h-step-num">04 / 05 · ZERO-OAUTH BULK SKU AUDITOR</span>
+            <span class="pill warn">Runs 100% Locally in Browser</span>
+          </div>
+          <div class="section-head" style="margin-bottom:12px;">
+            <div>
+              <h2>Spot Money-Losing SKUs Across Your Whole Store</h2>
+              <p>Test our 6-SKU catalog locally or upload your own CSV in the full auditor. Nothing is uploaded to any server.</p>
+            </div>
+            <div class="actions" style="margin-top:0;">
+              <button id="homeSampleBtn" class="btn btn-dark btn-sm" type="button">Audit 6-SKU Sample</button>
+              <a class="btn btn-ghost btn-sm" href="./pro-csv/">Open 1,000-SKU Auditor</a>
+              <button class="btn btn-primary btn-sm" type="button" data-jump="4">Get $2 Setup →</button>
             </div>
           </div>
 
           <div class="table-wrap">
             <table class="breakdown" style="margin-bottom:0;">
               <thead>
-                <tr><th>Sample SKU</th><th>Sell Price</th><th>Landed COGS</th><th>2026 Shopee Fees</th><th>Pocket Profit</th><th>Status</th></tr>
+                <tr><th>Sample SKU</th><th>Sell Price</th><th>Landed COGS</th><th>2026 Platform Fees</th><th>Pocket Profit</th><th>Status</th></tr>
               </thead>
               <tbody id="homeSampleBody"></tbody>
             </table>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="upsell">
-            <div class="upsell-price">
-              <span class="up-amt">$19</span>
-              <span class="up-term">one-time · zero monthly SaaS lock-in</span>
+    <!-- ============================================================
+         PANEL 05: EASY $2 SETUP SIGNUP + SEA GUIDES + AEO CAPSULE
+         ============================================================ -->
+    <section id="panel-setup" class="h-slide" data-slide="4" aria-label="05 Easy $2 Setup Signup">
+      <div class="h-stage">
+        <div class="h-split" style="align-items:stretch;">
+          <!-- Left: Warm Kiln-Glass $2 Setup Offer -->
+          <div class="h-glass-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">05 / 05 · ONE-TIME STARTER SETUP</span></div>
+              <div class="setup-price-hero">
+                <span class="sp-big">$2</span>
+                <span class="sp-local" id="setupLocalPrice">≈ RM 8.92 one-time</span>
+              </div>
+              <h2 style="font-size:23px;margin-bottom:8px;">Unlock Your Full Asia Profit Setup in 60 Seconds</h2>
+              <p style="font-size:13.5px;margin:0;">Skip $39/mo cloud SaaS dashboards and never hand over Seller Centre logins. One $2 setup gives you the full offline toolkit forever.</p>
+
+              <ul class="setup-checklist">
+                <li><span>✓</span><div><strong>Unlimited 1,000-SKU Offline CSV Exporter</strong> (flags every losing SKU + min 20%-margin price)</div></li>
+                <li><span>✓</span><div><strong>All 14 Asia &amp; SEA 2026 Fee + 1688 Landed Templates</strong> (MY, SG, ID, TH, PH, VN, TW, JP, KR, US, UK)</div></li>
+                <li><span>✓</span><div><strong>Zero-Permission Chrome Extension + MCP Agent Server</strong> ready for your workflow</div></li>
+                <li><span>✓</span><div><strong>100% Browser-Local Privacy</strong> (zero OAuth keys, zero cloud tracking)</div></li>
+              </ul>
             </div>
-            <h3>Pro 1,000-SKU Offline Margin Auditor + 1688 Sourcing Templates</h3>
-            <p>Upload raw Shopee &amp; TikTok Seller Centre CSVs locally in your browser. Zero OAuth keys, zero cloud uploads — exports a clean Excel/Sheets file flagging every negative-margin SKU and minimum 20%-margin price.</p>
-            <div class="actions">
-              <a class="btn btn-primary" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Unlock Pro CSV Pack</a>
-              <a class="btn btn-ghost" href="./pro-csv/" style="background:rgba(255,255,255,0.08);color:#fffdf9;border-color:rgba(255,255,255,0.22);">Try Demo First</a>
+
+            <div style="font-size:12px;color:#c7b8aa;border-top:1px solid rgba(255,255,255,0.12);padding-top:12px;">
+              SEA Country Guides:
+              <a href="./shopee-my/" style="color:#ffb899;font-weight:700;text-decoration:none;">MY</a> ·
+              <a href="./shopee-sg/" style="color:#ffb899;font-weight:700;text-decoration:none;">SG</a> ·
+              <a href="./shopee-id/" style="color:#ffb899;font-weight:700;text-decoration:none;">ID</a> ·
+              <a href="./shopee-th/" style="color:#ffb899;font-weight:700;text-decoration:none;">TH</a> ·
+              <a href="./shopee-ph/" style="color:#ffb899;font-weight:700;text-decoration:none;">PH</a> ·
+              <a href="./shopee-vn/" style="color:#ffb899;font-weight:700;text-decoration:none;">VN</a> ·
+              <a href="./tiktok-shop/" style="color:#ffb899;font-weight:700;text-decoration:none;">TikTok</a> ·
+              <a href="./1688-landed-cost/" style="color:#ffb899;font-weight:700;text-decoration:none;">1688</a>
             </div>
           </div>
-        </div>
-      </section>
 
-      <!-- Section 6: Complete Utility Suite -->
-      <section class="section-block" aria-label="All Mutafy Tools">
-        <div class="section-head">
-          <div>
-            <h2>Every free utility in the Mutafy studio</h2>
-            <p>Crafted for Asian e-commerce operators, 1688 importers, Bambu 3D print makers, and AI procurement agents.</p>
+          <!-- Right: Frictionless 2-Field $2 Signup Card + Compact AEO Reference -->
+          <div class="h-glass" style="display:flex;flex-direction:column;justify-content:space-between;gap:14px;">
+            <div>
+              <h2 style="margin-bottom:6px;">Start Your $2 Setup</h2>
+              <p style="margin:0 0 14px;font-size:13.5px;color:var(--muted);">Tell us your primary market so we pre-bundle the right 2026 tax &amp; fee sheets for you.</p>
+
+              <form id="setup2Form" novalidate>
+                <div class="form-grid" style="grid-template-columns:1fr;gap:12px;">
+                  <label class="field">Your Email (to receive setup bundle &amp; updates)
+                    <input id="s2Email" type="email" placeholder="you@store.com" required autocomplete="email" />
+                  </label>
+                  <label class="field">Primary Marketplace
+                    <select id="s2Market">
+                      <option value="shopee_my">🇲🇾 Shopee Malaysia (RM · 8% SST)</option>
+                      <option value="shopee_sg">🇸🇬 Shopee Singapore (S$ · 9% GST)</option>
+                      <option value="shopee_id">🇮🇩 Shopee Indonesia (Rp · 11% PPN)</option>
+                      <option value="shopee_th">🇹🇭 Shopee Thailand (฿ · 7% VAT)</option>
+                      <option value="shopee_ph">🇵🇭 Shopee Philippines (₱ · 12% VAT)</option>
+                      <option value="shopee_vn">🇻🇳 Shopee Vietnam (₫ · 10% VAT)</option>
+                      <option value="shopee_tw">🇹🇼 Shopee Taiwan (NT$ · 5% VAT)</option>
+                      <option value="hktv_hk">🇭🇰 HKTVmall / Hong Kong (HK$)</option>
+                      <option value="rakuten_jp">🇯🇵 Japan Marketplace (¥ · 10% Tax)</option>
+                      <option value="coupang_kr">🇰🇷 Coupang / Naver Korea (₩)</option>
+                      <option value="taobao_cn">🇨🇳 Douyin / Taobao China (¥)</option>
+                      <option value="amazon_in">🇮🇳 Amazon / Flipkart India (₹)</option>
+                      <option value="tiktok_us">🇺🇸 TikTok Shop US / Affiliate ($)</option>
+                      <option value="tiktok_uk">🇬🇧 TikTok Shop UK (£ · 20% VAT)</option>
+                      <option value="3d_print">🖨️ Bambu Lab 3D Print &amp; Etsy POD</option>
+                    </select>
+                  </label>
+                </div>
+                <div class="actions" style="margin-top:14px;">
+                  <button id="s2SubmitBtn" class="btn btn-primary" type="submit" style="flex:1;">Continue to $2 Setup</button>
+                  <a id="s2DirectPay" class="btn btn-ghost" data-polar-csv href="https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect" target="_blank" rel="noopener">Direct Checkout</a>
+                </div>
+                <div id="s2Msg" style="display:none;" class="setup-status-box" aria-live="polite"></div>
+              </form>
+            </div>
+
+            <!-- Compact AEO Capsule preserving all machine-readability contracts -->
+            <section class="aeo-answer" style="margin:0;padding:12px 14px;font-size:12.5px;" aria-label="Quick Summary">
+              <strong class="aeo-tag">Verified Reference · Mutafy 2026</strong>
+              <p><strong>Mutafy</strong> calculates <strong>2026 Shopee MY (8% SST + RM0.50), SG (9% GST), ID (11% PPN), TH (7% VAT), PH (12% VAT), VN (10% VAT)</strong>, <strong>TikTok affiliate break-even ROAS</strong>, <strong>14-currency 1688 FX</strong>, and <strong>Bambu Lab .gcode 3D print profit</strong> — 100% browser-local.</p>
+              <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · <a href="./llms.txt">/llms.txt</a> · <a href="./api/fee-tables.json">JSON API</a> · <a href="./feed.xml">RSS</a> · <a href="https://github.com/Mutafy-Lab" target="_blank" rel="noopener">GitHub</a></div>
+            </section>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="grid-3">
-          <article class="card">
-            <span class="pill">Flagship · 6 SEA Markets</span>
-            <h3 style="margin-top:10px;">Shopee + TikTok + 1688 Profit</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px;">Full editable 2026 fee stack for MY, SG, ID, TH, PH, VN &amp; US, 1688 RMB auto-landed cost, platform arbitrage, and PNG export.</p>
-            <a class="btn btn-primary btn-sm" href="./profit/">Open Profit Calculator</a>
-          </article>
-
-          <article class="card">
-            <span class="pill good">Maker · .gcode Ready</span>
-            <h3 style="margin-top:10px;">Bambu Lab 3D Print + POD</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px;">Drop a Bambu Studio or OrcaSlicer <code>.gcode</code> file to parse grams &amp; hours locally, add AMS purge waste, and compare Home vs Angled.io 48h POD.</p>
-            <a class="btn btn-jade btn-sm" href="./3d-print/">Open 3D Calculator</a>
-          </article>
-
-          <article class="card">
-            <span class="pill blue">Open Source · MCP &amp; Chrome Ext</span>
-            <h3 style="margin-top:10px;">Chrome Extension, MCP &amp; Data API</h3>
-            <p style="font-size:13.5px;color:var(--muted);margin:0 0 16px;">Run Mutafy math inside Claude/Cursor via <code>mutafy-mcp</code>, overlay live profit via our MIT Chrome extension, or pull 1688 JSON data.</p>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/Mutafy-Lab" target="_blank" rel="noopener">Explore GitHub Lab</a>
-          </article>
-        </div>
-      </section>
-
-      <!-- Section 7: AEO Capsule + FAQ -->
-      <section class="aeo-answer" aria-label="Quick Summary">
-        <strong class="aeo-tag">Verified Reference · What Mutafy Calculates</strong>
-        <p><strong>Mutafy</strong> provides free browser-local calculators for <strong>2026 Shopee Malaysia (8% SST + RM0.50 support fee), Singapore (9% GST), Indonesia (11% PPN), Thailand (7% VAT), Philippines (12% VAT), and Vietnam (10% VAT)</strong>, plus a <strong>14-currency Pan-Asia FX converter</strong>, <strong>TikTok Shop affiliate break-even ROAS</strong>, <strong>1688 China RMB landed cost</strong>, and <strong>Bambu Lab .gcode 3D print profit</strong>.</p>
-        <div class="aeo-meta">Last verified: <time datetime="2026-12-19">2026-12-19</time> · Guides: <a href="./shopee-my/">MY</a> · <a href="./shopee-sg/">SG</a> · <a href="./shopee-id/">ID</a> · <a href="./shopee-th/">TH</a> · <a href="./shopee-ph/">PH</a> · <a href="./shopee-vn/">VN</a> · <a href="./tiktok-shop/">TikTok ROAS</a> · <a href="./1688-landed-cost/">1688</a> · API: <a href="./llms.txt">/llms.txt</a> · <a href="./api/fee-tables.json">/api/fee-tables.json</a> · <a href="./feed.xml">/feed.xml</a></div>
-      </section>
-
-      <section class="faq" aria-label="Frequently Asked Questions">
-        <h2>Common questions</h2>
-        <details open>
-          <summary>Can I switch between RM, SGD, IDR, THB, PHP, VND, TWD, JPY, KRW, and USD?</summary>
-          <p>Yes. Use the top-right currency selector on any page to display converted pocket profit in your home currency across 14 Asian and global currencies, or open the <a href="./currency-converter/">Pan-Asia FX Converter</a> for 1688 RMB bank-spread comparisons.</p>
-        </details>
-        <details>
-          <summary>Why is Mutafy safer than cloud Shopee or TikTok profit dashboards?</summary>
-          <p>Every calculation, CSV upload, and <code>.gcode</code> parse executes 100% locally in your browser. Your supplier quotes, winning SKUs, and Seller Centre credentials never leave your device.</p>
-        </details>
-        <details>
-          <summary>Can AI agents or n8n workflows query Mutafy fee tables directly?</summary>
-          <p>Yes. Read our structured JSON fee tables at <a href="./api/fee-tables.json">/api/fee-tables.json</a>, install our MIT MCP server (<a href="https://github.com/Mutafy-Lab/mutafy-mcp" target="_blank" rel="noopener">Mutafy-Lab/mutafy-mcp</a>), or inspect <a href="./llms.txt">/llms.txt</a>.</p>
-        </details>
-      </section>
-    </main>
-
-    <footer class="foot">
-      <div><strong data-brand-name>Mutafy</strong> · Crafted for Asia &amp; SEA Sellers (100% browser-local, zero OAuth)</div>
-      <div><a href="./currency-converter/">FX Asia</a> · <a href="./feed.xml">RSS</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./api/fee-tables.json">JSON API</a> · <a href="https://github.com/Mutafy-Lab" target="_blank" rel="noopener">GitHub</a></div>
-    </footer>
-  </div>
-
-  <!-- Sticky Mobile Bottom Summary Bar -->
-  <div class="mobile-sticky-bar" aria-live="polite">
-    <div class="msb-meta">
-      <span class="msb-lbl" id="msbLabel">Shopee MY Pocket Profit</span>
-      <span class="msb-val" id="msbVal">RM 16.86 (33.8%)</span>
+  <!-- Floating Horizontal Controls Dock (Arrows + 5 Station Dots) -->
+  <div class="h-controls-dock" aria-label="Horizontal slide navigation">
+    <button id="hPrevBtn" class="h-arrow-btn" type="button" aria-label="Previous panel">‹</button>
+    <div class="h-dots" role="tablist" aria-label="Studio stations">
+      <button class="h-dot active" data-jump="0" type="button" aria-label="01 Profit"></button>
+      <button class="h-dot" data-jump="1" type="button" aria-label="02 Asia FX"></button>
+      <button class="h-dot" data-jump="2" type="button" aria-label="03 3D Print"></button>
+      <button class="h-dot" data-jump="3" type="button" aria-label="04 CSV Audit"></button>
+      <button class="h-dot" data-jump="4" type="button" aria-label="05 $2 Setup"></button>
     </div>
-    <a id="msbBtn" class="btn btn-primary btn-sm" href="./profit/?preset=shopee_my">Full Audit</a>
+    <button id="hNextBtn" class="h-arrow-btn" type="button" aria-label="Next panel">›</button>
   </div>
 
   <script src="./assets/math.js"></script>
@@ -485,9 +433,72 @@
   <script src="./assets/fx.js"></script>
   <script>
     (function () {
-      let active = "shopee_my";
       const $ = id => document.getElementById(id);
+      const deck = $("hDeck");
+      const slides = Array.from(document.querySelectorAll(".h-slide"));
+      let currentSlide = 0;
+      let active = "shopee_my";
 
+      // ---------- Horizontal Navigation Engine (Click, Dots, Arrows, Wheel, Keyboard) ----------
+      function goToSlide(idx) {
+        const target = Math.max(0, Math.min(slides.length - 1, Number(idx)));
+        currentSlide = target;
+        deck.scrollTo({ left: target * window.innerWidth, behavior: "smooth" });
+        updateNavHighlight(target);
+      }
+
+      function updateNavHighlight(idx) {
+        document.querySelectorAll("nav.nav [data-jump]").forEach(a => {
+          const isSetup = a.classList.contains("nav-cta");
+          if (!isSetup) a.classList.toggle("active", Number(a.dataset.jump) === idx);
+        });
+        document.querySelectorAll(".h-dot").forEach(d => {
+          d.classList.toggle("active", Number(d.dataset.jump) === idx);
+        });
+      }
+
+      document.querySelectorAll("[data-jump]").forEach(el => {
+        el.addEventListener("click", e => {
+          e.preventDefault();
+          goToSlide(Number(el.dataset.jump));
+        });
+      });
+
+      $("hPrevBtn").addEventListener("click", () => goToSlide(currentSlide - 1));
+      $("hNextBtn").addEventListener("click", () => goToSlide(currentSlide + 1));
+
+      deck.addEventListener("scroll", () => {
+        const idx = Math.round(deck.scrollLeft / Math.max(1, window.innerWidth));
+        if (idx !== currentSlide) {
+          currentSlide = idx;
+          updateNavHighlight(idx);
+        }
+      }, { passive: true });
+
+      // Desktop smooth mouse-wheel -> horizontal glide (only when slide doesn't need vertical scroll)
+      deck.addEventListener("wheel", e => {
+        if (window.innerWidth < 900) return;
+        const slide = slides[currentSlide];
+        const canScrollVert = slide && (slide.scrollHeight > slide.clientHeight + 8);
+        if (!canScrollVert && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          deck.scrollLeft += e.deltaY * 1.4;
+        }
+      }, { passive: false });
+
+      window.addEventListener("keydown", e => {
+        if (["INPUT", "SELECT", "TEXTAREA"].includes((document.activeElement || {}).tagName)) return;
+        if (e.key === "ArrowRight") goToSlide(currentSlide + 1);
+        if (e.key === "ArrowLeft") goToSlide(currentSlide - 1);
+      });
+
+      // Hash deep-link support (#setup, #panel-setup, #panel-fx, #panel-3d, #panel-csv)
+      const hashMap = { "#panel-profit": 0, "#panel-fx": 1, "#panel-3d": 2, "#panel-csv": 3, "#panel-setup": 4, "#setup": 4 };
+      if (hashMap[window.location.hash] !== undefined) {
+        setTimeout(() => goToSlide(hashMap[window.location.hash]), 60);
+      }
+
+      // ---------- Panel 01: Profit Calculator ----------
       function presetObj() { return MutafyFX.MARKET_PRESETS[active] || MutafyFX.MARKET_PRESETS.shopee_my; }
       function fmt(n, curCode) { return MutafyFX.formatMoney(n, curCode || presetObj().currency); }
 
@@ -498,18 +509,10 @@
         const ad = Math.max(0, Number($("hAdNum").value || 0));
 
         const r = MutafyMath.calcMarketplaceProfit({
-          platform: active,
-          sellPrice: sell,
-          cogs: cogs,
-          commissionPct: p.commission,
-          txnFeePct: p.txn,
-          programmePct: p.prog,
-          affiliatePct: p.aff,
-          flatSupportFee: p.flat,
-          feeTaxPct: p.tax,
-          shippingPackaging: p.pack,
-          adSpendPerOrder: ad,
-          returnRatePct: p.ret
+          platform: active, sellPrice: sell, cogs: cogs,
+          commissionPct: p.commission, txnFeePct: p.txn, programmePct: p.prog,
+          affiliatePct: p.aff, flatSupportFee: p.flat, feeTaxPct: p.tax,
+          shippingPackaging: p.pack, adSpendPerOrder: ad, returnRatePct: p.ret
         });
 
         $("hOutProfit").textContent = fmt(r.netProfit, p.currency);
@@ -547,47 +550,24 @@
         const hiddenExtra = r.totalMarketplaceFees - r.commissionFee + r.returnLossPerOrder;
         $("hShockBar").className = "shock-bar" + (r.netProfit < 0 ? " bad" : "");
         $("hShockVal").textContent = fmt(hiddenExtra, p.currency) + " / order";
-
-        const deepUrl = `./profit/?preset=${active}&sell=${sell}&cogs=${cogs}&ad=${ad}`;
-        $("hCarryLink").href = deepUrl;
-        $("heroOpenFullBtn").href = deepUrl;
-        $("msbBtn").href = deepUrl;
-        $("msbLabel").textContent = p.name + " Pocket Profit";
-        $("msbVal").textContent = `${fmt(r.netProfit, p.currency)} (${r.netMarginPct.toFixed(1)}%)`;
-        $("msbVal").className = "msb-val" + (r.netProfit < 0 ? " bad" : "");
+        $("heroOpenFullBtn").href = `./profit/?preset=${active}&sell=${sell}&cogs=${cogs}&ad=${ad}`;
       }
 
       function setPreset(key) {
-        active = key;
+        active = MutafyFX.MARKET_PRESETS[key] ? key : "shopee_my";
         const p = presetObj();
         const cmeta = MutafyFX.CURRENCIES[p.currency];
-        document.querySelectorAll("[data-hpreset]").forEach(b => {
-          const on = b.dataset.hpreset === key;
-          b.classList.toggle("active", on);
-          b.setAttribute("aria-selected", on ? "true" : "false");
-        });
+        document.querySelectorAll("[data-hpreset]").forEach(b => b.classList.toggle("active", b.dataset.hpreset === active));
         document.querySelectorAll(".hcur").forEach(el => { el.textContent = cmeta.symbol; });
         $("heroChannelBadge").textContent = p.badge;
 
-        $("hSellRange").min = p.step;
-        $("hSellRange").max = p.sellMax;
-        $("hSellRange").step = p.step;
-        $("hCogsRange").min = 0;
-        $("hCogsRange").max = p.cogsMax;
-        $("hCogsRange").step = p.step;
-        $("hAdRange").min = 0;
-        $("hAdRange").max = p.adMax;
-        $("hAdRange").step = p.step;
-
-        $("hSellNum").step = p.step;
-        $("hCogsNum").step = p.step;
-        $("hAdNum").step = p.step;
-        $("hSellNum").value = p.sell;
-        $("hSellRange").value = p.sell;
-        $("hCogsNum").value = p.cogs;
-        $("hCogsRange").value = p.cogs;
-        $("hAdNum").value = p.ad;
-        $("hAdRange").value = p.ad;
+        $("hSellRange").min = p.step; $("hSellRange").max = p.sellMax; $("hSellRange").step = p.step;
+        $("hCogsRange").min = 0; $("hCogsRange").max = p.cogsMax; $("hCogsRange").step = p.step;
+        $("hAdRange").min = 0; $("hAdRange").max = p.adMax; $("hAdRange").step = p.step;
+        $("hSellNum").step = p.step; $("hCogsNum").step = p.step; $("hAdNum").step = p.step;
+        $("hSellNum").value = p.sell; $("hSellRange").value = p.sell;
+        $("hCogsNum").value = p.cogs; $("hCogsRange").value = p.cogs;
+        $("hAdNum").value = p.ad; $("hAdRange").value = p.ad;
         recalcHero();
       }
 
@@ -597,17 +577,13 @@
           $(rangeId).value = Math.min(Number($(rangeId).max), Math.max(Number($(rangeId).min), v));
           recalcHero();
         });
-        $(rangeId).addEventListener("input", () => {
-          $(numId).value = $(rangeId).value;
-          recalcHero();
-        });
+        $(rangeId).addEventListener("input", () => { $(numId).value = $(rangeId).value; recalcHero(); });
       }
 
-      // Quick Pan-Asia Currency Converter Band
-      const FX_SHOW = ["MYR", "SGD", "IDR", "THB", "PHP", "VND", "TWD", "JPY", "KRW", "HKD", "CNY", "USD"];
+      // ---------- Panel 02: 14-Currency Interactive Matrix (Click any tile -> changes entire cityscape + calculator!) ----------
+      const ALL_FX = Object.keys(MutafyFX.CURRENCIES);
       function initQuickFx() {
-        const sel = $("qFxFrom");
-        sel.innerHTML = Object.keys(MutafyFX.CURRENCIES).map(code => {
+        $("qFxFrom").innerHTML = ALL_FX.map(code => {
           const c = MutafyFX.CURRENCIES[code];
           return `<option value="${code}"${code === "CNY" ? " selected" : ""}>${c.flag} ${code} — ${c.name}</option>`;
         }).join("");
@@ -618,21 +594,58 @@
         const amt = Math.max(0, Number($("qFxAmt").value || 0));
         const from = $("qFxFrom").value || "CNY";
         const spread = Number($("qFxSpread").value || 0);
+        const curSel = MutafyFX.getPreferredCurrency();
         const meta = MutafyFX.getRateMeta();
         $("fxStatusPill").textContent = meta.source === "live" || meta.source === "live-cached"
-          ? `Pan-Asia Live FX · 14 Currencies (${meta.updated})`
-          : "Pan-Asia FX · 14 Currencies (Baseline)";
+          ? `Live FX (${meta.updated}) · Tap any country to switch skyline`
+          : "14 Asian & Global Currencies · Tap any country to switch skyline";
 
-        $("qFxGrid").innerHTML = FX_SHOW.map(code => {
+        $("qFxGrid").innerHTML = ALL_FX.map(code => {
           const c = MutafyFX.CURRENCIES[code];
           const val = MutafyFX.convert(amt, from, code, code === from ? 0 : spread);
-          return `<div class="fx-chip">
-            <div class="fc-top"><span>${c.flag} ${code}</span><span>${c.symbol}</span></div>
+          const on = code === curSel;
+          return `<button type="button" class="fx-chip" data-pick-city="${code}" style="text-align:left;cursor:pointer;${on ? "border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent);background:var(--accent-soft);" : ""}">
+            <div class="fc-top"><span>${c.flag} ${code} · ${c.capital}</span><span>${c.symbol}</span></div>
             <div class="fc-val">${MutafyFX.formatMoney(val, code)}</div>
-          </div>`;
+          </button>`;
         }).join("");
+
+        $("qFxGrid").querySelectorAll("[data-pick-city]").forEach(btn => {
+          btn.addEventListener("click", () => MutafyFX.setPreferredCurrency(btn.dataset.pickCity));
+        });
       }
 
+      // ---------- Panel 03: Live 3D Print Studio (Auto-converted to chosen currency!) ----------
+      function recalc3D() {
+        const cur = MutafyFX.getPreferredCurrency();
+        const conv = usd => MutafyFX.formatMoney(MutafyFX.convert(usd, "USD", cur, 0), cur);
+        const r = MutafyMath.calc3DPrintProfit({
+          modelGrams: Number($("d3Grams").value || 0),
+          amsPurgeGrams: Number($("d3Purge").value || 0),
+          spoolPricePerKg: 20,
+          printHours: Number($("d3Hours").value || 0),
+          printerWatts: 95, kwhRate: 0.15, machineHourlyDep: 0.25,
+          failRatePct: 12, packagingShipping: 5.20,
+          sellPrice: Number($("d3Sell").value || 24.99),
+          channelFeePct: 9.5, channelFixedFee: 0.45, angledPodUnitCost: 9.50
+        });
+        $("d3HomeOut").textContent = conv(r.homeNetProfit);
+        $("d3HomePct").textContent = r.homeMarginPct.toFixed(1) + "% margin";
+        $("d3PodOut").textContent = conv(r.podNetProfit);
+        $("d3Winner").textContent = r.betterFulfillment;
+        $("d3GramsTotal").textContent = r.totalGrams + "g total";
+        $("d3KpiHome").className = "kpi " + (r.homeNetProfit > 0 ? "good" : "bad");
+        $("d3KpiPod").className = "kpi " + (r.podNetProfit > 0 ? "good" : "bad");
+        $("d3TableBody").innerHTML = [
+          [`Filament (${r.totalGrams}g incl. AMS purge)`, conv(r.filamentCost)],
+          ["Failure-Adjusted Print Cost (12% buffer)", conv(r.failureAdjustedPrintCost)],
+          ["Box + Postage", conv(5.20)],
+          ["Etsy / TikTok Channel Fees", conv(r.channelFees)],
+        ].map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join("") +
+          `<tr class="total"><td>Home Net Profit (${cur})</td><td class="num">${conv(r.homeNetProfit)}</td></tr>`;
+      }
+
+      // ---------- Panel 04: 6-SKU Local Catalog Sample ----------
       function renderSampleCatalog(highlight) {
         const skus = [
           { sku: "LED-CLIP-02", sell: 19.90, cogs: 11.80 },
@@ -663,27 +676,59 @@
         if (highlight) $("homeSampleBtn").textContent = "6 SKUs Audited (2 Losing)";
       }
 
+      // ---------- Panel 05: $2 Easy Setup Form & Local Price Conversion ----------
+      function updateSetupLocalPrice() {
+        const cur = MutafyFX.getPreferredCurrency();
+        const local2 = MutafyFX.convert(2, "USD", cur, 0);
+        $("setupLocalPrice").textContent = cur === "USD"
+          ? "one-time · no subscription"
+          : `≈ ${MutafyFX.formatMoney(local2, cur)} one-time`;
+        const opt = $("s2Market").querySelector(`option[value="${MutafyFX.CURRENCY_TO_PRESET[cur] || "shopee_my"}"]`);
+        if (opt) $("s2Market").value = opt.value;
+      }
+
+      $("setup2Form").addEventListener("submit", e => {
+        e.preventDefault();
+        const email = $("s2Email").value.trim();
+        const market = $("s2Market").value;
+        const msg = $("s2Msg");
+        if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+          msg.style.display = "block";
+          msg.style.background = "var(--bad-bg)";
+          msg.style.borderColor = "var(--bad-border)";
+          msg.textContent = "Enter a valid email address so we know where to send your $2 setup bundle.";
+          $("s2Email").focus();
+          return;
+        }
+        try { localStorage.setItem("mutafy_setup_pref", JSON.stringify({ email, market, ts: Date.now() })); } catch (_) {}
+        const payHref = $("s2DirectPay").href;
+        msg.style.display = "block";
+        msg.style.background = "var(--jade-soft)";
+        msg.style.borderColor = "var(--jade-border)";
+        msg.innerHTML = `<strong>Setup ready for ${email} (${market.toUpperCase()}):</strong> <a href="${payHref}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">Complete $2 Checkout →</a> &nbsp;|&nbsp; Or pay $2 Base USDC (<code>x402</code>).`;
+      });
+
+      // Bindings & Bidirectional Sync
       document.querySelectorAll("[data-hpreset]").forEach(b => b.addEventListener("click", () => {
         const key = b.dataset.hpreset;
         setPreset(key);
         const cur = (MutafyFX.MARKET_PRESETS[key] || {}).currency;
         if (cur) MutafyFX.setPreferredCurrency(cur, { silent: true });
+        renderQuickFx(); recalc3D(); updateSetupLocalPrice();
       }));
       bindPair("hSellNum", "hSellRange");
       bindPair("hCogsNum", "hCogsRange");
       bindPair("hAdNum", "hAdRange");
+      ["d3Grams", "d3Purge", "d3Hours", "d3Sell"].forEach(id => $(id).addEventListener("input", recalc3D));
       $("homeSampleBtn").addEventListener("click", () => renderSampleCatalog(true));
-      ["qFxAmt", "qFxFrom", "qFxSpread"].forEach(id => $(id).addEventListener("input", renderQuickFx));
-      $("qFxFrom").addEventListener("change", renderQuickFx);
-      $("qFxSpread").addEventListener("change", renderQuickFx);
+      ["qFxAmt", "qFxFrom", "qFxSpread"].forEach(id => {
+        $(id).addEventListener("input", renderQuickFx);
+        $(id).addEventListener("change", renderQuickFx);
+      });
       $("qFxRmbBtn").addEventListener("click", () => {
-        $("qFxAmt").value = "100";
-        $("qFxFrom").value = "CNY";
-        $("qFxSpread").value = "0.5";
-        renderQuickFx();
+        $("qFxAmt").value = "100"; $("qFxFrom").value = "CNY"; $("qFxSpread").value = "0.5"; renderQuickFx();
       });
 
-      // Bidirectional Topbar FX <-> Hero Calculator Sync!
       MutafyFX.onUpdate(ev => {
         if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
           setPreset(ev.preset);
@@ -691,11 +736,16 @@
           recalcHero();
         }
         renderQuickFx();
+        recalc3D();
+        updateSetupLocalPrice();
       });
+
       initQuickFx();
       const initPreset = MutafyFX.CURRENCY_TO_PRESET[MutafyFX.getPreferredCurrency()] || "shopee_my";
       setPreset(initPreset);
+      recalc3D();
       renderSampleCatalog(false);
+      updateSetupLocalPrice();
     })();
   </script>
   <script src="./assets/theme-loader.js"></script>
