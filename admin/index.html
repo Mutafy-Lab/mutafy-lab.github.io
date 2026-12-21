@@ -133,6 +133,18 @@
     <main id="dash-main" class="hidden">
       <div class="kpis" id="kpi-grid"></div>
 
+      <section class="card" style="margin-bottom:16px;">
+        <h3>Multi-Test Experiment Leaderboard <span>Compare all 6 live test runs side-by-side by $ CTA CTR</span></h3>
+        <div class="scroll-x">
+          <table>
+            <thead>
+              <tr><th>Experiment</th><th class="num">Views</th><th class="num">Uniq</th><th class="num">Clicks</th><th class="num">$ CTA</th><th class="num">$ CTR</th></tr>
+            </thead>
+            <tbody id="tb-experiments"></tbody>
+          </table>
+        </div>
+      </section>
+
       <div class="grid-2">
         <section class="card">
           <h3>Traffic Sources &amp; Attribution <span>UTM + Referrer → Revenue Clicks</span></h3>
@@ -270,6 +282,11 @@
         $("kpi-grid").innerHTML = kpis.map(k =>
           `<div class="kpi ${k.cls || ""}"><div class="lbl">${esc(k.lbl)}</div><div class="val">${esc(k.val)}</div><div class="sub">${esc(k.sub)}</div></div>`
         ).join("");
+
+        const exps = data.experiments || [];
+        $("tb-experiments").innerHTML = exps.length ? exps.map(r =>
+          `<tr><td><strong>${esc(r.experiment)}</strong></td><td class="num">${r.pageviews}</td><td class="num">${r.unique_visitors}</td><td class="num">${r.clicks}</td><td class="num" style="color:var(--green);font-weight:700">${r.revenue_clicks}</td><td class="num">${r.ctr_pct}%</td></tr>`
+        ).join("") : `<tr><td colspan="6" class="mono">Waiting for experiment visits...</td></tr>`;
 
         const srcs = data.sources || [];
         $("tb-sources").innerHTML = srcs.length ? srcs.map(r =>

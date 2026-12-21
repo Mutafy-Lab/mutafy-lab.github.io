@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Malaysia 2026 PCB / EPF / SOCSO &amp; Singapore 2026 CPF Salary Calculator — Mutafy Lab</title>
+  <meta name="description" content="Free 2026 Malaysia take-home pay (EPF 11%/13%, SOCSO, EIS, LHDN PCB) &amp; Singapore CPF ($8,000 OW ceiling) salary &amp; total employer cost calculator with CSV export." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/my-sg-payroll/" />
+  <meta property="og:title" content="Malaysia 2026 PCB/EPF &amp; Singapore 2026 CPF Take-Home &amp; Employer Cost Calculator" />
+  <meta property="og:description" content="Instant MYR &amp; SGD net take-home pay, statutory deductions, and true employer cost breakdown with 1-click CSV export." />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Malaysia 2026 PCB/EPF & Singapore 2026 CPF Calculator",
+    "url": "https://mutafy-lab.github.io/my-sg-payroll/",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <style>
+    .mode-tabs { display:flex; gap:8px; margin-bottom:16px; flex-wrap:wrap; }
+    .mode-btn { padding:9px 16px; border-radius:10px; border:1px solid #cbd5e1; background:#fff; font-weight:700; cursor:pointer; }
+    .mode-btn.active { background:#0f172a; color:#fff; border-color:#0f172a; }
+    .stat-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(160px,1fr)); gap:10px; margin-bottom:14px; }
+    .stat-card { padding:12px 14px; border-radius:10px; background:rgba(15,23,42,0.04); border:1px solid rgba(15,23,42,0.08); }
+    .stat-card .lbl { font-size:11.5px; color:var(--muted); text-transform:uppercase; }
+    .stat-card .val { font-size:1.35rem; font-weight:800; margin-top:4px; }
+    .stat-card.good .val { color:#15803d; }
+    .pay-tbl { width:100%; border-collapse:collapse; font-size:13.5px; }
+    .pay-tbl td, .pay-tbl th { padding:8px 6px; border-bottom:1px solid rgba(15,23,42,0.08); text-align:left; }
+    .pay-tbl td.num, .pay-tbl th.num { text-align:right; font-variant-numeric:tabular-nums; font-weight:600; }
+    .cta-box { background:linear-gradient(135deg,#0f172a,#1e3a5f); color:#fff; border-radius:14px; padding:18px 20px; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box a.btn-pay { background:#22c55e; color:#052e16; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span data-brand-name>Mutafy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Sourcing</a>
+        <a href="../aeo-audit/">AEO Audit</a>
+        <a href="../3d-print/">3D Print</a>
+        <a class="active" href="./">MY/SG Payroll</a>
+        <a href="../scrapling-mcp/">Scrapling MCP</a>
+        <a href="../actors/">Data Actors</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>2026 Statutory Rates · MY EPF/SOCSO/EIS/PCB &amp; SG CPF ($8,000 OW Ceiling)</div>
+      <h1>Malaysia PCB / EPF &amp; Singapore CPF 2026 Salary Calculator</h1>
+      <p class="lead">Calculate exact monthly net take-home pay, statutory contributions, and <strong>true total employer cost</strong> for hiring or job offers across Kuala Lumpur and Singapore.</p>
+
+      <div class="mode-tabs">
+        <button id="btnMY" class="mode-btn active" type="button">Malaysia (MYR · EPF / SOCSO / EIS / PCB)</button>
+        <button id="btnSG" class="mode-btn" type="button">Singapore (SGD · 2026 CPF $8,000 Ceiling)</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2 id="inHeading">1. Malaysia Monthly Salary Inputs (MYR)</h2>
+          <div id="inputsMY" class="form-grid">
+            <label class="field">Monthly Basic Salary (RM)<input id="myGross" type="number" value="6500" step="100" /></label>
+            <label class="field">Fixed Allowances (RM)<input id="myAllow" type="number" value="500" step="50" /></label>
+            <label class="field">Employee EPF Rate (%)<select id="myEpfEmp"><option value="11" selected>11% (Standard &lt;60)</option><option value="9">9% (Reduced)</option><option value="0">0% (Age 60+)</option></select></label>
+            <label class="field">Marital / Tax Status<select id="myMarital"><option value="single">Single Resident</option><option value="married_work">Married (Spouse Working)</option><option value="married_non">Married (Spouse Non-Working)</option></select></label>
+            <label class="field">Qualifying Children<input id="myKids" type="number" value="0" min="0" max="10" /></label>
+            <label class="field">Optional Annual Bonus (Months)<input id="myBonus" type="number" value="1" min="0" max="12" step="0.5" /></label>
+          </div>
+          <div id="inputsSG" class="form-grid" style="display:none;">
+            <label class="field">Monthly Ordinary Wage (S$)<input id="sgGross" type="number" value="6500" step="100" /></label>
+            <label class="field">Age Group (2026 CPF Rates)<select id="sgAge">
+              <option value="55" selected>55 &amp; below (20% Emp / 17% Er)</option>
+              <option value="60">Above 55 to 60 (18% Emp / 16% Er)</option>
+              <option value="65">Above 60 to 65 (12.5% Emp / 12% Er)</option>
+              <option value="70">Above 65 to 70 (7.5% Emp / 9% Er)</option>
+              <option value="71">Above 70 (5% Emp / 7.5% Er)</option>
+            </select></label>
+            <label class="field">Residency<select id="sgRes"><option value="citizen" selected>SC / PR Year 3+ (Full CPF)</option><option value="ep">EP / Foreigner (0% CPF)</option></select></label>
+            <label class="field">AWS / Annual Bonus (Months)<input id="sgBonus" type="number" value="1" min="0" max="12" step="0.5" /></label>
+          </div>
+          <div style="margin-top:12px;">
+            <button id="btnCsv" class="mode-btn" style="font-size:12.5px;padding:7px 12px;" type="button">Export Breakdown CSV</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>2. Monthly Take-Home &amp; Employer Cost</h2>
+          <div class="stat-grid">
+            <div class="stat-card good"><div class="lbl">Net Take-Home / Mo</div><div id="outNet" class="val">—</div></div>
+            <div class="stat-card"><div class="lbl">True Employer Cost / Mo</div><div id="outErCost" class="val">—</div></div>
+            <div class="stat-card"><div class="lbl">Effective Deduction</div><div id="outDedPct" class="val">—</div></div>
+          </div>
+          <table class="pay-tbl">
+            <thead><tr><th>Line Item</th><th class="num">Employee</th><th class="num">Employer</th></tr></thead>
+            <tbody id="outRows"></tbody>
+          </table>
+          <div id="outNote" style="font-size:12px;color:var(--muted);margin-top:10px;"></div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:1.05rem;">Hiring in Malaysia or Singapore? Grab the 2026 SME Payroll &amp; Offer-Letter Pack ($9)</strong>
+          <div style="font-size:0.88rem;color:#cbd5e1;margin-top:4px;">Multi-headcount Excel/Google Sheet + automated MY PCB/EPF/SOCSO &amp; SG CPF 2026 ($8,000 ceiling) templates + clean employment offer letters.</div>
+        </div>
+        <a class="btn-pay" href="https://buy.polar.sh/polar_cl_E0yLey7qwwBUTFJXlxccfBL8QTshk5TyrzlqF1ffPnK" target="_blank" rel="noopener">Get $9 Payroll Pack →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      let mode = "MY";
+      let lastRows = [];
+
+      function calcMYTaxAnnual(chargeable) {
+        if (chargeable <= 5000) return 0;
+        const brackets = [
+          [5000, 0.00], [20000, 0.01], [35000, 0.03], [50000, 0.06],
+          [70000, 0.11], [100000, 0.19], [400000, 0.25], [600000, 0.26],
+          [2000000, 0.28], [Infinity, 0.30]
+        ];
+        let tax = 0, prev = 0;
+        for (const [cap, rate] of brackets) {
+          if (chargeable <= prev) break;
+          const slice = Math.min(chargeable, cap) - prev;
+          tax += slice * rate;
+          prev = cap;
+        }
+        if (chargeable <= 35000) tax = Math.max(0, tax - 400);
+        return tax;
+      }
+
+      function calcSGTaxAnnual(chargeable) {
+        const brackets = [
+          [20000, 0.00], [30000, 0.02], [40000, 0.035], [80000, 0.07],
+          [120000, 0.115], [160000, 0.15], [200000, 0.18], [240000, 0.19],
+          [280000, 0.195], [320000, 0.20], [500000, 0.22], [1000000, 0.23], [Infinity, 0.24]
+        ];
+        let tax = 0, prev = 0;
+        for (const [cap, rate] of brackets) {
+          if (chargeable <= prev) break;
+          tax += (Math.min(chargeable, cap) - prev) * rate;
+          prev = cap;
+        }
+        return tax;
+      }
+
+      function fmt(sym, n) { return `${sym} ${Number(n).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`; }
+
+      function recompute() {
+        if (mode === "MY") {
+          const basic = Math.max(0, Number($("myGross").value || 0));
+          const allow = Math.max(0, Number($("myAllow").value || 0));
+          const gross = basic + allow;
+          const epfEmpRate = Number($("myEpfEmp").value || 11) / 100;
+          const epfErRate = gross <= 5000 ? 0.13 : 0.12;
+          const epfEmp = Math.ceil(gross * epfEmpRate);
+          const epfEr = Math.ceil(gross * epfErRate);
+          const capped6k = Math.min(gross, 6000);
+          const socsoEmp = +(capped6k * 0.005).toFixed(2);
+          const socsoEr = +(capped6k * 0.0175).toFixed(2);
+          const eisEmp = +(capped6k * 0.002).toFixed(2);
+          const eisEr = +(capped6k * 0.002).toFixed(2);
+
+          const marital = $("myMarital").value;
+          const kids = Math.max(0, Number($("myKids").value || 0));
+          const reliefs = 9000 + Math.min(4000, epfEmp * 12) + Math.min(350, (socsoEmp + eisEmp) * 12) + (marital === "married_non" ? 4000 : 0) + kids * 2000;
+          const annualChargeable = Math.max(0, gross * 12 - reliefs);
+          const pcbMo = +(calcMYTaxAnnual(annualChargeable) / 12).toFixed(2);
+
+          const totalEmpDed = epfEmp + socsoEmp + eisEmp + pcbMo;
+          const net = Math.max(0, gross - totalEmpDed);
+          const erCost = gross + epfEr + socsoEr + eisEr;
+
+          $("outNet").textContent = fmt("RM", net);
+          $("outErCost").textContent = fmt("RM", erCost);
+          $("outDedPct").textContent = gross ? `${(totalEmpDed / gross * 100).toFixed(1)}%` : "0%";
+          lastRows = [
+            ["Gross Monthly Pay", fmt("RM", gross), fmt("RM", gross)],
+            [`EPF (${(epfEmpRate*100).toFixed(0)}% / ${(epfErRate*100).toFixed(0)}%)`, `-${fmt("RM", epfEmp)}`, `+${fmt("RM", epfEr)}`],
+            ["SOCSO (RM6,000 wage ceiling)", `-${fmt("RM", socsoEmp)}`, `+${fmt("RM", socsoEr)}`],
+            ["EIS (0.2% / 0.2%)", `-${fmt("RM", eisEmp)}`, `+${fmt("RM", eisEr)}`],
+            ["Est. Monthly PCB Tax (LHDN YA 2026)", `-${fmt("RM", pcbMo)}`, "—"],
+            ["Net Take-Home / Total Employer Cost", fmt("RM", net), fmt("RM", erCost)]
+          ];
+          $("outNote").textContent = `Annualized gross (incl. ${$("myBonus").value}m bonus): ${fmt("RM", gross * (12 + Number($("myBonus").value || 0)))}. Estimate only; verify exact LHDN MTD schedule before payroll filing.`;
+        } else {
+          const gross = Math.max(0, Number($("sgGross").value || 0));
+          const isCit = $("sgRes").value === "citizen";
+          const rates = { "55": [0.20, 0.17], "60": [0.18, 0.16], "65": [0.125, 0.12], "70": [0.075, 0.09], "71": [0.05, 0.075] }[$("sgAge").value] || [0.20, 0.17];
+          const owCap = Math.min(gross, 8000); // 2026 Singapore CPF OW ceiling = S$8,000
+          const cpfEmp = isCit ? Math.floor(owCap * rates[0]) : 0;
+          const cpfEr = isCit ? Math.round(owCap * rates[1]) : 0;
+          const sdl = Math.min(11.25, Math.max(2.00, +(gross * 0.0025).toFixed(2)));
+          const annualIncome = gross * (12 + Number($("sgBonus").value || 0));
+          const estTaxMo = +(calcSGTaxAnnual(Math.max(0, annualIncome - cpfEmp * 12 - 1000)) / 12).toFixed(2);
+          const net = Math.max(0, gross - cpfEmp);
+          const erCost = gross + cpfEr + sdl;
+
+          $("outNet").textContent = fmt("S$", net);
+          $("outErCost").textContent = fmt("S$", erCost);
+          $("outDedPct").textContent = gross ? `${(cpfEmp / gross * 100).toFixed(1)}%` : "0%";
+          lastRows = [
+            ["Monthly Ordinary Wage (OW)", fmt("S$", gross), fmt("S$", gross)],
+            [`CPF 2026 ($8,000 OW ceiling: ${isCit ? (rates[0]*100).toFixed(1) + "% / " + (rates[1]*100).toFixed(1) + "%" : "Exempt"})`, `-${fmt("S$", cpfEmp)}`, `+${fmt("S$", cpfEr)}`],
+            ["Skills Development Levy (SDL)", "—", `+${fmt("S$", sdl)}`],
+            ["Est. Monthly IRAS Tax Reserve (annual filing)", `(${fmt("S$", estTaxMo)}/mo)`, "—"],
+            ["Net Cash Pay / Total Employer Cost", fmt("S$", net), fmt("S$", erCost)]
+          ];
+          $("outNote").textContent = `2026 CPF OW ceiling applied (S$8,000/mo). Total monthly CPF credited to your accounts: ${fmt("S$", cpfEmp + cpfEr)}.`;
+        }
+        $("outRows").innerHTML = lastRows.map(([k, a, b], idx) =>
+          `<tr${idx === lastRows.length - 1 ? ' style="font-weight:800;background:rgba(22,163,74,0.06)"' : ""}><td>${k}</td><td class="num">${a}</td><td class="num">${b}</td></tr>`
+        ).join("");
+      }
+
+      $("btnMY").addEventListener("click", () => {
+        mode = "MY";
+        $("btnMY").classList.add("active"); $("btnSG").classList.remove("active");
+        $("inputsMY").style.display = ""; $("inputsSG").style.display = "none";
+        $("inHeading").textContent = "1. Malaysia Monthly Salary Inputs (MYR)";
+        recompute();
+        if (window.MutafyTrack) window.MutafyTrack("tab", "payroll_mode_my", "Malaysia Payroll");
+      });
+      $("btnSG").addEventListener("click", () => {
+        mode = "SG";
+        $("btnSG").classList.add("active"); $("btnMY").classList.remove("active");
+        $("inputsSG").style.display = ""; $("inputsMY").style.display = "none";
+        $("inHeading").textContent = "1. Singapore Monthly Salary Inputs (SGD)";
+        recompute();
+        if (window.MutafyTrack) window.MutafyTrack("tab", "payroll_mode_sg", "Singapore Payroll");
+      });
+      document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", recompute));
+      $("btnCsv").addEventListener("click", () => {
+        const csv = "Line Item,Employee,Employer\n" + lastRows.map(r => r.map(x => `"${x}"`).join(",")).join("\n");
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv" }));
+        a.download = `mutafy-${mode.toLowerCase()}-payroll-2026.csv`;
+        a.click();
+        if (window.MutafyTrack) window.MutafyTrack("click", "payroll_csv_export", mode);
+      });
+      recompute();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

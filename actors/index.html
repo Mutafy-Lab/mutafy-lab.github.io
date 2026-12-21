@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Asia &amp; LATAM Commerce Data Actors (1688, Xiaohongshu, Lazada, Naver) — Mutafy Lab</title>
+  <meta name="description" content="Normalized multi-currency JSON actors for 1688, Xiaohongshu, Lazada, Naver &amp; MercadoLibre at 50% below incumbent Apify Store rates." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/actors/" />
+  <meta property="og:title" content="Asia &amp; LATAM Commerce Data Actors (1688 / XHS / Lazada / Naver)" />
+  <meta property="og:description" content="Compare Apify PPE cost savings and inspect live normalized USD/MYR/SGD/GBP landed-cost JSON schemas." />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <style>
+    pre.code-out { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:12px; overflow:auto; max-height:280px; }
+    .cta-box { background:linear-gradient(135deg,#0f172a,#1e3a5f); color:#fff; border-radius:14px; padding:18px 20px; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box a.btn-pay { background:#22c55e; color:#052e16; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; }
+  </style>
+</head>
+<body>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span data-brand-name>Mutafy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Sourcing</a>
+        <a href="../aeo-audit/">AEO Audit</a>
+        <a href="../3d-print/">3D Print</a>
+        <a href="../my-sg-payroll/">MY/SG Payroll</a>
+        <a href="../scrapling-mcp/">Scrapling MCP</a>
+        <a class="active" href="./">Data Actors</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>Apify PPE · n8n Ready · Normalized Landed-Cost JSON</div>
+      <h1>Asia &amp; LATAM Commerce Data Actors</h1>
+      <p class="lead">Incumbent 1688, Xiaohongshu &amp; Lazada actors charge <strong>$4.99–$5.00 per 1,000 records</strong> with messy raw Chinese/local fields. Our normalized actor kit ships clean <code>USD/MYR/SGD/GBP</code> landed-cost JSON + KOL engagement metrics ready for n8n, Sheets, and AI agents.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Platform &amp; Monthly Volume Simulator</h2>
+          <div class="form-grid">
+            <label class="field">Target Marketplace<select id="acPlat">
+              <option value="xiaohongshu">Xiaohongshu (CN Social Commerce)</option>
+              <option value="1688">1688.com (China Wholesale Factory)</option>
+              <option value="lazada">Lazada (SEA E-Commerce)</option>
+              <option value="naver">Naver Shopping (Korea)</option>
+              <option value="mercadolibre">MercadoLibre (LATAM)</option>
+            </select></label>
+            <label class="field">Target Currency<select id="acFx"><option value="MYR">MYR (RM)</option><option value="USD">USD ($)</option><option value="SGD">SGD (S$)</option><option value="GBP">GBP (£)</option></select></label>
+            <label class="field">Records / Month<input id="acRecs" type="number" value="50000" step="5000" /></label>
+          </div>
+          <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(22,163,74,0.08);">
+            <div style="font-size:12px;text-transform:uppercase;color:#166534;font-weight:700;">Monthly Data Cost Comparison</div>
+            <div id="acSave" style="font-size:1.5rem;font-weight:900;color:#15803d;margin:4px 0;">Save $149.50 / mo</div>
+            <div id="acDetail" style="font-size:13px;color:#334155;">Incumbent ($4.99/1k): $249.50 vs Mutafy PPE ($2.00/1k): $100.00 (or $19 one-time self-hosted).</div>
+          </div>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:10px;">Open-source actor repo: <a href="https://github.com/Mutafy-Lab/xhs-1688-intel-actor" target="_blank" rel="noopener">github.com/Mutafy-Lab/xhs-1688-intel-actor</a></div>
+        </div>
+
+        <div class="card">
+          <h2>2. Normalized Output Schema Preview</h2>
+          <pre id="acJson" class="code-out"></pre>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:1.05rem;">Get the Commercial Actor Source + n8n Workflow Bundle ($19 One-Time)</strong>
+          <div style="font-size:0.88rem;color:#cbd5e1;margin-top:4px;">Includes full Apify Dockerfile/Python actor, multi-marketplace normalizers, canary tests, and plug-and-play n8n ingestion workflow.</div>
+        </div>
+        <a class="btn-pay" href="https://buy.polar.sh/polar_cl_4PAC9GQnlB0kLsgYZTqMD94Oq0cgKQokhzhpL3XRAT2" target="_blank" rel="noopener">Get $19 Actor Bundle →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const FX = { USD: 0.14, MYR: 0.62, SGD: 0.19, GBP: 0.11 };
+      function render() {
+        const plat = $("acPlat").value;
+        const fx = $("acFx").value;
+        const recs = Math.max(1000, Number($("acRecs").value || 50000));
+        const inc = (recs / 1000) * 4.99;
+        const ours = (recs / 1000) * 2.00;
+        $("acSave").textContent = `Save $${(inc - ours).toFixed(2)} / mo`;
+        $("acDetail").textContent = `Incumbent ($4.99/1k): $${inc.toFixed(2)} vs Mutafy PPE ($2.00/1k): $${ours.toFixed(2)} — or $19 one-time commercial kit.`;
+
+        const fob = +(18.50 * (FX[fx] || 0.14)).toFixed(2);
+        const landed = +(fob * 1.32).toFixed(2);
+        $("acJson").textContent = JSON.stringify({
+          schema_version: "1.1",
+          platform: plat,
+          item_id: `${plat}-sample-9042`,
+          title_en: "316 Stainless Insulated Tumbler 900ml Factory Direct",
+          price_rmb: 18.50,
+          target_currency: fx,
+          fob_converted: fob,
+          est_landed_unit_cost: landed,
+          moq_units: 50,
+          kol_engagement_pct: plat === "xiaohongshu" ? 4.08 : null
+        }, null, 2);
+      }
+      document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", render));
+      render();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

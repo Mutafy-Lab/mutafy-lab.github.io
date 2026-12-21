@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>1-Click Self-Hosted Stealth Scraping MCP Kit (Scrapling BSD-3) — Mutafy Lab</title>
+  <meta name="description" content="Replace $99-$500/mo scraping APIs with a 1-click self-hosted Scrapling (BSD-3) MCP server for Claude Desktop, Cursor, Windsurf, and n8n." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/scrapling-mcp/" />
+  <meta property="og:title" content="1-Click Self-Hosted Stealth Scraping MCP Kit (Scrapling BSD-3)" />
+  <meta property="og:description" content="Calculate your Firecrawl/Bright Data savings and generate ready-to-paste Claude Desktop, Cursor &amp; Docker Compose MCP configs." />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Mutafy Self-Hosted Scrapling MCP Kit",
+    "url": "https://mutafy-lab.github.io/scrapling-mcp/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Linux, macOS, Docker",
+    "offers": {"@type": "Offer", "price": "19", "priceCurrency": "USD"}
+  }
+  </script>
+  <style>
+    pre.code-out { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:12px; overflow:auto; max-height:260px; white-space:pre-wrap; }
+    .btn-mini { padding:7px 12px; border-radius:8px; border:1px solid #cbd5e1; background:#fff; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .cta-box { background:linear-gradient(135deg,#0f172a,#1e3a5f); color:#fff; border-radius:14px; padding:18px 20px; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box a.btn-pay { background:#22c55e; color:#052e16; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; }
+    .save-big { font-size:2rem; font-weight:900; color:#15803d; margin:6px 0; }
+  </style>
+</head>
+<body>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span data-brand-name>Mutafy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Sourcing</a>
+        <a href="../aeo-audit/">AEO Audit</a>
+        <a href="../3d-print/">3D Print</a>
+        <a href="../my-sg-payroll/">MY/SG Payroll</a>
+        <a class="active" href="./">Scrapling MCP</a>
+        <a href="../actors/">Data Actors</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>BSD-3-Clause · Claude Desktop · Cursor · Windsurf · Coolify Docker</div>
+      <h1>1-Click Self-Hosted Stealth Scraping MCP Kit</h1>
+      <p class="lead">Stop paying <code>$99–$500/mo</code> for hosted scraping APIs. Wrap <strong>Scrapling (109k+ GitHub stars, BSD-3-Clause)</strong> into a local or Dockerized MCP server with adaptive selectors, Markdown extraction, and zero per-page SaaS markup.</p>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Hosted API vs Self-Hosted Savings</h2>
+          <div class="form-grid">
+            <label class="field">Pages Scraped / Month<input id="mPages" type="number" value="25000" step="1000" /></label>
+            <label class="field">Current Hosted API Plan ($/mo)<input id="mApiCost" type="number" value="99" step="10" /></label>
+            <label class="field">Self-Hosted VPS / Local ($/mo)<input id="mVps" type="number" value="5" step="1" /></label>
+            <label class="field">MCP Client<select id="mClient"><option value="claude">Claude Desktop</option><option value="cursor">Cursor / Windsurf</option><option value="docker">Docker / Coolify SSE</option></select></label>
+          </div>
+          <div style="margin-top:14px;padding:12px;border-radius:10px;background:rgba(22,163,74,0.08);">
+            <div style="font-size:12px;text-transform:uppercase;color:#166534;font-weight:700;">Estimated 12-Month Savings</div>
+            <div id="mSaveYr" class="save-big">$1,128 / yr</div>
+            <div id="mPer1k" style="font-size:13px;color:#334155;">Effective cost: $0.20 / 1,000 pages vs $3.96 / 1,000 hosted.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="margin:0;">2. Instant Ready-to-Paste MCP Config</h2>
+            <button id="btnCopyCfg" class="btn-mini" type="button">Copy Config</button>
+          </div>
+          <pre id="outCfg" class="code-out" style="margin-top:10px;"></pre>
+          <div style="font-size:12.5px;color:var(--muted);margin-top:8px;">Open-source starter repo: <a href="https://github.com/Mutafy-Lab/scrapling-mcp-kit" target="_blank" rel="noopener">github.com/Mutafy-Lab/scrapling-mcp-kit</a></div>
+        </div>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:1.05rem;">Grab the Complete Commercial Self-Hosted MCP Kit ($19 One-Time)</strong>
+          <div style="font-size:0.88rem;color:#cbd5e1;margin-top:4px;">Production Python stdio + SSE MCP server, Coolify 1-click compose, rate-limiter, domain cache, and n8n/Claude agent templates.</div>
+        </div>
+        <a class="btn-pay" href="https://buy.polar.sh/polar_cl_Nez7A41ty5g0xqqROek8UsXFSZlBZgveAvWw71JXODW" target="_blank" rel="noopener">Get $19 MCP Kit →</a>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      function render() {
+        const pages = Math.max(1000, Number($("mPages").value || 25000));
+        const apiCost = Math.max(0, Number($("mApiCost").value || 99));
+        const vps = Math.max(0, Number($("mVps").value || 5));
+        const yr = Math.max(0, (apiCost - vps) * 12);
+        $("mSaveYr").textContent = `$${yr.toLocaleString("en-US")} / yr`;
+        $("mPer1k").textContent = `Effective cost: $${(vps / (pages / 1000)).toFixed(2)} / 1k pages vs $${(apiCost / (pages / 1000)).toFixed(2)} / 1k hosted.`;
+
+        const cl = $("mClient").value;
+        if (cl === "docker") {
+          $("outCfg").textContent = `services:\n  scrapling-mcp:\n    image: ghcr.io/mutafy-lab/scrapling-mcp-kit:latest\n    ports:\n      - "127.0.0.1:8765:8765"\n    environment:\n      - MCP_TRANSPORT=sse\n      - MAX_CONCURRENCY=4\n    restart: unless-stopped`;
+        } else {
+          $("outCfg").textContent = JSON.stringify({
+            mcpServers: {
+              "scrapling-stealth": {
+                command: "python3",
+                args: ["/path/to/scrapling-mcp-kit/server.py"],
+                env: { SCRAPLING_TIMEOUT_MS: "15000" }
+              }
+            }
+          }, null, 2);
+        }
+      }
+      document.querySelectorAll("input, select").forEach(el => el.addEventListener("input", render));
+      $("btnCopyCfg").addEventListener("click", () => {
+        navigator.clipboard.writeText($("outCfg").textContent).then(() => {
+          $("btnCopyCfg").textContent = "Copied!";
+          setTimeout(() => { $("btnCopyCfg").textContent = "Copy Config"; }, 1200);
+          if (window.MutafyTrack) window.MutafyTrack("click", "mcp_copy_config", $("mClient").value);
+        });
+      });
+      render();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

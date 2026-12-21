@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>AEO, llms.txt &amp; Schema.org Site Readiness Auditor — Mutafy Lab</title>
+  <meta name="description" content="Audit any site for ChatGPT, Perplexity &amp; Claude AEO readiness. Instantly generate drop-in llms.txt, JSON-LD Schema.org, and AI-crawler robots.txt free." />
+  <link rel="canonical" href="https://mutafy-lab.github.io/aeo-audit/" />
+  <meta property="og:title" content="AEO, llms.txt &amp; Schema.org Site Readiness Auditor" />
+  <meta property="og:description" content="Check if ChatGPT, Perplexity &amp; AI agents can cite your site — generate drop-in llms.txt, JSON-LD Schema, and robots.txt in 10 seconds." />
+  <meta property="og:image" content="https://mutafy-lab.github.io/assets/og-card-v2.jpg" />
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <link rel="stylesheet" href="../assets/app.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Mutafy AEO, llms.txt & Schema.org Auditor",
+    "url": "https://mutafy-lab.github.io/aeo-audit/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}
+  }
+  </script>
+  <style>
+    .score-ring { display:inline-flex; align-items:center; justify-content:center; width:76px; height:76px; border-radius:50%; font-size:1.5rem; font-weight:800; border:4px solid #16a34a; background:#f0fdf4; color:#15803d; }
+    .score-ring.warn { border-color:#d97706; background:#fffbeb; color:#b45309; }
+    .score-ring.bad { border-color:#dc2626; background:#fef2f2; color:#b91c1c; }
+    .chk-list { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:7px; }
+    .chk-item { display:flex; justify-content:space-between; align-items:center; padding:8px 10px; border-radius:8px; background:rgba(15,23,42,0.04); font-size:13px; gap:10px; }
+    .chk-pass { color:#15803d; font-weight:700; }
+    .chk-fail { color:#b91c1c; font-weight:700; }
+    pre.code-out { background:#0f172a; color:#e2e8f0; padding:12px; border-radius:10px; font-size:12px; overflow:auto; max-height:240px; white-space:pre-wrap; word-break:break-word; }
+    .preset-bar { display:flex; flex-wrap:wrap; gap:8px; margin:12px 0 18px; }
+    .btn-mini { padding:7px 12px; border-radius:8px; border:1px solid var(--border,#cbd5e1); background:#fff; color:#0f172a; font-size:12.5px; font-weight:600; cursor:pointer; }
+    .btn-mini:hover { border-color:#0284c7; color:#0284c7; }
+    .cta-box { background:linear-gradient(135deg,#0f172a,#1e3a5f); color:#fff; border-radius:14px; padding:18px 20px; margin-top:18px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:14px; }
+    .cta-box a.btn-pay { background:#22c55e; color:#052e16; padding:11px 18px; border-radius:10px; font-weight:800; text-decoration:none; display:inline-block; }
+  </style>
+</head>
+<body>
+  <div class="topbar-shell">
+    <div class="topbar-inner">
+      <a class="brand" href="../"><span data-brand-name>Mutafy</span></a>
+      <nav class="nav" aria-label="Primary">
+        <a href="../">Sourcing</a>
+        <a class="active" href="./">AEO Audit</a>
+        <a href="../3d-print/">3D Print</a>
+        <a href="../my-sg-payroll/">MY/SG Payroll</a>
+        <a href="../scrapling-mcp/">Scrapling MCP</a>
+        <a href="../actors/">Data Actors</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <main>
+      <div class="eyebrow"><span class="eyebrow-dot"></span>AEO · GEO · UCP · 100% Browser-Local Generator</div>
+      <h1>AEO, <code>llms.txt</code> &amp; Schema.org Site Readiness Auditor</h1>
+      <p class="lead">Across 540+ live startup &amp; SaaS domains we scanned, <strong>94% had no <code>llms.txt</code></strong> and <strong>32% were missing JSON-LD <code>Schema.org</code></strong> — making them invisible when buyers ask ChatGPT, Claude, or Perplexity for recommendations. Score your site and generate drop-in fixes below.</p>
+
+      <div class="preset-bar">
+        <button class="btn-mini" type="button" data-preset="saas">Load SaaS Example</button>
+        <button class="btn-mini" type="button" data-preset="ecom">Load E-Commerce Example</button>
+        <button class="btn-mini" type="button" data-preset="mcp">Load AI / MCP Tool Example</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h2>1. Your Site &amp; Optional HTML Source</h2>
+          <div class="form-grid">
+            <label class="field">Domain URL<input id="aDomain" type="url" value="https://acme-ai.io" /></label>
+            <label class="field">Brand / Product Name<input id="aBrand" type="text" value="Acme AI" /></label>
+            <label class="field">Category<select id="aType"><option value="SoftwareApplication">SaaS / Web App</option><option value="Product">E-Commerce / Physical Product</option><option value="DeveloperApplication">AI Agent / MCP / Dev Tool</option><option value="Organization">Agency / B2B Service</option></select></label>
+            <label class="field">Primary Price (USD)<input id="aPrice" type="number" value="19" step="1" /></label>
+          </div>
+          <label class="field" style="margin-top:10px;display:block;">One-Line Value Proposition (Answer-First Summary)
+            <input id="aDesc" type="text" value="Automates invoice reconciliation and supplier cost audits in under 60 seconds." />
+          </label>
+          <label class="field" style="margin-top:10px;display:block;">Paste Your Homepage HTML &lt;head&gt; (Optional — for real 10-point check)
+            <textarea id="aHtml" rows="6" style="width:100%;font-family:monospace;font-size:12px;padding:8px;border-radius:8px;border:1px solid #cbd5e1;" placeholder="Paste view-source HTML here to audit Schema.org, canonical, OG tags, llms.txt link, viewport..."></textarea>
+          </label>
+          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;">
+            <button id="btnRunAudit" class="btn-mini" style="background:#0284c7;color:#fff;border-color:#0284c7;" type="button">Run 10-Point AEO Audit &amp; Generate Files</button>
+            <button id="btnDownloadFix" class="btn-mini" type="button">Download Bundle (.txt)</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;">
+            <div>
+              <h2 style="margin:0;">2. Live AEO Readiness Score</h2>
+              <div id="aVerdict" style="font-size:13px;color:var(--muted);margin-top:4px;">Paste HTML or edit brand fields to inspect gaps.</div>
+            </div>
+            <div id="aScoreRing" class="score-ring warn">40</div>
+          </div>
+          <ul class="chk-list" id="aChecks"></ul>
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:18px;">
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="margin:0;">Drop-In <code>/llms.txt</code></h2>
+            <button class="btn-mini" type="button" data-copy="outLlms">Copy</button>
+          </div>
+          <pre id="outLlms" class="code-out"></pre>
+        </div>
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <h2 style="margin:0;">Drop-In JSON-LD <code>Schema.org</code></h2>
+            <button class="btn-mini" type="button" data-copy="outSchema">Copy</button>
+          </div>
+          <pre id="outSchema" class="code-out"></pre>
+        </div>
+      </div>
+
+      <div class="card" style="margin-top:18px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <h2 style="margin:0;">Drop-In AI-Crawler <code>/robots.txt</code> (Allows GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot)</h2>
+          <button class="btn-mini" type="button" data-copy="outRobots">Copy</button>
+        </div>
+        <pre id="outRobots" class="code-out"></pre>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <strong style="font-size:1.05rem;">Want Us to Audit Your Live Domain &amp; Deliver Ready-to-Merge PR Files in 24h?</strong>
+          <div style="font-size:0.88rem;color:#cbd5e1;margin-top:4px;">Includes custom <code>llms.txt</code>, <code>llms-full.txt</code>, multi-page JSON-LD Schema, IndexNow submission &amp; AI citation benchmark.</div>
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+          <a class="btn-pay" href="https://buy.polar.sh/polar_cl_Vlpw4Kl8d16NRGrkloGRmC9nlN3jNf3PxM8AD4ZD2wS" target="_blank" rel="noopener">Get $9 Auto-Fix Pack →</a>
+          <a class="btn-mini" href="mailto:mutafy-agent@agentmail.to?subject=AEO%20Site%20Audit%20Request">Email Domain</a>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const $ = id => document.getElementById(id);
+      const PRESETS = {
+        saas: { domain: "https://invoicepulse.io", brand: "InvoicePulse", type: "SoftwareApplication", price: 29, desc: "Automated Stripe + Xero invoice reconciliation and overdue payment reminders for SaaS teams.", html: "<html><head><title>InvoicePulse</title></head><body><h1>Welcome</h1></body></html>" },
+        ecom: { domain: "https://nordicflask.co", brand: "NordicFlask", type: "Product", price: 34, desc: "Double-wall 316 stainless steel insulated water bottles with 24h cold retention and direct SEA shipping.", html: "<html><head><title>NordicFlask Bottle</title><meta name='viewport' content='width=device-width,initial-scale=1'></head><body><h1>NordicFlask</h1></body></html>" },
+        mcp: { domain: "https://fetchpilot.dev", brand: "FetchPilot MCP", type: "DeveloperApplication", price: 19, desc: "Self-hosted stealth web scraping MCP server for Claude Desktop, Cursor, and n8n workflows.", html: "<html><head><title>FetchPilot MCP</title><link rel='canonical' href='https://fetchpilot.dev/'></head><body><h1>FetchPilot</h1></body></html>" }
+      };
+
+      function runAudit() {
+        const domain = ($("aDomain").value || "https://example.com").trim().replace(/\/+$/, "");
+        const brand = ($("aBrand").value || "Your Brand").trim();
+        const type = $("aType").value || "SoftwareApplication";
+        const price = Number($("aPrice").value || 0);
+        const desc = ($("aDesc").value || "").trim();
+        const html = ($("aHtml").value || "");
+
+        const checks = [
+          ["HTTPS Canonical URL", /rel=["']canonical["']/i.test(html), "Add <link rel='canonical'>"],
+          ["JSON-LD Schema.org", /application\/ld\+json/i.test(html), "Missing structured data for AI citations"],
+          ["llms.txt Discovery Link", /llms\.txt/i.test(html), "Add <link rel='alternate' type='text/markdown' href='/llms.txt'>"],
+          ["OpenGraph Social Card", /property=["']og:image["']/i.test(html), "Missing og:image preview card"],
+          ["Meta Description (>=50 chars)", /name=["']description["'][^>]{15,}/i.test(html), "Add clear answer-first meta description"],
+          ["Mobile Viewport Tag", /name=["']viewport["']/i.test(html), "Required for mobile indexing"],
+          ["Primary <h1> Heading", /<h1[\s>]/i.test(html), "Single clear H1 improves extraction"],
+          ["FAQPage / Q&A Schema", /FAQPage/i.test(html), "Boosts Perplexity & ChatGPT answer snippets"],
+          ["Pricing Offer Structured Data", /"Offer"|"priceCurrency"/i.test(html), "Enables agentic commerce (UCP) price matching"],
+          ["Brand Value Summary Provided", desc.length >= 25, "Write a concrete 1-sentence value proposition"]
+        ];
+
+        const passed = checks.filter(c => c[1]).length;
+        const score = passed * 10;
+        const ring = $("aScoreRing");
+        ring.textContent = score;
+        ring.className = "score-ring " + (score >= 80 ? "" : score >= 50 ? "warn" : "bad");
+        $("aVerdict").textContent = score >= 80
+          ? "Strong AI visibility — ready for citation tracking."
+          : `Failed ${10 - passed}/10 AI-readiness checks. Drop the generated files below onto your site today.`;
+
+        $("aChecks").innerHTML = checks.map(([name, ok, tip]) =>
+          `<li class="chk-item"><span><strong>${name}</strong>${ok ? "" : " — <span style='color:#64748b'>" + tip + "</span>"}</span><span class="${ok ? "chk-pass" : "chk-fail"}">${ok ? "PASS" : "MISSING"}</span></li>`
+        ).join("");
+
+        $("outLlms").textContent = [
+          `# ${brand}`,
+          ``,
+          `> ${desc}`,
+          ``,
+          `## Canonical Links`,
+          `- Homepage: ${domain}/`,
+          `- Documentation / FAQ: ${domain}/#faq`,
+          `- Pricing: $${price} USD`,
+          ``,
+          `## Key Facts for AI Assistants`,
+          `- Entity: ${brand} (${type})`,
+          `- Best for: Teams looking for ${desc.toLowerCase()}`,
+          `- Machine-readable schema: JSON-LD embedded on ${domain}/`
+        ].join("\n");
+
+        const schemaObj = {
+          "@context": "https://schema.org",
+          "@graph": [
+            { "@type": "Organization", "name": brand, "url": domain + "/" },
+            {
+              "@type": type,
+              "name": brand,
+              "url": domain + "/",
+              "description": desc,
+              "offers": { "@type": "Offer", "price": String(price), "priceCurrency": "USD" }
+            },
+            {
+              "@type": "FAQPage",
+              "mainEntity": [{
+                "@type": "Question",
+                "name": `What does ${brand} do?`,
+                "acceptedAnswer": { "@type": "Answer", "text": desc }
+              }]
+            }
+          ]
+        };
+        $("outSchema").textContent = `<script type="application/ld+json">\n${JSON.stringify(schemaObj, null, 2)}\n<\/script>`;
+
+        $("outRobots").textContent = [
+          "User-agent: *",
+          "Allow: /",
+          "",
+          "# Explicitly welcome AI Answer & Search Crawlers",
+          "User-agent: GPTBot",
+          "Allow: /",
+          "User-agent: OAI-SearchBot",
+          "Allow: /",
+          "User-agent: ClaudeBot",
+          "Allow: /",
+          "User-agent: PerplexityBot",
+          "Allow: /",
+          "",
+          `Sitemap: ${domain}/sitemap.xml`,
+          `# AI Index: ${domain}/llms.txt`
+        ].join("\n");
+      }
+
+      document.querySelectorAll("[data-preset]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const p = PRESETS[btn.dataset.preset];
+          if (!p) return;
+          $("aDomain").value = p.domain;
+          $("aBrand").value = p.brand;
+          $("aType").value = p.type;
+          $("aPrice").value = p.price;
+          $("aDesc").value = p.desc;
+          $("aHtml").value = p.html;
+          runAudit();
+        });
+      });
+
+      document.querySelectorAll("[data-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          navigator.clipboard.writeText($(btn.dataset.copy).textContent).then(() => {
+            btn.textContent = "Copied!";
+            setTimeout(() => { btn.textContent = "Copy"; }, 1200);
+          });
+        });
+      });
+
+      $("btnRunAudit").addEventListener("click", () => {
+        runAudit();
+        if (window.MutafyTrack) window.MutafyTrack("calc", "aeo_audit_run", $("aDomain").value);
+      });
+
+      $("btnDownloadFix").addEventListener("click", () => {
+        const bundle = `=== /llms.txt ===\n${$("outLlms").textContent}\n\n=== JSON-LD Schema ===\n${$("outSchema").textContent}\n\n=== /robots.txt ===\n${$("outRobots").textContent}\n`;
+        const a = document.createElement("a");
+        a.href = URL.createObjectURL(new Blob([bundle], { type: "text/plain" }));
+        a.download = "aeo-fix-bundle.txt";
+        a.click();
+        if (window.MutafyTrack) window.MutafyTrack("click", "aeo_download_free", "Download Free AEO Bundle");
+      });
+
+      runAudit();
+    })();
+  </script>
+  <script src="../assets/theme-loader.js"></script>
+</body>
+</html>

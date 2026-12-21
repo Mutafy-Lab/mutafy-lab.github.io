@@ -4,8 +4,12 @@
   "tagline": "Transmute raw e-commerce fees, 1688 quotes & 3D prints into true net profit.",
   "polar_2usd_setup_checkout": "https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV",
   "polar_pro_csv_checkout": "https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV",
-  "polar_maker_kit_checkout": "https://sandbox-api.polar.sh/v1/checkout-links/polar_cl_by72rdiZhIi2A2PPf6M1w6jj1ld9eYl4JMTlM1c0MlX/redirect",
+  "polar_maker_kit_checkout": "https://buy.polar.sh/polar_cl_41xlGoCnvExtmMcfx6Q9dI1Oy21HcivEpb2RT4eTc5V",
+  "polar_aeo_audit_checkout": "https://buy.polar.sh/polar_cl_Vlpw4Kl8d16NRGrkloGRmC9nlN3jNf3PxM8AD4ZD2wS",
+  "polar_actor_bundle_checkout": "https://buy.polar.sh/polar_cl_4PAC9GQnlB0kLsgYZTqMD94Oq0cgKQokhzhpL3XRAT2",
+  "polar_payroll_pack_checkout": "https://buy.polar.sh/polar_cl_E0yLey7qwwBUTFJXlxccfBL8QTshk5TyrzlqF1ffPnK",
+  "polar_scrapling_mcp_checkout": "https://buy.polar.sh/polar_cl_Nez7A41ty5g0xqqROek8UsXFSZlBZgveAvWw71JXODW",
   "x402_base_usdc_wallet": "0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E",
-  "apify_actor_url": "https://apify.com/store?search=xiaohongshu",
+  "apify_actor_url": "https://mutafy-lab.github.io/actors/",
   "active_theme": "kiln-washi"
 }
