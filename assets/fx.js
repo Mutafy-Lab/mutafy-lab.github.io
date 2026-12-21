@@ -264,11 +264,16 @@
   }
 
   function mountUniversalControls() {
+    const hud = document.getElementById("floatingHud");
     const topInner = document.querySelector(".topbar-inner");
-    if (!topInner) return;
+    const hostEl = hud || topInner;
+    if (!hostEl) {
+      syncCityTheme(getPreferredCurrency());
+      return;
+    }
 
-    let cluster = topInner.querySelector(".nav-cluster");
-    if (!cluster) {
+    let cluster = hud || topInner.querySelector(".nav-cluster");
+    if (!cluster && topInner) {
       const nav = topInner.querySelector("nav.nav");
       if (nav) {
         cluster = document.createElement("div");
@@ -310,10 +315,10 @@
       cluster.appendChild(btn);
 
       const shell = document.querySelector(".topbar-shell");
-      if (shell && !document.getElementById("globalFxDrawer")) {
+      if (!document.getElementById("globalFxDrawer")) {
         const drawer = document.createElement("div");
         drawer.id = "globalFxDrawer";
-        drawer.className = "global-fx-drawer";
+        drawer.className = shell ? "global-fx-drawer" : "floating-fx-drawer";
         drawer.hidden = true;
         const curOpts = Object.keys(CURRENCIES).map(code => {
           const c = CURRENCIES[code];
@@ -337,7 +342,7 @@
             <div class="gfx-chips" id="gFxMiniChips"></div>
           </div>
         `;
-        shell.appendChild(drawer);
+        (shell || document.body).appendChild(drawer);
         ["gFxAmt", "gFxFrom", "gFxSpread"].forEach(id => {
           const el = document.getElementById(id);
           el.addEventListener("input", renderGlobalFxDrawer);

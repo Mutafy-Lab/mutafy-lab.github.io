@@ -86,12 +86,11 @@ body {
   overflow-x: clip;
 }
 
-/* Full-Viewport Scenic 2D Capital Cityscape Background Stage */
+/* Full-Viewport Scenic 2D Capital Cityscape Background Stage (Smooth Crossfade + Day/Night + Living Loop) */
 .city-bg-stage {
   position: fixed;
   inset: 0;
   z-index: 0;
-  pointer-events: none;
   overflow: hidden;
   background: var(--bg);
 }
@@ -103,27 +102,443 @@ body {
   height: 100%;
   object-fit: cover;
   object-position: center 30%;
-  transition: opacity 0.35s ease;
-  filter: saturate(1.04) contrast(1.02);
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 1.25s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s ease;
+  pointer-events: none;
+  will-change: opacity, transform;
 }
 
-/* Soft luminous washi veil: keeps sky & iconic towers vivid across the upper & outer frame while guaranteeing crisp readability */
+.city-bg-img.active {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* Real-time Day / Dawn / Sunset / Night Atmospheric Reactivity */
+.city-phase-tint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: background 0.9s ease, opacity 0.9s ease;
+}
+
+.city-bg-stage.phase-day .city-bg-img.active { filter: saturate(1.04) brightness(1.01); }
+.city-bg-stage.phase-day .city-phase-tint { background: transparent; }
+
+.city-bg-stage.phase-dawn .city-bg-img.active { filter: saturate(1.12) brightness(0.98) sepia(0.06); }
+.city-bg-stage.phase-dawn .city-phase-tint { background: linear-gradient(180deg, rgba(255, 190, 168, 0.24) 0%, rgba(255, 224, 185, 0.14) 55%, transparent 100%); }
+
+.city-bg-stage.phase-sunset .city-bg-img.active { filter: saturate(1.18) brightness(0.93) sepia(0.12); }
+.city-bg-stage.phase-sunset .city-phase-tint { background: linear-gradient(180deg, rgba(232, 102, 54, 0.26) 0%, rgba(246, 168, 72, 0.18) 55%, rgba(45, 30, 56, 0.16) 100%); }
+
+.city-bg-stage.phase-night .city-bg-img.active { filter: brightness(0.62) saturate(1.08) contrast(1.08) hue-rotate(-10deg); }
+.city-bg-stage.phase-night .city-phase-tint { background: linear-gradient(180deg, rgba(16, 24, 54, 0.56) 0%, rgba(24, 34, 68, 0.36) 58%, rgba(18, 22, 42, 0.44) 100%); }
+
+/* 60fps Sky Animation Loop Layer */
+.city-anim-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.sky-stars {
+  position: absolute;
+  inset: 0 0 55% 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.city-bg-stage.phase-night .sky-stars { opacity: 1; }
+
+.sky-stars span {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: #fff9e6;
+  box-shadow: 0 0 8px 1px rgba(255, 245, 200, 0.9);
+  animation: twinkleStar 3.2s ease-in-out infinite;
+}
+
+@keyframes twinkleStar {
+  0%, 100% { opacity: 0.28; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+
+.sky-celestial {
+  position: absolute;
+  left: 11%;
+  top: 7%;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 214, 148, 0.9) 0%, rgba(255, 178, 120, 0.25) 70%, transparent 100%);
+  transition: all 0.9s ease;
+  opacity: 0.72;
+}
+
+.city-bg-stage.phase-night .sky-celestial {
+  background: transparent;
+  box-shadow: inset -12px -4px 0 2px #fff4cc, 0 0 24px rgba(255, 244, 204, 0.45);
+  width: 36px;
+  height: 36px;
+  opacity: 0.92;
+}
+
+/* Mutafy Logo Emerging Organically Inside the Upper-Left Sky Art (Zero HUD Collision!) */
+.sky-brand-emerge {
+  position: absolute;
+  left: 22px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 15px 6px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.56);
+  box-shadow: 0 4px 18px rgba(45, 37, 32, 0.08);
+  animation: skyFloat 7s ease-in-out infinite;
+}
+
+.city-bg-stage.phase-night .sky-brand-emerge {
+  background: rgba(20, 28, 52, 0.52);
+  border-color: rgba(255, 240, 210, 0.28);
+}
+
+.sbe-seal {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: #fffdf9;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 14px;
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.sbe-word {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+  opacity: 0.9;
+}
+
+.sbe-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  border-left: 1px solid var(--border-strong);
+  padding-left: 9px;
+}
+
+.city-bg-stage.phase-night .sbe-word { color: #fff8eb; }
+.city-bg-stage.phase-night .sbe-sub { color: #d5dcf2; border-color: rgba(255,255,255,0.22); }
+
+@keyframes skyFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+.sky-clouds {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 200%;
+  height: 260px;
+}
+
+.cloud-slow { animation: driftClouds 56s linear infinite; }
+.cloud-fast { animation: driftClouds 38s linear infinite; }
+
+@keyframes driftClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.sky-fauna {
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 100%;
+  height: 260px;
+  color: var(--ink);
+}
+
+.city-bg-stage.phase-night .sky-fauna { color: #ffe6bf; }
+
+.anim-bird-1 { animation: glideAcross 24s linear infinite; }
+.anim-bird-2 { animation: glideAcross 31s linear infinite -11s; }
+.anim-bird-3 { animation: glideAcross 19s linear infinite -6s; }
+
+@keyframes glideAcross {
+  0%   { transform: translate(-60px, 68px) scale(0.95); opacity: 0; }
+  8%   { opacity: 0.85; }
+  35%  { transform: translate(420px, 42px) scale(1.02); }
+  68%  { transform: translate(840px, 62px) scale(0.92); }
+  92%  { opacity: 0.85; }
+  100% { transform: translate(1260px, 34px) scale(0.88); opacity: 0; }
+}
+
+.anim-float-1 { animation: lanternRise 18s ease-in-out infinite; }
+.anim-float-2 { animation: lanternRise 23s ease-in-out infinite -7s; }
+
+@keyframes lanternRise {
+  0%   { transform: translate(0, 70px); opacity: 0; }
+  18%  { opacity: 0.9; }
+  82%  { opacity: 0.85; }
+  100% { transform: translate(34px, -110px); opacity: 0; }
+}
+
+.anim-petal { animation: petalFall 14s ease-in-out infinite; }
+.anim-p2 { animation-delay: -5s; animation-duration: 17s; }
+.anim-p3 { animation-delay: -9s; animation-duration: 15s; }
+
+@keyframes petalFall {
+  0%   { transform: translate(0, -10px) rotate(0deg); opacity: 0; }
+  15%  { opacity: 0.9; }
+  85%  { opacity: 0.85; }
+  100% { transform: translate(90px, 190px) rotate(140deg); opacity: 0; }
+}
+
+/* Soft luminous washi veil */
 .city-bg-veil {
   position: absolute;
   inset: 0;
-  background:
-    linear-gradient(180deg,
-      color-mix(in srgb, var(--bg) 28%, transparent) 0%,
-      color-mix(in srgb, var(--bg) 16%, transparent) 24%,
-      color-mix(in srgb, var(--bg) 48%, transparent) 58%,
-      color-mix(in srgb, var(--bg) 74%, transparent) 100%);
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(72% 62% at 50% 52%, color-mix(in srgb, var(--bg) 30%, transparent) 0%, color-mix(in srgb, var(--bg) 12%, transparent) 100%);
 }
 
-/* Floating City & Landmarks Caption Pill */
+/* Clickable Architectural Building Pins (Mounted directly on body above deck!) */
+.city-pins-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 26;
+  pointer-events: none;
+}
+
+.city-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px 5px 7px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: var(--ink);
+  font-size: 11.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 16px rgba(45, 37, 32, 0.18);
+  transition: transform 0.2s ease, background 0.18s ease, opacity 0.3s ease, box-shadow 0.18s ease;
+  white-space: nowrap;
+}
+
+/* Hide skyline pins on vertical subpages so they never overlap article headings */
+body:not(.h-mode) .city-pins-layer {
+  display: none;
+}
+
+/* Hide pins that sit behind the centered studio card until Sky View is enabled (zero clipped labels!) */
+body.h-mode:not(.sky-view) .city-pin.is-behind-card {
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0.85);
+}
+
+body.sky-view .h-deck {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.96);
+}
+
+.city-pin:hover {
+  transform: translate(-50%, -50%) scale(1.07);
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+  z-index: 29;
+}
+
+.cp-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 26%, transparent);
+  flex-shrink: 0;
+}
+
+.city-pin:hover .cp-dot { background: #ffffff; }
+
+/* Clickable Active City Landmark Chips Ribbon (Always visible in upper sky above the centered card!) */
+.sky-landmarks-ribbon {
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 32;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.66);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 4px 18px rgba(45, 37, 32, 0.08);
+  max-width: calc(100vw - 44px);
+  overflow-x: auto;
+  scrollbar-width: none;
+  transition: opacity 0.25s ease;
+}
+
+.sky-landmarks-ribbon::-webkit-scrollbar { display: none; }
+body.sky-view .sky-landmarks-ribbon { opacity: 0; pointer-events: none; }
+
+.slr-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  padding-right: 4px;
+  white-space: nowrap;
+}
+
+.slr-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: rgba(255, 253, 249, 0.86);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.slr-chip:hover {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.slr-chip .cp-dot { width: 6px; height: 6px; box-shadow: none; }
+.slr-chip:hover .cp-dot { background: #ffffff; }
+
+@media (max-width: 960px) {
+  .city-pin .cp-tag { display: none; }
+  .city-pin { padding: 5px; }
+  .sky-landmarks-ribbon { top: 56px; padding: 3px 8px; }
+}
+
+/* Floating Micro-HUD (Replaces Full-Width Top Header on Index!) */
+.floating-hud {
+  position: fixed;
+  top: 14px;
+  right: 16px;
+  z-index: 46;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 999px;
+  background: rgba(255, 253, 249, 0.86);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 24px rgba(45, 37, 32, 0.14);
+  flex-wrap: wrap;
+}
+
+.hud-clock {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0 8px;
+  white-space: nowrap;
+}
+
+.hud-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.hud-icon-btn:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.hud-setup-pill {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+.hud-setup-pill:hover {
+  background: var(--accent-hover);
+  color: #ffffff;
+}
+
+/* Floating Quick FX Drawer when mounted in Headerless Mode */
+.floating-fx-drawer {
+  position: fixed;
+  top: 66px;
+  right: 16px;
+  z-index: 45;
+  width: min(740px, calc(100vw - 32px));
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  background: rgba(255, 253, 249, 0.94);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 16px 40px rgba(45, 37, 32, 0.22);
+}
+
+/* Floating City & Live Timezone Badge (Bottom Left) */
 .city-float-badge {
   position: fixed;
-  left: 20px;
-  bottom: 16px;
+  left: 18px;
+  bottom: 14px;
   z-index: 35;
   display: inline-flex;
   align-items: center;
@@ -133,53 +548,91 @@ body {
   background: rgba(255, 253, 249, 0.86);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.78);
-  box-shadow: 0 4px 18px rgba(45, 37, 32, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.82);
+  box-shadow: 0 4px 18px rgba(45, 37, 32, 0.14);
   font-size: 12px;
   color: var(--ink);
-  max-width: calc(100vw - 170px);
+  max-width: calc(100vw - 200px);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
-.cfb-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  flex-shrink: 0;
-}
-
+.cfb-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); flex-shrink: 0; }
 .cfb-lm { color: var(--muted); font-weight: 500; }
 
-@media (max-width: 860px) {
-  .city-float-badge { display: none; }
+/* Landmark Info & Search Modal */
+.lm-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  background: rgba(24, 19, 16, 0.48);
+  backdrop-filter: blur(6px);
+  display: grid;
+  place-items: center;
+  padding: 20px;
+}
+
+.lm-modal-backdrop[hidden] { display: none; }
+
+.lm-modal-card {
+  width: 100%;
+  max-width: 540px;
+  max-height: 84svh;
+  overflow-y: auto;
+  background: var(--surface);
+  border-radius: 22px;
+  padding: 22px 24px;
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 60px rgba(15, 10, 8, 0.34);
+}
+
+.lm-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lm-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.sm-results {
+  display: grid;
+  gap: 8px;
+  max-height: 46svh;
+  overflow-y: auto;
+}
+
+.sm-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
 }
 
 /* ==========================================================================
-   HORIZONTAL PANORAMIC STUDIO MODE (index.html + Scenic Frosted Glass Cards)
+   HEADERLESS CENTERED HORIZONTAL STUDIO + LEFT/RIGHT EDGE HOVER RAILS
    ========================================================================== */
 body.h-mode {
   height: 100svh;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-}
-
-body.h-mode .topbar-shell {
-  position: relative;
-  flex-shrink: 0;
-  background: rgba(255, 253, 249, 0.82);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.7);
+  display: block;
 }
 
 .h-deck {
   position: relative;
-  z-index: 2;
-  flex: 1 1 auto;
+  z-index: 12;
+  width: 100vw;
+  height: 100svh;
   display: flex;
   flex-direction: row;
   overflow-x: auto;
@@ -188,40 +641,55 @@ body.h-mode .topbar-shell {
   scroll-behavior: smooth;
   -webkit-overflow-scrolling: touch;
   scrollbar-width: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
 }
 
 .h-deck::-webkit-scrollbar { display: none; }
 
+/* Centered vertically in the MIDDLE of the screen! */
 .h-slide {
   flex: 0 0 100vw;
   width: 100vw;
-  height: 100%;
+  height: 100svh;
   scroll-snap-align: start;
   scroll-snap-stop: always;
   overflow-y: auto;
   overflow-x: hidden;
   display: flex;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
-  padding: 18px 28px 56px;
+  padding: 102px 84px 58px;
 }
 
-/* Generous top scenic window so Petronas Twin Towers, Merdeka 118, Marina Bay Sands & Mt Fuji soar visibly above! */
 .h-stage {
   width: 100%;
-  max-width: 1140px;
-  margin-top: clamp(138px, 22vh, 215px);
+  max-width: 1040px;
+  margin: auto 0;
 }
 
 .h-glass {
-  background: rgba(255, 253, 249, 0.88);
+  background: rgba(255, 253, 249, 0.87);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  border-radius: 22px;
-  padding: 20px 24px;
-  box-shadow: 0 10px 38px -10px rgba(45, 37, 32, 0.18), 0 1px 2px rgba(45, 37, 32, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  border-radius: 24px;
+  padding: 22px 26px;
+  box-shadow: 0 12px 42px -10px rgba(45, 37, 32, 0.20), 0 1px 2px rgba(45, 37, 32, 0.06);
 }
+
+.h-glass-dark {
+  background: rgba(34, 26, 22, 0.90);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 224, 204, 0.22);
+  color: #faf6f0;
+  border-radius: 24px;
+  padding: 24px 26px;
+  box-shadow: 0 16px 46px -12px rgba(20, 14, 10, 0.44);
+}
+
+.h-glass-dark h2, .h-glass-dark h3 { color: #ffffff; }
+.h-glass-dark p, .h-glass-dark li { color: #e2d5c8; }
 
 .h-mode .slider-stack { gap: 8px; margin-bottom: 10px; }
 .h-mode .slider-row { padding: 8px 12px; }
@@ -230,20 +698,6 @@ body.h-mode .topbar-shell {
 .h-mode .kpi { padding: 10px 12px; }
 .h-mode .kpi .k-val { font-size: 19px; }
 .h-mode .shock-bar { padding: 8px 12px; font-size: 12.5px; }
-
-.h-glass-dark {
-  background: rgba(38, 29, 24, 0.90);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 224, 204, 0.22);
-  color: #faf6f0;
-  border-radius: 24px;
-  padding: 26px;
-  box-shadow: 0 16px 46px -12px rgba(24, 16, 12, 0.42);
-}
-
-.h-glass-dark h2, .h-glass-dark h3 { color: #ffffff; }
-.h-glass-dark p, .h-glass-dark li { color: #e2d5c8; }
 
 .h-split {
   display: grid;
@@ -272,23 +726,169 @@ body.h-mode .topbar-shell {
   border-radius: 999px;
 }
 
-/* Floating Left / Right Horizontal Navigation Arrows + Station Dots */
-.h-controls-dock {
+/* ==========================================================================
+   LEFT & RIGHT EDGE NAVIGATION RAILS WITH CONNECTING HOVER TEASER SENTENCES!
+   ========================================================================== */
+.edge-nav {
   position: fixed;
-  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 44;
+  width: 64px;
+  height: 220px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  overflow: visible;
+}
+
+.edge-nav-left { left: 0; }
+.edge-nav-right { right: 0; }
+
+/* Soft luminous edge highlight strip on hover */
+.edge-nav::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  border-radius: 999px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 0.22s ease, box-shadow 0.22s ease;
+}
+
+.edge-nav-left::before { left: 4px; }
+.edge-nav-right::before { right: 4px; }
+
+.edge-nav:hover::before,
+.edge-nav:focus-visible::before {
+  opacity: 1;
+  box-shadow: 0 0 22px 4px color-mix(in srgb, var(--accent) 55%, transparent);
+}
+
+.edge-nav .en-arrow {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 253, 249, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: var(--ink);
+  display: grid;
+  place-items: center;
+  font-size: 22px;
+  font-weight: 800;
+  box-shadow: 0 8px 24px rgba(45, 37, 32, 0.16);
+  transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.edge-nav .en-copy {
+  position: absolute;
+  top: 50%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 11px 16px;
+  border-radius: 16px;
+  background: var(--accent);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  box-shadow: 0 14px 36px color-mix(in srgb, var(--accent) 44%, rgba(20, 12, 8, 0.28));
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.edge-nav-left .en-copy {
+  left: 64px;
+  text-align: left;
+  transform: translateY(-50%) translateX(-10px);
+}
+
+.edge-nav-right .en-copy {
+  right: 64px;
+  text-align: right;
+  transform: translateY(-50%) translateX(10px);
+}
+
+.edge-nav .en-kicker {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.86;
+}
+
+.edge-nav .en-prompt {
+  font-size: 13.5px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+/* Hover / Focus highlights edge + orb + slides out connecting teaser sentence bubble! */
+.edge-nav:hover .en-arrow,
+.edge-nav:focus-visible .en-arrow {
+  background: var(--accent);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: scale(1.08);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 46%, transparent);
+}
+
+.edge-nav:hover .en-copy,
+.edge-nav:focus-visible .en-copy {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.edge-nav.is-dim .en-arrow {
+  opacity: 0.58;
+}
+.edge-nav.is-dim:hover .en-arrow {
+  opacity: 1;
+}
+
+/* Bottom Center Minimal Station Pill Dock */
+.h-dots-bar {
+  position: fixed;
+  left: 50%;
   bottom: 14px;
-  z-index: 38;
+  transform: translateX(-50%);
+  z-index: 40;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 10px;
+  gap: 6px;
+  padding: 6px 12px;
   border-radius: 999px;
-  background: rgba(255, 253, 249, 0.90);
+  background: rgba(255, 253, 249, 0.86);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.85);
-  box-shadow: 0 6px 24px rgba(45, 37, 32, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.86);
+  box-shadow: 0 6px 24px rgba(45, 37, 32, 0.14);
 }
+
+.h-dot-btn {
+  border: none;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.h-dot-btn:hover { color: var(--ink); background: var(--surface-alt); }
+.h-dot-btn.active { background: var(--accent); color: #ffffff; }
 
 .h-arrow-btn {
   width: 34px;
@@ -297,41 +897,11 @@ body.h-mode .topbar-shell {
   border: 1px solid var(--border-strong);
   background: var(--surface);
   color: var(--ink);
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 800;
   display: grid;
   place-items: center;
   cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, border-color 0.14s ease;
-}
-
-.h-arrow-btn:hover {
-  background: var(--accent);
-  color: #ffffff;
-  border-color: var(--accent);
-}
-
-.h-dots {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 0 4px;
-}
-
-.h-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  border: none;
-  padding: 0;
-  background: var(--border-strong);
-  cursor: pointer;
-  transition: width 0.2s ease, background 0.2s ease;
-}
-
-.h-dot.active {
-  width: 24px;
-  background: var(--accent);
 }
 
 /* Easy $2 Setup Feature List & Price Pill */
@@ -339,12 +909,12 @@ body.h-mode .topbar-shell {
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
-  margin: 10px 0 12px;
+  margin: 8px 0 10px;
 }
 
 .setup-price-hero .sp-big {
   font-family: var(--font-mono);
-  font-size: clamp(36px, 4vw, 48px);
+  font-size: clamp(34px, 3.8vw, 46px);
   font-weight: 800;
   color: #ffb899;
   line-height: 1;
@@ -352,7 +922,7 @@ body.h-mode .topbar-shell {
 
 .setup-price-hero .sp-local {
   font-family: var(--font-mono);
-  font-size: 15px;
+  font-size: 14px;
   font-weight: 700;
   color: #7ae8c7;
   background: rgba(20, 163, 127, 0.18);
@@ -364,10 +934,10 @@ body.h-mode .topbar-shell {
 .setup-checklist {
   list-style: none;
   padding: 0;
-  margin: 14px 0 18px;
+  margin: 12px 0 16px;
   display: grid;
-  gap: 9px;
-  font-size: 14px;
+  gap: 8px;
+  font-size: 13.5px;
 }
 
 .setup-checklist li {
@@ -376,14 +946,11 @@ body.h-mode .topbar-shell {
   gap: 8px;
 }
 
-.setup-checklist li span {
-  color: #7ae8c7;
-  font-weight: 800;
-}
+.setup-checklist li > span { color: #7ae8c7; font-weight: 800; flex-shrink: 0; }
 
 .setup-status-box {
-  margin-top: 12px;
-  padding: 12px 14px;
+  margin-top: 10px;
+  padding: 11px 13px;
   border-radius: 12px;
   background: var(--jade-soft);
   border: 1px solid var(--jade-border);
@@ -391,14 +958,9 @@ body.h-mode .topbar-shell {
   font-size: 13px;
 }
 
-/* Subpages over Full-Bleed Cityscape Background: Frosted Glass Surfaces */
-body:not(.h-mode) .topbar-shell {
-  background: rgba(255, 253, 249, 0.84);
-}
-
-body:not(.h-mode) .wrap {
-  padding-top: clamp(120px, 19vh, 180px);
-}
+/* Subpages over Full-Bleed Cityscape Background */
+body:not(.h-mode) .topbar-shell { background: rgba(255, 253, 249, 0.84); }
+body:not(.h-mode) .wrap { position: relative; z-index: 6; padding-top: clamp(110px, 17vh, 164px); }
 
 body:not(.h-mode) main > h1,
 body:not(.h-mode) main > p.lead {
@@ -407,31 +969,55 @@ body:not(.h-mode) main > p.lead {
   -webkit-backdrop-filter: blur(14px);
   padding: 12px 18px;
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.84);
   box-shadow: var(--shadow-sm);
   width: fit-content;
   max-width: 100%;
 }
 
-body:not(.h-mode) main > p.lead {
-  margin-top: -6px;
-  padding: 10px 18px;
-}
+body:not(.h-mode) main > p.lead { margin-top: -6px; padding: 10px 18px; }
 
 body:not(.h-mode) .card,
 body:not(.h-mode) .aeo-answer,
 body:not(.h-mode) section.faq details {
-  background: rgba(255, 253, 249, 0.91);
+  background: rgba(255, 253, 249, 0.90);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
 }
 
 @media (max-width: 960px) {
-  .h-split { grid-template-columns: 1fr; gap: 16px; }
-  .h-slide { align-items: flex-start; padding: 14px 14px 76px; }
-  .h-stage { margin-top: 96px; }
-  .h-glass, .h-glass-dark { padding: 18px 16px; border-radius: 20px; }
-  .h-controls-dock { left: 50%; right: auto; transform: translateX(-50%); bottom: 10px; }
+  .h-split { grid-template-columns: 1fr; gap: 14px; }
+  .h-slide { align-items: flex-start; padding: 108px 12px 74px; }
+  .h-stage { margin: 0; }
+  .h-glass, .h-glass-dark { padding: 16px; border-radius: 20px; }
+  .edge-nav { display: none; }
+  .sky-brand-emerge { top: 10px; left: 10px; padding: 5px 10px 5px 6px; animation: none; }
+  .sky-brand-emerge .sbe-sub { display: none; }
+  .sky-brand-emerge .sbe-word { font-size: 15px; }
+  .floating-hud {
+    top: 10px;
+    right: 10px;
+    padding: 3px 6px;
+    gap: 4px;
+    max-width: calc(100vw - 128px);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .floating-hud::-webkit-scrollbar { display: none; }
+  .hud-icon-btn { min-height: 30px; padding: 0 8px; font-size: 11px; }
+  .hud-clock { display: none; }
+  .sky-landmarks-ribbon {
+    top: 56px;
+    left: 10px;
+    right: 10px;
+    transform: none;
+    max-width: none;
+    padding: 4px 8px;
+  }
+  .city-float-badge { display: none; }
+  .h-dots-bar { max-width: calc(100vw - 16px); overflow-x: auto; padding: 5px 8px; gap: 3px; }
+  .h-dot-btn { font-size: 11.5px; padding: 5px 8px; }
 }
 
 button, input, select, textarea { font: inherit; }
