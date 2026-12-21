@@ -248,12 +248,142 @@
     };
   }
 
+  // Destination Shipping Zones (2026 China-to-Destination Sea LCL vs Air Express DDP rates in CNY/kg + turnaround days)
+  const SHIPPING_ZONES = [
+    { key: "MY_EAST", match: /\b(sabah|sarawak|kota kinabalu|kuching|miri|labuan|bintulu|sandakan|88\d{3}|89\d{3}|93\d{3}|96\d{3}|98\d{3})\b/i, label: "East Malaysia (Sabah/Sarawak)", seaPerKg: 11.5, seaMin: 1.6, seaDays: "18–24 days", airPerKg: 42.0, airMin: 5.5, airDays: "6–9 days", dutyPct: 10 },
+    { key: "MY_WEST", match: /\b(malaysia|kuala lumpur|kl|selangor|penang|johor|jb|ipoh|melaka|petaling|subang|shah alam|putrajaya|myr)\b/i, label: "West Malaysia", seaPerKg: 8.2, seaMin: 1.1, seaDays: "12–16 days", airPerKg: 34.0, airMin: 4.2, airDays: "4–6 days", dutyPct: 10 },
+    { key: "SG",      match: /\b(singapore|jurong|tampines|woodlands|orchard|sgd)\b/i, label: "Singapore", seaPerKg: 8.8, seaMin: 1.2, seaDays: "10–14 days", airPerKg: 35.0, airMin: 4.5, airDays: "3–5 days", dutyPct: 9 },
+    { key: "ID",      match: /\b(indonesia|jakarta|surabaya|bandung|bali|medan|semarang|tangerang|bekasi|idr)\b/i, label: "Indonesia", seaPerKg: 12.0, seaMin: 1.8, seaDays: "16–22 days", airPerKg: 46.0, airMin: 6.0, airDays: "5–8 days", dutyPct: 11 },
+    { key: "TH",      match: /\b(thailand|bangkok|chiang mai|phuket|chonburi|nonthaburi|thb)\b/i, label: "Thailand", seaPerKg: 7.5, seaMin: 1.0, seaDays: "8–13 days", airPerKg: 30.0, airMin: 3.8, airDays: "3–5 days", dutyPct: 7 },
+    { key: "PH",      match: /\b(philippines|manila|makati|cebu|davao|quezon|taguig|bgc|pasig|php)\b/i, label: "Philippines", seaPerKg: 11.0, seaMin: 1.6, seaDays: "14–20 days", airPerKg: 44.0, airMin: 5.5, airDays: "5–8 days", dutyPct: 12 },
+    { key: "VN",      match: /\b(vietnam|hanoi|ho chi minh|saigon|hcmc|da nang|haiphong|vnd)\b/i, label: "Vietnam (Land/Sea)", seaPerKg: 6.5, seaMin: 0.9, seaDays: "5–9 days", airPerKg: 28.0, airMin: 3.5, airDays: "2–4 days", dutyPct: 10 },
+    { key: "TW",      match: /\b(taiwan|taipei|taichung|kaohsiung|tainan|hsinchu|twd)\b/i, label: "Taiwan", seaPerKg: 7.8, seaMin: 1.1, seaDays: "7–11 days", airPerKg: 29.0, airMin: 3.6, airDays: "3–5 days", dutyPct: 5 },
+    { key: "HK",      match: /\b(hong kong|kowloon|tsim sha tsui|central|sha tin|hkd)\b/i, label: "Hong Kong (Cross-Border)", seaPerKg: 4.5, seaMin: 0.6, seaDays: "2–4 days", airPerKg: 18.0, airMin: 2.2, airDays: "1–2 days", dutyPct: 0 },
+    { key: "JP",      match: /\b(japan|tokyo|osaka|yokohama|nagoya|fukuoka|sapporo|kyoto|jpy)\b/i, label: "Japan", seaPerKg: 10.5, seaMin: 1.5, seaDays: "10–15 days", airPerKg: 38.0, airMin: 4.8, airDays: "3–6 days", dutyPct: 10 },
+    { key: "KR",      match: /\b(korea|seoul|busan|incheon|daegu|gangnam|krw)\b/i, label: "South Korea", seaPerKg: 9.2, seaMin: 1.3, seaDays: "6–10 days", airPerKg: 33.0, airMin: 4.2, airDays: "2–4 days", dutyPct: 10 },
+    { key: "CN",      match: /\b(china|beijing|shanghai|shenzhen|guangzhou|hangzhou|chengdu|cny)\b/i, label: "Mainland China (Domestic)", seaPerKg: 3.2, seaMin: 0.4, seaDays: "3–5 days", airPerKg: 10.0, airMin: 1.4, airDays: "1–2 days", dutyPct: 0 },
+    { key: "IN",      match: /\b(india|delhi|mumbai|bangalore|bengaluru|hyderabad|chennai|pune|inr)\b/i, label: "India", seaPerKg: 13.5, seaMin: 2.0, seaDays: "18–26 days", airPerKg: 48.0, airMin: 6.2, airDays: "5–9 days", dutyPct: 18 },
+    { key: "AU",      match: /\b(australia|sydney|melbourne|brisbane|perth|adelaide|aud)\b/i, label: "Australia", seaPerKg: 13.0, seaMin: 2.0, seaDays: "18–26 days", airPerKg: 52.0, airMin: 6.8, airDays: "5–8 days", dutyPct: 10 },
+    { key: "GB",      match: /\b(uk|united kingdom|london|manchester|birmingham|edinburgh|britain|gbp)\b/i, label: "United Kingdom", seaPerKg: 14.5, seaMin: 2.2, seaDays: "26–35 days", airPerKg: 58.0, airMin: 7.5, airDays: "6–9 days", dutyPct: 20 },
+    { key: "US",      match: /\b(us|usa|united states|new york|los angeles|california|texas|chicago|miami|seattle|washington|usd)\b/i, label: "United States", seaPerKg: 15.0, seaMin: 2.3, seaDays: "24–34 days", airPerKg: 62.0, airMin: 8.0, airDays: "6–9 days", dutyPct: 15 }
+  ];
+
+  const CUR_TO_ZONE_KEY = {
+    MYR: "MY_WEST", SGD: "SG", IDR: "ID", THB: "TH", PHP: "PH", VND: "VN",
+    TWD: "TW", HKD: "HK", JPY: "JP", KRW: "KR", CNY: "CN", INR: "IN", USD: "US", GBP: "GB"
+  };
+
+  function resolveShippingZone(addressStr, fallbackCurrency) {
+    const raw = String(addressStr || "").trim();
+    if (raw) {
+      for (const z of SHIPPING_ZONES) {
+        if (z.match.test(raw)) return z;
+      }
+    }
+    const defKey = CUR_TO_ZONE_KEY[fallbackCurrency || "MYR"] || "MY_WEST";
+    return SHIPPING_ZONES.find(z => z.key === defKey) || SHIPPING_ZONES[1];
+  }
+
+  function compareShippingModes(item, opts) {
+    const o = opts || {};
+    const currency = o.currency || "MYR";
+    const fxConvert = typeof o.fxConvert === "function" ? o.fxConvert : (amt => amt * 0.62);
+    const zone = resolveShippingZone(o.address, currency);
+    const weightKg = Math.max(0.04, Number(item.unit_weight_g || 200) / 1000);
+    const factoryCny = Number(item.direct_factory_cny || 0);
+    const moq = Math.max(1, Number(item.moq_units || 100));
+
+    // Sea LCL vs Air DDP freight per unit (with realistic volumetric factor 1.15x on sea, 1.25x on air)
+    const seaFreightCny = round2(Math.max(zone.seaMin, weightKg * 1.15 * zone.seaPerKg));
+    const airFreightCny = round2(Math.max(zone.airMin, weightKg * 1.25 * zone.airPerKg));
+
+    const seaLandedCny = round2((factoryCny + seaFreightCny) * (1 + zone.dutyPct / 100));
+    const airLandedCny = round2((factoryCny + airFreightCny) * (1 + zone.dutyPct / 100));
+
+    const seaFreightLocal = round2(fxConvert(seaFreightCny, "CNY", currency, 0.5));
+    const airFreightLocal = round2(fxConvert(airFreightCny, "CNY", currency, 0.5));
+    const seaLandedLocal = round2(fxConvert(seaLandedCny, "CNY", currency, 0.5));
+    const airLandedLocal = round2(fxConvert(airLandedCny, "CNY", currency, 0.5));
+
+    // Suggested local street retail & realistic net margin estimate (after ~17% typical channel fees + packing)
+    const retailLocal = round2(fxConvert(Number(item.typical_retail_usd || 18), "USD", currency, 0));
+    const channelDrag = retailLocal * 0.17;
+    const seaNetProfit = round2(retailLocal - seaLandedLocal - channelDrag);
+    const airNetProfit = round2(retailLocal - airLandedLocal - channelDrag);
+    const seaMarginPct = retailLocal > 0 ? round2((seaNetProfit / retailLocal) * 100) : 0;
+    const airMarginPct = retailLocal > 0 ? round2((airNetProfit / retailLocal) * 100) : 0;
+
+    return {
+      zone,
+      currency,
+      moq,
+      retailLocal,
+      sea: {
+        mode: "sea",
+        freightCny: seaFreightCny,
+        freightLocal: seaFreightLocal,
+        landedCny: seaLandedCny,
+        landedLocal: seaLandedLocal,
+        turnaroundDays: zone.seaDays,
+        netProfitLocal: seaNetProfit,
+        marginPct: seaMarginPct,
+        moqOrderLocal: round2(seaLandedLocal * moq)
+      },
+      air: {
+        mode: "air",
+        freightCny: airFreightCny,
+        freightLocal: airFreightLocal,
+        landedCny: airLandedCny,
+        landedLocal: airLandedLocal,
+        turnaroundDays: zone.airDays,
+        netProfitLocal: airNetProfit,
+        marginPct: airMarginPct,
+        moqOrderLocal: round2(airLandedLocal * moq)
+      }
+    };
+  }
+
+  function getRelatedAlternatives(benchmarks, anchorItem, opts) {
+    const o = opts || {};
+    const list = Array.isArray(benchmarks) ? benchmarks : (benchmarks && benchmarks.skus) || [];
+    if (!anchorItem) return [];
+    const group = anchorItem.product_group || "";
+    const cat = anchorItem.category || "";
+    const limit = o.limit || 5;
+    const mode = o.mode === "air" ? "air" : "sea";
+
+    // Prioritize exact product_group siblings first, then same category
+    const sameGroup = list.filter(s => s.product_group && s.product_group === group);
+    const sameCat = list.filter(s => (!s.product_group || s.product_group !== group) && s.category === cat);
+    const pool = [...sameGroup, ...sameCat].slice(0, limit);
+
+    return pool.map(item => {
+      const ship = compareShippingModes(item, o);
+      const chosen = ship[mode];
+      return {
+        item,
+        isCurrent: item.id === anchorItem.id,
+        moq: ship.moq,
+        retailLocal: ship.retailLocal,
+        landedLocal: chosen.landedLocal,
+        netProfitLocal: chosen.netProfitLocal,
+        marginPct: chosen.marginPct,
+        moqOrderLocal: chosen.moqOrderLocal,
+        turnaroundDays: chosen.turnaroundDays,
+        zoneLabel: ship.zone.label
+      };
+    });
+  }
+
   return {
     normalizeText,
     matchSku,
     calcDirectLandedCny,
     calcIntermediaryLandedCny,
     compareSkuCost,
-    auditCatalogSavings
+    auditCatalogSavings,
+    resolveShippingZone,
+    compareShippingModes,
+    getRelatedAlternatives
   };
 });

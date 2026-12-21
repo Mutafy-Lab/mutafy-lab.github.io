@@ -46,7 +46,8 @@
         "hand-held computer",
         "wallet",
         "remote control"
-      ]
+      ],
+      "product_group": "phone_case"
     },
     {
       "id": "sku-led-clip-desk-lamp",
@@ -90,7 +91,8 @@
         "spotlight",
         "torch",
         "microphone"
-      ]
+      ],
+      "product_group": "desk_setup"
     },
     {
       "id": "sku-cable-organizer-box",
@@ -134,7 +136,8 @@
         "router",
         "toaster",
         "printer"
-      ]
+      ],
+      "product_group": "desk_setup"
     },
     {
       "id": "sku-tcg-pu-deckbox",
@@ -181,7 +184,8 @@
         "binder",
         "book jacket",
         "safe"
-      ]
+      ],
+      "product_group": "tcg_collectibles"
     },
     {
       "id": "sku-desk-mat-xl",
@@ -227,7 +231,8 @@
         "doormat",
         "prayer rug",
         "laptop"
-      ]
+      ],
+      "product_group": "desk_setup"
     },
     {
       "id": "sku-alum-laptop-stand",
@@ -271,7 +276,8 @@
         "tripod",
         "monitor",
         "folding chair"
-      ]
+      ],
+      "product_group": "desk_setup"
     },
     {
       "id": "sku-tcg-toploaders-25",
@@ -316,7 +322,8 @@
         "binder",
         "menu",
         "comic book"
-      ]
+      ],
+      "product_group": "tcg_collectibles"
     },
     {
       "id": "sku-tcg-binder-9p",
@@ -359,7 +366,8 @@
         "wallet",
         "briefcase",
         "notebook"
-      ]
+      ],
+      "product_group": "tcg_collectibles"
     },
     {
       "id": "sku-acrylic-magnetic-slab",
@@ -404,7 +412,8 @@
         "safe",
         "television",
         "frame"
-      ]
+      ],
+      "product_group": "tcg_collectibles"
     },
     {
       "id": "sku-gan-charger-65w",
@@ -449,7 +458,8 @@
         "adapter",
         "hard disc",
         "iPod"
-      ]
+      ],
+      "product_group": "power_charging"
     },
     {
       "id": "sku-usbc-braided-100w",
@@ -494,7 +504,8 @@
         "extension cord",
         "hose",
         "rope"
-      ]
+      ],
+      "product_group": "power_charging"
     },
     {
       "id": "sku-phone-tripod-mini",
@@ -537,7 +548,8 @@
         "selfie",
         "crutch",
         "walking stick"
-      ]
+      ],
+      "product_group": "3c_&_desk_accessories"
     },
     {
       "id": "sku-neck-handheld-fan",
@@ -581,7 +593,8 @@
         "hair dryer",
         "microphone",
         "ping-pong ball"
-      ]
+      ],
+      "product_group": "3c_&_desk_accessories"
     },
     {
       "id": "sku-phone-lanyard-crossbody",
@@ -625,7 +638,8 @@
         "bolo tie",
         "seat belt",
         "shoelace"
-      ]
+      ],
+      "product_group": "phone_case"
     },
     {
       "id": "sku-insulated-tumbler-40oz",
@@ -674,7 +688,8 @@
         "cocktail shaker",
         "pop bottle",
         "beer glass"
-      ]
+      ],
+      "product_group": "water_bottle"
     },
     {
       "id": "sku-silicone-ice-tray",
@@ -717,7 +732,8 @@
         "ice lolly",
         "soap dish",
         "chocolate sauce"
-      ]
+      ],
+      "product_group": "home_&_kitchen_organizers"
     },
     {
       "id": "sku-fridge-clear-bins",
@@ -760,7 +776,8 @@
         "tub",
         "washbasin",
         "tray"
-      ]
+      ],
+      "product_group": "home_&_kitchen_organizers"
     },
     {
       "id": "sku-vacuum-storage-bags",
@@ -802,7 +819,8 @@
         "sleeping bag",
         "quilt",
         "mailbag"
-      ]
+      ],
+      "product_group": "home_&_kitchen_organizers"
     },
     {
       "id": "sku-oil-sprayer-glass",
@@ -848,7 +866,8 @@
         "pop bottle",
         "pill bottle",
         "beaker"
-      ]
+      ],
+      "product_group": "water_bottle"
     },
     {
       "id": "sku-lint-remover-elec",
@@ -891,7 +910,8 @@
         "iron",
         "hair dryer",
         "remote control"
-      ]
+      ],
+      "product_group": "home_&_kitchen_organizers"
     },
     {
       "id": "sku-makeup-brush-set12",
@@ -934,7 +954,8 @@
         "face powder",
         "hairbrush",
         "pencil sharpener"
-      ]
+      ],
+      "product_group": "beauty_&_personal_care"
     },
     {
       "id": "sku-gua-sha-roller-set",
@@ -979,7 +1000,8 @@
         "soap",
         "spatula",
         "comb"
-      ]
+      ],
+      "product_group": "beauty_&_personal_care"
     },
     {
       "id": "sku-microfiber-hair-towel",
@@ -1022,7 +1044,8 @@
         "bonnet",
         "handkerchief",
         "dishrag"
-      ]
+      ],
+      "product_group": "beauty_&_personal_care"
     },
     {
       "id": "sku-cosmetic-travel-bag",
@@ -1067,7 +1090,8 @@
         "mailbag",
         "pencil box",
         "wallet"
-      ]
+      ],
+      "product_group": "beauty_&_personal_care"
     },
     {
       "id": "sku-silicone-scalp-massager",
@@ -1111,7 +1135,8 @@
         "soap",
         "puck",
         "mouse"
-      ]
+      ],
+      "product_group": "massager"
     },
     {
       "id": "sku-pet-deshedding-brush",
@@ -1155,7 +1180,8 @@
         "ping-pong paddle",
         "spatula",
         "hand mirror"
-      ]
+      ],
+      "product_group": "pet_&_lifestyle_gear"
     },
     {
       "id": "sku-cat-water-fountain",
@@ -1199,7 +1225,8 @@
         "coffee pot",
         "water jug",
         "washbasin"
-      ]
+      ],
+      "product_group": "pet_&_lifestyle_gear"
     },
     {
       "id": "sku-retractable-dog-leash",
@@ -1244,7 +1271,8 @@
         "mouse",
         "tape measure",
         "handle"
-      ]
+      ],
+      "product_group": "pet_&_lifestyle_gear"
     },
     {
       "id": "sku-slow-feeder-bowl",
@@ -1288,7 +1316,8 @@
         "petri dish",
         "plate",
         "waffle iron"
-      ]
+      ],
+      "product_group": "pet_&_lifestyle_gear"
     },
     {
       "id": "sku-thermal-labels-4x6",
@@ -1331,7 +1360,8 @@
         "printer",
         "binder",
         "carton"
-      ]
+      ],
+      "product_group": "packaging"
     },
     {
       "id": "sku-poly-bubble-mailers-100",
@@ -1375,7 +1405,8 @@
         "plastic bag",
         "pillow",
         "book jacket"
-      ]
+      ],
+      "product_group": "packaging"
     },
     {
       "id": "sku-pla-filament-1kg",
@@ -1422,7 +1453,8 @@
         "disk brake",
         "tire",
         "cassette"
-      ]
+      ],
+      "product_group": "maker_&_packaging"
     },
     {
       "id": "sku-corrugated-mailer-box-50",
@@ -1465,7 +1497,8 @@
         "cardboard",
         "safe",
         "chest"
-      ]
+      ],
+      "product_group": "packaging"
     },
     {
       "id": "sku-powerbank-10k-magsafe",
@@ -1510,7 +1543,8 @@
         "modem",
         "remote control",
         "cassette"
-      ]
+      ],
+      "product_group": "power_charging"
     },
     {
       "id": "sku-led-strip-rgbic-5m",
@@ -1556,7 +1590,8 @@
         "spotlight",
         "christmas stocking",
         "neon"
-      ]
+      ],
+      "product_group": "desk_setup"
     },
     {
       "id": "sku-travel-packing-cubes-6",
@@ -1602,7 +1637,8 @@
         "purse",
         "briefcase",
         "pillow"
-      ]
+      ],
+      "product_group": "home_&_kitchen_organizers"
     },
     {
       "id": "sku-mini-massage-gun",
@@ -1659,7 +1695,8 @@
           "pink",
           "green"
         ]
-      }
+      },
+      "product_group": "massager"
     },
     {
       "id": "sku-neck-shoulder-massager",
@@ -1705,7 +1742,8 @@
           "beige",
           "cream"
         ]
-      }
+      },
+      "product_group": "massager"
     },
     {
       "id": "sku-facial-ems-wand",
@@ -1754,7 +1792,8 @@
           "gold",
           "silver"
         ]
-      }
+      },
+      "product_group": "massager"
     },
     {
       "id": "sku-portable-usb-blender",
@@ -1801,7 +1840,8 @@
           "green",
           "clear"
         ]
-      }
+      },
+      "product_group": "water_bottle"
     },
     {
       "id": "sku-tws-anc-earbuds",
@@ -1846,7 +1886,8 @@
           "black",
           "beige"
         ]
-      }
+      },
+      "product_group": "3c_&_desk_accessories"
     },
     {
       "id": "sku-electric-spin-scrubber",
@@ -1891,6 +1932,283 @@
           "white",
           "gray",
           "blue"
+        ]
+      },
+      "product_group": "home_&_kitchen_organizers"
+    },
+    {
+      "id": "sku-sport-insulated-bottle-750",
+      "sku_code": "BTL-SS-750",
+      "product_group": "water_bottle",
+      "title": "750ml Wide-Mouth Double-Wall 304 Stainless Sport Water Bottle",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Yongkang / Zhejiang",
+      "unit_weight_g": 360,
+      "moq_units": 50,
+      "typical_intermediary_cny": 34.0,
+      "direct_factory_cny": 17.5,
+      "sea_freight_cny": 3.8,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 22.9,
+      "keywords": [
+        "water",
+        "bottle",
+        "stainless",
+        "insulated",
+        "sport",
+        "750ml",
+        "flask",
+        "wide-mouth",
+        "gym",
+        "vacuum",
+        "thermos"
+      ],
+      "imagenet_classes": [
+        "water bottle",
+        "thermos",
+        "pop bottle",
+        "cocktail shaker",
+        "wine bottle",
+        "coffee mug"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "metallic",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "blue",
+          "silver",
+          "green",
+          "white"
+        ]
+      }
+    },
+    {
+      "id": "sku-tritan-gym-bottle-1l",
+      "sku_code": "BTL-TRI-1L",
+      "product_group": "water_bottle",
+      "title": "1L BPA-Free Tritan Time-Marker Frosted Gym Water Bottle",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Taizhou / Yiwu",
+      "unit_weight_g": 195,
+      "moq_units": 100,
+      "typical_intermediary_cny": 16.5,
+      "direct_factory_cny": 7.8,
+      "sea_freight_cny": 2.4,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 13.9,
+      "keywords": [
+        "water",
+        "bottle",
+        "tritan",
+        "1l",
+        "gym",
+        "motivational",
+        "frosted",
+        "bpa-free",
+        "straw",
+        "sport",
+        "plastic"
+      ],
+      "imagenet_classes": [
+        "water bottle",
+        "pop bottle",
+        "pill bottle",
+        "thermos",
+        "perfume",
+        "pitcher"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "clear_gloss",
+        "aspect": "portrait",
+        "colors": [
+          "pink",
+          "blue",
+          "green",
+          "purple",
+          "clear"
+        ]
+      }
+    },
+    {
+      "id": "sku-slim-316-thermos-500",
+      "sku_code": "BTL-316-500",
+      "product_group": "water_bottle",
+      "title": "500ml Slim 316 Medical-Grade Matte Vacuum Thermos Flask",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Yongkang / Ningbo",
+      "unit_weight_g": 270,
+      "moq_units": 50,
+      "typical_intermediary_cny": 28.0,
+      "direct_factory_cny": 14.2,
+      "sea_freight_cny": 2.9,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 18.9,
+      "keywords": [
+        "water",
+        "bottle",
+        "thermos",
+        "flask",
+        "500ml",
+        "316",
+        "stainless",
+        "slim",
+        "coffee",
+        "vacuum",
+        "matte"
+      ],
+      "imagenet_classes": [
+        "water bottle",
+        "thermos",
+        "cocktail shaker",
+        "pop bottle",
+        "coffee mug"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "metallic",
+        "aspect": "portrait",
+        "colors": [
+          "cream",
+          "white",
+          "black",
+          "pink",
+          "silver"
+        ]
+      }
+    },
+    {
+      "id": "sku-kids-silicone-straw-bottle",
+      "sku_code": "BTL-KID-600",
+      "product_group": "water_bottle",
+      "title": "600ml Leakproof Tritan Flip-Straw Water Bottle w/ Carry Strap",
+      "category": "Home & Kitchen Organizers",
+      "origin_hub": "Taizhou / Ningbo",
+      "unit_weight_g": 170,
+      "moq_units": 200,
+      "typical_intermediary_cny": 14.0,
+      "direct_factory_cny": 6.5,
+      "sea_freight_cny": 2.0,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 11.9,
+      "keywords": [
+        "water",
+        "bottle",
+        "straw",
+        "kids",
+        "school",
+        "strap",
+        "leakproof",
+        "600ml",
+        "tritan",
+        "flip"
+      ],
+      "imagenet_classes": [
+        "water bottle",
+        "pop bottle",
+        "thermos",
+        "nipple",
+        "cup"
+      ],
+      "visual_profile": {
+        "shape": "tall_cylinder",
+        "surface": "pastel_soft",
+        "aspect": "portrait",
+        "colors": [
+          "blue",
+          "pink",
+          "green",
+          "cream",
+          "yellow"
+        ]
+      }
+    },
+    {
+      "id": "sku-pro-deep-tissue-massager",
+      "sku_code": "WELL-MSG-PRO",
+      "product_group": "massager",
+      "title": "Pro 30-Speed Brushless Deep-Tissue Percussion Massage Gun (6 Heads + Case)",
+      "category": "Beauty & Personal Care",
+      "origin_hub": "Shenzhen / Dongguan",
+      "unit_weight_g": 920,
+      "moq_units": 30,
+      "typical_intermediary_cny": 112.0,
+      "direct_factory_cny": 62.0,
+      "sea_freight_cny": 8.4,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 59.0,
+      "keywords": [
+        "massager",
+        "massage",
+        "gun",
+        "handheld",
+        "percussion",
+        "deep tissue",
+        "pro",
+        "brushless",
+        "case",
+        "muscle"
+      ],
+      "imagenet_classes": [
+        "hand blower",
+        "power drill",
+        "hair dryer",
+        "electric razor",
+        "joystick"
+      ],
+      "visual_profile": {
+        "shape": "gadget_compact",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "gray",
+          "silver"
+        ]
+      }
+    },
+    {
+      "id": "sku-magsafe-matte-armor-case",
+      "sku_code": "CASE-MAT-02",
+      "product_group": "phone_case",
+      "title": "Translucent Matte Frosted Magnetic Shockproof Phone Case (Aluminum Buttons)",
+      "category": "3C & Desk Accessories",
+      "origin_hub": "Shenzhen / Dongguan",
+      "unit_weight_g": 44,
+      "moq_units": 100,
+      "typical_intermediary_cny": 15.5,
+      "direct_factory_cny": 6.9,
+      "sea_freight_cny": 1.4,
+      "duty_rate_pct": 10,
+      "typical_retail_usd": 13.5,
+      "keywords": [
+        "phone",
+        "case",
+        "magnetic",
+        "magsafe",
+        "matte",
+        "frosted",
+        "shockproof",
+        "iphone",
+        "cover"
+      ],
+      "imagenet_classes": [
+        "cellular telephone",
+        "ipod",
+        "wallet",
+        "remote control"
+      ],
+      "visual_profile": {
+        "shape": "flat_rect",
+        "surface": "matte_dark",
+        "aspect": "portrait",
+        "colors": [
+          "black",
+          "gray",
+          "blue",
+          "green"
         ]
       }
     }

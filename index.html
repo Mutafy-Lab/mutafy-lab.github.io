@@ -6,6 +6,16 @@
   <title>Mutafy — Independent Unit-Economics Auditor &amp; Direct Factory Sourcing Benchmarks</title>
   <meta name="description" content="Uncover hidden margin and direct-factory sourcing savings across every SKU. Independent browser-local profit auditing, 14-currency supplier FX spreads, and 36 verified factory SKU benchmarks." />
   <link rel="canonical" href="https://mutafy-lab.github.io/" />
+  <link rel="alternate" hreflang="en" href="https://mutafy-lab.github.io/?lang=en" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://mutafy-lab.github.io/?lang=zh" />
+  <link rel="alternate" hreflang="ms" href="https://mutafy-lab.github.io/?lang=ms" />
+  <link rel="alternate" hreflang="id" href="https://mutafy-lab.github.io/?lang=id" />
+  <link rel="alternate" hreflang="th" href="https://mutafy-lab.github.io/?lang=th" />
+  <link rel="alternate" hreflang="ja" href="https://mutafy-lab.github.io/?lang=ja" />
+  <link rel="alternate" hreflang="ko" href="https://mutafy-lab.github.io/?lang=ko" />
+  <link rel="alternate" hreflang="x-default" href="https://mutafy-lab.github.io/" />
+  <meta name="geo.region" content="MY-SG-SEA" />
+  <meta name="geo.placename" content="Kuala Lumpur, Singapore, Southeast Asia" />
   <link rel="alternate" type="application/atom+xml" title="Mutafy Commerce Audit &amp; Benchmark Updates" href="https://mutafy-lab.github.io/feed.xml" />
   <link rel="alternate" type="text/markdown" title="Mutafy LLM Reference" href="https://mutafy-lab.github.io/llms.txt" />
   <meta property="og:site_name" content="Mutafy" />
@@ -33,7 +43,9 @@
         "@id": "https://mutafy-lab.github.io/#org",
         "name": "Mutafy",
         "url": "https://mutafy-lab.github.io/",
-        "description": "Independent e-commerce profit auditor, 14-currency supplier FX comparator, direct factory SKU sourcing benchmark database, and searchable Asia architectural index."
+        "description": "Independent e-commerce profit auditor, 14-currency supplier FX comparator, direct factory SKU sourcing benchmark platform with sea vs air freight comparison, and searchable Asia architectural index.",
+        "availableLanguage": ["en", "zh-Hans", "ms", "id", "th", "ja", "ko"],
+        "areaServed": ["MY", "SG", "ID", "TH", "PH", "VN", "TW", "HK", "JP", "KR", "CN", "IN", "AU", "GB", "US"]
       },
       {
         "@type": "WebSite",
@@ -68,10 +80,21 @@
     <button id="hudSkyBtn" class="hud-icon-btn" type="button" title="Toggle panoramic city skyline &amp; clickable building pins">👁 Sky</button>
     <button id="hudPhaseBtn" class="hud-icon-btn" type="button" title="Toggle Auto TZ / Day / Sunset / Night">☀/☾</button>
     <button id="hudSearchBtn" class="hud-icon-btn" type="button" title="Search 58 notable buildings &amp; 14 capitals">⌕ Landmarks</button>
+    <div class="lang-select-wrap" title="Switch language (AEO / SEO / GEO localized)">
+      <select id="globalLangSel" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="zh">中文</option>
+        <option value="ms">BM</option>
+        <option value="id">ID</option>
+        <option value="th">ไทย</option>
+        <option value="ja">日本語</option>
+        <option value="ko">한국어</option>
+      </select>
+    </div>
     <div class="cur-select-wrap" title="Switch currency, living cityscape &amp; audit model">
       <select id="globalCurSel" aria-label="Currency and capital cityscape"></select>
     </div>
-    <button class="hud-icon-btn hud-setup-pill" type="button" data-jump="4">$2 Audit</button>
+    <button id="hudAuditBtn" class="hud-icon-btn hud-setup-pill" type="button" data-jump="4">$2 Audit</button>
   </div>
 
   <!-- Left & Right Edge Navigation Rails (Hover Highlights & Reveals Connecting Question!) -->
@@ -103,11 +126,11 @@
           <div class="h-split">
             <div>
               <div class="h-slide-kicker">
-                <span class="h-step-num">INDEPENDENT PROFIT AUDIT</span>
+                <span id="heroKickerEl" class="h-step-num">INDEPENDENT PROFIT AUDIT</span>
                 <span class="pill" id="heroChannelBadge">Malaysia Market · 8% Fee Tax</span>
               </div>
-              <h1 style="font-size:clamp(24px,3vw,39px);margin-bottom:10px;">Uncover the <span class="h1-accent">hidden profit</span> sitting inside every SKU.</h1>
-              <p class="lead" style="margin-bottom:14px;font-size:14.5px;">See what fees, taxes, ad spend, and middleman sourcing actually take from your selling price — then match your goods directly to factory benchmarks. Zero store logins.</p>
+              <h1 id="heroH1El" style="font-size:clamp(24px,3vw,39px);margin-bottom:10px;">Uncover the <span class="h1-accent">hidden profit</span> sitting inside every SKU.</h1>
+              <p id="heroLeadEl" class="lead" style="margin-bottom:14px;font-size:14.5px;">See what fees, taxes, ad spend, and middleman sourcing actually take from your price — then compare direct factory options, MOQs, and sea vs air shipping. Zero store logins.</p>
 
               <div class="tabs market-grid" role="tablist" aria-label="Regional market cost models" style="margin-bottom:14px;">
                 <button class="tab-btn active" data-hpreset="shopee_my" type="button">🇲🇾 Malaysia (8% Tax)</button>
@@ -119,8 +142,8 @@
               </div>
 
               <div class="actions" style="margin-top:0;">
-                <button class="btn btn-primary" type="button" data-jump="2">Compare Factory Costs</button>
-                <button class="btn btn-jade btn-sm" type="button" data-jump="4">Start $2 Audit</button>
+                <button id="heroCtaPrimaryEl" class="btn btn-primary" type="button" data-jump="2">Compare Factory Costs</button>
+                <button id="heroCtaAuditEl" class="btn btn-jade btn-sm" type="button" data-jump="4">Start $2 Audit</button>
                 <a id="heroOpenFullBtn" class="btn btn-ghost btn-sm" href="./profit/">Deep Auditor</a>
               </div>
             </div>
@@ -220,8 +243,8 @@
           </div>
           <div class="section-head" style="margin-bottom:10px;">
             <div>
-              <h2>See How Much Supplier FX Spreads Quietly Drain Your Margin</h2>
-              <p>Compare mid-market vs transfer rails across 14 currencies before paying overseas factories. Tap any country card to switch your market.</p>
+              <h2 id="fxH2El">See How Much Supplier FX Spreads Quietly Drain Your Margin</h2>
+              <p id="fxLeadEl">Compare mid-market vs transfer rails across 14 currencies before paying overseas factories. Tap any country card to switch your market.</p>
             </div>
             <a class="btn btn-ghost btn-sm" href="./currency-converter/">Full FX Auditor</a>
           </div>
@@ -256,13 +279,13 @@
       <div class="h-stage">
         <div class="h-glass">
           <div class="h-slide-kicker">
-            <span class="h-step-num">DIRECT SOURCING BENCHMARK MATCHER</span>
-            <span class="pill good" id="skuDbBadge">42 Verified Factory Benchmarks · On-Device Vision AI</span>
+            <span class="h-step-num">DIRECT SOURCING &amp; SHIPPING BENCHMARK</span>
+            <span class="pill good" id="skuDbBadge">48 Verified Factory Options · Sea vs Air</span>
           </div>
           <div class="h-split">
             <div>
-              <h2 style="margin-bottom:6px;">Test Your Real Cost-Saving Potential on Any SKU</h2>
-              <p style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Upload or paste a product photo, or type a product name. We match it locally in your browser against direct factory landed costs (ex-works + sea LCL + duty).</p>
+              <h2 id="sourcingH2El" style="margin-bottom:6px;">Scan or Search Any Product — Compare Factory Options &amp; Sea vs Air</h2>
+              <p id="sourcingLeadEl" style="margin:0 0 10px;font-size:13.5px;color:var(--muted);">Upload a product photo or type a name to see alternative factory models, MOQ margins, and exact sea vs air turnaround to your address.</p>
 
               <!-- Browser-Local Product Photo Upload / Camera / Drag-Drop / Clipboard Paste -->
               <div id="skuPhotoZone" class="photo-dropzone" aria-label="Upload or drop a product photo for visual SKU matching">
@@ -271,7 +294,7 @@
                   <img id="skuPhotoThumb" class="pdz-thumb" alt="Uploaded product preview" />
                   <div class="pdz-text">
                     <strong id="skuPhotoHeading">Match by Product Photo (0 bytes uploaded)</strong>
-                    <span id="skuPhotoSub">Drop, paste (Ctrl+V), or snap a photo on mobile to rank factory matches.</span>
+                    <span id="skuPhotoSub">Upload, drop, or paste (Ctrl+V) a photo, then click Match Photo.</span>
                   </div>
                 </div>
                 <div class="pdz-actions">
@@ -285,31 +308,33 @@
               </div>
 
               <div class="tabs" style="margin-bottom:10px;gap:5px;" aria-label="Sample SKU presets">
-                <button class="tab-btn active" type="button" data-sku-sample="Magnetic Clear Phone Case|13.90|250">Phone Case</button>
+                <button class="tab-btn active" type="button" data-sku-sample="750ml Stainless Sport Water Bottle|24.00|150">Water Bottle</button>
                 <button class="tab-btn" type="button" data-sku-sample="Pocket Handheld Fascia Massage Gun|46.00|120">Massage Gun</button>
+                <button class="tab-btn" type="button" data-sku-sample="Magnetic Clear Phone Case|13.90|250">Phone Case</button>
                 <button class="tab-btn" type="button" data-sku-sample="Magnetic TCG Deck Box 100+|10.50|300">TCG Deck Box</button>
-                <button class="tab-btn" type="button" data-sku-sample="40oz Insulated Stainless Tumbler|31.00|150">40oz Tumbler</button>
                 <button class="tab-btn" type="button" data-sku-sample="4x6 Thermal Shipping Labels 500|11.50|200">4x6 Labels</button>
                 <button class="tab-btn" type="button" data-sku-sample="65W GaN Fast Wall Charger|34.00|120">65W Charger</button>
               </div>
 
-              <div class="form-grid" style="grid-template-columns:1fr;gap:9px;">
-                <label class="field">Product / SKU Description to Match
-                  <input id="skuQuery" type="search" value="Magnetic Clear Phone Case" placeholder="e.g. aluminum laptop stand, cat water fountain, braided usb-c cable..." />
+              <div class="form-grid" style="grid-template-columns:1fr;gap:8px;">
+                <label class="field">Product / SKU Description
+                  <input id="skuQuery" type="search" value="750ml Stainless Sport Water Bottle" placeholder="e.g. water bottle, handheld massager, laptop stand, usb-c cable..." />
                 </label>
-                <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:9px;">
+                <label class="field"><span id="skuAddrLabelEl">Deliver To (City, Postcode or Country)</span>
+                  <input id="skuShipAddr" type="text" value="Kuala Lumpur, Malaysia" placeholder="e.g. Kuala Lumpur, Sabah, Singapore, Jakarta, Tokyo, New York..." />
+                </label>
+                <div class="form-grid" style="grid-template-columns:1fr 1fr;gap:8px;">
                   <label class="field">Your Current Landed Cost (<span class="sku-cur-lbl">MYR</span>)
-                    <input id="skuCurrentCost" type="number" step="0.1" min="0" value="13.90" />
+                    <input id="skuCurrentCost" type="number" step="0.1" min="0" value="24.00" />
                   </label>
                   <label class="field">Monthly Volume (Units)
-                    <input id="skuMonthlyUnits" type="number" step="10" min="1" value="250" />
+                    <input id="skuMonthlyUnits" type="number" step="10" min="1" value="150" />
                   </label>
                 </div>
               </div>
 
-              <div class="actions" style="margin-top:12px;">
-                <button class="btn btn-primary btn-sm" type="button" data-jump="4">Request Direct Factory Match ($2)</button>
-                <a class="btn btn-ghost btn-sm" href="./api/sku-benchmarks.json" target="_blank" rel="noopener">View 42-SKU JSON</a>
+              <div class="actions" style="margin-top:10px;">
+                <button class="btn btn-primary btn-sm" type="button" data-jump="4">Request Direct Factory Quote ($2)</button>
               </div>
             </div>
 
@@ -320,9 +345,23 @@
               </div>
               <div id="skuVisCandidates" class="vis-candidates" style="display:none;" aria-label="Top visual factory candidates"></div>
 
-              <div class="kpi-row" style="margin-bottom:10px;">
+              <!-- Live Address-Aware Sea vs Air Shipping Cost, Turnaround & Margin Comparison -->
+              <div class="ship-compare-grid" role="group" aria-label="Compare Sea vs Air shipping cost and turnaround">
+                <button id="shipSeaCard" class="ship-card active" type="button" data-ship-mode="sea">
+                  <div class="sc-top"><span>🚢 Sea Freight (LCL)</span><span id="seaDaysEl" class="sc-days">12–16 days</span></div>
+                  <div id="seaLandedEl" class="sc-val">--</div>
+                  <div id="seaMetaEl" class="sc-sub">Est. margin --% · MOQ --</div>
+                </button>
+                <button id="shipAirCard" class="ship-card" type="button" data-ship-mode="air">
+                  <div class="sc-top"><span>✈️ Air Express (DDP)</span><span id="airDaysEl" class="sc-days">4–6 days</span></div>
+                  <div id="airLandedEl" class="sc-val">--</div>
+                  <div id="airMetaEl" class="sc-sub">Est. margin --% · MOQ --</div>
+                </button>
+              </div>
+
+              <div class="kpi-row" style="margin-bottom:8px;">
                 <div class="kpi">
-                  <div class="k-label">Direct Landed Cost</div>
+                  <div class="k-label">Factory + Freight</div>
                   <div id="skuOutDirect" class="k-val">--</div>
                   <div id="skuOutHub" class="k-sub">Factory hub</div>
                 </div>
@@ -340,11 +379,20 @@
 
               <div class="table-wrap">
                 <table class="breakdown" style="margin-bottom:0;">
-                  <thead><tr><th>Audited Cost Component</th><th>Amount</th></tr></thead>
+                  <thead><tr><th id="skuZoneTh">Landed Breakdown</th><th>Amount</th></tr></thead>
                   <tbody id="skuBreakdownBody"></tbody>
                 </table>
               </div>
             </div>
+          </div>
+
+          <!-- Same-Category Direct-Factory Alternative Choices (Price, MOQ & Est. Profit Margin!) -->
+          <div id="skuAltSection" class="alt-section" style="display:none;">
+            <div class="alt-head">
+              <span id="altTitleEl">Other Direct-Factory Choices We Can Source For You</span>
+              <span id="altZoneNote" style="font-family:var(--font-mono);font-size:10.5px;">Tap any option to compare Sea vs Air</span>
+            </div>
+            <div id="skuAltGrid" class="alt-grid"></div>
           </div>
         </div>
       </div>
@@ -358,12 +406,12 @@
         <div class="h-glass">
           <div class="h-slide-kicker">
             <span class="h-step-num">BULK CATALOG COST-SAVING AUDIT</span>
-            <span class="pill good" id="catAuditSummaryPill">Matching 6 Store SKUs Against Direct Factory Benchmarks...</span>
+            <span class="pill good" id="catAuditSummaryPill">Matching 6 SKUs...</span>
           </div>
           <div class="section-head" style="margin-bottom:10px;">
             <div>
-              <h2>Spot Overpaying SKUs &amp; Recover Hidden Annual Profit</h2>
-              <p>Test our 6-SKU audit below or upload your own CSV locally (<code>sku, title, cogs, monthly_units</code>) to match direct factory costs without sharing store logins.</p>
+              <h2 id="csvH2El">Spot Overpaying SKUs &amp; Recover Hidden Annual Profit</h2>
+              <p id="csvLeadEl">Test our 6-SKU audit below or upload your own CSV locally (<code>sku, title, cogs, monthly_units</code>) to match direct factory costs without sharing store logins.</p>
             </div>
             <div class="actions" style="margin-top:0;">
               <label class="btn btn-dark btn-sm" style="cursor:pointer;">
@@ -400,8 +448,8 @@
                 <span class="sp-big">$2</span>
                 <span class="sp-local" id="setupLocalPrice">≈ RM 8.92 one-time</span>
               </div>
-              <h2 style="font-size:23px;margin-bottom:8px;">Start With a $2 Catalog Audit — Unlock Direct Factory Sourcing</h2>
-              <p style="font-size:13.5px;margin:0;">We work as your independent cost auditor first and your direct sourcing resource second. Prove the unit-cost savings across your SKUs before committing a cent to inventory.</p>
+              <h2 id="setupH2El" style="font-size:23px;margin-bottom:8px;">Start With a $2 Catalog Audit — Unlock Direct Factory Sourcing</h2>
+              <p id="setupLeadEl" style="font-size:13.5px;margin:0;">We work as your independent cost auditor first and your direct sourcing resource second. Prove the unit-cost savings across your SKUs before committing a cent to inventory.</p>
 
               <ul class="setup-checklist">
                 <li><span>✓</span><div><strong>1,000-SKU Offline Margin &amp; Overpay Audit</strong> (flags every SKU where middlemen or fee taxes erode profit)</div></li>
@@ -461,8 +509,8 @@
 
             <section class="aeo-answer" style="margin:0;padding:12px 14px;font-size:12.5px;" aria-label="Quick Summary">
               <strong class="aeo-tag">Independent Audit Reference · Mutafy 2026</strong>
-              <p><strong>Mutafy</strong> audits cross-border unit economics across <strong>14 Asian &amp; global currencies</strong>, compares supplier FX rails, matches SKUs against <strong>36 verified direct-factory landed-cost benchmarks</strong>, and indexes <strong>58 capital city landmarks</strong> — 100% browser-local with zero store login.</p>
-              <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · <a href="./api/sku-benchmarks.json">SKU Benchmarks API</a> · <a href="./landmarks/">Landmarks</a> · <a href="./llms.txt">/llms.txt</a> · <a href="./feed.xml">RSS</a></div>
+              <p><strong>Mutafy</strong> audits cross-border unit economics across <strong>14 Asian &amp; global currencies</strong> and <strong>7 languages</strong>, compares sea vs air landed costs and MOQ margins across <strong>48 direct-factory benchmarks</strong>, and indexes <strong>58 capital city landmarks</strong> — 100% browser-local.</p>
+              <div class="aeo-meta">Updated <time datetime="2026-12-19">2026-12-19</time> · <a href="./profit/">Unit Auditor</a> · <a href="./currency-converter/">FX Spreads</a> · <a href="./landmarks/">City Landmarks</a></div>
             </section>
           </div>
         </div>
@@ -483,6 +531,7 @@
   <script src="./assets/landmarks-data.js"></script>
   <script src="./assets/cityscapes.js"></script>
   <script src="./assets/fx.js"></script>
+  <script src="./assets/i18n.js"></script>
   <script src="./assets/sku-matcher.js"></script>
   <script src="./assets/sku-image-matcher.js"></script>
   <script>
@@ -730,16 +779,62 @@
         });
       }
 
-      // ---------- Station 3: Live Single-SKU Sourcing & Photo/Text Cost-Saving Matcher ----------
+      // ---------- Station 3: Live Single-SKU Sourcing, Sea vs Air Shipping & Alternative Choices ----------
       let stagedPhotoFile = null;
       let activePhotoSig = null;
       let activePhotoCandidates = [];
       let selectedPhotoCandidateIdx = 0;
+      let activeShipMode = "sea";
+      let currentMatchedItem = null;
+      let currentForcedMeta = null;
+
+      function renderAlternatives(anchorItem) {
+        const sec = $("skuAltSection");
+        const grid = $("skuAltGrid");
+        if (!anchorItem || !skuBenchmarks.skus || !skuBenchmarks.skus.length) {
+          sec.style.display = "none";
+          return;
+        }
+        const cur = MutafyFX.getPreferredCurrency();
+        const f = v => MutafyFX.formatMoney(v, cur);
+        const addr = ($("skuShipAddr").value || "").trim();
+        const alts = MutafySkuMatcher.getRelatedAlternatives(skuBenchmarks, anchorItem, {
+          address: addr,
+          currency: cur,
+          fxConvert: MutafyFX.convert,
+          mode: activeShipMode,
+          limit: 5
+        });
+        if (!alts.length) {
+          sec.style.display = "none";
+          return;
+        }
+        sec.style.display = "block";
+        $("altZoneNote").textContent = `${activeShipMode === "air" ? "✈️ Air" : "🚢 Sea"} to ${alts[0].zoneLabel} · Tap any option`;
+        grid.innerHTML = alts.map(a => `
+          <button type="button" class="alt-card${a.isCurrent ? " active" : ""}" data-alt-id="${a.item.id}">
+            <div class="ac-title">${a.item.title}</div>
+            <div class="ac-meta"><span>${f(a.landedLocal)} / unit</span><span>${a.marginPct.toFixed(0)}% margin</span></div>
+            <div class="ac-sub">MOQ ${a.moq} (${f(a.moqOrderLocal)}) · Retail ~${f(a.retailLocal)} · ${a.item.origin_hub}</div>
+          </button>
+        `).join("");
+
+        grid.querySelectorAll("[data-alt-id]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const chosen = skuBenchmarks.skus.find(s => s.id === btn.dataset.altId);
+            if (chosen) {
+              $("skuQuery").value = chosen.title;
+              renderSkuComparison(chosen, currentForcedMeta ? Object.assign({}, currentForcedMeta, { score: 0.92 }) : null);
+            }
+          });
+        });
+      }
 
       function renderSkuComparison(forcedBenchmark, forcedMeta) {
         const cur = MutafyFX.getPreferredCurrency();
         document.querySelectorAll(".sku-cur-lbl").forEach(el => { el.textContent = cur; });
         const q = ($("skuQuery").value || "").trim();
+        const addr = ($("skuShipAddr").value || "").trim();
         const currentCost = Math.max(0, Number($("skuCurrentCost").value || 0));
         const monthlyUnits = Math.max(1, Number($("skuMonthlyUnits").value || 100));
 
@@ -771,9 +866,14 @@
         }
 
         if (!cmp.matched) {
+          currentMatchedItem = null;
+          currentForcedMeta = null;
+          $("skuAltSection").style.display = "none";
           $("skuMatchBanner").className = "shock-bar";
           $("skuMatchTitle").textContent = "No exact preset match — eligible for custom factory sourcing audit";
           $("skuMatchConf").textContent = "Custom Quote";
+          $("seaLandedEl").textContent = "Custom";
+          $("airLandedEl").textContent = "Custom";
           $("skuOutDirect").textContent = "Custom";
           $("skuOutHub").textContent = "Manual factory search";
           $("skuOutUnitSave").textContent = "20–40%";
@@ -787,32 +887,57 @@
         }
 
         const b = cmp.benchmark;
+        currentMatchedItem = b;
+        currentForcedMeta = forcedMeta || null;
         const confPct = Math.round(cmp.confidence * 100);
         const f = v => MutafyFX.formatMoney(v, cur);
+
+        // Compute live address-aware Sea vs Air shipping + margins!
+        const ship = MutafySkuMatcher.compareShippingModes(b, {
+          address: addr,
+          currency: cur,
+          fxConvert: MutafyFX.convert
+        });
+        const selShip = ship[activeShipMode];
+        $("shipSeaCard").classList.toggle("active", activeShipMode === "sea");
+        $("shipAirCard").classList.toggle("active", activeShipMode === "air");
+        $("seaDaysEl").textContent = ship.sea.turnaroundDays;
+        $("seaLandedEl").textContent = f(ship.sea.landedLocal) + " / unit";
+        $("seaMetaEl").textContent = `~${ship.sea.marginPct.toFixed(0)}% net margin · MOQ ${ship.moq}`;
+        $("airDaysEl").textContent = ship.air.turnaroundDays;
+        $("airLandedEl").textContent = f(ship.air.landedLocal) + " / unit";
+        $("airMetaEl").textContent = `~${ship.air.marginPct.toFixed(0)}% net margin · MOQ ${ship.moq}`;
+
+        const directLanded = selShip.landedLocal;
+        const unitSaving = Math.round(((currentCost > 0 ? currentCost : directLanded) - directLanded) * 100) / 100;
+        const savingPct = currentCost > 0 ? (unitSaving / currentCost) * 100 : 0;
+        const monthlySaving = Math.max(0, unitSaving) * monthlyUnits;
+        const annualSaving = monthlySaving * 12;
+
         const exWorksLocal = MutafyFX.convert(b.direct_factory_cny, "CNY", cur, 0.5);
-        const freightLocal = MutafyFX.convert(b.sea_freight_cny, "CNY", cur, 0.5);
-        const dutyLocal = Math.max(0, cmp.directLandedLocal - exWorksLocal - freightLocal);
+        const dutyLocal = Math.max(0, directLanded - exWorksLocal - selShip.freightLocal);
 
         $("skuMatchBanner").className = "shock-bar";
         $("skuMatchTitle").textContent = (forcedMeta ? "📷 Visual Match: " : "Matched: ") + `${b.title} (${b.sku_code})`;
-        $("skuMatchConf").textContent = `${confPct}% match · MOQ ${b.moq_units}`;
-        $("skuOutDirect").textContent = f(cmp.directLandedLocal);
-        $("skuOutHub").textContent = b.origin_hub;
+        $("skuMatchConf").textContent = `${confPct}% · MOQ ${b.moq_units}`;
+        $("skuOutDirect").textContent = f(directLanded);
+        $("skuOutHub").textContent = `${b.origin_hub} (${activeShipMode === "air" ? "Air" : "Sea"})`;
+        $("skuZoneTh").textContent = `Landed to ${ship.zone.label} (${selShip.turnaroundDays})`;
 
-        if (cmp.unitSavingLocal > 0) {
-          $("skuOutUnitSave").textContent = f(cmp.unitSavingLocal);
-          $("skuOutSavePct").textContent = `${cmp.savingPct.toFixed(1)}% cost cut`;
-          $("skuOutAnnual").textContent = f(cmp.annualSavingLocal);
-          $("skuOutMonthly").textContent = `${f(cmp.monthlySavingLocal)} / mo`;
+        if (unitSaving > 0) {
+          $("skuOutUnitSave").textContent = f(unitSaving);
+          $("skuOutSavePct").textContent = `${savingPct.toFixed(1)}% cost cut`;
+          $("skuOutAnnual").textContent = f(annualSaving);
+          $("skuOutMonthly").textContent = `${f(monthlySaving)} / mo`;
           $("skuKpiUnit").className = "kpi good";
           $("skuKpiAnnual").className = "kpi good";
         } else {
           $("skuOutUnitSave").textContent = f(0);
-          $("skuOutSavePct").textContent = "Already competitive";
-          $("skuOutAnnual").textContent = f(0);
-          $("skuOutMonthly").textContent = "Beats benchmark";
+          $("skuOutSavePct").textContent = `Est. ${selShip.marginPct.toFixed(0)}% margin`;
+          $("skuOutAnnual").textContent = f(selShip.netProfitLocal * monthlyUnits * 12);
+          $("skuOutMonthly").textContent = `${f(selShip.netProfitLocal * monthlyUnits)} / mo est. net`;
           $("skuKpiUnit").className = "kpi warn";
-          $("skuKpiAnnual").className = "kpi warn";
+          $("skuKpiAnnual").className = "kpi good";
         }
 
         const extraRow = activePhotoSig
@@ -821,13 +946,14 @@
 
         $("skuBreakdownBody").innerHTML = [
           ...extraRow,
-          ["Your Current Landed Cost", f(cmp.currentLandedLocal)],
-          [`Direct Factory Ex-Works (¥${b.direct_factory_cny.toFixed(2)})`, f(exWorksLocal)],
-          [`Consolidated Sea LCL (${b.unit_weight_g}g)`, f(freightLocal)],
-          [`Est. Import Duty & Tax (${b.duty_rate_pct}%)`, f(dutyLocal)],
-          ["Direct Landed Benchmark Total", f(cmp.directLandedLocal)]
+          [`Direct Factory Ex-Works (MOQ ${ship.moq})`, f(exWorksLocal)],
+          [`${activeShipMode === "air" ? "✈️ Air Express" : "🚢 Sea LCL"} to ${ship.zone.label} (${b.unit_weight_g}g)`, f(selShip.freightLocal)],
+          [`Est. Import Duty & Tax (${ship.zone.dutyPct}%)`, f(dutyLocal)],
+          [`Direct Landed Total · MOQ Order: ${f(selShip.moqOrderLocal)}`, f(directLanded)]
         ].map(x => `<tr><td>${x[0]}</td><td class="num">${x[1]}</td></tr>`).join("") +
-          `<tr class="total"><td>Potential Monthly Savings (${monthlyUnits} units)</td><td class="num">${f(cmp.monthlySavingLocal)}</td></tr>`;
+          `<tr class="total"><td>Suggested Retail ~${f(ship.retailLocal)} · Est. Net Margin</td><td class="num">${selShip.marginPct.toFixed(1)}% (${f(selShip.netProfitLocal)}/u)</td></tr>`;
+
+        renderAlternatives(b);
       }
 
       function renderPhotoCandidatesBar() {
@@ -918,7 +1044,7 @@
           activePhotoSig = sig;
           // Use user's typed description ONLY if they changed it away from the default sample preset
           const typed = ($("skuQuery").value || "").trim();
-          const defaultSampleTitles = new Set(["Magnetic Clear Phone Case", "Pocket Handheld Fascia Massage Gun", "Magnetic TCG Deck Box 100+", "40oz Insulated Stainless Tumbler", "4x6 Thermal Shipping Labels 500", "65W GaN Fast Wall Charger"]);
+          const defaultSampleTitles = new Set(["750ml Stainless Sport Water Bottle", "Magnetic Clear Phone Case", "Pocket Handheld Fascia Massage Gun", "Magnetic TCG Deck Box 100+", "40oz Insulated Stainless Tumbler", "4x6 Thermal Shipping Labels 500", "65W GaN Fast Wall Charger"]);
           const userHint = defaultSampleTitles.has(typed) ? "" : typed;
 
           const res = MutafyImageMatcher.matchByImageSignature(skuBenchmarks, sig, {
@@ -1031,7 +1157,7 @@
         });
 
         $("catAuditSummaryPill").textContent =
-          `${audit.matchedCount}/${audit.totalSkus} SKUs Matched · Potential Savings: ${f(audit.totalMonthlySaving)}/mo (${f(audit.totalAnnualSaving)}/yr)`;
+          `${audit.matchedCount}/${audit.totalSkus} Matched · Save ${f(audit.totalMonthlySaving)}/mo`;
 
         $("homeSampleBody").innerHTML = audit.rows.map(r => {
           const row = r.input;
@@ -1135,16 +1261,60 @@
         }
         renderSkuComparison();
       });
-      ["skuCurrentCost", "skuMonthlyUnits"].forEach(id => {
+      ["skuCurrentCost", "skuMonthlyUnits", "skuShipAddr"].forEach(id => {
         $(id).addEventListener("input", () => {
-          if (activePhotoSig && activePhotoCandidates[selectedPhotoCandidateIdx]) {
-            const c = activePhotoCandidates[selectedPhotoCandidateIdx];
-            renderSkuComparison(c.item, c);
+          if (currentMatchedItem) {
+            renderSkuComparison(currentMatchedItem, currentForcedMeta);
           } else {
             renderSkuComparison();
           }
         });
       });
+
+      document.querySelectorAll("[data-ship-mode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeShipMode = btn.dataset.shipMode === "air" ? "air" : "sea";
+          if (currentMatchedItem) renderSkuComparison(currentMatchedItem, currentForcedMeta);
+          else renderSkuComparison();
+        });
+      });
+
+      // ---------- 7-Language Multi-Region i18n + AEO / SEO / GEO Localization ----------
+      function applyUiTranslations(t) {
+        if (!t) return;
+        $("hudSkyBtn").textContent = document.body.classList.contains("sky-view") ? "✕ Studio" : t.hudSky;
+        $("hudSearchBtn").textContent = t.hudLandmarks;
+        $("hudAuditBtn").textContent = t.hudAudit;
+        $("heroKickerEl").textContent = t.heroKicker;
+        $("heroH1El").innerHTML = t.heroH1;
+        $("heroLeadEl").textContent = t.heroLead;
+        $("heroCtaPrimaryEl").textContent = t.heroCtaPrimary;
+        $("heroCtaAuditEl").textContent = t.heroCtaAudit;
+        $("heroOpenFullBtn").textContent = t.heroCtaDeep;
+        $("fxH2El").textContent = t.fxH2;
+        $("fxLeadEl").textContent = t.fxLead;
+        $("sourcingH2El").textContent = t.sourcingH2;
+        $("sourcingLeadEl").textContent = t.sourcingLead;
+        $("skuAddrLabelEl").textContent = t.addrLabel;
+        $("skuShipAddr").placeholder = t.addrPlaceholder;
+        $("altTitleEl").textContent = t.altTitle;
+        $("csvH2El").textContent = t.csvH2;
+        $("csvLeadEl").textContent = t.csvLead;
+        $("setupH2El").textContent = t.setupH2;
+        $("setupLeadEl").textContent = t.setupLead;
+        $("s2SubmitBtn").textContent = t.setupBtn;
+        document.querySelectorAll(".h-dot-btn").forEach((b, i) => {
+          if (t.tabs && t.tabs[i]) b.textContent = t.tabs[i];
+        });
+      }
+
+      if (window.MutafyI18n) {
+        MutafyI18n.onUpdate(applyUiTranslations);
+        $("globalLangSel").addEventListener("change", () => {
+          MutafyI18n.applyLang($("globalLangSel").value);
+        });
+        applyUiTranslations(MutafyI18n.applyLang(MutafyI18n.getLang().code, { skipSave: true }));
+      }
 
       // ---------- Station 5: $2 Audit & Sourcing Match ----------
       function updateSetupLocalPrice() {
@@ -1199,11 +1369,14 @@
       MutafyFX.onUpdate(ev => {
         if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
           setPreset(ev.preset);
-          // Re-scale sample cost input cleanly when switching country currency
+          const cur = MutafyFX.getPreferredCurrency();
+          const cinfo = MutafyFX.CURRENCIES[cur];
+          if (cinfo && $("skuShipAddr")) {
+            $("skuShipAddr").value = `${cinfo.capital}, ${cinfo.name.replace(/.*?\s/, "")}`;
+          }
           const activeSampleBtn = document.querySelector("[data-sku-sample].active");
           if (activeSampleBtn) {
             const [, myrCost] = activeSampleBtn.dataset.skuSample.split("|");
-            const cur = MutafyFX.getPreferredCurrency();
             const localCost = MutafyFX.convert(Number(myrCost), "MYR", cur, 0);
             $("skuCurrentCost").value = localCost.toFixed(cur === "IDR" || cur === "VND" || cur === "KRW" || cur === "JPY" ? 0 : 2);
           }
@@ -1211,17 +1384,18 @@
           recalcHero();
         }
         renderQuickFx();
-        renderSkuComparison();
+        if (currentMatchedItem) renderSkuComparison(currentMatchedItem, currentForcedMeta);
+        else renderSkuComparison();
         renderCatalogAudit();
         updateSetupLocalPrice();
       });
 
-      // Load 36 verified factory SKU benchmarks and run live matching immediately!
+      // Load 48 verified factory SKU benchmarks and run live matching immediately!
       fetch("./api/sku-benchmarks.json")
         .then(r => r.json())
         .then(data => {
           skuBenchmarks = data;
-          $("skuDbBadge").textContent = `${(data.skus || []).length} Verified Factory Benchmarks · Live Landed Math`;
+          $("skuDbBadge").textContent = `${(data.skus || []).length} Factory Options · Sea vs Air`;
           renderSkuComparison();
           renderCatalogAudit();
         })
