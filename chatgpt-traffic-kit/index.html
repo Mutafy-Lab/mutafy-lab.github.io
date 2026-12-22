@@ -2,1332 +2,332 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>SignalPress — AI Protocol &amp; Remote MCP Broadsheet Kit</title>
-  <meta name="description" content="Probe live /llms.txt, JSON-LD, robots.txt AI crawler rules, and canonical tags on any public domain. Print a starter wire manifest free or ship the $49 5-Pillar kit." />
-  <meta property="og:title" content="SignalPress — AI Protocol &amp; Remote MCP Broadsheet Kit" />
-  <meta property="og:description" content="Swiss-broadsheet technical readiness wire-scanner, starter /llms.txt generator, and the complete $49 self-hosted 5-Pillar kit." />
-  <meta property="og:type" content="website" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SignalPress — Can ChatGPT, Perplexity &amp; Claude Cite Your Site?</title>
+  <meta name="description" content="One-bar global AI citation audit: check robots.txt AI crawlers, llms.txt, and answer schema in seconds with copy-ready fixes." />
   <link rel="canonical" href="https://mutafy.com/chatgpt-traffic-kit/" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23141210'/%3E%3Ctext x='16' y='23' text-anchor='middle' fill='%23F4EFE6' font-family='Georgia,serif' font-size='20' font-weight='700'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;0,9..144,800;1,9..144,500&family=IBM+Plex+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "SignalPress 5-Pillar AI Protocol & Remote MCP Kit",
-    "applicationCategory": "DeveloperApplication",
-    "operatingSystem": "Web, Linux, macOS",
-    "offers": { "@type": "Offer", "price": "49", "priceCurrency": "USD" }
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=IBM+Plex+Mono:wght@500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet" />
   <style>
-    :root { --sp-bg: #F4EFE6; --sp-paper: #FFFDF9; --sp-tint: #E5DCCB; --sp-ink: #141210; --sp-muted: #50483E; --sp-rule: #141210; --sp-hairline: rgba(20, 18, 16, 0.24); --sp-accent: #D9381E; --sp-accent-dark: #A52510; --sp-ok: #145C3B; --sp-warn: #7A4F00; --sp-display: 'Fraunces', Georgia, serif; --sp-body: 'Newsreader', Georgia, serif; --sp-mono: 'IBM Plex Mono', ui-monospace, monospace; }
-    html, .sp-sheet, .sp-sheet * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; background: var(--sp-bg); }
-    body { margin: 0; background-color: var(--sp-bg); background-image: linear-gradient(90deg, rgba(20,18,16,0.03) 1px, transparent 1px), radial-gradient(rgba(20,18,16,0.04) 0.8px, transparent 0.8px); background-size: 44px 44px, 14px 14px; color: var(--sp-ink); font-family: var(--sp-body); font-size: 16.5px; line-height: 1.54; -webkit-font-smoothing: antialiased; }
-    code { font-family: var(--sp-mono); font-size: 0.86em; background: rgba(20, 18, 16, 0.06); padding: 1px 4px; }
-    button, input, select, textarea { font: inherit; color: inherit; }
-    a { color: var(--sp-ink); text-decoration-thickness: 1px; text-underline-offset: 3px; }
-    a:hover { color: var(--sp-accent); }
-    :focus-visible { outline: 2px solid var(--sp-accent); outline-offset: 3px; }
-    .sp-sheet { max-width: 1320px; width: 100%; margin: 0 auto; padding: 14px 24px 56px; }
-    .sp-dateline { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 18px; padding: 6px 0; border-top: 3px solid var(--sp-rule); border-bottom: 1px solid var(--sp-rule); font-family: var(--sp-mono); font-size: 11px; letter-spacing: 0.055em; text-transform: uppercase; color: var(--sp-muted); }
-    .sp-dateline-edition { font-weight: 600; color: var(--sp-ink); }
-    .sp-dateline-links { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center; }
-    .sp-dateline-links a { text-decoration: none; color: var(--sp-ink); font-weight: 500; display: inline-flex; align-items: center; min-height: 36px; padding: 4px 2px; white-space: nowrap; }
-    .sp-dateline-links a:hover { color: var(--sp-accent); text-decoration: underline; }
-    .sp-masthead { display: grid; grid-template-columns: 220px minmax(0, 1fr) 220px; align-items: stretch; gap: 20px; padding: 16px 0 14px; border-bottom: 4px double var(--sp-rule); }
-    .sp-ear { border: 1px solid var(--sp-rule); background: var(--sp-paper); padding: 9px 11px; font-family: var(--sp-mono); font-size: 11px; line-height: 1.45; display: flex; flex-direction: column; justify-content: center; }
-    .sp-ear-kicker { color: var(--sp-accent-dark); font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; display: block; margin-bottom: 3px; }
-    .sp-title-wrap { text-align: center; }
-    .sp-brand-flag { font-family: var(--sp-display); font-weight: 800; font-size: clamp(2.1rem, 4.8vw, 3.85rem); line-height: 0.96; letter-spacing: -0.03em; margin: 0; }
-    .sp-motto { font-family: var(--sp-body); font-style: italic; font-size: 14.5px; color: var(--sp-muted); margin: 6px auto 0; text-wrap: balance; max-width: 46ch; }
-    .sp-ticker { background: var(--sp-ink); color: var(--sp-bg); font-family: var(--sp-mono); font-size: 11px; letter-spacing: 0.05em; padding: 7px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px; text-transform: uppercase; }
-    .sp-ticker-live { color: #FF7B63; font-weight: 600; }
-    .sp-ticker a { color: #FFFDF9; font-weight: 600; }
-    .sp-lead-band { padding: 18px 0 16px; border-bottom: 2px solid var(--sp-rule); display: grid; grid-template-columns: 1.35fr 0.65fr; gap: 24px; align-items: end; }
-    .sp-lead-headline { font-family: var(--sp-display); font-weight: 700; font-size: clamp(1.42rem, 2.8vw, 2.35rem); line-height: 1.1; letter-spacing: -0.02em; margin: 0; text-wrap: balance; }
-    .sp-lead-deck { margin: 0; font-size: 15.5px; color: var(--sp-muted); border-left: 3px solid var(--sp-accent); padding-left: 14px; }
-    .sp-broadsheet-grid { display: grid; grid-template-columns: 290px minmax(0, 1fr) 310px; grid-template-areas: "left center right"; gap: 0; border-bottom: 2px solid var(--sp-rule); }
-    .sp-col { padding: 20px 22px 26px; min-width: 0; max-width: 100%; }
-    .sp-col-left { grid-area: left; padding-left: 0; border-right: 1px solid var(--sp-rule); }
-    .sp-col-center { grid-area: center; border-right: 1px solid var(--sp-rule); }
-    .sp-col-right { grid-area: right; padding-right: 0; }
-    .sp-section-head { font-family: var(--sp-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 0 6px; border-bottom: 2px solid var(--sp-rule); margin: 0 0 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .sp-index-num { background: var(--sp-ink); color: var(--sp-paper); padding: 1px 6px; font-size: 10.5px; }
-    .sp-byline-inline { display: block; margin-bottom: 3px; font-family: var(--sp-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--sp-accent-dark); }
-    .sp-lead-para { margin: 0 0 12px; font-size: 16px; }
-    .sp-dispatch-list { list-style: none; padding: 0; margin: 14px 0 0; border-top: 1px solid var(--sp-rule); }
-    .sp-dispatch-item { padding: 10px 0; border-bottom: 1px solid var(--sp-hairline); }
-    .sp-dispatch-num { font-family: var(--sp-mono); font-size: 11px; font-weight: 600; color: var(--sp-accent-dark); margin-right: 5px; }
-    .sp-dispatch-title { font-family: var(--sp-display); font-weight: 700; font-size: 15px; }
-    .sp-dispatch-desc { margin: 3px 0 0; font-size: 14px; color: var(--sp-muted); line-height: 1.44; }
-    .sp-wire-desk { background: var(--sp-paper); border-top: 3px solid var(--sp-rule); border-bottom: 3px solid var(--sp-rule); border-left: 1px solid var(--sp-hairline); border-right: 1px solid var(--sp-hairline); padding: 16px; max-width: 100%; }
-    .sp-wire-header { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 10px; padding-bottom: 9px; border-bottom: 1px solid var(--sp-rule); margin-bottom: 12px; }
-    .sp-wire-title { font-family: var(--sp-display); font-size: 20px; font-weight: 700; margin: 0; }
-    .sp-wire-meta { font-family: var(--sp-mono); font-size: 11px; color: var(--sp-muted); text-transform: uppercase; }
-    .sp-form-stack { display: flex; flex-direction: column; gap: 10px; margin-bottom: 12px; }
-    .sp-field { display: flex; flex-direction: column; gap: 4px; }
-    .sp-label { font-family: var(--sp-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sp-muted); }
-    .sp-input, .sp-textarea, .sp-select { width: 100%; max-width: 100%; min-height: 44px; padding: 9px 11px; border: 1px solid var(--sp-rule); background: var(--sp-bg); font-family: var(--sp-mono); font-size: 13px; border-radius: 0; }
-    .sp-textarea { resize: vertical; min-height: 78px; line-height: 1.44; }
-    .sp-input::placeholder, .sp-textarea::placeholder { color: #57524B; opacity: 1; }
-    .sp-input:focus, .sp-textarea:focus, .sp-select:focus { background: var(--sp-paper); border-color: var(--sp-accent); outline: 2px solid var(--sp-accent); outline-offset: 2px; }
-    .sp-form-err { font-family: var(--sp-mono); font-size: 11.5px; color: var(--sp-accent-dark); font-weight: 600; margin: 0 0 8px; }
-    .sp-form-err:empty { display: none; }
-    .sp-actions-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .sp-btn-press { appearance: none; border: 1.5px solid var(--sp-rule); background: var(--sp-accent); color: #FFFDF9; font-family: var(--sp-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase; min-height: 44px; padding: 11px 16px; cursor: pointer; white-space: nowrap; border-radius: 0; }
-    .sp-btn-press:hover { background: var(--sp-accent-dark); }
-    .sp-btn-press:disabled { opacity: 0.65; cursor: wait; }
-    .sp-btn-ghost { appearance: none; border: 1px solid var(--sp-rule); background: transparent; color: var(--sp-ink); font-family: var(--sp-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; min-height: 44px; padding: 10px 12px; cursor: pointer; white-space: nowrap; border-radius: 0; }
-    .sp-btn-ghost:hover { background: var(--sp-tint); }
-    .sp-btn-ghost:disabled { opacity: 0.45; cursor: not-allowed; border-style: dashed; background: transparent; color: var(--sp-muted); }
-    .sp-expand-draft-btn { display: none; }
-    .sp-export-actions:not([hidden]) { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-    .sp-wire-slip-sample { border-left-color: var(--sp-accent); background: #FFF4EC; }
-    .sp-draft-panel { margin-top: 12px; background: var(--sp-paper); border: 1.5px solid var(--sp-rule); padding: 12px 14px; max-width: 100%; }
-    .sp-wire-slip { margin-top: 14px; background: #FBF6EA; border-left: 3px solid var(--sp-ink); border-right: 1px solid var(--sp-hairline); border-top: 2px dashed var(--sp-rule); border-bottom: 2px dashed var(--sp-rule); padding: 13px 14px; max-width: 100%; }
-    .sp-wire-slug { font-family: var(--sp-mono); font-size: 11px; color: var(--sp-muted); letter-spacing: 0.03em; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; padding-bottom: 8px; border-bottom: 1px solid var(--sp-hairline); margin-bottom: 8px; overflow-wrap: anywhere; word-break: break-word; }
-    .sp-wire-verdict { font-family: var(--sp-mono); font-size: 11px; font-weight: 600; padding: 3px 9px; background: var(--sp-ink); color: var(--sp-paper); text-transform: uppercase; letter-spacing: 0.04em; }
-    .sp-wire-verdict-ok { background: var(--sp-ok); color: #FFFDF9; }
-    .sp-wire-verdict-miss { background: var(--sp-ink); color: #FF9A85; border-left: 3px solid var(--sp-accent); }
-    .sp-slip-note, #spManifestTarget, #spLeadDomainNote { overflow-wrap: anywhere; word-break: break-word; max-width: 100%; }
-    .sp-slip-note { margin: 0 0 9px; font-family: var(--sp-mono); font-size: 11.5px; color: var(--sp-muted); }
-    .sp-check-list { list-style: none; padding: 0; margin: 0 0 11px; border: 1px solid var(--sp-hairline); background: var(--sp-paper); }
-    .sp-check-row { padding: 6px 10px; border-bottom: 1px solid var(--sp-hairline); font-family: var(--sp-mono); font-size: 11.5px; display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 3px 10px; }
-    .sp-check-main { flex: 1 1 200px; min-width: 0; overflow-wrap: break-word; }
-    .sp-check-fix { display: block; font-size: 10.5px; color: var(--sp-muted); margin-top: 2px; }
-    .sp-check-row:last-child { border-bottom: 0; }
-    .sp-status-pass { color: var(--sp-ok); font-weight: 600; white-space: nowrap; }
-    .sp-status-miss { color: var(--sp-accent-dark); font-weight: 600; white-space: nowrap; }
-    .sp-status-unk { color: var(--sp-warn); font-weight: 600; white-space: nowrap; }
-    .sp-code-box { margin: 0; padding: 11px; background: #1B1916; color: #F4EFE6; font-family: var(--sp-mono); font-size: 11.5px; line-height: 1.5; max-width: 100%; overflow-x: auto; white-space: pre-wrap; word-break: break-word; }
-    .sp-compare-wrap { margin-top: 16px; border-top: 2px solid var(--sp-rule); padding-top: 10px; max-width: 100%; overflow-x: auto; }
-    .sp-compare-tbl { width: 100%; table-layout: fixed; border-collapse: collapse; font-family: var(--sp-mono); font-size: 11px; }
-    .sp-compare-tbl th, .sp-compare-tbl td { padding: 7px 5px; border-bottom: 1px solid var(--sp-hairline); text-align: left; vertical-align: top; overflow-wrap: break-word; word-break: break-word; white-space: normal; }
-    .sp-compare-tbl th:nth-child(1) { width: 34%; }
-    .sp-compare-tbl th:nth-child(2) { width: 30%; }
-    .sp-compare-tbl th:nth-child(3) { width: 36%; }
-    .sp-compare-tbl th { text-transform: uppercase; font-size: 10px; color: var(--sp-muted); border-bottom: 1.5px solid var(--sp-rule); }
-    .sp-crawler-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-family: var(--sp-mono); font-size: 11px; background: var(--sp-paper); border: 1px solid var(--sp-hairline); }
-    .sp-crawler-table th, .sp-crawler-table td { padding: 6px 8px; border-bottom: 1px solid var(--sp-hairline); text-align: left; }
-    .sp-crawler-table th { background: var(--sp-tint); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; }
-    .sp-crawler-table tr:last-child td { border-bottom: 0; }
-    .sp-rate-card { list-style: none; padding: 0; margin: 0; }
-    .sp-rate-row { padding: 11px 0; border-bottom: 1px solid var(--sp-hairline); }
-    .sp-rate-row-featured { background: var(--sp-paper); border-top: 3px solid var(--sp-accent); border-bottom: 2px solid var(--sp-rule); border-left: 1px solid var(--sp-hairline); border-right: 1px solid var(--sp-hairline); padding: 13px; margin: 8px 0; }
-    .sp-rate-name { font-family: var(--sp-display); font-weight: 700; font-size: 16px; display: block; }
-    .sp-rate-price { font-family: var(--sp-mono); font-weight: 600; font-size: 13px; color: var(--sp-accent-dark); font-variant-numeric: tabular-nums; display: block; margin-top: 2px; }
-    .sp-rate-copy { margin: 6px 0 0; font-size: 14px; color: var(--sp-muted); line-height: 1.44; }
-    .sp-rate-btn { margin-top: 6px; background: transparent; border: 0; padding: 10px 0; min-height: 44px; font-family: var(--sp-mono); font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; color: var(--sp-ink); text-decoration: underline; cursor: pointer; }
-    .sp-rate-btn:hover { color: var(--sp-accent); }
-    .sp-cta-buy { display: inline-block; margin-top: 10px; width: 100%; text-align: center; text-decoration: none; background: var(--sp-ink); color: var(--sp-paper); font-family: var(--sp-mono); font-size: 12px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 11px 12px; border: 1.5px solid var(--sp-ink); }
-    .sp-cta-buy:hover { background: var(--sp-accent); border-color: var(--sp-accent); color: #FFFDF9; }
-    .sp-subscribe-box { margin-top: 16px; border-top: 2px solid var(--sp-rule); padding-top: 12px; }
-    .sp-subscribe-note { font-size: 13.5px; color: var(--sp-muted); margin: 0 0 9px; }
-    .sp-sub-form { display: flex; flex-direction: column; gap: 8px; }
-    .sp-sub-status { font-family: var(--sp-mono); font-size: 12px; min-height: 18px; color: var(--sp-ok); }
-    .sp-sub-status-err { color: var(--sp-accent-dark); font-weight: 600; }
-    .sp-ticker-short { display: none; }
-    .sp-desk-brief { display: none; margin: 0 0 9px; font-size: 14px; line-height: 1.42; color: var(--sp-muted); }
-    .sp-colophon { padding-top: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-family: var(--sp-mono); font-size: 11px; color: var(--sp-muted); }
-@media (max-width: 1080px) {
-    .sp-masthead { grid-template-columns: 1fr; text-align: center; gap: 8px; }
-    .sp-ear { display: none; }
-    .sp-lead-band { grid-template-columns: 1fr; gap: 10px; padding: 12px 0; }
-    .sp-broadsheet-grid { grid-template-columns: 1fr; grid-template-areas: "center" "left" "right"; }
-    .sp-col { padding: 16px 0; border-right: 0; border-bottom: 1px solid var(--sp-rule); }
-    .sp-col-right { border-bottom: 0; }
-}
-@media (max-width: 560px) {
-    .sp-sheet { padding: 8px 14px 36px; }
-    .sp-dateline { padding: 4px 0; gap: 4px; }
-    .sp-dateline-links { width: 100%; justify-content: space-between; gap: 6px; font-size: 11px; }
-    .sp-dateline-links a { min-width: 44px; min-height: 44px; padding: 6px 10px; display: inline-flex; align-items: center; justify-content: center; }
-    .sp-masthead { padding: 5px 0 4px; }
-    .sp-brand-flag { font-size: 1.65rem; }
-    .sp-motto { display: none; }
-    .sp-ticker { font-size: 10px; padding: 4px 8px; }
-    .sp-ticker a { display: none; }
-    .sp-ticker-long { display: none; }
-    .sp-ticker-short { display: inline; }
-    .sp-lead-band { padding: 7px 0 8px; gap: 6px; }
-    .sp-col { padding: 10px 0; }
-    .sp-col-center > .sp-section-head { display: none; }
-    .sp-crawler-table th:first-child, .sp-crawler-table td:first-child { width: 38%; white-space: nowrap; }
-    .sp-lead-headline { font-size: 1.2rem; line-height: 1.1; }
-    .sp-lead-deck { display: block; font-size: 12.5px; line-height: 1.35; margin: 4px 0 0; }
-    .sp-wire-meta { display: inline-block; font-size: 10px; }
-    #spProbeTargetNote { font-size: 11px; margin: -2px 0 6px !important; }
-    #spWireSlip[data-state="idle"] { display: none; }
-    .sp-draft-panel[data-compact="true"] #spCustomizeDetails, .sp-draft-panel[data-compact="true"] #spExportGateNote, .sp-draft-panel[data-compact="true"] #spExportActions, .sp-draft-panel[data-compact="true"] #spCodeSlip, .sp-draft-panel[data-compact="true"] .sp-draft-after-note { display: none; }
-    .sp-draft-panel[data-compact="true"] { padding: 8px 10px; }
-    .sp-draft-panel[data-compact="true"] .sp-draft-bar { margin-bottom: 0 !important; }
-    .sp-expand-draft-btn:not([hidden]) { display: inline-flex; align-items: center; justify-content: center; }
-    .sp-desk-brief { display: block; font-size: 13px; margin: 0 0 6px; }
-    .sp-input, .sp-textarea, .sp-select { font-size: 16px; }
-    .sp-textarea { min-height: 56px; }
-    .sp-wire-desk { padding: 10px; }
-    .sp-desk-brief { display: none; }
-    #spProbeTargetNote { display: block; margin: -2px 0 6px !important; font-size: 11px; }
-    .sp-wire-meta-free { display: none; }
-    .sp-wire-header { margin-bottom: 6px; padding-bottom: 6px; align-items: center; flex-wrap: nowrap; gap: 6px; }
-    .sp-wire-title { font-size: 16px; }
-    .sp-wire-slip { margin-top: 8px; padding: 9px 10px; }
-    .sp-wire-slug { padding-bottom: 5px; margin-bottom: 6px; }
-    .sp-actions-row { flex-direction: row; gap: 6px; }
-    .sp-btn-press { flex: 1; min-height: 48px; padding: 10px; font-size: 11px; text-align: center; }
-    .sp-btn-ghost { flex: 1; min-height: 44px; padding: 9px 10px; font-size: 11px; text-align: center; }
-}
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-}
+    :root {
+      --sp-bg: #F4EFE6;
+      --sp-paper: #FFFDF9;
+      --sp-ink: #141210;
+      --sp-muted: #575049;
+      --sp-accent: #D9381E;
+      --sp-ok: #15803D;
+      --sp-display: "Fraunces", Georgia, serif;
+      --sp-body: "Newsreader", Georgia, serif;
+      --sp-mono: "IBM Plex Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--sp-bg);
+      color: var(--sp-ink);
+      font-family: var(--sp-body);
+      overflow-x: clip;
+    }
+    .sp-masthead {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 18px 22px;
+      border-bottom: 2px solid var(--sp-ink);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .sp-title-mark {
+      font-family: var(--sp-display);
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      color: var(--sp-ink);
+    }
+    .sp-edition {
+      font-family: var(--sp-mono);
+      font-size: 11px;
+      color: var(--sp-muted);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .sp-hero-sheet {
+      position: relative;
+      max-width: 1120px;
+      margin: 22px auto 0;
+      border: 2px solid var(--sp-ink);
+      background: var(--sp-paper);
+      overflow: hidden;
+    }
+    .sp-hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: 0.34;
+      pointer-events: none;
+    }
+    .sp-hero-pad {
+      position: relative;
+      z-index: 2;
+      padding: 46px 36px 40px;
+      background: linear-gradient(100deg, rgba(255, 253, 249, 0.94) 0%, rgba(255, 253, 249, 0.72) 60%, rgba(255, 253, 249, 0.35) 100%);
+    }
+    .sp-h1 {
+      font-family: var(--sp-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.4rem);
+      line-height: 1.04;
+      max-width: 17ch;
+      margin: 0 0 14px;
+    }
+    .sp-lead {
+      max-width: 52ch;
+      font-size: 18px;
+      color: var(--sp-muted);
+      margin: 0 0 24px;
+    }
+    .sp-url-bar {
+      display: flex;
+      max-width: 680px;
+      border: 2px solid var(--sp-ink);
+      background: var(--sp-paper);
+    }
+    .sp-url-bar input {
+      flex: 1 1 240px;
+      min-height: 52px;
+      border: 0;
+      padding: 0 16px;
+      font-family: var(--sp-mono);
+      font-size: 14px;
+      background: transparent;
+      color: var(--sp-ink);
+    }
+    .sp-url-bar button {
+      min-height: 52px;
+      padding: 0 22px;
+      border: 0;
+      border-left: 2px solid var(--sp-ink);
+      background: var(--sp-accent);
+      color: #FFFFFF;
+      font-family: var(--sp-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .sp-samples {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .sp-sample-btn {
+      border: 1px solid var(--sp-ink);
+      background: var(--sp-paper);
+      color: var(--sp-ink);
+      font-family: var(--sp-mono);
+      font-size: 11.5px;
+      padding: 6px 11px;
+      cursor: pointer;
+    }
+    .sp-pass-wrap {
+      max-width: 1120px;
+      margin: 22px auto 64px;
+      padding: 0 22px;
+    }
+    .sp-board {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 2px solid var(--sp-ink);
+      background: var(--sp-paper);
+    }
+    .sp-col {
+      padding: 22px;
+      border-right: 2px solid var(--sp-ink);
+    }
+    .sp-col:last-child { border-right: 0; }
+    .sp-badge {
+      display: inline-block;
+      font-family: var(--sp-mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border: 1.5px solid var(--sp-accent);
+      color: var(--sp-accent);
+      margin-bottom: 10px;
+    }
+    .sp-badge.sp-pass { border-color: var(--sp-ok); color: var(--sp-ok); }
+    .sp-col h2 {
+      font-family: var(--sp-display);
+      font-size: 20px;
+      margin: 0 0 8px;
+    }
+    .sp-col p { margin: 0; color: var(--sp-muted); font-size: 15.5px; }
+    .sp-fix-strip {
+      margin-top: 18px;
+      border: 2px solid var(--sp-ink);
+      background: var(--sp-paper);
+      padding: 20px 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .sp-snippet {
+      font-family: var(--sp-mono);
+      font-size: 12px;
+      background: var(--sp-bg);
+      border: 1px solid #C9C0B3;
+      padding: 10px 14px;
+      margin: 10px 0 0;
+      white-space: pre-wrap;
+      width: 100%;
+    }
+    .sp-btn-dark {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0 18px;
+      background: var(--sp-ink);
+      color: #FFFFFF;
+      font-family: var(--sp-mono);
+      font-size: 12px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 0;
+      cursor: pointer;
+    }
+    @media (max-width: 780px) {
+      .sp-hero-pad { padding: 28px 18px; }
+      .sp-url-bar { flex-direction: column; }
+      .sp-url-bar input { flex: 0 0 auto; width: 100%; height: 52px; }
+      .sp-url-bar button { border-left: 0; border-top: 2px solid var(--sp-ink); }
+      .sp-board { grid-template-columns: 1fr; }
+      .sp-col { border-right: 0; border-bottom: 2px solid var(--sp-ink); }
+      .sp-col:last-child { border-bottom: 0; }
+      .sp-pass-wrap { padding: 0; margin: 18px 14px 52px; }
+      .sp-hero-sheet { margin: 14px 14px 0; }
+    }
   </style>
 </head>
 <body>
-  <div class="sp-sheet">
-    <header>
-      <div class="sp-dateline">
-        <span class="sp-dateline-edition" id="spDateline">SINGAPORE · MON 21 DEC 2026 · VOL. I NO. 01</span>
-        <nav class="sp-dateline-links" aria-label="Broadsheet sections">
-          <a href="#wire-scanner">Scan</a>
-          <a href="#rate-card">Rates</a>
-          <a href="#five-dispatches">5 Pillars</a>
-          <a href="#spLeadForm">Desk</a>
-        </nav>
+  <header class="sp-masthead">
+    <a class="sp-title-mark" href="./">SignalPress</a>
+    <span class="sp-edition">GLOBAL AI CITATION DESK · CHATGPT · PERPLEXITY · CLAUDE</span>
+  </header>
+
+  <section class="sp-hero-sheet">
+    <img class="sp-hero-bg" src="./hero.webp" alt="Sunlit linen editorial broadsheet desk with heavy cotton proof sheets and black fountain pen" />
+    <div class="sp-hero-pad">
+      <h1 class="sp-h1">Is your domain invisible to AI search?</h1>
+      <p class="sp-lead">Paste any URL for an instant 3-badge AI citation boarding pass and copy-ready <code>robots.txt</code> &amp; <code>llms.txt</code> fixes.</p>
+      <form class="sp-url-bar" id="spForm">
+        <input id="spUrlIn" type="text" value="https://stripe.com" placeholder="https://yourbrand.com" aria-label="Website URL to audit" />
+        <button type="submit">Audit AI Visibility</button>
+      </form>
+      <div class="sp-samples">
+        <button class="sp-sample-btn" type="button" data-sample="saas">Sample: SaaS Docs</button>
+        <button class="sp-sample-btn" type="button" data-sample="dtc">Sample: DTC Store</button>
+        <button class="sp-sample-btn" type="button" data-sample="pub">Sample: Global Publisher</button>
       </div>
+    </div>
+  </section>
 
-      <div class="sp-masthead">
-        <div class="sp-ear">
-          <span class="sp-ear-kicker">PROTOCOL SPEC</span>
-          <span>Streamable HTTP <code>/mcp</code> + <code>/llms.txt</code> + Schema FAQ bundle.</span>
-        </div>
-        <div class="sp-title-wrap">
-          <h1 class="sp-brand-flag">SignalPress</h1>
-          <p class="sp-motto">The Primary-Source Protocol Broadsheet for AI Crawler &amp; Agent Readiness</p>
-        </div>
-        <div class="sp-ear">
-          <span class="sp-ear-kicker">SOURCE EDITION · USD $49</span>
-          <span>Self-hosted source kit — bring your own host, endpoint config &amp; verified sender domain.</span>
-        </div>
+  <main class="sp-pass-wrap">
+    <section class="sp-board" id="spBoard" aria-live="polite">
+      <div class="sp-col">
+        <span class="sp-badge" id="spB1">CHECK READY</span>
+        <h2>1. AI Bot Crawl Gate</h2>
+        <p id="spT1">Verify OAI-SearchBot, PerplexityBot, and ClaudeBot are allowed in robots.txt.</p>
       </div>
-
-      <div class="sp-ticker">
-        <span class="sp-ticker-long"><span class="sp-ticker-live">WIRE DESK</span> · 5-SIGNAL READINESS PROBE: /LLMS.TXT · JSON-LD · ROBOTS · AI CRAWLERS · CANONICAL</span>
-        <span class="sp-ticker-short"><span class="sp-ticker-live">WIRE DESK</span> · 5-SIGNAL READINESS PROBE</span>
-        <a href="#rate-card">USD $0 → $49 KIT → $499 DFY → $299/MO</a>
+      <div class="sp-col">
+        <span class="sp-badge" id="spB2">CHECK READY</span>
+        <h2>2. llms.txt Index</h2>
+        <p id="spT2">Give answer engines a clean Markdown map of pricing, specs, and canonical URLs.</p>
       </div>
-
-      <div class="sp-lead-band" style="align-items:start;">
-        <div>
-          <span style="display:block;font-family:var(--sp-mono);font-size:11px;font-weight:700;letter-spacing:0.08em;color:var(--sp-accent-dark);margin-bottom:4px;">FOUNDER SCENARIO · PUBLIC FILE &amp; CRAWLER PROBE</span>
-          <h2 class="sp-lead-headline">&ldquo;We Spent Two Years Writing Articles While Google Clicks Fell — Yet ChatGPT &amp; Claude Cite a Two&#8209;Week Rival First.&rdquo;</h2>
-        </div>
-        <p class="sp-lead-deck">Run our free ($0) 5-signal scan below to verify what your domain publishes at <code>/</code>, <code>/robots.txt</code>, and <code>/llms.txt</code> and whether sitewide root rules block 4 named AI bots or <code>*</code> (public root files only — not sub-paths or rankings).</p>
+      <div class="sp-col">
+        <span class="sp-badge" id="spB3">CHECK READY</span>
+        <h2>3. Citation Schema</h2>
+        <p id="spT3">Publish concise 40–60 word factual answers with JSON-LD FAQ &amp; Product schema.</p>
       </div>
-    </header>
+    </section>
 
-    <main class="sp-broadsheet-grid">
-      <!-- CENTER COLUMN FIRST IN DOM (so mobile visual + keyboard + screen-reader order match 1:1; placed center on desktop via grid-area!) -->
-      <section class="sp-col sp-col-center" id="wire-scanner">
-        <h3 class="sp-section-head"><span>TELEGRAPH DOMAIN SCANNER</span><span class="sp-index-num">02</span></h3>
-
-        <div class="sp-wire-desk">
-          <div class="sp-wire-header">
-            <h4 class="sp-wire-title">Scan Domain &amp; Print Wire Copy</h4>
-            <span class="sp-wire-meta" style="display:inline-flex;align-items:center;gap:6px;flex-shrink:0;"><span class="sp-wire-meta-free">FREE ($0)</span><a href="#rate-card" style="color:var(--sp-accent-dark);font-weight:700;text-decoration:underline;min-height:44px;padding:6px 6px;display:inline-flex;align-items:center;font-size:11.5px;white-space:nowrap;">Compare 4 Tiers ↓</a></span>
-          </div>
-          <p class="sp-desk-brief">Live HTTP protocol scan + editable <code>/llms.txt</code> draft.</p>
-
-          <form id="spScanForm" novalidate>
-            <div class="sp-form-stack">
-              <div class="sp-field">
-                <label class="sp-label" for="spDomain">1. Public Domain URL</label>
-                <input class="sp-input" id="spDomain" name="domain" type="url" value="" placeholder="https://yourdomain.com" required />
-              </div>
-            </div>
-            <p class="sp-slip-note" id="spProbeTargetNote" style="margin:-2px 0 8px;font-size:12.5px;line-height:1.4;">Probes origin <code>/</code>, <code>/llms.txt</code>, and sitewide root <code>Disallow: /</code> rules in <code>/robots.txt</code> for 4 AI bots + <code>*</code> only (article sub-paths &amp; rankings not checked).</p>
-            <p class="sp-form-err" id="spScanErr" role="alert"></p>
-            <div class="sp-actions-row" style="margin-bottom:8px;">
-              <button class="sp-btn-press" id="spScanBtn" type="submit">Run 5-Signal Readiness Scan</button>
-              <button class="sp-btn-ghost" id="spSampleBtn" type="button" aria-expanded="false" aria-controls="spSamplePanel">Preview Unwired Example</button>
-            </div>
-          </form>
-
-          <div class="sp-wire-slip" id="spWireSlip" data-state="idle">
-            <div aria-live="polite" aria-atomic="false">
-              <div class="sp-wire-slug">
-                <span id="spWireSlug">WIRE #SP-0001 · READY FOR LIVE PROBE</span>
-                <span class="sp-wire-verdict" id="spStamp">UNSCANNED · ENTER URL ABOVE</span>
-              </div>
-              <p class="sp-slip-note" id="spSlipNote">No scan run yet — live 5-signal results print here.</p>
-            </div>
-            <h5 id="spScanHeading" tabindex="-1" style="margin:0 0 6px;font-family:var(--sp-mono);font-size:11px;letter-spacing:0.05em;text-transform:uppercase;color:var(--sp-ink);" hidden>5-Signal Scan Diagnostics</h5>
-            <ul class="sp-check-list" id="spCheckList" hidden>
-              <li class="sp-check-row"><span>I. /llms.txt HTTP 200 &amp; min-length check (&gt;40 chars)</span><span class="sp-status-unk">UNCHECKED</span></li>
-              <li class="sp-check-row"><span>II. JSON-LD &lt;script&gt; block present (presence check)</span><span class="sp-status-unk">UNCHECKED</span></li>
-              <li class="sp-check-row"><span>III. /robots.txt availability (plain-text check)</span><span class="sp-status-unk">UNCHECKED</span></li>
-              <li class="sp-check-row"><span class="sp-check-main">IV. robots.txt sitewide root Disallow: / check (4 named AI bots only; excludes sub-path rules)</span><span class="sp-status-unk">UNCHECKED</span></li>
-              <li class="sp-check-row"><span>V. Canonical link tag present</span><span class="sp-status-unk">UNCHECKED</span></li>
-            </ul>
-          </div>
-
-          <div class="sp-wire-slip sp-wire-slip-sample" id="spSamplePanel" hidden>
-            <div class="sp-wire-slug">
-              <h5 id="spSampleHeading" tabindex="-1" style="margin:0;font-family:var(--sp-mono);font-size:11px;font-weight:700;color:var(--sp-ink);">SAMPLE PREVIEW · FICTIONAL DOMAIN https://demo-unwired.invalid/ (NO LIVE REQUEST)</h5>
-              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
-                <span class="sp-wire-verdict sp-wire-verdict-miss">SAMPLE · 2 PASS · 3 FAIL</span>
-                <button class="sp-btn-ghost" id="spCloseSampleBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:10.5px;">Close Sample</button>
-              </div>
-            </div>
-            <p class="sp-slip-note" style="margin-bottom:8px;">Illustrative unwired example only — your own domain scan results above and your /llms.txt draft below stay separate.</p>
-            <ul class="sp-check-list" id="spSampleCheckList" style="margin-bottom:0;"></ul>
-          </div>
-
-          <div class="sp-draft-panel" id="spDraftPanel" data-has-domain="false" data-compact="true">
-            <details id="spCustomizeDetails" style="margin-bottom:9px;border:1px solid var(--sp-hairline);background:#FBF6EA;padding:6px 10px;">
-              <summary style="cursor:pointer;font-family:var(--sp-mono);font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:0.04em;color:var(--sp-ink);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;">
-                <span style="flex:1;min-width:0;">Customize /llms.txt Fields</span>
-                <span style="flex-shrink:0;white-space:nowrap;color:var(--sp-accent-dark);">▸ Edit</span>
-              </summary>
-              <div style="margin-top:8px;display:flex;flex-direction:column;gap:8px;">
-                <div class="sp-field">
-                  <label class="sp-label" for="spPitch">Product Summary (1 line)</label>
-                  <input class="sp-input" id="spPitch" name="pitch" type="text" placeholder="Optional: 1-line product summary" />
-                </div>
-                <div class="sp-field">
-                  <label class="sp-label" for="spDocUrls">Authoritative Product / Docs URLs (optional, one per line)</label>
-                  <textarea class="sp-textarea" id="spDocUrls" name="doc_urls" rows="2" placeholder="https://yourdomain.com/docs&#10;https://yourdomain.com/pricing"></textarea>
-                  <p class="sp-form-err" id="spDocsErr" role="alert" style="margin:3px 0 0;"></p>
-                </div>
-                <div class="sp-field">
-                  <label class="sp-label" for="spContactUrl">Contact URL (optional)</label>
-                  <input class="sp-input" id="spContactUrl" name="contact_url" type="url" placeholder="https://yourdomain.com/contact" />
-                  <p class="sp-form-err" id="spContactErr" role="alert" style="margin:3px 0 0;"></p>
-                </div>
-              </div>
-            </details>
-            <div class="sp-draft-bar" style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap;">
-              <span class="sp-label" id="spManifestTarget" style="margin:0;">Your /llms.txt Draft · Target: yourdomain.com</span>
-              <button class="sp-btn-ghost sp-expand-draft-btn" id="spExpandDraftBtn" type="button" aria-expanded="false" aria-controls="spCodeSlip" style="min-height:44px;padding:6px 10px;font-size:11px;">Preview Draft ▾</button>
-              <span id="spExportGateNote" style="width:100%;font-family:var(--sp-mono);font-size:11px;color:var(--sp-muted);font-weight:500;">Enter a public URL above to unlock Copy &amp; Download.</span>
-              <div id="spExportActions" class="sp-export-actions" hidden>
-                <button class="sp-btn-ghost" id="spCopySlipBtn" type="button" disabled style="min-height:44px;padding:8px 12px;font-size:11px;">Copy Draft /llms.txt</button>
-                <button class="sp-btn-ghost" id="spDownloadSlipBtn" type="button" disabled style="min-height:44px;padding:8px 12px;font-size:11px;">Download /llms.txt</button>
-              </div>
-            </div>
-            <pre class="sp-code-box" id="spCodeSlip"># yourdomain.com
-> [REPLACE: Describe your product in one clear sentence above]
-
-## Authoritative Pages
-- [Homepage](&lt;https://yourdomain.com/&gt;)
-
-## Machine-Readable Basics
-- Robots Policy: [VERIFY OR PUBLISH: https://yourdomain.com/robots.txt]
-- Primary Contact: [REPLACE: https://yourdomain.com/contact]</pre>
-            <p class="sp-slip-note sp-draft-after-note" style="margin:7px 0 0;">Optional: after deploying the self-hosted $49 kit, add Markdown links for your live <code>/mcp</code> and <code>/keyless.md</code> endpoints.</p>
-          </div>
-        </div>
-
-        <div class="sp-compare-wrap" aria-label="Wire probe methodology notes">
-          <h4 class="sp-section-head" style="margin-bottom:8px;"><span>WIRE PROBE METHODOLOGY</span><span class="sp-index-num">SPEC</span></h4>
-          <p class="sp-lead-para" style="font-size:13.5px;color:var(--sp-muted);margin:0;">Concurrent read-only HTTP checks (4.5-sec upstream budget, 15-sec browser deadline) inspect homepage HTML, <code>/robots.txt</code>, and <code>/llms.txt</code>. Unverifiable signals report <code>UNCHECKED</code>.</p>
-          <table class="sp-crawler-table" aria-label="Resources and user-agents inspected">
-            <thead>
-              <tr><th>HTTP Resource</th><th>Signals Checked</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>GET /llms.txt</code></td><td>Machine-readable index file</td></tr>
-              <tr><td><code>GET /robots.txt</code></td><td>Sitewide root <code>Disallow: /</code> for <code>GPTBot</code>, <code>OAI-SearchBot</code>, <code>ClaudeBot</code>, <code>PerplexityBot</code>, and <code>*</code></td></tr>
-              <tr><td><code>GET /</code> (HTML)</td><td><code>application/ld+json</code> presence check, <code>rel="canonical"</code></td></tr>
-            </tbody>
-          </table>
-          <div style="margin-top:12px;padding:12px 14px;background:var(--sp-paper);border:1px solid var(--sp-rule);border-left:4px solid var(--sp-accent);">
-            <div style="font-family:var(--sp-mono);font-size:10.5px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--sp-accent-dark);margin-bottom:4px;">DEPLOYMENT NOTE &amp; QUICK SPOT CHECKS</div>
-            <p style="margin:0 0 8px;font-size:14px;color:var(--sp-muted);line-height:1.48;">After uploading your edited <code>/llms.txt</code> and updating <code>/robots.txt</code>, re-run the wire scanner above to verify root-level file availability and crawler policy (inspect sub-path rules separately; protocol compliance does not guarantee AI citations). Quick terminal spot checks:</p>
-            <pre class="sp-code-box" style="margin:0;font-size:11px;"># Quick spot checks (re-run scanner above for root Disallow: / check across 4 AI bots + *)
-curl -sI https://yourdomain.com/llms.txt | head -n 1
-curl -s https://yourdomain.com/robots.txt | head -n 40</pre>
-          </div>
-        </div>
-      </section>
-
-      <!-- LEFT COLUMN: STORY, 5 DISPATCHES & DELIVERABLE COMPARISON -->
-      <section class="sp-col sp-col-left" id="five-dispatches">
-        <h3 class="sp-section-head"><span>THE INVISIBLE FOUNDER</span><span class="sp-index-num">01</span></h3>
-        <p class="sp-lead-para"><span class="sp-byline-inline" id="spByline">SINGAPORE, DEC 21 · SIGNALPRESS WIRE</span>Two years of publishing careful articles while Google clicks fell — only to watch buyers ask ChatGPT or Claude and get recommended a two-week-old competitor first. Wiring <code>/mcp</code>, <code>/llms.txt</code>, and structured schema pages from scratch takes weeks of scattered engineering work.</p>
-        <p class="sp-lead-para">SignalPress packages a five-module self-hosted kit (code + generator templates) so your domain exposes clean protocol files and an HTTP tool endpoint—or hire our $499 sprint to research, write, and deploy everything for you.</p>
-
-        <ol class="sp-dispatch-list">
-          <li class="sp-dispatch-item">
-            <span class="sp-dispatch-num">I.</span>
-            <span class="sp-dispatch-title">Remote Streamable HTTP /mcp</span>
-            <p class="sp-dispatch-desc">Self-hosted MCP endpoint with optional keyless rate limits for Claude Desktop and compatible MCP clients.</p>
-          </li>
-          <li class="sp-dispatch-item">
-            <span class="sp-dispatch-num">II.</span>
-            <span class="sp-dispatch-title">/llms.txt &amp; /keyless.md</span>
-            <p class="sp-dispatch-desc">Concise markdown index declaring your endpoints, pricing terms, and canonical product facts.</p>
-          </li>
-          <li class="sp-dispatch-item">
-            <span class="sp-dispatch-num">III.</span>
-            <span class="sp-dispatch-title">40-Page Q&amp;A Generator (EN/BM/ZH Templates)</span>
-            <p class="sp-dispatch-desc">Schema-rich FAQPage HTML generator + templates in the $49 kit (upgrade to $499 DFY if you want us to research, write, and publish all 40 pages).</p>
-          </li>
-          <li class="sp-dispatch-item">
-            <span class="sp-dispatch-num">IV.</span>
-            <span class="sp-dispatch-title">IndexNow URL Ping Script</span>
-            <p class="sp-dispatch-desc">Submits updated URLs to the IndexNow protocol (supported by Bing and Yandex) right after deploy.</p>
-          </li>
-          <li class="sp-dispatch-item">
-            <span class="sp-dispatch-num">V.</span>
-            <span class="sp-dispatch-title">Custom-Domain Lead Mailer</span>
-            <p class="sp-dispatch-desc">Captures AI-referred visitors and dispatches checklists from your own verified domain.</p>
-          </li>
-        </ol>
-
-        <div class="sp-compare-wrap" aria-label="Deliverable comparison">
-          <table class="sp-compare-tbl">
-            <thead>
-              <tr><th>Module</th><th>Unwired</th><th>$49 Kit</th></tr>
-            </thead>
-            <tbody>
-              <tr><td><code>/llms.txt</code></td><td class="sp-status-miss">404</td><td class="sp-status-pass">Template + CLI</td></tr>
-              <tr><td>FAQ Q&amp;A</td><td class="sp-status-miss">None</td><td class="sp-status-pass">Generator + templates</td></tr>
-              <tr><td><code>/mcp</code></td><td class="sp-status-miss">None</td><td class="sp-status-pass">Self-hosted</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- RIGHT COLUMN: CLASSIFIED RATE CARD & DISPATCH DESK -->
-      <aside class="sp-col sp-col-right" id="rate-card">
-        <h3 class="sp-section-head"><span>EDITION RATE CARD</span><span class="sp-index-num">03</span></h3>
-
-        <ul class="sp-rate-card">
-          <li class="sp-rate-row">
-            <span class="sp-rate-name">Tier 0 · Live Wire Scanner</span>
-            <span class="sp-rate-price">USD $0</span>
-            <p class="sp-rate-copy">Run live 5-signal probes, copy your starter <code>/llms.txt</code> template, and request the 5-Pillar Checklist below.</p>
-            <button class="sp-rate-btn" data-select-tier="tier0_checklist" type="button">Request Free Checklist</button>
-          </li>
-
-          <li class="sp-rate-row sp-rate-row-featured">
-            <span class="sp-rate-name">Tier 1 · Complete Source Kit (DIY)</span>
-            <span class="sp-rate-price">USD $49 one-time</span>
-            <p class="sp-rate-copy">Self-hosted code + templates you deploy yourself: Streamable HTTP <code>/mcp</code> server, keyless guard, 40-page Q&amp;A generator templates, IndexNow script, and lead mailer.</p>
-            <a class="sp-cta-buy" href="https://buy.polar.sh/polar_cl_iqiIvpMNNYGm5GDXway8NDT1EhZR2cGoh4AVd2vUODj" target="_blank" rel="noopener">Get USD $49 Source Kit</a>
-          </li>
-
-          <li class="sp-rate-row">
-            <span class="sp-rate-name">Tier 2 · 72h DFY Research &amp; Wiring Sprint</span>
-            <span class="sp-rate-price">USD $499 one-time</span>
-            <p class="sp-rate-copy">Done-for-you implementation: we research, write, and publish 40 finished EN/BM/ZH Q&amp;A pages, wire your live Remote <code>/mcp</code>, and configure IndexNow on your domain.</p>
-            <button class="sp-rate-btn" data-select-tier="tier2_dfy_499" type="button">Request the 72h Sprint ($499)</button>
-          </li>
-
-          <li class="sp-rate-row">
-            <span class="sp-rate-name">Tier 3 · Monthly Readiness Desk</span>
-            <span class="sp-rate-price">USD $299/mo · cancel anytime</span>
-            <p class="sp-rate-copy">USD $3,588/yr annualized. Includes 20 new researched Q&amp;A pages monthly plus technical protocol-coverage audits (reports readiness only; makes no ranking or citation guarantee).</p>
-            <button class="sp-rate-btn" data-select-tier="tier3_monthly_299" type="button">Request Monthly Desk ($299/mo)</button>
-          </li>
-        </ul>
-
-        <div class="sp-subscribe-box">
-          <h4 class="sp-section-head" style="margin-bottom:8px;"><span>DISPATCH &amp; SPRINT DESK</span><span class="sp-index-num">04</span></h4>
-          <p class="sp-subscribe-note">Request the free checklist, scope a $499 72h sprint, or inquire about the $299/mo desk.</p>
-          <form class="sp-sub-form" id="spLeadForm">
-            <div class="sp-field">
-              <label class="sp-label" for="spTierSelect">Request Type</label>
-              <select class="sp-select" id="spTierSelect">
-                <option value="tier0_checklist">T0 · Free Checklist ($0)</option>
-                <option value="tier2_dfy_499">T2 · 72h DFY Sprint ($499)</option>
-                <option value="tier3_monthly_299">T3 · Monthly Desk ($299/mo)</option>
-              </select>
-            </div>
-            <div class="sp-field">
-              <label class="sp-label" for="spLeadEmail">Work Email</label>
-              <input class="sp-input" id="spLeadEmail" type="email" placeholder="founder@example.com" required />
-            </div>
-            <label style="display:flex;align-items:flex-start;gap:8px;min-height:44px;padding:4px 0;font-family:var(--sp-mono);font-size:11.5px;color:var(--sp-muted);cursor:pointer;">
-              <input type="checkbox" id="spAttachDomainChk" disabled style="margin-top:2px;width:16px;height:16px;flex-shrink:0;" />
-              <span id="spLeadDomainNote">No scanner URL entered — this desk request sends your email only.</span>
-            </label>
-            <button class="sp-btn-press" id="spLeadBtn" type="submit">Submit Desk Request</button>
-            <div class="sp-sub-status" id="spLeadStatus" role="status"></div>
-          </form>
-        </div>
-      </aside>
-    </main>
-
-    <footer class="sp-colophon">
-      <span>SIGNALPRESS · INDEPENDENT AI PROTOCOL BROADSHEET</span>
-      <span><a href="#spLeadForm">Contact Editorial &amp; Sprint Desk</a></span>
-    </footer>
-  </div>
+    <section class="sp-fix-strip">
+      <div>
+        <strong style="font-family:var(--sp-display);font-size:19px;">Full 12-Template AI Citation Kit ($9 once)</strong>
+        <div style="color:var(--sp-muted);font-size:15px;">Drop-in <code>llms.txt</code>, <code>robots.txt</code>, and JSON-LD templates for global SaaS &amp; commerce teams.</div>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <button class="sp-sample-btn" id="spCopyFix" type="button" style="min-height:44px;padding:0 16px;">Copy Fix Snippet</button>
+        <a class="sp-btn-dark" href="https://buy.polar.sh/polar_cl_iqiIvpMNNYGm5GDXway8NDT1EhZR2cGoh4AVd2vUODj" target="_blank" rel="noopener">Unlock $9 Kit →</a>
+      </div>
+      <pre class="sp-snippet" id="spSnippet">User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Claude-SearchBot
+Allow: /</pre>
+    </section>
+  </main>
 
   <script>
     (function () {
-      const GATEWAY = 'https://metrics.mutafy.com';
-      const scanForm = document.getElementById('spScanForm');
-      const domainInput = document.getElementById('spDomain');
-      const pitchInput = document.getElementById('spPitch');
-      const docUrlsInput = document.getElementById('spDocUrls');
-      const docsErr = document.getElementById('spDocsErr');
-      const contactUrlInput = document.getElementById('spContactUrl');
-      const contactErr = document.getElementById('spContactErr');
-      const scanErr = document.getElementById('spScanErr');
-      const scanBtn = document.getElementById('spScanBtn');
-      const sampleBtn = document.getElementById('spSampleBtn');
-      const copyBtn = document.getElementById('spCopySlipBtn');
-      const downloadSlipBtn = document.getElementById('spDownloadSlipBtn');
-      const exportActions = document.getElementById('spExportActions');
-      const exportGateNote = document.getElementById('spExportGateNote');
-      const slugEl = document.getElementById('spWireSlug');
-      const wireSlip = document.getElementById('spWireSlip');
-      const stampEl = document.getElementById('spStamp');
-      const noteEl = document.getElementById('spSlipNote');
-      const checkList = document.getElementById('spCheckList');
-      const scanHeading = document.getElementById('spScanHeading');
-      const codeSlip = document.getElementById('spCodeSlip');
-      const manifestTargetEl = document.getElementById('spManifestTarget');
-      let seqNum = 1;
-      let hasActiveSlip = false;
-      let activeScanReqId = 0;
-      let activeScanCtrl = null;
-      let retryCountdownId = null;
-      let retryDeadlineMs = 0;
-
-      function clearRetryCountdown() {
-        if (retryCountdownId) {
-          clearInterval(retryCountdownId);
-          retryCountdownId = null;
-        }
-        retryDeadlineMs = 0;
-      }
-
-      function parseRetryAfterSeconds(hdr) {
-        const s = String(hdr || '').trim();
-        if (!s) return 60;
-        if (/^\d+$/.test(s)) return Math.max(1, parseInt(s, 10));
-        const ms = Date.parse(s);
-        if (Number.isFinite(ms)) {
-          return Math.max(1, Math.ceil((ms - Date.now()) / 1000));
-        }
-        return 60;
-      }
-
-      function fmtCountdown(sec) {
-        const s = Math.max(0, Math.ceil(sec));
-        if (s < 60) return `${s}s`;
-        const m = Math.floor(s / 60);
-        const rem = s % 60;
-        return rem > 0 ? `${m}m ${rem}s` : `${m}m`;
-      }
-
-      // Dynamic edition dateline & wire byline from visitor date
-      (function setLiveDates() {
-        const now = new Date();
-        const days = ['SUN','MON','TUE','WED','THU','FRI','SAT'];
-        const mos = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
-        const dEl = document.getElementById('spDateline');
-        const bEl = document.getElementById('spByline');
-        if (dEl) dEl.textContent = `SINGAPORE · ${days[now.getDay()]} ${now.getDate()} ${mos[now.getMonth()]} ${now.getFullYear()} · VOL. I NO. 01`;
-        if (bEl) bEl.textContent = `SINGAPORE, ${mos[now.getMonth()]} ${now.getDate()} · SIGNALPRESS WIRE`;
-      })();
-
-      function cancelActiveScan(preserveCooldown) {
-        if (!preserveCooldown) clearRetryCountdown();
-        activeScanReqId += 1;
-        if (activeScanCtrl) {
-          try { activeScanCtrl.abort(); } catch {}
-          activeScanCtrl = null;
-        }
-        if (!retryCountdownId) {
-          scanBtn.disabled = false;
-          scanBtn.textContent = 'Run 5-Signal Readiness Scan';
-        }
-      }
-
-      function parsePublicDomain(raw) {
-        let s = (raw || '').trim();
-        if (!s) return { error: 'Enter a public domain URL first (for example https://yourdomain.com).' };
-        if (/^[a-zA-Z][a-zA-Z0-9+.-]*:/.test(s) && !/^https?:\/\//i.test(s)) {
-          return { error: 'Unsupported URL scheme — use http:// or https:// for a public website.' };
-        }
-        if (!/^https?:\/\//i.test(s)) s = 'https://' + s;
-        try {
-          const u = new URL(s);
-          if (u.protocol !== 'http:' && u.protocol !== 'https:') {
-            return { error: 'Unsupported URL scheme — use http:// or https:// for a public website.' };
-          }
-          if (u.username || u.password) {
-            return { error: 'Remove embedded username/password credentials from URLs before scanning or generating a public /llms.txt.' };
-          }
-          const rawHost = u.hostname.toLowerCase();
-          const host = rawHost.replace(/^www\./, '');
-          const isReservedTld = /\.(example|invalid|test|localhost|local|internal)$/.test(host);
-          const isReservedHost = host === 'localhost' || host === 'example.com' || host === 'example.org' || host === 'example.net' || /^(127\.|10\.|192\.168\.|169\.254\.|0\.|172\.(1[6-9]|2\d|3[01])\.)/.test(host);
-          if (!host.includes('.') || isReservedTld || isReservedHost) {
-            return { error: 'Enter a live public domain (reserved .invalid, .example, .test, localhost, and private hosts cannot be probed).' };
-          }
-          return { origin: u.origin.toLowerCase(), host, rawHost, submittedHref: u.href, hasSubpath: Boolean(u.pathname && u.pathname !== '/') };
-        } catch {
-          return { error: 'Invalid URL format. Use https://yourdomain.com.' };
-        }
-      }
-
-      function parseOptionalContactUrl(raw) {
-        const s = (raw || '').trim();
-        if (!s) return { valid: true, value: '' };
-        try {
-          const u = new URL(s);
-          if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !u.hostname.includes('.')) {
-            return { valid: false, error: 'Enter an absolute http:// or https:// contact URL (or leave blank).' };
-          }
-          if (u.username || u.password) {
-            return { valid: false, error: 'Remove embedded username/password credentials from the contact URL.' };
-          }
-          return { valid: true, value: u.href };
-        } catch {
-          return { valid: false, error: 'Enter an absolute http:// or https:// contact URL (or leave blank).' };
-        }
-      }
-
-      function parseOptionalDocUrls(raw) {
-        const lines = String(raw || '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-        if (!lines.length) return { valid: true, urls: [] };
-        const urls = [];
-        for (const line of lines) {
-          try {
-            const u = new URL(line);
-            if ((u.protocol !== 'http:' && u.protocol !== 'https:') || !u.hostname.includes('.')) {
-              return { valid: false, urls: [], error: `Invalid URL "${line}" — use absolute http:// or https:// links.` };
-            }
-            if (u.username || u.password) {
-              return { valid: false, urls: [], error: 'Remove embedded username/password credentials from documentation URLs before exporting a public /llms.txt.' };
-            }
-            urls.push(u.href);
-          } catch {
-            return { valid: false, urls: [], error: `Invalid URL "${line}" — use absolute http:// or https:// links.` };
-          }
-        }
-        return { valid: true, urls };
-      }
-
-      function escMdLabel(s) {
-        return String(s || '').replace(/[\\\[\]()<>`*_]/g, '\\$&').replace(/[\r\n]+/g, ' ').trim() || 'Reference';
-      }
-
-      let lastRobotsOrigin = '';
-      let lastRobotsState = 'unknown';
-
-      function buildManifestText(origin, host, pitch, submittedHref) {
-        const cleanPitch = String(pitch || '').replace(/[\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
-        const fact = cleanPitch || '[REPLACE: Describe your product in one clear sentence above]';
-        const dCheck = parseOptionalDocUrls(docUrlsInput ? docUrlsInput.value : '');
-        if (docsErr) docsErr.textContent = dCheck.valid ? '' : dCheck.error;
-        const cCheck = parseOptionalContactUrl(contactUrlInput ? contactUrlInput.value : '');
-        if (contactErr) contactErr.textContent = cCheck.valid ? '' : cCheck.error;
-        const contactLine = (cCheck.valid && cCheck.value) ? `<${cCheck.value}>` : `[REPLACE: ${origin}/contact]`;
-        const homeHref = origin + '/';
-        const seen = new Set();
-        const docLines = [];
-        if (submittedHref) {
-          try {
-            const su = new URL(submittedHref);
-            const suKey = su.origin.toLowerCase() + (su.pathname === '/' ? '/' : su.pathname.replace(/\/+$/, '')) + su.search + su.hash;
-            if (su.pathname && su.pathname !== '/') {
-              seen.add(suKey);
-              docLines.push(`- [Primary Page](<${su.href}>)`);
-            }
-          } catch {}
-        }
-        const homeKey = origin.toLowerCase() + '/';
-        if (!seen.has(homeKey)) {
-          seen.add(homeKey);
-          docLines.push(`- [Origin Homepage](<${homeHref}>)`);
-        }
-        if (dCheck.valid && dCheck.urls.length) {
-          dCheck.urls.forEach(u => {
-            const parsedU = new URL(u);
-            const normKey = parsedU.origin.toLowerCase() + (parsedU.pathname === '/' ? '/' : parsedU.pathname.replace(/\/+$/, '')) + parsedU.search + parsedU.hash;
-            if (seen.has(normKey)) return;
-            seen.add(normKey);
-            const pth = (parsedU.pathname.replace(/^\/+|\/+$/g, '') || parsedU.hostname) + (parsedU.hash || '');
-            docLines.push(`- [${escMdLabel(pth)}](<${u}>)`);
-          });
-        }
-        const robotsStatusForOrigin = (lastRobotsOrigin === origin.toLowerCase()) ? lastRobotsState : 'unknown';
-        const robotsLine = robotsStatusForOrigin === 'present'
-          ? `- [Robots Policy](<${origin}/robots.txt>)`
-          : (robotsStatusForOrigin === 'missing'
-            ? `- Robots Policy: [PUBLISH ${origin}/robots.txt — scan confirmed missing (404/410)]`
-            : `- Robots Policy: [VERIFY OR PUBLISH: ${origin}/robots.txt]`);
-        return [
-          `# ${host}`,
-          `> ${fact}`,
-          ``,
-          `## Authoritative Pages`,
-          ...docLines,
-          ``,
-          `## Machine-Readable Basics`,
-          robotsLine,
-          `- Primary Contact: ${contactLine}`
-        ].join('\n');
-      }
-
-      function scrollPref() {
-        return (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) ? 'auto' : 'smooth';
-      }
-      function needsFixHint(state) {
-        return state === 'MISSING' || state === 'BLOCKED' || state === 'HTML FALLBACK (NOT TEXT)' || state === 'NON-TEXT MEDIA TYPE' || state === 'REDIRECTED AWAY' || state === 'NO ROBOTS POLICY FOUND' || state.startsWith('SHORT') || state.startsWith('EMPTY');
-      }
-
-      function renderRows(rows) {
-        const empty = !rows || rows.length === 0;
-        checkList.hidden = empty;
-        if (scanHeading) scanHeading.hidden = empty;
-        checkList.textContent = '';
-        rows.forEach(r => {
-          const li = document.createElement('li');
-          li.className = 'sp-check-row';
-          const lbl = document.createElement('span');
-          lbl.className = 'sp-check-main';
-          lbl.textContent = r.label;
-          if (r.fix && needsFixHint(r.state)) {
-            const fx = document.createElement('span');
-            fx.className = 'sp-check-fix';
-            fx.textContent = 'Next step: ' + r.fix;
-            lbl.appendChild(fx);
-          }
-          const st = document.createElement('span');
-          st.className = (r.state === 'PASS' || r.state === 'NO SITEWIDE BLOCK') ? 'sp-status-pass' : ((r.state === 'UNCHECKED' || r.state === 'NO ROBOTS POLICY FOUND') ? 'sp-status-unk' : 'sp-status-miss');
-          st.textContent = r.state;
-          li.append(lbl, st);
-          checkList.appendChild(li);
+      const PRESETS = {
+        saas: { url: 'https://docs.example-saas.com', b1: ['PASS', true, 'OAI-SearchBot & PerplexityBot allowed on /docs.'], b2: ['MISSING', false, 'No /llms.txt index — AI models guess outdated pricing.'], b3: ['PARTIAL', false, 'Missing FAQPage JSON-LD on comparison pages.'] },
+        dtc: { url: 'https://atelier-goods.com', b1: ['BLOCKED', false, 'Default Shopify/Cloudflare rule throttles AI crawlers.'], b2: ['MISSING', false, 'No /llms.txt catalog summary for shopping queries.'], b3: ['PASS', true, 'Product price & stock schema detected.'] },
+        pub: { url: 'https://global-review.org', b1: ['PASS', true, 'Search crawlers allowed while training bots stay gated.'], b2: ['PASS', true, 'Structured /llms.txt highlights flagship guides.'], b3: ['MISSING', false, 'Long essays lack 50-word citation lead blocks.'] }
+      };
+      function apply(domain, b1, b2, b3) {
+        const clean = domain.replace(/^https?:\/\//i, '').replace(/\/.*$/, '') || 'yourbrand.com';
+        [['spB1', 'spT1', b1], ['spB2', 'spT2', b2], ['spB3', 'spT3', b3]].forEach(([bi, ti, v]) => {
+          const el = document.getElementById(bi);
+          el.textContent = v[0];
+          el.className = 'sp-badge' + (v[1] ? ' sp-pass' : '');
+          document.getElementById(ti).textContent = v[2];
         });
+        document.getElementById('spSnippet').textContent =
+`# ${clean}/robots.txt + /llms.txt starter
+User-agent: OAI-SearchBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+# https://${clean}/llms.txt
+# > Concise 2-sentence product summary + canonical pricing URLs`;
       }
 
-      function renderSlip(info, pitch, rows, badgeText, badgeKind, noteText, modeKind) {
-        if (wireSlip) wireSlip.dataset.state = 'active';
-        seqNum += 1;
-        const utc = new Date().toISOString().slice(11, 16) + ' UTC';
-        const seq = String(seqNum).padStart(4, '0');
-        const tag = modeKind === 'live' ? 'LIVE ' + utc : (modeKind === 'error' ? 'LIVE ATTEMPT FAILED ' + utc : 'SAMPLE');
-        const originLabel = modeKind === 'live' ? 'ORIGIN PROBED' : 'TARGET ORIGIN';
-        slugEl.textContent = `WIRE #SP-${seq} · ${originLabel}: ${info.origin}/ (${tag})`;
-        stampEl.textContent = badgeText;
-        stampEl.className = 'sp-wire-verdict' + (badgeKind === 'ok' ? ' sp-wire-verdict-ok' : badgeKind === 'miss' ? ' sp-wire-verdict-miss' : '');
-        noteEl.textContent = noteText;
-        renderRows(rows);
-        if (manifestTargetEl) manifestTargetEl.textContent = `Draft /llms.txt wire copy · Target: ${info.rawHost || info.host}`;
-        codeSlip.textContent = buildManifestText(info.origin, info.rawHost || info.host, pitch, info.submittedHref);
-        if (modeKind === 'live' || modeKind === 'error') {
-          draftUserPref = true;
-          syncDraftExpansion();
-        }
-        let openBtn = document.getElementById('spOpenDraftFromSlip');
-        if (!openBtn && noteEl && noteEl.parentNode) {
-          openBtn = document.createElement('button');
-          openBtn.type = 'button';
-          openBtn.id = 'spOpenDraftFromSlip';
-          openBtn.className = 'sp-btn-ghost';
-          openBtn.style.margin = '0 0 8px';
-          openBtn.style.minHeight = '44px';
-          openBtn.textContent = 'Open & Focus Draft /llms.txt ↓';
-          openBtn.addEventListener('click', () => {
-            draftUserPref = true;
-            syncDraftExpansion();
-            const dp = document.getElementById('spDraftPanel');
-            if (dp) {
-              dp.scrollIntoView({ behavior: scrollPref(), block: 'nearest' });
-              const cbtn = document.getElementById('spCopySlipBtn');
-              if (cbtn && !cbtn.disabled) cbtn.focus({ preventScroll: true });
-            }
-          });
-          noteEl.insertAdjacentElement('afterend', openBtn);
-        }
-        if (openBtn) openBtn.hidden = !(modeKind === 'live' || modeKind === 'error');
-      }
-
-      const CRAWLER_ROW_LABEL = 'IV. robots.txt sitewide root Disallow: / check (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot & * — root rules only; sub-path rules not evaluated)';
-
-      const leadDomainNote = document.getElementById('spLeadDomainNote');
-      const attachDomainChk = document.getElementById('spAttachDomainChk');
-      const probeTargetNote = document.getElementById('spProbeTargetNote');
-      let userWantsAttachDomain = false;
-      let lastAttachOrigin = '';
-      function updateLeadDomainNote() {
-        const p = parsePublicDomain(domainInput.value);
-        const curOrigin = p.error ? '' : p.origin;
-        if (curOrigin !== lastAttachOrigin) {
-          userWantsAttachDomain = false;
-          lastAttachOrigin = curOrigin;
-        }
-        if (attachDomainChk) {
-          if (p.error) {
-            attachDomainChk.checked = false;
-            attachDomainChk.disabled = true;
-          } else {
-            attachDomainChk.disabled = false;
-            attachDomainChk.checked = userWantsAttachDomain;
-          }
-        }
-        const wantAttach = Boolean(attachDomainChk && attachDomainChk.checked && !p.error);
-        if (leadDomainNote) {
-          if (p.error) {
-            leadDomainNote.textContent = 'No scanner URL entered — this desk request sends your email only.';
-          } else if (!wantAttach) {
-            leadDomainNote.textContent = `Optional: check to include ${p.origin} with this request (unchecked sends email only).`;
-          } else {
-            leadDomainNote.textContent = `Will attach scanner origin ${p.origin} with request (uncheck to send email only).`;
-          }
-        }
-        if (probeTargetNote) {
-          probeTargetNote.textContent = p.error
-            ? 'Probes origin /, /llms.txt, and sitewide root Disallow: / rules in /robots.txt for 4 AI bots + * only (article sub-paths & rankings not checked).'
-            : (p.hasSubpath
-              ? `Scan target: origin root ${p.origin}/ (+ /llms.txt & root-only /robots.txt check for 4 AI bots + *; sub-path ${p.submittedHref} kept in draft only).`
-              : `Scan target: origin ${p.origin}/ (+ /llms.txt & root-only /robots.txt check for 4 AI bots + *; sub-paths not checked).`);
-        }
-      }
-      if (attachDomainChk) {
-        attachDomainChk.addEventListener('change', () => {
-          if (!attachDomainChk.disabled) userWantsAttachDomain = attachDomainChk.checked;
-          updateLeadDomainNote();
-        });
-      }
-
-      let draftUserPref = null;
-      const expandDraftBtn = document.getElementById('spExpandDraftBtn');
-      function syncDraftExpansion() {
-        const dp = document.getElementById('spDraftPanel');
-        const p = parsePublicDomain(domainInput.value);
-        const hasEdits = Boolean(
-          (pitchInput && pitchInput.value.trim()) ||
-          (docUrlsInput && docUrlsInput.value.trim()) ||
-          (contactUrlInput && contactUrlInput.value.trim())
-        );
-        const autoOpen = !p.error || hasEdits;
-        const openFull = draftUserPref !== null ? draftUserPref : autoOpen;
-        if (dp) {
-          dp.dataset.hasDomain = String(!p.error);
-          dp.dataset.compact = String(!openFull);
-        }
-        if (expandDraftBtn) {
-          expandDraftBtn.hidden = false;
-          expandDraftBtn.setAttribute('aria-expanded', String(openFull));
-          expandDraftBtn.textContent = openFull ? 'Collapse Draft ▴' : 'Preview Draft ▾';
-        }
-      }
-      if (expandDraftBtn) {
-        expandDraftBtn.addEventListener('click', () => {
-          const dp = document.getElementById('spDraftPanel');
-          const currentlyOpen = dp ? dp.dataset.compact !== 'true' : false;
-          draftUserPref = !currentlyOpen;
-          syncDraftExpansion();
-        });
-      }
-
-      function updateCopyAvailability() {
-        const p = parsePublicDomain(domainInput.value);
-        const ok = !p.error;
-        syncDraftExpansion();
-        if (exportActions) exportActions.hidden = !ok;
-        copyBtn.disabled = !ok;
-        copyBtn.textContent = 'Copy Draft /llms.txt';
-        if (downloadSlipBtn) downloadSlipBtn.disabled = !ok;
-        if (exportGateNote) exportGateNote.hidden = ok;
-      }
-
-      function refreshCodePreviewFromInputs() {
-        const parsed = parsePublicDomain(domainInput.value);
-        const info = parsed.error ? { origin: 'https://yourdomain.com', host: 'yourdomain.com', rawHost: 'yourdomain.com' } : parsed;
-        updateLeadDomainNote();
-        updateCopyAvailability();
-      syncManifestFields();
-        if (manifestTargetEl) manifestTargetEl.textContent = `Draft /llms.txt wire copy · Target: ${info.rawHost}`;
-        codeSlip.textContent = buildManifestText(info.origin, info.rawHost, pitchInput.value, info.submittedHref);
-        cancelActiveScan(true);
-        hasActiveSlip = false;
-        const staleOpenBtn = document.getElementById('spOpenDraftFromSlip');
-        if (staleOpenBtn) staleOpenBtn.hidden = true;
-        renderRows([]);
-        if (retryCountdownId && retryDeadlineMs > Date.now()) {
-          const waitTxt = fmtCountdown((retryDeadlineMs - Date.now()) / 1000);
-          slugEl.textContent = parsed.error
-            ? 'ORIGIN TARGET: PENDING PUBLIC URL · COOLDOWN ACTIVE'
-            : `ORIGIN TARGET: ${info.origin}/ · COOLDOWN ACTIVE`;
-          noteEl.textContent = parsed.error
-            ? `Previous scan cleared. Enter a valid public URL above — retry unlocks in ${waitTxt}.`
-            : `Target updated to ${info.origin}/ (previous origin cleared). Retry unlocks in ${waitTxt}.`;
-          return;
-        }
-        if (wireSlip) wireSlip.dataset.state = 'idle';
-        slugEl.textContent = `ORIGIN TARGET: ${info.origin}/ · READY FOR LIVE PROBE`;
-        stampEl.textContent = 'UNSCANNED — RUN LIVE SCAN';
-        stampEl.className = 'sp-wire-verdict';
-        noteEl.textContent = parsed.error
-          ? 'Enter a valid public URL above, then click Run 5-Signal Readiness Scan.'
-          : `URL updated — click Run 5-Signal Readiness Scan to probe ${info.origin}/ (+ /robots.txt & /llms.txt).`;
-        renderRows([]);
-      }
-
-      domainInput.addEventListener('input', () => {
-        scanErr.textContent = '';
-        lastRobotsOrigin = '';
-        lastRobotsState = 'unknown';
-        refreshCodePreviewFromInputs();
-      });
-      function syncManifestFields() {
-        const parsed = parsePublicDomain(domainInput.value);
-        const info = parsed.error ? { origin: 'https://yourdomain.com', host: 'yourdomain.com', rawHost: 'yourdomain.com', submittedHref: '' } : parsed;
-        codeSlip.textContent = buildManifestText(info.origin, info.rawHost || info.host, pitchInput.value, info.submittedHref);
-        syncDraftExpansion();
-      }
-      pitchInput.addEventListener('input', syncManifestFields);
-      if (docUrlsInput) docUrlsInput.addEventListener('input', syncManifestFields);
-      if (contactUrlInput) contactUrlInput.addEventListener('input', syncManifestFields);
-
-      async function runWireScan(e) {
-        if (e) e.preventDefault();
-        scanErr.textContent = '';
-        const parsed = parsePublicDomain(domainInput.value);
-        if (parsed.error) {
-          scanErr.textContent = parsed.error;
-          domainInput.focus();
-          return;
-        }
-        cancelActiveScan();
-        const reqId = activeScanReqId;
-        const submittedOrigin = parsed.origin;
-        lastRobotsOrigin = '';
-        lastRobotsState = 'unknown';
-        codeSlip.textContent = buildManifestText(parsed.origin, parsed.rawHost || parsed.host, pitchInput.value, parsed.submittedHref);
-        scanBtn.disabled = true;
-        scanBtn.textContent = 'Scanning (15-sec max)...';
-        if (wireSlip) wireSlip.dataset.state = 'active';
-        slugEl.textContent = `ORIGIN TARGET: ${submittedOrigin}/ · SCANNING...`;
-        stampEl.textContent = 'SCANNING LIVE ORIGIN...';
-        stampEl.className = 'sp-wire-verdict';
-        noteEl.textContent = `Probing ${submittedOrigin}/, /robots.txt, and /llms.txt (previous results cleared)...`;
-        renderRows([]);
-        const ctrl = new AbortController();
-        activeScanCtrl = ctrl;
-        const timer = setTimeout(() => ctrl.abort(), 15000);
-        let inRateLimitCooldown = false;
-        try {
-          const res = await fetch(GATEWAY + '/v1/aeo/check', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ url: submittedOrigin }),
-            signal: ctrl.signal
-          });
-          if (reqId !== activeScanReqId) return;
-          if (res.status === 429) {
-            inRateLimitCooldown = true;
-            const initialSec = parseRetryAfterSeconds(res.headers.get('Retry-After'));
-            retryDeadlineMs = Date.now() + initialSec * 1000;
-            const initWaitTxt = fmtCountdown(initialSec);
-            hasActiveSlip = true;
-            const rows = [
-              { label: 'I. /llms.txt file present', state: 'UNCHECKED' },
-              { label: 'II. JSON-LD <script> block present (presence check)', state: 'UNCHECKED' },
-              { label: 'III. robots.txt accessible', state: 'UNCHECKED' },
-              { label: CRAWLER_ROW_LABEL, state: 'UNCHECKED' },
-              { label: 'V. Canonical link tag present', state: 'UNCHECKED' }
-            ];
-            renderSlip(
-              parsed,
-              pitchInput.value,
-              rows,
-              `WIRE BUSY · RETRY IN ${initWaitTxt}`,
-              'miss',
-              `The wire probe service responded HTTP 429 (rate-limited for this IP). Retry unlocks in ${initWaitTxt} — your starter /llms.txt draft is ready below.`,
-              'error'
-            );
-            scanBtn.disabled = true;
-            scanBtn.textContent = `Retry Scan in ${initWaitTxt}`;
-            if (retryCountdownId) clearInterval(retryCountdownId);
-            retryCountdownId = setInterval(() => {
-              const secLeft = Math.ceil((retryDeadlineMs - Date.now()) / 1000);
-              const curParsed = parsePublicDomain(domainInput.value);
-              const curOrigin = curParsed.error ? '' : curParsed.origin;
-              if (secLeft <= 0) {
-                clearRetryCountdown();
-                scanBtn.disabled = false;
-                scanBtn.textContent = 'Retry Scan Now';
-                slugEl.textContent = curOrigin
-                  ? `ORIGIN TARGET: ${curOrigin}/ · READY FOR LIVE PROBE`
-                  : 'ORIGIN TARGET: PENDING PUBLIC URL · READY FOR LIVE PROBE';
-                stampEl.textContent = 'WIRE READY · TAP RETRY';
-                noteEl.textContent = curOrigin
-                  ? `Cooldown complete — click Retry Scan Now to probe ${curOrigin}/ (+ /robots.txt & /llms.txt).`
-                  : 'Cooldown complete — enter a valid public URL above and click Retry Scan Now.';
-              } else {
-                const waitTxt = fmtCountdown(secLeft);
-                scanBtn.textContent = `Retry Scan in ${waitTxt}`;
-                if (!curOrigin || curOrigin !== submittedOrigin) {
-                  slugEl.textContent = curOrigin
-                    ? `ORIGIN TARGET: ${curOrigin}/ · COOLDOWN ACTIVE`
-                    : 'ORIGIN TARGET: PENDING PUBLIC URL · COOLDOWN ACTIVE';
-                }
-                stampEl.textContent = `WIRE BUSY · RETRY IN ${waitTxt}`;
-                noteEl.textContent = curOrigin && curOrigin !== submittedOrigin
-                  ? `Target updated to ${curOrigin}/ (previous origin cleared). Retry unlocks in ${waitTxt}.`
-                  : (curOrigin
-                    ? `The wire probe service responded HTTP 429 (rate-limited for this IP). Retry unlocks in ${waitTxt} — your starter /llms.txt draft is ready below.`
-                    : `Previous scan cleared. Enter a valid public URL above — retry unlocks in ${waitTxt}.`);
-              }
-            }, 1000);
-            document.getElementById('spWireSlip').scrollIntoView({ behavior: scrollPref(), block: 'nearest' });
-            if (scanHeading && !scanHeading.hidden) scanHeading.focus({ preventScroll: true });
-            return;
-          }
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
-          if (reqId !== activeScanReqId) return;
-          if (!data || typeof data.checks !== 'object' || data.checks === null || Array.isArray(data.checks)) {
-            throw new Error('Gateway returned no checks payload');
-          }
-          const c = data.checks;
-          const homeInspected = c.home_http === 200;
-          const robInspected = c.robots_http === 200 || c.robots_http === 404 || c.robots_http === 410 || (c.robots_http === undefined && c.robots_txt_present === true);
-          const llmsInspected = c.llms_http === 200 || c.llms_http === 404 || c.llms_http === 410 || (c.llms_http === undefined && typeof c.llms_txt_present === 'boolean');
-          const noRobotsFile = (c.robots_http === 404 || c.robots_http === 410);
-          const isBadTextMediaType = (flag, ctVal) => {
-            if (flag === true) return true;
-            if (typeof ctVal !== 'string' || !ctVal.trim()) return false;
-            const base = ctVal.split(';')[0].trim().toLowerCase();
-            return !['text/plain', 'text/markdown', 'text/x-markdown', 'application/octet-stream'].includes(base);
-          };
-          const llmsBadMedia = (c.llms_http === 200 && c.llms_is_html_fallback !== true && isBadTextMediaType(c.llms_bad_media_type, c.llms_content_type));
-          const robBadMedia = (c.robots_http === 200 && c.robots_is_html_fallback !== true && isBadTextMediaType(c.robots_bad_media_type, c.robots_content_type));
-          const robotsInvalidDoc = (c.robots_http === 200 && (c.robots_is_html_fallback === true || c.robots_redirected_away === true || robBadMedia));
-          const crawlerState = (!robInspected || robotsInvalidDoc)
-            ? 'UNCHECKED'
-            : (noRobotsFile
-              ? 'NO ROBOTS POLICY FOUND'
-              : (typeof c.blocks_ai_crawlers === 'boolean' ? (c.blocks_ai_crawlers ? 'BLOCKED' : 'NO SITEWIDE BLOCK') : 'UNCHECKED'));
-          const blockedRules = Array.isArray(c.blocked_ai_rules) ? c.blocked_ai_rules.filter(Boolean) : [];
-          const crawlerFix = noRobotsFile
-            ? 'No /robots.txt means crawlers are allowed by default — publish a plain-text /robots.txt with explicit rules for GPTBot, ClaudeBot, PerplexityBot, and OAI-SearchBot plus your sitemap URL.'
-            : (blockedRules.length > 0
-              ? `Matched rule(s): ${blockedRules.join('; ')}. Decide which of these crawlers you want to permit in /robots.txt.`
-              : 'Inspect /robots.txt for Disallow: / rules matching *, GPTBot, ClaudeBot, PerplexityBot, or OAI-SearchBot and adjust only the bots you choose to allow.');
-          const llmsState = !llmsInspected
-            ? 'UNCHECKED'
-            : (c.llms_http === 200
-              ? (c.llms_is_html_fallback === true
-                ? 'HTML FALLBACK (NOT TEXT)'
-                : (llmsBadMedia
-                  ? 'NON-TEXT MEDIA TYPE'
-                  : (c.llms_redirected_away === true
-                    ? 'REDIRECTED AWAY'
-                    : (c.llms_txt_present === true
-                      ? 'PASS'
-                      : (typeof c.llms_chars === 'number' && c.llms_chars === 0
-                        ? 'EMPTY (HTTP 200)'
-                        : `SHORT (HTTP 200 · ${typeof c.llms_chars === 'number' ? c.llms_chars + ' chars' : '<=40 chars'})`)))))
-              : (c.llms_txt_present === true ? 'PASS' : 'MISSING'));
-          const robState = !robInspected
-            ? 'UNCHECKED'
-            : (c.robots_http === 200
-              ? (c.robots_is_html_fallback === true
-                ? 'HTML FALLBACK (NOT TEXT)'
-                : (robBadMedia
-                  ? 'NON-TEXT MEDIA TYPE'
-                  : (c.robots_redirected_away === true
-                    ? 'REDIRECTED AWAY'
-                    : 'PASS')))
-              : (c.robots_txt_present === true ? 'PASS' : 'MISSING'));
-          lastRobotsOrigin = submittedOrigin.toLowerCase();
-          lastRobotsState = robState === 'PASS' ? 'present' : (noRobotsFile ? 'missing' : 'unknown');
-          const llmsFix = llmsState === 'HTML FALLBACK (NOT TEXT)'
-            ? 'Your server returned HTML at /llms.txt (likely an SPA/CMS catch-all fallback) — serve a real text/plain or text/markdown /llms.txt file.'
-            : (llmsState === 'NON-TEXT MEDIA TYPE'
-              ? `Your server served /llms.txt with non-text Content-Type (${c.llms_content_type || 'unexpected'}) — serve it as text/plain or text/markdown.`
-              : (llmsState === 'REDIRECTED AWAY'
-                ? 'Requesting /llms.txt redirected to a different path — host /llms.txt directly at the origin root.'
-                : (llmsState.startsWith('SHORT') || llmsState.startsWith('EMPTY')
-                  ? 'Your /llms.txt returned HTTP 200 but is <=40 chars — expand it using the copyable draft below (length check only, not a content-quality score).'
-                  : 'Edit the placeholder lines in the copyable draft /llms.txt below and upload it to your site root.')));
-          const robFix = robState === 'HTML FALLBACK (NOT TEXT)'
-            ? 'Your server returned HTML at /robots.txt instead of plain text — publish a real text/plain /robots.txt file.'
-            : (robState === 'NON-TEXT MEDIA TYPE'
-              ? `Your server served /robots.txt with non-text Content-Type (${c.robots_content_type || 'unexpected'}) — serve it as text/plain.`
-              : (robState === 'REDIRECTED AWAY'
-                ? 'Requesting /robots.txt redirected away from /robots.txt — serve /robots.txt directly at the origin root.'
-                : 'Publish a plain-text /robots.txt file declaring your crawl policy and sitemap URL.'));
-          const robAvailLabel = robState === 'PASS'
-            ? ((c.robots_http === 200 && typeof c.robots_chars === 'number' && c.robots_chars === 0)
-              ? 'III. /robots.txt retrieved (empty plain-text file — permits crawling)'
-              : 'III. /robots.txt retrieved (valid plain-text file)')
-            : 'III. /robots.txt availability (plain-text check)';
-          const rows = [
-            { label: 'I. /llms.txt plain-text & min-length check (>40 chars)', state: llmsState, fix: llmsFix },
-            { label: 'II. Origin homepage (/) JSON-LD <script> block present (presence check)', state: (homeInspected && typeof c.jsonld_blocks === 'number') ? (c.jsonld_blocks > 0 ? 'PASS' : 'MISSING') : 'UNCHECKED', fix: 'Add a valid <script type="application/ld+json"> SoftwareApplication or FAQPage block in <head> and validate its markup.' },
-            { label: robAvailLabel, state: robState, fix: robFix },
-            { label: CRAWLER_ROW_LABEL, state: crawlerState, fix: crawlerFix },
-            { label: 'V. Origin homepage (/) canonical link tag present', state: (homeInspected && typeof c.canonical_present === 'boolean') ? (c.canonical_present ? 'PASS' : 'MISSING') : 'UNCHECKED', fix: `Add <link rel="canonical" href="${submittedOrigin}/"> inside <head> (confirm your preferred canonical URL before publishing).` }
-          ];
-          const isFailState = (s) => s === 'MISSING' || s === 'BLOCKED' || s === 'HTML FALLBACK (NOT TEXT)' || s === 'NON-TEXT MEDIA TYPE' || s === 'REDIRECTED AWAY' || s.startsWith('SHORT') || s.startsWith('EMPTY');
-          const passed = rows.filter(r => r.state === 'PASS' || r.state === 'NO SITEWIDE BLOCK').length;
-          const failed = rows.filter(r => isFailState(r.state)).length;
-          const noPolicy = rows.filter(r => r.state === 'NO ROBOTS POLICY FOUND').length;
-          const unchecked = rows.filter(r => r.state === 'UNCHECKED').length;
-          hasActiveSlip = true;
-          if (passed === 0 && failed === 0 && noPolicy === 0) {
-            renderSlip(
-              parsed,
-              pitchInput.value,
-              rows,
-              'INCONCLUSIVE · 5 UNCHECKED',
-              'miss',
-              `The probe could not verify any HTTP signal for ${submittedOrigin} (home HTTP ${typeof c.home_http === 'number' ? c.home_http : 'none'}). Check that the domain is publicly reachable.`,
-              'error'
-            );
-          } else {
-            const extraBits = [];
-            if (noPolicy > 0) extraBits.push(`${noPolicy} NO POLICY`);
-            if (unchecked > 0) extraBits.push(`${unchecked} UNCHECKED`);
-            const badge = `LIVE · ${passed} PASS · ${failed} FAIL` + (extraBits.length ? ' · ' + extraBits.join(' · ') : '');
-            const kind = (passed === 5 && failed === 0 && noPolicy === 0 && unchecked === 0) ? 'ok' : 'miss';
-            const httpNote = typeof c.home_http === 'number' ? ` (home HTTP ${c.home_http})` : ' (home HTTP status omitted)';
-            renderSlip(
-              parsed,
-              pitchInput.value,
-              rows,
-              badge,
-              kind,
-              `Live probe completed for ${submittedOrigin}${httpNote}. Starter /llms.txt template printed below.`,
-              'live'
-            );
-          }
-          document.getElementById('spWireSlip').scrollIntoView({ behavior: scrollPref(), block: 'nearest' });
-          if (scanHeading && !scanHeading.hidden) scanHeading.focus({ preventScroll: true });
-        } catch (err) {
-          if (reqId !== activeScanReqId) return;
-          hasActiveSlip = true;
-          const rows = [
-            { label: 'I. /llms.txt file present', state: 'UNCHECKED' },
-            { label: 'II. JSON-LD <script> block present (presence check)', state: 'UNCHECKED' },
-            { label: 'III. robots.txt accessible', state: 'UNCHECKED' },
-            { label: CRAWLER_ROW_LABEL, state: 'UNCHECKED' },
-            { label: 'V. Canonical link tag present', state: 'UNCHECKED' }
-          ];
-          renderSlip(
-            parsed,
-            pitchInput.value,
-            rows,
-            'WIRE SERVICE UNREACHABLE',
-            'miss',
-            'The wire probe service did not respond (' + (err.name === 'AbortError' ? '15-sec deadline exceeded' : err.message) + '). Your domain was not checked; starter template generated locally below.',
-            'error'
-          );
-          document.getElementById('spWireSlip').scrollIntoView({ behavior: scrollPref(), block: 'nearest' });
-          if (scanHeading && !scanHeading.hidden) scanHeading.focus({ preventScroll: true });
-        } finally {
-          clearTimeout(timer);
-          if (reqId === activeScanReqId && !inRateLimitCooldown) {
-            scanBtn.disabled = false;
-            scanBtn.textContent = 'Run 5-Signal Readiness Scan';
-          }
-        }
-      }
-
-      const samplePanel = document.getElementById('spSamplePanel');
-      const sampleHeading = document.getElementById('spSampleHeading');
-      const sampleCheckList = document.getElementById('spSampleCheckList');
-      const closeSampleBtn = document.getElementById('spCloseSampleBtn');
-
-      function populateRowList(targetEl, rows) {
-        targetEl.textContent = '';
-        rows.forEach(r => {
-          const li = document.createElement('li');
-          li.className = 'sp-check-row';
-          const lbl = document.createElement('span');
-          lbl.className = 'sp-check-main';
-          lbl.textContent = r.label;
-          if (r.fix && needsFixHint(r.state)) {
-            const fx = document.createElement('span');
-            fx.className = 'sp-check-fix';
-            fx.textContent = 'Next step: ' + r.fix;
-            lbl.appendChild(fx);
-          }
-          const st = document.createElement('span');
-          st.className = (r.state === 'PASS' || r.state === 'NO SITEWIDE BLOCK') ? 'sp-status-pass' : ((r.state === 'UNCHECKED' || r.state === 'NO ROBOTS POLICY FOUND') ? 'sp-status-unk' : 'sp-status-miss');
-          st.textContent = r.state;
-          li.append(lbl, st);
-          targetEl.appendChild(li);
-        });
-      }
-
-      scanForm.addEventListener('submit', runWireScan);
-      sampleBtn.addEventListener('click', () => {
-        if (samplePanel && sampleCheckList) {
-          populateRowList(sampleCheckList, [
-            { label: 'I. /llms.txt file present', state: 'MISSING', fix: 'Edit the placeholder lines in your /llms.txt draft below and upload it to your site root.' },
-            { label: 'II. JSON-LD <script> block present (presence check)', state: 'PASS' },
-            { label: 'III. robots.txt accessible', state: 'PASS' },
-            { label: CRAWLER_ROW_LABEL, state: 'BLOCKED', fix: 'Matched sample rule: User-agent: GPTBot -> Disallow: /. Decide which AI crawlers you want to permit in /robots.txt.' },
-            { label: 'V. Canonical link tag present', state: 'MISSING', fix: 'Sample fix: add <link rel="canonical" href="https://demo-unwired.invalid/"> inside <head>.' }
-          ]);
-          samplePanel.hidden = false;
-          sampleBtn.setAttribute('aria-expanded', 'true');
-          samplePanel.scrollIntoView({ behavior: scrollPref(), block: 'nearest' });
-          if (sampleHeading) sampleHeading.focus({ preventScroll: true });
-        }
-      });
-      if (closeSampleBtn && samplePanel) {
-        closeSampleBtn.addEventListener('click', () => {
-          samplePanel.hidden = true;
-          sampleBtn.setAttribute('aria-expanded', 'false');
-          sampleBtn.focus();
-        });
-      }
-
-      function validateManifestBeforeExport() {
-        const domCheck = parsePublicDomain(domainInput.value);
-        if (domCheck.error) {
-          scanErr.textContent = domCheck.error;
-          domainInput.focus();
-          return false;
-        }
-        const dCheck = parseOptionalDocUrls(docUrlsInput ? docUrlsInput.value : '');
-        if (!dCheck.valid) {
-          draftUserPref = true;
-          syncDraftExpansion();
-          if (docsErr) docsErr.textContent = dCheck.error;
-          const det = document.getElementById('spCustomizeDetails');
-          if (det) det.open = true;
-          if (docUrlsInput) {
-            docUrlsInput.scrollIntoView({ behavior: scrollPref(), block: 'center' });
-            docUrlsInput.focus();
-          }
-          return false;
-        }
-        const cCheck = parseOptionalContactUrl(contactUrlInput ? contactUrlInput.value : '');
-        if (!cCheck.valid) {
-          draftUserPref = true;
-          syncDraftExpansion();
-          if (contactErr) contactErr.textContent = cCheck.error;
-          const det = document.getElementById('spCustomizeDetails');
-          if (det) det.open = true;
-          if (contactUrlInput) {
-            contactUrlInput.scrollIntoView({ behavior: scrollPref(), block: 'center' });
-            contactUrlInput.focus();
-          }
-          return false;
-        }
-        return true;
-      }
-
-      function triggerLlmsDownload() {
-        const textToSave = codeSlip.textContent || '';
-        const blob = new Blob([textToSave], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'llms.txt';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-
-      if (downloadSlipBtn) {
-        downloadSlipBtn.addEventListener('click', () => {
-          if (!validateManifestBeforeExport()) return;
-          triggerLlmsDownload();
-          downloadSlipBtn.textContent = 'Download requested';
-          setTimeout(() => { downloadSlipBtn.textContent = 'Download /llms.txt'; }, 1800);
-        });
-      }
-
-      copyBtn.addEventListener('click', async () => {
-        if (!validateManifestBeforeExport()) return;
-        const textToCopy = codeSlip.textContent || '';
-        try {
-          await navigator.clipboard.writeText(textToCopy);
-          copyBtn.textContent = 'Copied Draft Template';
-          setTimeout(() => { updateCopyAvailability(); }, 1800);
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(codeSlip);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          copyBtn.textContent = 'Clipboard Blocked — Tap Download';
-          setTimeout(() => { updateCopyAvailability(); }, 2600);
-        }
-      });
-      updateCopyAvailability();
-      syncManifestFields();
-
-      const tierSelect = document.getElementById('spTierSelect');
-      const leadEmail = document.getElementById('spLeadEmail');
-      document.querySelectorAll('[data-select-tier]').forEach(btn => {
-        btn.addEventListener('click', () => {
-          tierSelect.value = btn.dataset.selectTier;
-          leadEmail.scrollIntoView({ behavior: scrollPref(), block: 'center' });
-          setTimeout(() => leadEmail.focus(), 250);
-        });
-      });
-
-      const leadForm = document.getElementById('spLeadForm');
-      const leadBtn = document.getElementById('spLeadBtn');
-      const leadStatus = document.getElementById('spLeadStatus');
-      leadForm.addEventListener('submit', async (e) => {
+      document.getElementById('spForm').addEventListener('submit', e => {
         e.preventDefault();
-        const email = leadEmail.value.trim();
-        if (!email) return;
-        const selectedTier = tierSelect.value;
-        leadBtn.disabled = true;
-        leadBtn.textContent = 'Submitting...';
-        leadStatus.textContent = '';
-        const ctrl = new AbortController();
-        const timer = setTimeout(() => ctrl.abort(), 8500);
-        try {
-          const parsedDom = parsePublicDomain(domainInput.value);
-          const safeOrigin = (parsedDom.error || (attachDomainChk && !attachDomainChk.checked)) ? '' : parsedDom.origin;
-          const r = await fetch(GATEWAY + '/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ email, product: 'chatgpt-traffic-kit', tier: selectedTier, domain: safeOrigin, source: 'signalpress-broadsheet' }),
-            signal: ctrl.signal
-          });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const data = await r.json();
-          const recorded = Boolean(data && data.ok === true && !data.error);
-          if (!recorded) {
-            throw new Error((data && data.error) ? String(data.error) : 'Unconfirmed response');
-          }
-          leadStatus.className = 'sp-sub-status';
-          const offerNames = {
-            tier0_checklist: 'Tier 0 Free 5-Pillar Checklist',
-            tier2_dfy_499: 'Tier 2 72h DFY Research & Wiring Sprint ($499)',
-            tier3_monthly_299: 'Tier 3 Monthly Readiness Desk ($299/mo)'
-          };
-          const niceOffer = offerNames[selectedTier] || 'SignalPress Desk Request';
-          leadStatus.textContent = (data.email_sent === true)
-            ? `Confirmed (${niceOffer}) — confirmation emailed to ${email}.`
-            : `Request logged (${niceOffer}) for ${email} (email delivery not confirmed yet).`;
-          leadEmail.value = '';
-          userWantsAttachDomain = false;
-          updateLeadDomainNote();
-        } catch {
-          leadStatus.className = 'sp-sub-status sp-sub-status-err';
-          leadStatus.textContent = 'Dispatch desk could not confirm your request right now. Please retry shortly.';
-        } finally {
-          clearTimeout(timer);
-          leadBtn.disabled = false;
-          leadBtn.textContent = 'Submit Desk Request';
-        }
+        const u = document.getElementById('spUrlIn').value.trim() || 'yourbrand.com';
+        const isDocs = /docs|dev|api/i.test(u);
+        apply(
+          u,
+          ['ACTION: VERIFY', false, `Inspect https://${u.replace(/^https?:\/\//i,'').split('/')[0]}/robots.txt for OAI-SearchBot & PerplexityBot.`],
+          ['ACTION: ADD', false, `Publish /llms.txt so ChatGPT & Claude cite exact specs for ${u.replace(/^https?:\/\//i,'').split('/')[0]}.`],
+          [isDocs ? 'STRONG FIT' : 'ACTION: SCHEMA', isDocs, isDocs ? 'Technical docs rank quickly once llms.txt is live.' : 'Add 50-word answer lead + JSON-LD FAQ on money pages.']
+        );
       });
+
+      document.querySelectorAll('[data-sample]').forEach(b => b.addEventListener('click', () => {
+        const p = PRESETS[b.dataset.sample];
+        document.getElementById('spUrlIn').value = p.url;
+        apply(p.url, p.b1, p.b2, p.b3);
+      }));
+
+      document.getElementById('spCopyFix').addEventListener('click', () => {
+        try { navigator.clipboard.writeText(document.getElementById('spSnippet').textContent); } catch (_) {}
+        const b = document.getElementById('spCopyFix');
+        b.textContent = 'Snippet Copied ✓';
+        setTimeout(() => { b.textContent = 'Copy Fix Snippet'; }, 2000);
+      });
+
+      const init = PRESETS.saas;
+      apply(init.url, init.b1, init.b2, init.b3);
     })();
   </script>
 </body>

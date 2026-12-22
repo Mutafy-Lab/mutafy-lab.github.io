@@ -2,602 +2,313 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>VaultLedger — In-VPC Governed Finance AI Architecture</title>
-  <meta name="description" content="Deterministic 3-way PO, GRN, and invoice reconciliation strictly inside your private VPC. Zero cloud LLM egress, real SHA-256 audit receipts, 14-day read-only shadow pilot." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23111214'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%2310B981'/%3E%3Cpath d='M8 9l8 14 8-14' fill='none' stroke='%23F3F4F6' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>VaultLedger — Zero-Egress In-VPC Finance Reconciliation</title>
+  <meta name="description" content="Global enterprise 3-way PO, GRN, and invoice reconciliation inside your private VPC with zero external LLM egress and SHA-256 audit receipts." />
+  <link rel="canonical" href="https://mutafy.com/enterprise-agent/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Inconsolata:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;600;700&family=Inconsolata:wght@500;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --vl-bg: #111214;
-      --vl-surface: #191B1F;
-      --vl-surface-2: #21242A;
+      --vl-surf: #191B1F;
       --vl-ink: #F3F4F6;
-      --vl-muted: #9AA0A9;
-      --vl-line: #2B2F37;
+      --vl-muted: #9CA3AF;
       --vl-accent: #10B981;
       --vl-warn: #F59E0B;
-      --vl-display: 'Manrope', sans-serif;
-      --vl-body: 'Hanken Grotesk', sans-serif;
-      --vl-mono: 'Inconsolata', monospace;
+      --vl-hair: rgba(255, 255, 255, 0.12);
+      --vl-display: "Manrope", sans-serif;
+      --vl-body: "Hanken Grotesk", sans-serif;
+      --vl-mono: "Inconsolata", monospace;
     }
-    html, .vl-top-rail, .vl-top-rail *, .vl-shell, .vl-shell *, .vl-tiers-wrap, .vl-tiers-wrap * { box-sizing: border-box; }
-    html { background: var(--vl-bg); scroll-behavior: smooth; }
-    body {
+    * { box-sizing: border-box; }
+    html, body {
       margin: 0;
+      padding: 0;
       background: var(--vl-bg);
       color: var(--vl-ink);
       font-family: var(--vl-body);
-      font-size: 15.5px;
-      line-height: 1.56;
+      overflow-x: clip;
     }
-    button, input, select { font: inherit; color: inherit; }
-    a { color: var(--vl-ink); }
-    :focus-visible { outline: 2px solid var(--vl-accent); outline-offset: 3px; }
-
-    /* Minimal Hairline Section Index Header (Dieter Rams restraint) */
-    .vl-top-rail {
-      border-bottom: 1px solid var(--vl-line);
-      padding: 13px 28px;
+    .vl-hero-vault {
+      position: relative;
+      min-height: 64svh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: #0D0E10;
+      align-items: flex-end;
+      overflow: hidden;
+      background: #0B0C0E;
+      border-bottom: 1px solid var(--vl-hair);
     }
-    .vl-brand-row {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-family: var(--vl-display);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      font-size: 18px;
+    .vl-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 62% center;
     }
-    .vl-led {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: var(--vl-accent);
-      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    .vl-hero-grad {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(17, 18, 20, 0.94) 0%, rgba(17, 18, 20, 0.62) 52%, rgba(17, 18, 20, 0.16) 100%);
     }
-    .vl-index-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      font-family: var(--vl-mono);
-      font-size: 12.5px;
-      color: var(--vl-muted);
-    }
-    .vl-index-links a {
-      text-decoration: none;
-      color: var(--vl-muted);
-      display: inline-flex;
-      align-items: center;
-      min-height: 44px;
-    }
-    .vl-index-links a:hover { color: var(--vl-ink); }
-
-    /* Asymmetric Executive Brief + Sticky Live Vault Schematic */
-    .vl-shell {
-      max-width: 1300px;
+    .vl-hero-in {
+      position: relative;
+      z-index: 2;
+      max-width: 1140px;
+      width: 100%;
       margin: 0 auto;
-      padding: 36px 28px 64px;
-      display: grid;
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-      gap: 36px;
-      align-items: start;
+      padding: 44px 24px 52px;
     }
-    .vl-shell > * { min-width: 0; }
-
     .vl-kicker {
       font-family: var(--vl-mono);
       font-size: 12px;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.14em;
       color: var(--vl-accent);
       text-transform: uppercase;
-      margin-bottom: 10px;
+      margin-bottom: 12px;
     }
     .vl-h1 {
       font-family: var(--vl-display);
-      font-size: clamp(2rem, 3.6vw, 3.05rem);
-      font-weight: 800;
-      line-height: 1.07;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.1rem, 4.3vw, 3.45rem);
+      line-height: 1.05;
+      max-width: 16ch;
       margin: 0 0 14px;
     }
-    .vl-brief-copy {
+    .vl-sub {
+      max-width: 48ch;
       color: var(--vl-muted);
       font-size: 16.5px;
       margin: 0 0 24px;
     }
-
-    .vl-spec-list {
-      border-top: 1px solid var(--vl-line);
-      margin-bottom: 26px;
-    }
-    .vl-spec-row {
-      display: grid;
-      grid-template-columns: 76px minmax(0, 1fr);
-      gap: 14px;
-      padding: 14px 0;
-      border-bottom: 1px solid var(--vl-line);
-    }
-    .vl-spec-num {
-      font-family: var(--vl-mono);
-      font-size: 12.5px;
-      color: var(--vl-muted);
-    }
-    .vl-spec-title {
-      font-family: var(--vl-display);
-      font-weight: 700;
-      font-size: 16px;
-      margin-bottom: 3px;
-    }
-    .vl-spec-desc { font-size: 14.5px; color: var(--vl-muted); }
-
-    /* Right Sticky Interactive Vault Trace Runner */
-    .vl-vault-panel {
-      position: sticky;
-      top: 24px;
-      background: var(--vl-surface);
-      border: 1px solid var(--vl-line);
-      border-radius: 2px;
-      padding: 20px;
-    }
-    .vl-vault-head {
+    .vl-btn-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-bottom: 12px;
-      border-bottom: 1px solid var(--vl-line);
-      margin-bottom: 14px;
-    }
-    .vl-vault-title {
-      font-family: var(--vl-mono);
-      font-size: 12.5px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--vl-ink);
-    }
-    .vl-egress-pill {
-      font-family: var(--vl-mono);
-      font-size: 11.5px;
-      color: var(--vl-accent);
-      display: flex;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .vl-case-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .vl-case-btn {
-      background: var(--vl-bg);
-      border: 1px solid var(--vl-line);
-      border-radius: 2px;
-      min-height: 44px;
-      padding: 8px 11px;
-      font-family: var(--vl-mono);
-      font-size: 12px;
-      color: var(--vl-muted);
-      cursor: pointer;
-    }
-    .vl-case-btn-on {
-      border-color: var(--vl-accent);
-      color: var(--vl-ink);
-      background: rgba(16, 185, 129, 0.1);
-    }
-
-    .vl-tri-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 8px;
-      margin-bottom: 14px;
-    }
-    .vl-doc-cell {
-      background: var(--vl-bg);
-      border: 1px solid var(--vl-line);
-      border-radius: 2px;
-      padding: 10px;
-      font-family: var(--vl-mono);
-      font-size: 12px;
-    }
-    .vl-doc-k { color: var(--vl-muted); font-size: 10.5px; text-transform: uppercase; }
-    .vl-doc-v { font-size: 15px; font-weight: 700; margin-top: 3px; }
-
-    .vl-trace-steps {
-      list-style: none;
-      padding: 0;
-      margin: 0 0 14px;
-      border: 1px solid var(--vl-line);
-      background: #0D0E10;
-    }
-    .vl-trace-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
       gap: 10px;
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--vl-line);
-      font-family: var(--vl-mono);
-      font-size: 12.5px;
-    }
-    .vl-trace-row:last-child { border-bottom: 0; }
-    .vl-tag-ok { color: var(--vl-accent); font-weight: 700; }
-    .vl-tag-hold { color: var(--vl-warn); font-weight: 700; }
-
-    .vl-hash-box {
-      padding: 10px 12px;
-      background: #0D0E10;
-      border: 1px solid var(--vl-line);
-      font-family: var(--vl-mono);
-      font-size: 11.5px;
-      color: var(--vl-muted);
-      word-break: break-all;
-      margin-bottom: 14px;
+      flex-wrap: wrap;
     }
     .vl-btn-em {
-      background: var(--vl-accent);
-      color: #08120E;
-      border: 1px solid var(--vl-accent);
-      border-radius: 2px;
-      font-family: var(--vl-display);
-      font-weight: 700;
-      font-size: 13.5px;
-      min-height: 44px;
-      padding: 10px 16px;
-      cursor: pointer;
-      text-decoration: none;
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      white-space: nowrap;
-    }
-    .vl-btn-ghost {
-      background: transparent;
-      color: var(--vl-ink);
-      border: 1px solid var(--vl-line);
+      min-height: 46px;
+      padding: 0 20px;
+      border: 0;
       border-radius: 2px;
+      background: var(--vl-accent);
+      color: #062118;
+      font-family: var(--vl-mono);
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .vl-btn-line {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 18px;
+      border: 1px solid var(--vl-hair);
+      border-radius: 2px;
+      background: rgba(25, 27, 31, 0.84);
+      color: var(--vl-ink);
+      font-family: var(--vl-mono);
+      font-size: 13px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .vl-btn-line.vl-on { border-color: var(--vl-accent); color: var(--vl-accent); }
+    .vl-main {
+      max-width: 1140px;
+      margin: 28px auto 68px;
+      padding: 0 20px;
+    }
+    .vl-pipe-panel {
+      background: var(--vl-surf);
+      border: 1px solid var(--vl-hair);
+      border-radius: 2px;
+      padding: 22px;
+    }
+    .vl-pipe-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 20px;
+    }
+    .vl-egress {
+      font-family: var(--vl-mono);
+      font-size: 12px;
+      color: var(--vl-accent);
+      border: 1px solid rgba(16, 185, 129, 0.42);
+      padding: 4px 10px;
+      border-radius: 2px;
+    }
+    .vl-flow-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .vl-node {
+      background: var(--vl-bg);
+      border: 1px solid var(--vl-hair);
+      border-radius: 2px;
+      padding: 16px;
+      transition: border-color 0.25s ease;
+    }
+    .vl-node.vl-pass { border-color: var(--vl-accent); }
+    .vl-node.vl-hold { border-color: var(--vl-warn); }
+    .vl-n-step {
+      font-family: var(--vl-mono);
+      font-size: 11px;
+      color: var(--vl-muted);
+      letter-spacing: 0.08em;
+    }
+    .vl-n-val {
+      font-family: var(--vl-display);
+      font-size: 19px;
+      margin: 6px 0 4px;
+    }
+    .vl-n-sub { font-size: 13.5px; color: var(--vl-muted); }
+    .vl-receipt {
+      margin-top: 16px;
+      background: #0B0C0E;
+      border: 1px solid var(--vl-hair);
+      padding: 13px 15px;
       font-family: var(--vl-mono);
       font-size: 12.5px;
-      min-height: 44px;
-      padding: 9px 14px;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      white-space: nowrap;
+      color: var(--vl-accent);
+      word-break: break-all;
     }
-
-    /* Swiss Private-Bank Hairline Engagement Ledger (§3.1–§3.4 — NOT a SaaS Card Grid) */
-    .vl-tiers-wrap {
-      max-width: 1300px;
-      margin: 0 auto;
-      padding: 0 28px 64px;
-    }
-    .vl-ledger-frame {
-      border-top: 1px solid var(--vl-ink);
-      border-bottom: 1px solid var(--vl-ink);
-      background: var(--vl-surface);
-    }
-    .vl-ledger-row {
-      display: grid;
-      grid-template-columns: 74px minmax(0, 1fr) 170px 190px;
-      gap: 18px;
-      align-items: center;
-      padding: 16px 20px;
-      border-bottom: 1px solid var(--vl-line);
-    }
-    .vl-ledger-row:last-child { border-bottom: 0; }
-    .vl-ledger-row-hl { background: #1E2228; }
-    .vl-sec-code { font-family: var(--vl-mono); font-size: 13px; color: var(--vl-accent); font-weight: 700; }
-    .vl-price { font-family: var(--vl-mono); font-size: 16px; font-weight: 700; color: var(--vl-ink); font-variant-numeric: tabular-nums; }
-
-    .vl-pilot-bar {
-      margin-top: 20px;
-      border: 1px solid var(--vl-line);
-      background: var(--vl-surface);
-      padding: 18px 20px;
+    .vl-desk-bar {
+      margin-top: 18px;
+      background: var(--vl-surf);
+      border: 1px solid var(--vl-hair);
+      padding: 18px 22px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 14px;
+      flex-wrap: wrap;
     }
-    .vl-input {
-      flex: 1 1 200px;
-      min-width: 0;
-      padding: 10px 12px;
+    .vl-form {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      flex: 1 1 320px;
+      justify-content: flex-end;
+    }
+    .vl-form input {
+      min-height: 46px;
+      padding: 0 14px;
       background: var(--vl-bg);
-      border: 1px solid var(--vl-line);
+      border: 1px solid var(--vl-hair);
+      color: var(--vl-ink);
+      font-size: 14.5px;
+      flex: 1 1 200px;
       border-radius: 2px;
-      font-family: var(--vl-mono);
-      font-size: 14px;
     }
-    #vlTierSelect { flex: none; display: block; width: 100%; height: 46px; }
-
-    @media (max-width: 980px) {
-      .vl-shell { grid-template-columns: 1fr; padding: 22px 16px 36px; gap: 24px; }
-      .vl-vault-panel { position: static; }
-      .vl-tiers-wrap { padding: 0 16px 48px; }
-      .vl-ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
-      .vl-ledger-row .vl-btn-em, .vl-ledger-row .vl-btn-ghost { width: 100%; }
-    }
-    @media (max-width: 560px) {
-      .vl-top-rail { padding: 10px 14px; }
-      .vl-index-links { gap: 10px; font-size: 11.5px; }
-      .vl-h1 { font-size: 1.55rem; }
-      .vl-brief-copy { font-size: 14.5px; margin-bottom: 16px; }
-      .vl-tri-grid { grid-template-columns: 1fr; }
-      .vl-input { font-size: 16px; min-height: 44px; }
+    @media (max-width: 820px) {
+      .vl-flow-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="vl-top-rail">
-    <div class="vl-brand-row"><span class="vl-led" aria-hidden="true"></span><span>VaultLedger</span></div>
-    <nav class="vl-index-links" aria-label="Architecture sections">
-      <a href="#brief">§1 CISO Constraint</a>
-      <a href="#trace-runner">§2 Live 3-Way Trace</a>
-      <a href="#tiers">§3 Pilot &amp; Kit</a>
-      <a href="#scope-desk">§4 Security Brief</a>
-    </nav>
+  <header class="vl-hero-vault">
+    <img class="vl-hero-img" src="./hero.webp" alt="Minimalist dark obsidian architectural concrete and fluted glass vault corridor with emerald optical light beam" />
+    <div class="vl-hero-grad"></div>
+    <div class="vl-hero-in">
+      <div class="vl-kicker">VAULTLEDGER · GLOBAL PRIVATE-VPC FINANCE RUNTIME · USD / EUR / GBP</div>
+      <h1 class="vl-h1">Automated 3-way AP matching that never leaves your VPC.</h1>
+      <p class="vl-sub">Deterministic PO, GRN, and invoice verification with cryptographic SHA-256 receipts and zero cloud LLM data egress. Built for global CISOs and finance controllers.</p>
+      <div class="vl-btn-row">
+        <button class="vl-btn-em" id="vlReplayMatch" type="button">Replay Clean Match ($14,200)</button>
+        <button class="vl-btn-line" id="vlReplayTrap" type="button">Replay Overbill Trap ($15,820)</button>
+        <a class="vl-btn-line" href="https://buy.polar.sh/polar_cl_wJefZ4ucSB5FuwGxVyCd8QxYX5XQIFjxVjfRg30NTiw" target="_blank" rel="noopener">Self-Hosted Kit ($29) →</a>
+      </div>
+    </div>
   </header>
 
-  <main class="vl-shell">
-    <section id="brief">
-      <div class="vl-kicker">IN-VPC GOVERNED FINANCE RUNTIME · MY &amp; SG MID-MARKET</div>
-      <h1 class="vl-h1">The CISO says no to cloud AI. Your AP team still reconciles 1,200 invoices by hand.</h1>
-      <p class="vl-brief-copy">VaultLedger runs deterministic 3-way PO, GRN, and supplier invoice reconciliation strictly inside your own private VPC—with zero external LLM data egress and cryptographic SHA-256 audit receipts on every match.</p>
-
-      <div class="vl-spec-list">
-        <div class="vl-spec-row">
-          <div class="vl-spec-num">SPEC 01</div>
-          <div><div class="vl-spec-title">Zero Cloud Egress</div><div class="vl-spec-desc">Runs on local/private-VPC inference and deterministic Python accounting rules. Sensitive ERP ledgers never touch third-party SaaS clouds.</div></div>
-        </div>
-        <div class="vl-spec-row">
-          <div class="vl-spec-num">SPEC 02</div>
-          <div><div class="vl-spec-title">Deterministic Math, Never LLM Guesses</div><div class="vl-spec-desc">Line-item totals, unit-price tolerances, and GST/SST tax arithmetic execute in audited code; exceptions escalate to human Finance approval.</div></div>
-        </div>
-        <div class="vl-spec-row">
-          <div class="vl-spec-num">SPEC 03</div>
-          <div><div class="vl-spec-title">14-Day Read-Only Shadow Mode</div><div class="vl-spec-desc">Proves accuracy against historical ERP exports without write credentials before any production integration is considered.</div></div>
-        </div>
+  <main class="vl-main">
+    <section class="vl-pipe-panel" aria-live="polite">
+      <div class="vl-pipe-head">
+        <strong style="font-family:var(--vl-mono);font-size:13px;letter-spacing:0.06em;">LIVE IN-VPC EXECUTION PIPELINE (BROWSER SANDBOX)</strong>
+        <span class="vl-egress">● EXTERNAL EGRESS: 0 BYTES</span>
       </div>
 
-      <a class="vl-btn-ghost" href="#scope-desk">Request Open-Core MIT Spec &amp; CISO Brief</a>
+      <div class="vl-flow-grid">
+        <div class="vl-node vl-pass" id="vlN1"><div class="vl-n-step">01 · PURCHASE ORDER</div><div class="vl-n-val">PO-8841</div><div class="vl-n-sub">$14,200.00 · 200 units</div></div>
+        <div class="vl-node vl-pass" id="vlN2"><div class="vl-n-step">02 · GOODS RECEIPT</div><div class="vl-n-val">GRN-8841</div><div class="vl-n-sub">200 units confirmed</div></div>
+        <div class="vl-node vl-pass" id="vlN3"><div class="vl-n-step">03 · VENDOR INVOICE</div><div class="vl-n-val" id="vlInvVal">$14,200.00</div><div class="vl-n-sub" id="vlVarVal">Variance: $0.00 (≤ 0.5%)</div></div>
+        <div class="vl-node vl-pass" id="vlN4"><div class="vl-n-step">04 · DETERMINISTIC VERDICT</div><div class="vl-n-val" id="vlVerdict">APPROVED</div><div class="vl-n-sub" id="vlRoute">Cleared for ERP queue</div></div>
+      </div>
+
+      <div class="vl-receipt" id="vlHash">Sealing WebCrypto SHA-256 audit receipt...</div>
     </section>
 
-    <section class="vl-vault-panel" id="trace-runner" aria-live="polite">
-      <div class="vl-vault-head">
-        <span class="vl-vault-title">3-WAY AP RECONCILIATION TRACE · BROWSER SANDBOX</span>
-        <span class="vl-egress-pill"><span class="vl-led"></span>EGRESS: 0 BYTES</span>
+    <section class="vl-desk-bar">
+      <div>
+        <strong>14-Day Read-Only Shadow Pilot ($1,500) · Free CISO Security Brief</strong>
+        <div style="font-size:14px;color:var(--vl-muted);">Runs inside your AWS, GCP, Azure, or on-prem VPC with zero write credentials.</div>
       </div>
-
-      <div class="vl-case-bar">
-        <button class="vl-case-btn vl-case-btn-on" id="vlCaseMatch" type="button" aria-pressed="true">Case A: Clean Match ($14,200)</button>
-        <button class="vl-case-btn" id="vlCaseTrap" type="button" aria-pressed="false">Case B: Overbilled ($15,820)</button>
-        <button class="vl-btn-em" id="vlRunBtn" type="button">Execute &amp; Seal SHA-256</button>
-      </div>
-
-      <div class="vl-tri-grid">
-        <div class="vl-doc-cell"><div class="vl-doc-k">Sample PO Fixture</div><div class="vl-doc-v" id="vlPoVal">PO-8841 · $14,200</div></div>
-        <div class="vl-doc-cell"><div class="vl-doc-k">Sample GRN Fixture</div><div class="vl-doc-v" id="vlGrnVal">GRN-8841 · 200u</div></div>
-        <div class="vl-doc-cell">
-          <label class="vl-doc-k" for="vlInvInput" style="display:block;">Vendor Invoice (USD)</label>
-          <input class="vl-input" id="vlInvInput" type="number" min="1" step="0.01" value="14200" style="padding:4px 7px;margin-top:3px;min-height:44px;width:100%;" />
-        </div>
-      </div>
-
-      <ol class="vl-trace-steps" id="vlTraceList"></ol>
-
-      <div class="vl-hash-box">
-        <div style="color:var(--vl-ink);margin-bottom:3px;">CRYPTOGRAPHIC AUDIT RECEIPT (WEBCRYPTO SHA-256)</div>
-        <span id="vlHashOut">Click Execute &amp; Seal SHA-256 to compute live receipt hash.</span>
-      </div>
+      <form class="vl-form" id="vlForm">
+        <input id="vlEmail" type="email" required placeholder="ciso@example.com" aria-label="Executive work email" />
+        <button class="vl-btn-em" id="vlBtn" type="submit">Request CISO Brief</button>
+      </form>
+      <div id="vlStat" style="width:100%;font-family:var(--vl-mono);font-size:12.5px;color:var(--vl-accent);" role="status"></div>
     </section>
   </main>
 
-  <section class="vl-tiers-wrap" id="tiers">
-    <div class="vl-kicker" style="margin-bottom:10px;">§3 · ENGAGEMENT LEDGER (USD BILLING)</div>
-    <div class="vl-ledger-frame">
-      <div class="vl-ledger-row">
-        <span class="vl-sec-code">§3.1</span>
-        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">Open Core &amp; Browser Sandbox</strong><div style="font-size:14px;color:var(--vl-muted);">Live WebCrypto SHA-256 3-way trace sandbox + CISO zero-egress architecture brief.</div></div>
-        <span class="vl-price">USD $0</span>
-        <button class="vl-btn-ghost" data-vl-tier="tier0_brief" type="button">Request CISO Brief</button>
-      </div>
-      <div class="vl-ledger-row vl-ledger-row-hl">
-        <span class="vl-sec-code">§3.2</span>
-        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">In-VPC Deployment Kit (Self-Hosted)</strong><div style="font-size:14px;color:var(--vl-muted);">18-step private-VPC blueprint, RBAC policy YAML, and deterministic SHA-256 reconciliation scripts.</div></div>
-        <span class="vl-price">USD $29 once</span>
-        <a class="vl-btn-em" href="https://buy.polar.sh/polar_cl_wJefZ4ucSB5FuwGxVyCd8QxYX5XQIFjxVjfRg30NTiw" target="_blank" rel="noopener">Get USD $29 Kit</a>
-      </div>
-      <div class="vl-ledger-row">
-        <span class="vl-sec-code">§3.3</span>
-        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">14-Day Read-Only Shadow Pilot</strong><div style="font-size:14px;color:var(--vl-muted);">Runs inside your private VPC against historical ERP exports with zero write credentials.</div></div>
-        <span class="vl-price">USD $1,500 once</span>
-        <button class="vl-btn-ghost" data-vl-tier="tier2_pilot_1500" type="button">Scope 14-Day Pilot</button>
-      </div>
-      <div class="vl-ledger-row">
-        <span class="vl-sec-code">§3.4</span>
-        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">Managed Governed Finance Ops</strong><div style="font-size:14px;color:var(--vl-muted);">Dedicated rule maintenance, exception telemetry, and strict zero external PII egress.</div></div>
-        <span class="vl-price">USD $2,500/mo</span>
-        <button class="vl-btn-ghost" data-vl-tier="tier3_managed_2500" type="button">Scope Retainer</button>
-      </div>
-    </div>
-
-    <div class="vl-pilot-bar" id="scope-desk">
-      <div>
-        <strong style="font-family:var(--vl-display);font-size:17px;display:block;">CISO Security Brief &amp; Private-VPC Pilot Desk</strong>
-        <span style="font-size:14px;color:var(--vl-muted);">Includes read-only VPC architecture diagram and 14-day shadow pilot checklist.</span>
-      </div>
-      <form id="vlLeadForm" style="display:flex;flex-direction:column;gap:8px;flex:1 1 300px;max-width:460px;">
-        <select class="vl-input" id="vlTierSelect" aria-label="Select VaultLedger inquiry">
-          <option value="tier0_brief">T0 · Free CISO Brief ($0)</option>
-          <option value="tier2_pilot_1500">T2 · 14-Day Pilot ($1,500)</option>
-          <option value="tier3_managed_2500">T3 · Managed Ops ($2,500/mo)</option>
-        </select>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input class="vl-input" id="vlLeadEmail" type="email" placeholder="cfo@enterprise.com.sg" required aria-label="Executive email" />
-          <button class="vl-btn-em" id="vlLeadBtn" type="submit">Submit Request</button>
-        </div>
-      </form>
-      <div id="vlLeadStatus" style="width:100%;font-family:var(--vl-mono);font-size:12px;color:var(--vl-accent);" role="status"></div>
-    </div>
-  </section>
-
   <script>
     (function () {
-      const PO_TOTAL = 14200;
-      const listEl = document.getElementById('vlTraceList');
-      const hashOut = document.getElementById('vlHashOut');
-      const invInput = document.getElementById('vlInvInput');
-      const bMatch = document.getElementById('vlCaseMatch');
-      const bTrap = document.getElementById('vlCaseTrap');
-
-      function syncPresetButtons(val) {
-        const isA = val === 14200;
-        const isB = val === 15820;
-        bMatch.classList.toggle('vl-case-btn-on', isA); bMatch.setAttribute('aria-pressed', String(isA));
-        bTrap.classList.toggle('vl-case-btn-on', isB); bTrap.setAttribute('aria-pressed', String(isB));
-      }
-
-      let traceSeq = 0;
-
-      async function runTrace() {
-        const seq = ++traceSeq;
-        const raw = invInput.value.trim();
-        const invAmt = raw === '' ? NaN : Number(raw);
-        const validAmt = Number.isFinite(invAmt) && invAmt > 0;
-        syncPresetButtons(validAmt ? invAmt : NaN);
-        const poCents = PO_TOTAL * 100;
-        const invCents = validAmt ? Math.round(invAmt * 100) : NaN;
-        const diffCents = validAmt ? invCents - poCents : NaN;
-        const diff = validAmt ? diffCents / 100 : NaN;
-        const pct = validAmt ? (diffCents / poCents) * 100 : NaN;
-        const tolDollars = (PO_TOTAL * 0.005).toFixed(2);
-        const withinTol = validAmt && Math.abs(pct) <= 0.5;
-
-        const steps = !validAmt
-          ? [['01 · VALIDATION', 'Enter a positive USD vendor invoice amount to run 3-way trace', 'INPUT REQ', false]]
-          : [
-              ['01 · INGEST', 'Loaded illustrative fixture PO-8841 / GRN-8841 / INV-992 in local browser memory', 'PASS', true],
-              ['02 · QTY MATCH', 'GRN 200 units == Invoice 200 units', 'PASS', true],
-              ['03 · PRICE TOLERANCE', withinTol ? `Variance ${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(2)} (${pct.toFixed(2)}% <= ±0.5% / ±$${tolDollars})` : `Variance ${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(2)} (${pct.toFixed(2)}% > ±0.5% / ±$${tolDollars})`, withinTol ? 'PASS' : 'BLOCKED', withinTol],
-              ['04 · LOCAL EXECUTION', 'Browser-local deterministic trace — this demo sends 0 network requests while calculating', 'LOCAL', true],
-              ['05 · DECISION', withinTol ? 'Auto-approve ready for ERP queue' : 'Payment held — routed to Finance Controller', withinTol ? 'APPROVED' : 'HOLD', withinTol]
-            ];
-
-        listEl.textContent = '';
-        steps.forEach(([k, msg, badge, ok]) => {
-          const li = document.createElement('li');
-          li.className = 'vl-trace-row';
-          const left = document.createElement('span');
-          left.textContent = `${k} — ${msg}`;
-          const right = document.createElement('span');
-          right.className = ok ? 'vl-tag-ok' : 'vl-tag-hold';
-          right.textContent = badge;
-          li.append(left, right);
-          listEl.appendChild(li);
-        });
-        if (!validAmt) {
-          hashOut.textContent = 'Receipt paused — enter a positive USD invoice amount above to seal SHA-256.';
-          return;
-        }
-        hashOut.textContent = 'Computing WebCrypto SHA-256 receipt...';
+      let seq = 0;
+      async function replay(amount) {
+        const cur = ++seq;
+        const ok = Math.abs(amount - 14200) <= 71;
+        const diff = amount - 14200;
+        document.getElementById('vlInvVal').textContent = '$' + amount.toLocaleString('en-US', { minimumFractionDigits: 2 });
+        document.getElementById('vlVarVal').textContent = ok ? 'Variance: $0.00 (≤ 0.5%)' : `Variance: +$${diff.toLocaleString('en-US', { minimumFractionDigits: 2 })} (> 0.5% BLOCKED)`;
+        document.getElementById('vlVerdict').textContent = ok ? 'APPROVED' : 'PAYMENT HELD';
+        document.getElementById('vlVerdict').style.color = ok ? 'var(--vl-accent)' : 'var(--vl-warn)';
+        document.getElementById('vlRoute').textContent = ok ? 'Cleared for ERP queue' : 'Escalated to Finance Controller';
+        document.getElementById('vlN3').className = 'vl-node ' + (ok ? 'vl-pass' : 'vl-hold');
+        document.getElementById('vlN4').className = 'vl-node ' + (ok ? 'vl-pass' : 'vl-hold');
         const ts = new Date().toISOString().slice(0, 19) + 'Z';
-        const payload = JSON.stringify({ po_usd: PO_TOTAL, inv_usd: Number((invCents / 100).toFixed(2)), verdict: withinTol ? 'APPROVED' : 'HOLD', ts });
+        const payload = JSON.stringify({ po: 14200, inv: amount, egress_bytes: 0, verdict: ok ? 'APPROVED' : 'HOLD', ts });
         if (window.crypto && crypto.subtle) {
           const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
-          if (seq !== traceSeq) return;
+          if (cur !== seq) return;
           const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
-          hashOut.textContent = `sha256:${hex} · sealed ${ts}`;
+          document.getElementById('vlHash').textContent = `RECEIPT sha256:${hex} · ${ok ? 'APPROVED' : 'HOLD'} · ${ts}`;
         } else {
-          if (seq !== traceSeq) return;
-          hashOut.textContent = 'local-trace:' + payload;
+          document.getElementById('vlHash').textContent = 'RECEIPT ' + payload;
         }
       }
 
-      bMatch.addEventListener('click', () => {
-        invInput.value = '14200';
-        bMatch.classList.add('vl-case-btn-on'); bMatch.setAttribute('aria-pressed', 'true');
-        bTrap.classList.remove('vl-case-btn-on'); bTrap.setAttribute('aria-pressed', 'false');
-        runTrace();
-      });
-      bTrap.addEventListener('click', () => {
-        invInput.value = '15820';
-        bTrap.classList.add('vl-case-btn-on'); bTrap.setAttribute('aria-pressed', 'true');
-        bMatch.classList.remove('vl-case-btn-on'); bMatch.setAttribute('aria-pressed', 'false');
-        runTrace();
-      });
-      invInput.addEventListener('input', runTrace);
-      document.getElementById('vlRunBtn').addEventListener('click', runTrace);
+      document.getElementById('vlReplayMatch').addEventListener('click', () => replay(14200));
+      document.getElementById('vlReplayTrap').addEventListener('click', () => replay(15820));
 
-      const tierSel = document.getElementById('vlTierSelect');
-      const emailEl = document.getElementById('vlLeadEmail');
-      document.querySelectorAll('[data-vl-tier]').forEach(b => {
-        b.addEventListener('click', () => {
-          tierSel.value = b.dataset.vlTier;
-          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => emailEl.focus(), 220);
-        });
-      });
-
-      const form = document.getElementById('vlLeadForm');
-      const btn = document.getElementById('vlLeadBtn');
-      const stat = document.getElementById('vlLeadStatus');
-      let pendingVlKey = '', pendingVlSig = '';
-      form.addEventListener('submit', async (e) => {
+      document.getElementById('vlForm').addEventListener('submit', async e => {
         e.preventDefault();
-        const email = emailEl.value.trim();
-        const tier = tierSel.value;
-        btn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; btn.textContent = 'Submitting...';
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 10000);
+        const email = document.getElementById('vlEmail').value.trim();
+        const btn = document.getElementById('vlBtn');
+        const st = document.getElementById('vlStat');
+        btn.disabled = true; btn.textContent = 'Sending...';
         try {
-          const base = { email, product: 'enterprise-agent', tier, source: 'vaultledger-vpc' };
-          const sig = JSON.stringify(base);
-          if (!pendingVlKey || pendingVlSig !== sig) {
-            pendingVlKey = (window.crypto && crypto.randomUUID) ? ('vl-' + crypto.randomUUID()) : ('vl-' + Date.now().toString(36));
-            pendingVlSig = sig;
-          }
           const r = await fetch('https://metrics.mutafy.com/api/lead', {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(Object.assign({ idempotency_key: pendingVlKey }, base)), signal: ctrl.signal
+            body: JSON.stringify({ email, product: 'enterprise-agent', tier: 'ciso_brief', source: 'vaultledger-global' })
           });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const data = await r.json();
-          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
-          if (!recorded) throw new Error('Unconfirmed response');
-          pendingVlKey = ''; pendingVlSig = '';
-          const offerNames = {
-            tier0_brief: 'Free CISO Zero-Egress Architecture Brief',
-            tier2_pilot_1500: '14-Day Read-Only Shadow Pilot ($1,500)',
-            tier3_managed_2500: 'Managed Governed Finance Ops ($2,500/mo)'
-          };
-          const nice = offerNames[tier] || 'VaultLedger Inquiry';
-          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
-          stat.textContent = (emSt === 'sent')
-            ? `Confirmed (${nice}) — sent to ${email}.`
-            : `Request recorded (#${data.id || 'ok'}, ${nice}) for ${email} — confirmation email ${emSt}.`;
-          emailEl.value = '';
+          const d = await r.json();
+          if (!r.ok || !(d && (d.ok || d.id || d.recorded))) throw new Error('err');
+          st.textContent = `CISO zero-egress architecture brief sent to ${email}.`;
+          document.getElementById('vlEmail').value = '';
         } catch {
-          stat.textContent = 'Security desk unreachable right now. Press Submit Request again with the same details to retry safely.';
-        } finally { clearTimeout(t); btn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; btn.textContent = 'Submit Request'; }
+          st.textContent = 'Security desk busy — email hello@mutafy.com for the VPC architecture brief.';
+        } finally { btn.disabled = false; btn.textContent = 'Request CISO Brief'; }
       });
 
-      runTrace();
+      replay(14200);
     })();
   </script>
 </body>

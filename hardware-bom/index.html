@@ -2,1192 +2,342 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <title>FabBench — Shenzhen PCBA BOM &amp; SIRIM/IMDA Radio Compliance Bench</title>
-  <meta name="description" content="Model 5 to 2,000 unit Shenzhen JLCPCB PCBA, enclosure tooling, and MY SIRIM / SG IMDA radio compliance on a live FR4 PCB schematic bench." />
-  <meta property="og:title" content="FabBench — Avoid the $12,000 Bare-IC Radio-Cert Graveyard" />
-  <meta property="og:description" content="Flip physical DIP switches for pre-certified RF modules, CNC vs injection mold, and volume runs from 5 to 2,000 units." />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%230C291C'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%23D9A05B' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23A3E635'/%3E%3C/svg%3E" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FabBench — Drop Your BOM, Cut PCB Cost 35%</title>
+  <meta name="description" content="Browser-local global electronics BOM drop-zone comparing Western distributor pricing against pin-compatible Shenzhen LCSC and JLCPCB equivalents." />
+  <link rel="canonical" href="https://mutafy.com/hardware-bom/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=Roboto+Mono:wght@400;500;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Roboto+Mono:wght@500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet" />
   <style>
-    :root { --fb-bg: #0C291C; --fb-surface: #123827; --fb-dark: #071B12; --fb-ink: #ECFDF5; --fb-muted: #A9D1BC; --fb-accent: #A3E635; --fb-copper: #D9A05B; --fb-warn: #FBBF24; --fb-silk: rgba(236, 253, 245, 0.36); --fb-silk-strong: rgba(236, 253, 245, 0.72); --fb-display: 'Syne', sans-serif; --fb-body: 'Archivo', sans-serif; --fb-mono: 'Roboto Mono', monospace; }
-    html, .fb-board, .fb-board * { box-sizing: border-box; }
-    html { background: var(--fb-bg); scroll-behavior: smooth; }
-    body { margin: 0; background-color: var(--fb-bg); background-image: radial-gradient(rgba(236, 253, 245, 0.14) 1.1px, transparent 1.1px), linear-gradient(90deg, rgba(236, 253, 245, 0.04) 1px, transparent 1px), linear-gradient(rgba(236, 253, 245, 0.04) 1px, transparent 1px); background-size: 24px 24px, 96px 96px, 96px 96px; color: var(--fb-ink); font-family: var(--fb-body); font-size: 15px; line-height: 1.54; }
-    code { font-family: var(--fb-mono); font-size: 0.88em; color: var(--fb-accent); }
-    button, input, select { font: inherit; color: inherit; }
-    a { color: var(--fb-accent); }
-    :focus-visible { outline: 2px solid var(--fb-accent); outline-offset: 3px; }
-    .fb-board { max-width: 1320px; margin: 0 auto; display: grid; grid-template-columns: 98px minmax(0, 1fr); min-height: 100svh; align-items: stretch; }
-    .fb-board > * { min-width: 0; }
-    .fb-edge-pins { background: repeating-linear-gradient(180deg, var(--fb-copper) 0 11px, #06160F 11px 19px) left center / 14px 100% no-repeat, linear-gradient(180deg, #06160F 0%, #081E14 100%); border-right: 2px solid var(--fb-silk); padding: 18px 8px 18px 18px; display: flex; flex-direction: column; align-items: stretch; gap: 12px; position: relative; }
-    .fb-edge-sticky { position: sticky; top: 18px; display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .fb-fiducial-ring { width: 34px; height: 34px; border: 2px solid var(--fb-silk-strong); border-radius: 50%; background: radial-gradient(circle, var(--fb-copper) 0 6px, #06160F 6px 12px, transparent 12px); }
-    .fb-pin-nav { width: 100%; display: flex; flex-direction: column; gap: 9px; }
-    .fb-pin-link { text-decoration: none; min-height: 48px; padding: 8px 6px; background: linear-gradient(90deg, var(--fb-copper) 0 14%, #123827 14% 100%); border: 1.5px solid var(--fb-silk); border-radius: 2px; color: var(--fb-ink); font-family: var(--fb-mono); font-size: 10.5px; font-weight: 700; display: flex; flex-direction: column; align-items: flex-end; justify-content: center; gap: 1px; }
-    .fb-pin-link span { color: var(--fb-accent); font-size: 11px; }
-    .fb-pin-link:hover { border-color: var(--fb-accent); color: var(--fb-accent); }
-    .fb-edge-rev { writing-mode: vertical-rl; transform: rotate(180deg); font-family: var(--fb-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--fb-muted); margin-top: 12px; }
-    .fb-main { padding: 20px 24px 48px; min-width: 0; }
-    .fb-pcb-chassis { position: relative; border: 2px solid var(--fb-silk-strong); border-radius: 2px; background: rgba(12, 41, 28, 0.9); padding: 22px 24px 26px; box-shadow: inset 0 0 0 1px rgba(163, 230, 53, 0.14); }
-    .fb-mount-hole { position: absolute; width: 14px; height: 14px; border-radius: 50%; border: 2.5px solid var(--fb-silk-strong); background: #04100B; pointer-events: none; }
-    .fb-mh-tl { top: 8px; left: 8px; }
-    .fb-mh-tr { top: 8px; right: 8px; }
-    .fb-mh-bl { bottom: 8px; left: 8px; }
-    .fb-mh-br { bottom: 8px; right: 8px; }
-    .fb-silk-head { border: 1.5px solid var(--fb-silk); background: rgba(7, 27, 18, 0.85); padding: 18px 20px; margin-bottom: 18px; display: grid; grid-template-columns: minmax(0, 1.3fr) 310px; gap: 20px; align-items: center; }
-    .fb-rev-tag { font-family: var(--fb-mono); font-size: 11px; color: var(--fb-accent); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 6px; }
-    .fb-h1 { font-family: var(--fb-display); font-size: clamp(1.65rem, 3.2vw, 2.55rem); font-weight: 800; line-height: 1.06; margin: 0 0 9px; letter-spacing: -0.02em; text-wrap: balance; }
-    .fb-story { margin: 0; color: var(--fb-muted); font-size: 14.5px; }
-    .fb-rf-schematic { background: #061810; border: 1.5px dashed var(--fb-silk-strong); padding: 10px; }
-    .fb-rf-svg { width: 100%; height: auto; display: block; }
-    .fb-trace-bridge { position: relative; height: 18px; margin: -2px 0 14px; display: flex; align-items: center; justify-content: space-around; }
-    .fb-trace-bridge::before { content: ""; position: absolute; left: 4%; right: 4%; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, rgba(236,253,245,0.45) 0 36px, transparent 36px 46px); }
-    .fb-via-dot { position: relative; z-index: 1; width: 10px; height: 10px; border-radius: 50%; background: #071B12; border: 2.5px solid var(--fb-copper); }
-    .fb-via-dot-lime { border-color: var(--fb-accent); }
-    .fb-bench-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 18px; margin-bottom: 16px; }
-    .fb-pcb-block { background: var(--fb-surface); border: 1.5px solid var(--fb-silk); border-top: 3px solid var(--fb-silk-strong); border-radius: 2px; padding: 16px 18px; min-width: 0; display: flex; flex-direction: column; }
-    .fb-block-title { font-family: var(--fb-mono); font-size: 11.5px; font-weight: 700; color: var(--fb-ink); letter-spacing: 0.08em; text-transform: uppercase; padding-bottom: 8px; border-bottom: 1px dashed var(--fb-silk); margin: 0 0 13px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .fb-desig { background: var(--fb-ink); color: #071B12; padding: 1px 6px; font-size: 10.5px; }
-    .fb-vol-bar { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-    .fb-vol-btn { padding: 8px 6px; min-height: 44px; background: var(--fb-dark); border: 1.5px solid var(--fb-silk); border-radius: 2px; font-family: var(--fb-mono); font-size: 11.5px; font-weight: 700; cursor: pointer; color: var(--fb-muted); }
-    .fb-vol-btn-on { background: var(--fb-accent); border-color: var(--fb-accent); color: #071B12; }
-    .fb-mob-readout { display: none; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 11px; margin-bottom: 10px; background: #05130C; border: 1.5px solid var(--fb-accent); border-radius: 2px; font-family: var(--fb-mono); font-size: 12px; color: var(--fb-ink); }
-    .fb-mob-readout strong { color: var(--fb-accent); font-size: 14px; font-variant-numeric: tabular-nums; }
-    .fb-dip-housing { background: var(--fb-dark); border: 2px solid var(--fb-silk-strong); padding: 10px 12px 12px; border-radius: 2px; }
-    .fb-dip-legend { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--fb-mono); font-size: 10px; letter-spacing: 0.08em; color: var(--fb-ink); border-bottom: 1px dashed var(--fb-silk); padding-bottom: 6px; margin-bottom: 10px; }
-    .fb-dip-bank { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; background: #04100B; border: 1.5px solid var(--fb-silk); padding: 9px 10px; margin-bottom: 10px; }
-    .fb-dip-slot-btn { appearance: none; background: transparent; border: 0; padding: 2px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; min-height: 76px; }
-    .fb-dip-on-mark { font-family: var(--fb-mono); font-size: 11px; font-weight: 700; color: var(--fb-warn); letter-spacing: 0.06em; }
-    .fb-dip-slot-btn[aria-pressed="true"] .fb-dip-on-mark { color: var(--fb-accent); }
-    .fb-dip-well { width: 28px; height: 46px; background: #091D13; border: 1.5px solid var(--fb-silk-strong); border-radius: 2px; position: relative; display: block; box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.7); }
-    .fb-dip-rocker { position: absolute; left: 3px; top: 3px; width: 19px; height: 19px; background: var(--fb-accent); border: 1px solid #04100B; transition: transform 140ms ease, background-color 140ms ease; }
-    .fb-dip-slot-btn[aria-pressed="true"] .fb-dip-rocker { transform: translateY(0px); background: var(--fb-accent); }
-    .fb-dip-slot-btn[aria-pressed="false"] .fb-dip-rocker { transform: translateY(19px); background: var(--fb-warn); }
-    .fb-dip-slot-num { font-family: var(--fb-mono); font-size: 11px; font-weight: 700; color: var(--fb-ink); }
-    .fb-dip-list { display: grid; grid-template-columns: 1fr; row-gap: 2px; margin-top: 2px; }
-    .fb-dip-row { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: 10px; row-gap: 4px; padding: 6px 2px; background: transparent; border: 0; border-bottom: 1px dashed rgba(236, 253, 245, 0.16); width: 100%; text-align: left; }
-    .fb-reuse-wrap { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: 8px; margin-top: 2px; font-family: var(--fb-mono); font-size: 11px; line-height: 1.4; color: var(--fb-ink); cursor: pointer; min-height: 44px; padding: 4px 0; }
-    .fb-dip-row:last-child { border-bottom: 0; padding-bottom: 2px; }
-    .fb-dip-pos { font-family: var(--fb-mono); font-size: 11px; font-weight: 700; color: var(--fb-accent); margin-right: 6px; }
-    .fb-dip-col { display: block; min-width: 0; }
-    .fb-dip-name { display: block; font-weight: 700; font-size: 13px; }
-    .fb-dip-sub { display: block; font-family: var(--fb-body); font-size: 12px; color: var(--fb-muted); margin-top: 2px; line-height: 1.35; }
-    .fb-dip-state { font-family: var(--fb-mono); font-size: 11px; font-weight: 700; min-width: 28px; text-align: right; color: var(--fb-accent); flex-shrink: 0; }
-    .fb-scope-screen { background: #05130C; border: 1.5px solid var(--fb-accent); border-radius: 2px; padding: 14px 16px; margin-bottom: 12px; }
-    .fb-scope-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
-    .fb-metric-k { font-family: var(--fb-mono); font-size: 11px; color: var(--fb-muted); text-transform: uppercase; }
-    .fb-metric-v { font-family: var(--fb-mono); font-size: 25px; font-weight: 700; color: var(--fb-accent); font-variant-numeric: tabular-nums; margin-top: 2px; }
-    .fb-bom-rows { list-style: none; padding: 0; margin: 0; font-family: var(--fb-mono); font-size: 12px; }
-    .fb-bom-rows li { display: flex; justify-content: space-between; align-items: baseline; padding: 7px 0; border-bottom: 1px solid rgba(236, 253, 245, 0.12); gap: 12px; }
-    .fb-bom-rows strong { white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
-    .fb-bom-sub { display: block; font-size: 11px; color: var(--fb-muted); margin-top: 2px; }
-    .fb-bom-rows li:last-child { border-bottom: 0; }
-    .fb-rf-alert { margin-top: 10px; padding: 10px 12px; border-left: 3px solid var(--fb-accent); background: rgba(163, 230, 53, 0.09); font-size: 13px; }
-    .fb-rf-alert-warn { border-left-color: var(--fb-warn); background: rgba(251, 191, 36, 0.14); color: #FEF3C7; }
-    .fb-proto-delta { margin-top: auto; padding-top: 12px; }
-    .fb-proto-box { background: #05130C; border: 1px dashed var(--fb-silk); border-radius: 2px; padding: 9px 11px; font-family: var(--fb-mono); font-size: 11px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .fb-proto-k { display: block; color: var(--fb-muted); font-size: 11px; text-transform: uppercase; }
-    .fb-tp3-wrap:not([hidden]) { display: flex; flex-direction: column; gap: 6px; }
-    .fb-proto-v { display: block; font-weight: 700; font-size: 12.5px; color: var(--fb-ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
-    .fb-proto-v-hi { color: var(--fb-accent); }
-    .fb-proto-v-warn { color: var(--fb-warn); }
-    .fb-tp-ladder { background: var(--fb-surface); border: 1.5px solid var(--fb-silk); padding: 16px 18px; margin-bottom: 18px; }
-    .fb-tp-list { list-style: none; margin: 0; padding: 0; position: relative; }
-    .fb-tp-row { display: grid; grid-template-columns: 44px 120px minmax(0, 1fr) 170px 190px; gap: 12px; align-items: center; padding: 11px 0; border-bottom: 1px dashed rgba(236, 253, 245, 0.16); position: relative; }
-    .fb-tp-row::before { content: ""; position: absolute; left: 20px; top: 50%; bottom: -50%; width: 2px; background: var(--fb-silk); z-index: 0; }
-    .fb-tp-row:last-child::before { display: none; }
-    .fb-tp-row:last-child { border-bottom: 0; }
-    .fb-tp-pad { width: 36px; height: 36px; margin-left: 3px; border-radius: 50%; background: #071B12; border: 3px solid var(--fb-copper); display: grid; place-items: center; font-family: var(--fb-mono); font-size: 10.5px; font-weight: 700; color: var(--fb-ink); z-index: 1; }
-    .fb-tp-pad-live { border-color: var(--fb-accent); color: var(--fb-accent); }
-    .fb-tp-stage { font-family: var(--fb-mono); font-size: 11.5px; color: var(--fb-ink); font-weight: 700; }
-    .fb-tp-scope { font-size: 13.5px; color: var(--fb-muted); }
-    .fb-tp-scope strong { color: var(--fb-ink); display: block; margin-bottom: 2px; font-size: 14.5px; }
-    .fb-tp-fee { font-family: var(--fb-mono); font-size: 14.5px; font-weight: 700; color: var(--fb-accent); }
-    .fb-btn-lime { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; background: var(--fb-accent); color: #071B12; border: 1.5px solid var(--fb-accent); border-radius: 2px; font-family: var(--fb-mono); font-size: 11.5px; font-weight: 700; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
-    .fb-btn-wire { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; background: transparent; color: var(--fb-ink); border: 1.5px solid var(--fb-silk-strong); border-radius: 2px; font-family: var(--fb-mono); font-size: 11.5px; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
-    .fb-btn-wire:hover { border-color: var(--fb-accent); color: var(--fb-accent); }
-    .fb-bottom { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: stretch; }
-    .fb-bottom .fb-pcb-block { display: flex; flex-direction: column; }
-    .fb-json-bar { display: flex; gap: 6px; flex-wrap: wrap; margin: 0 0 8px; }
-    .fb-json-bar .fb-btn-wire { flex: 1 1 110px; min-height: 44px; padding: 8px 10px; font-size: 11px; }
-    .fb-bottom .fb-pre { flex: 1; max-height: 225px; }
-    .fb-bottom .fb-pre.fb-pre-expanded { max-height: none; overflow-y: visible; }
-    .fb-json-cue { margin-top: 6px; padding: 5px 8px; background: #04100B; border: 1px dashed rgba(163, 230, 53, 0.35); font-family: var(--fb-mono); font-size: 11px; color: var(--fb-muted); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .fb-intake-foot { margin-top: auto; padding-top: 9px; border-top: 1px dashed var(--fb-silk); font-family: var(--fb-mono); font-size: 10.5px; color: var(--fb-muted); display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .fb-intake-paused:not([hidden]) { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; padding: 7px 9px; border: 1px dashed var(--fb-warn); background: rgba(251, 191, 36, 0.12); font-family: var(--fb-mono); font-size: 11px; color: var(--fb-warn); }
-    .fb-jumper-chk { appearance: none; -webkit-appearance: none; width: 18px; height: 18px; flex-shrink: 0; border: 1.5px solid var(--fb-copper); border-radius: 2px; background: var(--fb-dark); display: inline-grid; place-items: center; cursor: pointer; }
-    .fb-jumper-chk:checked { background: var(--fb-accent); border-color: var(--fb-accent); }
-    .fb-jumper-chk:checked::after { content: "✓"; color: #051A10; font-family: var(--fb-mono); font-size: 12px; font-weight: 800; line-height: 1; }
-    .fb-jumper-chk:disabled { border-style: dashed; border-color: rgba(217, 160, 91, 0.45); background: rgba(4, 16, 11, 0.5); cursor: not-allowed; }
-    .fb-dip-slot-idx { display: block; font-size: 9.5px; opacity: 0.72; line-height: 1.1; }
-    .fb-tier-caption { font-family: var(--fb-mono); font-size: 11px; color: var(--fb-accent); margin-top: -3px; }
-    .fb-select, .fb-email-in { width: 100%; min-height: 44px; padding: 9px 11px; background: var(--fb-dark); border: 1.5px solid var(--fb-silk); border-radius: 2px; font-family: var(--fb-mono); font-size: 13.5px; }
-    .fb-email-row { display: flex; gap: 8px; flex-wrap: wrap; }
-    .fb-email-in { flex: 1 1 190px; width: auto; min-width: 0; }
-    .fb-pre { margin: 8px 0 0; padding: 10px; background: var(--fb-dark); border: 1px solid var(--fb-silk); font-family: var(--fb-mono); font-size: 11.5px; max-width: 100%; max-height: 280px; overflow-y: auto; overflow-x: hidden; white-space: pre-wrap; word-break: break-word; color: #D9F99D; }
-    .fb-wordmark { font-family: var(--fb-display); font-weight: 800; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--fb-ink); border: 1.5px solid var(--fb-accent); padding: 3px 7px; background: #04100B; white-space: nowrap; }
-    .fb-wordmark-edge { writing-mode: vertical-rl; transform: rotate(180deg); padding: 7px 3px; font-size: 12px; }
-@media (max-width: 980px) {
-    .fb-board { grid-template-columns: 58px minmax(0, 1fr); }
-    .fb-edge-pins { border-right: 2px solid var(--fb-copper); border-bottom: 0; padding: 10px 2px 10px 9px; background: repeating-linear-gradient(180deg, #D9A05B 0 8px, #8F5F26 8px 10px, #061810 10px 18px) left / 7px 100% no-repeat, #061810; }
-    .fb-edge-sticky { position: sticky; top: 8px; flex-direction: column; align-items: center; gap: 10px; }
-    .fb-edge-rev { display: none; }
-    .fb-wordmark-edge { writing-mode: vertical-rl; transform: rotate(180deg); padding: 6px 2px; font-size: 10.5px; }
-    .fb-fiducial-ring { display: none; }
-    .fb-pin-nav { display: flex; flex-direction: column; gap: 6px; width: 100%; border: 0; padding: 0; background: transparent; }
-    .fb-pin-link { min-height: 46px; width: 100%; padding: 4px 2px; flex-direction: column; align-items: center; justify-content: center; gap: 2px; background: linear-gradient(90deg, #103323 0%, #071911 100%); border: 1px solid var(--fb-copper); border-left: 4px solid var(--fb-copper); font-size: 11px; font-weight: 700; white-space: nowrap; }
-    .fb-pin-link::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #04100B 0 2px, var(--fb-copper) 2px 100%); border: 1px solid var(--fb-copper); flex-shrink: 0; }
-    .fb-main { padding: 4px 2px 24px; }
-    .fb-pcb-chassis { padding: 10px 6px 14px; border-width: 1px; }
-    .fb-mount-hole { width: 8px; height: 8px; border-width: 1.5px; }
-    .fb-mh-tl { top: 4px; left: 4px; }
-    .fb-mh-tr { top: 4px; right: 4px; }
-    .fb-mh-bl { bottom: 4px; left: 4px; }
-    .fb-mh-br { bottom: 4px; right: 4px; }
-    .fb-silk-head { grid-template-columns: 1fr; }
-    .fb-bench-grid, .fb-bottom { grid-template-columns: 1fr; }
-    .fb-mob-readout { display: flex; position: sticky; top: 0; z-index: 25; margin-bottom: 12px; box-shadow: 0 6px 14px rgba(0, 0, 0, 0.45); }
-    .fb-tp-row::before { display: none; }
-    .fb-tp-row { grid-template-columns: 1fr; gap: 6px; padding: 12px 0; }
-    .fb-tp-row .fb-btn-lime, .fb-tp-row .fb-btn-wire { width: 100%; }
-}
-@media (max-width: 560px) {
-    .fb-rf-schematic { display: none; }
-    .fb-silk-head { padding: 7px 8px; margin-bottom: 5px; }
-    .fb-trace-bridge { display: none; }
-    .fb-mob-readout { margin-bottom: 6px; padding: 5px 8px; gap: 3px !important; }
-    .fb-h1 { font-size: 1.5rem; line-height: 1.12; margin-bottom: 5px; text-wrap: balance; }
-    .fb-story { font-size: 14px; line-height: 1.38; }
-    .fb-vol-bar { grid-template-columns: repeat(4, 1fr); gap: 4px; margin-bottom: 6px; }
-    .fb-vol-btn { font-size: 12px; padding: 5px 2px; white-space: nowrap; }
-    .fb-custom-qty-row { flex-direction: column; align-items: stretch !important; gap: 4px !important; margin: 0 0 8px !important; }
-    .fb-custom-qty-in { width: 100% !important; }
-    .fb-pcb-block { padding: 9px 9px; }
-    .fb-block-title { margin-bottom: 8px; padding-bottom: 5px; }
-    .fb-dip-housing { padding: 6px 7px 8px; }
-    .fb-dip-legend { font-size: 12px; gap: 4px; padding-bottom: 4px; margin-bottom: 6px; }
-    .fb-dip-bank { gap: 4px; padding: 5px 4px; margin-bottom: 6px; }
-    .fb-dip-slot-btn { min-height: 68px; }
-    .fb-dip-slot-btn { min-width: 44px; padding: 2px 0; }
-    .fb-dip-slot-num { font-size: 10px; line-height: 1.2; text-align: center; white-space: nowrap; }
-    .fb-desig { white-space: nowrap; flex-shrink: 0; }
-    .fb-pre { white-space: pre-wrap; word-break: break-word; overflow-x: hidden; }
-    .fb-proto-box { grid-template-columns: 1fr; gap: 5px; }
-    .fb-scope-metrics { grid-template-columns: 1fr 1fr; gap: 8px; }
-    .fb-metric-v { font-size: 20px; }
-    .fb-bom-rows li { flex-direction: column; align-items: flex-start; gap: 2px; }
-    .fb-bom-rows strong { white-space: normal; }
-    .fb-select, .fb-email-in { font-size: 16px; }
-    .fb-fiducial-ring { display: none; }
-}
+    :root {
+      --fb-bg: #0C291C;
+      --fb-surf: #123827;
+      --fb-deep: #071B12;
+      --fb-ink: #ECFDF5;
+      --fb-muted: #A7D4BE;
+      --fb-accent: #A3E635;
+      --fb-red: #FB7185;
+      --fb-edge: rgba(163, 230, 53, 0.28);
+      --fb-display: "Syne", sans-serif;
+      --fb-body: "Archivo", sans-serif;
+      --fb-mono: "Roboto Mono", monospace;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--fb-bg);
+      color: var(--fb-ink);
+      font-family: var(--fb-body);
+      overflow-x: clip;
+    }
+    .fb-hero-bench {
+      position: relative;
+      min-height: 62svh;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background: var(--fb-deep);
+      border-bottom: 2px solid var(--fb-edge);
+    }
+    .fb-hero-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 65% center;
+    }
+    .fb-hero-mask {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(96deg, rgba(7, 27, 18, 0.94) 0%, rgba(12, 41, 28, 0.66) 52%, rgba(12, 41, 28, 0.18) 100%);
+    }
+    .fb-hero-box {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 44px 24px 50px;
+    }
+    .fb-silk {
+      font-family: var(--fb-mono);
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      color: var(--fb-accent);
+      margin-bottom: 10px;
+    }
+    .fb-h1 {
+      font-family: var(--fb-display);
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      line-height: 1.05;
+      max-width: 16ch;
+      margin: 0 0 14px;
+    }
+    .fb-sub {
+      max-width: 48ch;
+      color: var(--fb-muted);
+      font-size: 16px;
+      margin: 0 0 22px;
+    }
+    .fb-drop-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+    .fb-btn-lime {
+      display: inline-flex;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 20px;
+      background: var(--fb-accent);
+      color: #071B12;
+      border: 0;
+      border-radius: 2px;
+      font-family: var(--fb-mono);
+      font-size: 12.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .fb-tab {
+      min-height: 46px;
+      padding: 0 14px;
+      background: rgba(7, 27, 18, 0.84);
+      color: var(--fb-ink);
+      border: 1px solid var(--fb-edge);
+      border-radius: 2px;
+      font-family: var(--fb-mono);
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .fb-tab.fb-on {
+      border-color: var(--fb-accent);
+      background: rgba(163, 230, 53, 0.16);
+      color: var(--fb-accent);
+    }
+    .fb-board-wrap {
+      max-width: 1160px;
+      margin: 26px auto 68px;
+      padding: 0 20px;
+    }
+    .fb-summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .fb-metric {
+      background: var(--fb-surf);
+      border: 1px solid var(--fb-edge);
+      border-radius: 2px;
+      padding: 16px 18px;
+    }
+    .fb-m-k {
+      font-family: var(--fb-mono);
+      font-size: 11px;
+      color: var(--fb-muted);
+      text-transform: uppercase;
+    }
+    .fb-m-v {
+      font-family: var(--fb-display);
+      font-size: 28px;
+      margin-top: 4px;
+      color: var(--fb-accent);
+    }
+    .fb-swap-list {
+      background: var(--fb-surf);
+      border: 1px solid var(--fb-edge);
+      border-radius: 2px;
+      padding: 18px;
+      display: grid;
+      gap: 14px;
+    }
+    .fb-part-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr) 150px;
+      gap: 14px;
+      align-items: center;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(163, 230, 53, 0.14);
+    }
+    .fb-part-row:last-child { border-bottom: 0; padding-bottom: 0; }
+    .fb-part-name { font-weight: 700; font-size: 15px; }
+    .fb-part-swap { font-family: var(--fb-mono); font-size: 12px; color: var(--fb-accent); margin-top: 2px; }
+    .fb-bar-track {
+      height: 12px;
+      background: var(--fb-deep);
+      border: 1px solid var(--fb-edge);
+      position: relative;
+      overflow: hidden;
+    }
+    .fb-bar-fill {
+      height: 100%;
+      background: var(--fb-accent);
+    }
+    .fb-bar-lbl {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--fb-mono);
+      font-size: 11.5px;
+      color: var(--fb-muted);
+      margin-top: 5px;
+    }
+    .fb-cut-pill {
+      text-align: right;
+      font-family: var(--fb-mono);
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--fb-accent);
+    }
+    .fb-foot-cta {
+      margin-top: 18px;
+      background: var(--fb-deep);
+      border: 1px solid var(--fb-edge);
+      padding: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 780px) {
+      .fb-summary-strip { grid-template-columns: 1fr; }
+      .fb-part-row { grid-template-columns: 1fr; }
+      .fb-cut-pill { text-align: left; }
+    }
   </style>
 </head>
 <body>
-  <div class="fb-board">
-    <aside class="fb-edge-pins" aria-label="PCB Gold-Finger Edge Connector">
-      <div class="fb-edge-sticky">
-        <div class="fb-wordmark fb-wordmark-edge">FabBench</div>
-        <div class="fb-fiducial-ring" aria-hidden="true"></div>
-        <nav class="fb-pin-nav">
-          <a class="fb-pin-link" href="#bom-bench"><span>J1</span>BOM</a>
-          <a class="fb-pin-link" href="#rf-switches"><span>J2</span>DIP</a>
-          <a class="fb-pin-link" href="#mfg-ladder"><span>J3</span>TIERS</a>
-          <a class="fb-pin-link" href="#rfq-json-panel"><span>J4</span>RFQ</a>
-        </nav>
-        <div class="fb-edge-rev" aria-hidden="true">FR4-4L · 1.6MM · ENIG GOLD</div>
+  <header class="fb-hero-bench">
+    <img class="fb-hero-img" src="./hero.webp" alt="Matte-black multilayer PCB with fine gold traces and stainless steel caliper on dark ESD bench" />
+    <div class="fb-hero-mask"></div>
+    <div class="fb-hero-box">
+      <div class="fb-silk">FABBENCH · GLOBAL PCB &amp; BOM SWAP BOARD · 100% LOCAL BROWSER PARSE</div>
+      <h1 class="fb-h1">Cut BOM cost 35% without touching your schematic.</h1>
+      <p class="fb-sub">Drop any CSV bill of materials or tap a global reference board to compare DigiKey/Mouser unit pricing against pin-compatible Shenzhen LCSC/JLCPCB swaps.</p>
+      <div class="fb-drop-row">
+        <label class="fb-btn-lime">
+          + Drop BOM CSV
+          <input id="fbCsvIn" type="file" accept=".csv,.txt" style="display:none;" />
+        </label>
+        <button class="fb-tab fb-on" type="button" data-board="esp32">ESP32-S3 IoT Sensor</button>
+        <button class="fb-tab" type="button" data-board="gan">65W GaN PD Charger</button>
+        <button class="fb-tab" type="button" data-board="bldc">BLDC Motor Driver</button>
       </div>
-    </aside>
+    </div>
+  </header>
 
-    <main class="fb-main">
-      <div class="fb-pcb-chassis">
-        <span class="fb-mount-hole fb-mh-tl" aria-hidden="true"></span>
-        <span class="fb-mount-hole fb-mh-tr" aria-hidden="true"></span>
-        <span class="fb-mount-hole fb-mh-bl" aria-hidden="true"></span>
-        <span class="fb-mount-hole fb-mh-br" aria-hidden="true"></span>
+  <main class="fb-board-wrap">
+    <section class="fb-summary-strip" aria-live="polite">
+      <div class="fb-metric"><div class="fb-m-k">Western Catalog / Board</div><div class="fb-m-v" id="fbWestVal" style="color:var(--fb-ink);">$18.40</div></div>
+      <div class="fb-metric"><div class="fb-m-k">Shenzhen LCSC Direct</div><div class="fb-m-v" id="fbSzVal">$11.15</div></div>
+      <div class="fb-metric"><div class="fb-m-k">1,000-Unit Savings</div><div class="fb-m-v" id="fbSaveVal">$7,250</div></div>
+    </section>
 
-        <header class="fb-silk-head">
-          <div>
-            <div class="fb-rev-tag">FABBENCH · 5–2,000 UNIT PCBA BENCH</div>
-            <h1 class="fb-h1">Your $18 prototype risks a modeled $12k RF lab bill.</h1>
-            <p class="fb-story" id="fbStory">Model the $12,000 bare&#8209;IC RF lab hit vs +$1.80/u pre&#8209;certified module reuse for MY SIRIM &amp; SG IMDA before cutting a PCB.</p>
-          </div>
-          <div class="fb-rf-schematic" aria-hidden="true">
-            <svg class="fb-rf-svg" viewBox="0 0 280 132">
-              <rect x="6" y="6" width="268" height="120" fill="#082015" stroke="#ECFDF5" stroke-opacity="0.55" stroke-width="1.5"/>
-              <rect x="18" y="18" width="96" height="72" fill="#123827" stroke="#ECFDF5" stroke-width="1.4"/>
-              <text x="66" y="48" text-anchor="middle" fill="#ECFDF5" font-family="Roboto Mono, monospace" font-size="10" font-weight="700">ESP32-S3</text>
-              <text x="66" y="63" text-anchor="middle" fill="#A3E635" font-family="Roboto Mono, monospace" font-size="8.5">FCC/CE MOD</text>
-              <rect x="18" y="90" width="96" height="24" fill="none" stroke="#A3E635" stroke-dasharray="3 2"/>
-              <text x="66" y="105" text-anchor="middle" fill="#ECFDF5" font-family="Roboto Mono, monospace" font-size="8">ANTENNA KEEP-OUT</text>
-              <path d="M114 38 H162 L176 52 H250 M114 54 H154 L168 68 H250 M114 70 H148 L162 84 H250" fill="none" stroke="#ECFDF5" stroke-opacity="0.7" stroke-width="1.8"/>
-              <circle cx="250" cy="52" r="4" fill="#082015" stroke="#A3E635" stroke-width="2"/>
-              <circle cx="250" cy="68" r="4" fill="#082015" stroke="#D9A05B" stroke-width="2"/>
-              <circle cx="250" cy="84" r="4" fill="#082015" stroke="#D9A05B" stroke-width="2"/>
-              <text x="184" y="28" fill="#ECFDF5" font-family="Roboto Mono, monospace" font-size="9">JLCPCB · LCSC</text>
-              <text x="184" y="106" fill="#A9D1BC" font-family="Roboto Mono, monospace" font-size="9">SIRIM / IMDA</text>
-            </svg>
-          </div>
-        </header>
+    <section class="fb-swap-list" id="fbSwapList" aria-label="Component Swap Savings"></section>
 
-        <div class="fb-trace-bridge" aria-hidden="true">
-          <span class="fb-via-dot fb-via-dot-lime"></span>
-          <span class="fb-via-dot"></span>
-          <span class="fb-via-dot fb-via-dot-lime"></span>
-        </div>
-
-        <div class="fb-mob-readout" style="flex-direction:column;align-items:stretch;gap:3px;">
-          <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;flex-wrap:wrap;"><span><strong id="fbMobUnit" aria-live="polite">$46.07/u</strong> · <strong id="fbMobTotal" aria-live="polite">$23,035</strong></span><span style="font-size:12px;color:#A9D1BC;"><span id="fbMobReuseLbl">Module (+$1.80) + reuse:</span> <strong id="fbMobReuse" style="font-size:12px;color:var(--fb-accent);">$18.37/u</strong></span></div>
-          <div id="fbMobScope" style="font-size:12px;line-height:1.28;color:var(--fb-warn);font-weight:700;white-space:normal;overflow-wrap:anywhere;">500u · BARE-IC · EXCL. EMC/SAR &amp; DUTIES</div>
-        </div>
-
-        <section class="fb-bench-grid" id="bom-bench">
-          <div class="fb-pcb-block" id="bench-volume">
-            <h2 class="fb-block-title"><span>BATCH VOLUME (UNITS) &amp; DIP SWITCHES</span><span class="fb-desig">SW1</span></h2>
-            <div class="fb-vol-bar" role="group" aria-label="Batch volume in units">
-              <button class="fb-vol-btn" data-qty="5" type="button" aria-pressed="false">5 u</button>
-              <button class="fb-vol-btn" data-qty="50" type="button" aria-pressed="false">50 u</button>
-              <button class="fb-vol-btn fb-vol-btn-on" data-qty="500" type="button" aria-pressed="true">500 u</button>
-              <button class="fb-vol-btn" data-qty="2000" type="button" aria-pressed="false">2,000 u</button>
-            </div>
-            <div class="fb-custom-qty-row" style="display:flex;align-items:center;gap:8px;margin:-6px 0 12px;flex-wrap:wrap;">
-              <label for="fbCustomQty" style="font-family:var(--fb-mono);font-size:11px;color:var(--fb-muted);white-space:nowrap;">CUSTOM QTY (5–2,000 u):</label>
-              <input class="fb-select fb-custom-qty-in" id="fbCustomQty" type="number" min="5" max="2000" step="1" value="500" style="width:120px;min-height:44px;padding:6px 9px;" aria-label="Custom batch quantity between 5 and 2,000 units" />
-              <span id="fbCustomQtyErr" role="alert" style="font-family:var(--fb-mono);font-size:11px;color:var(--fb-warn);" hidden></span>
-            </div>
-
-            <div class="fb-dip-housing" id="rf-switches">
-              <div class="fb-dip-legend"><span>SW1 · 4-POS DIP</span><span>UP=ON · DN=OFF</span></div>
-              <div class="fb-dip-bank" role="group" aria-label="4-position DIP switch package">
-                <button class="fb-dip-slot-btn" id="fbSwRf" type="button" aria-pressed="false" aria-label="DIP 1: Pre-Certified RF Module">
-                  <span class="fb-dip-on-mark" id="fbMarkRf">OFF</span>
-                  <span class="fb-dip-well"><span class="fb-dip-rocker"></span></span>
-                  <span class="fb-dip-slot-num"><span class="fb-dip-slot-idx">01</span>RF</span>
-                </button>
-                <button class="fb-dip-slot-btn" id="fbSwMold" type="button" aria-pressed="true" aria-label="DIP 2: Off-Shelf or CNC Enclosure">
-                  <span class="fb-dip-on-mark" id="fbMarkMold">ON</span>
-                  <span class="fb-dip-well"><span class="fb-dip-rocker"></span></span>
-                  <span class="fb-dip-slot-num"><span class="fb-dip-slot-idx">02</span>ENCL</span>
-                </button>
-                <button class="fb-dip-slot-btn" id="fbSwCert" type="button" aria-pressed="true" aria-label="DIP 3: MY SIRIM and SG IMDA Filing">
-                  <span class="fb-dip-on-mark" id="fbMarkCert">ON</span>
-                  <span class="fb-dip-well"><span class="fb-dip-rocker"></span></span>
-                  <span class="fb-dip-slot-num"><span class="fb-dip-slot-idx">03</span>CERT</span>
-                </button>
-                <button class="fb-dip-slot-btn" id="fbSwAlt" type="button" aria-pressed="true" aria-label="DIP 4: LCSC Domestic Alternate Parts">
-                  <span class="fb-dip-on-mark" id="fbMarkAlt">ON</span>
-                  <span class="fb-dip-well"><span class="fb-dip-rocker"></span></span>
-                  <span class="fb-dip-slot-num"><span class="fb-dip-slot-idx">04</span>LCSC</span>
-                </button>
-              </div>
-              <div class="fb-dip-list" aria-label="DIP switch silkscreen legend">
-                <div class="fb-dip-row">
-                  <span class="fb-dip-col">
-                    <span class="fb-dip-name"><span class="fb-dip-pos">01</span>Pre-Certified RF Module <span style="white-space:nowrap;">(ESP32&#8209;S3)</span></span>
-                    <span class="fb-dip-sub" id="fbDip1Sub">OFF: bare-IC radio ($12k intentional-radiator RF lab) · ON: +$1.80/u pre-certified module (reuse toggled below)</span>
-                  </span>
-                  <span class="fb-dip-state" id="fbStRf" style="color:var(--fb-warn);">OFF</span>
-                  <label id="fbReuseWrap" class="fb-reuse-wrap">
-                    <input type="checkbox" id="fbReuseChk" class="fb-jumper-chk" disabled />
-                    <span id="fbReuseLbl">Confirm accredited lab accepted host PCB &amp; antenna for modular RF reuse ($0 RF lab when DIP 01 ON)</span>
-                  </label>
-                </div>
-                <div class="fb-dip-row">
-                  <span class="fb-dip-col">
-                    <span class="fb-dip-name"><span class="fb-dip-pos">02</span>Off-Shelf / CNC Enclosure</span>
-                    <span class="fb-dip-sub">OFF adds modeled $6,800 steel mold NRE</span>
-                  </span>
-                  <span class="fb-dip-state" id="fbStMold">ON</span>
-                </div>
-                <div class="fb-dip-row">
-                  <span class="fb-dip-col">
-                    <span class="fb-dip-name"><span class="fb-dip-pos">03</span>Malaysia SIRIM + Singapore IMDA Filing</span>
-                    <span class="fb-dip-sub">Required for commercial Wi-Fi / BLE sale in Malaysia &amp; Singapore</span>
-                  </span>
-                  <span class="fb-dip-state" id="fbStCert">ON</span>
-                </div>
-                <div class="fb-dip-row">
-                  <span class="fb-dip-col">
-                    <span class="fb-dip-name"><span class="fb-dip-pos">04</span>LCSC Domestic Alternate Parts</span>
-                    <span class="fb-dip-sub">Models ~20% lower PCBA + BOM estimate; toggling clears RF reuse confirmation until re-verified for the updated BOM</span>
-                  </span>
-                  <span class="fb-dip-state" id="fbStAlt">ON</span>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="fb-pcb-block" id="osc-readout">
-            <h2 class="fb-block-title"><span>SHENZHEN FACTORY COST &amp; COMPLIANCE READOUT</span><span class="fb-desig">OSC1</span></h2>
-            <div class="fb-scope-screen">
-              <div class="fb-scope-metrics">
-                <div>
-                  <div class="fb-metric-k">Unit Subtotal</div>
-                  <div class="fb-metric-v" id="fbUnitOut" aria-live="polite">$46.07</div>
-                </div>
-                <div>
-                  <div class="fb-metric-k">Batch Subtotal</div>
-                  <div class="fb-metric-v" id="fbTotalOut" aria-live="polite">$23,035</div>
-                </div>
-              </div>
-              <div id="fbScopeSub" style="font-family:var(--fb-mono);font-size:11px;color:var(--fb-muted);margin-top:8px;padding-top:6px;border-top:1px dashed rgba(236,253,245,0.16);">MODELED SUBTOTAL FOR 500 UNITS · EXCLUDES HOST EMC/SAR, IMPORT DUTIES &amp; TAXES</div>
-            </div>
-
-            <ul class="fb-bom-rows" id="fbBomList">
-              <li><span>JLCPCB 4L PCBA (bare-IC BOM)</span><strong>$3,760 ($7.52/u)</strong></li>
-              <li><span>Enclosure (Off-Shelf / CNC)</span><strong>$2,400 ($4.80/u)</strong></li>
-              <li><span>Mold Tooling NRE</span><strong>$0 (Skipped)</strong></li>
-              <li><span>Intentional-Radiator RF Lab NRE<span class="fb-bom-sub">Bare-IC radio layout</span></span><strong>$12,000</strong></li>
-              <li><span>MY SIRIM + SG IMDA Filing<span class="fb-bom-sub">Full filing ($1,450 if reuse accepted)</span></span><strong>$4,200</strong></li>
-              <li><span>Shenzhen → MY/SG Freight Allowance (Excl. Duties &amp; Taxes)</span><strong>$675</strong></li>
-            </ul>
-            <div class="fb-rf-alert fb-rf-alert-warn" id="fbRfAlert" aria-live="polite">RF GRAVEYARD WARNING: Bare-IC radio layout adds a modeled $12,000 intentional-radiator RF lab NRE at any volume (excl. host product EMC/SAR). Flip DIP 01 ON to model pre-certified FCC/CE module reuse.</div>
-            <div class="fb-proto-delta">
-              <div class="fb-proto-box">
-                <div><span class="fb-proto-k">Desk Prototype Ref</span><span class="fb-proto-v">$18.00 / u</span></div>
-                <div><span class="fb-proto-k">Current Batch Delta</span><span class="fb-proto-v fb-proto-v-warn" id="fbDeltaProto">+$28.07 / u</span></div>
-                <div><span class="fb-proto-k" id="fbModRefLbl">Module (+$1.80/u) + Reuse</span><span class="fb-proto-v fb-proto-v-hi" id="fbModRef">$18.37 / u</span></div>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section class="fb-tp-ladder" id="mfg-ladder" aria-label="FabBench Test-Point Service Ladder">
-          <h2 class="fb-block-title"><span>COPPER TEST-POINT SERVICE LADDER (USD BILLING)</span><span class="fb-desig">TP0–TP3</span></h2>
-          <ol class="fb-tp-list">
-            <li class="fb-tp-row">
-              <span class="fb-tp-pad">TP0</span>
-              <span class="fb-tp-stage">BENCH SPEC</span>
-              <div class="fb-tp-scope"><strong>Browser-Local BOM Bench + RFQ JSON</strong>Interactive 5–2,000 unit Shenzhen model plus instant local SIRIM/IMDA checklist download (no email required).</div>
-              <span class="fb-tp-fee">USD $0</span>
-              <button class="fb-btn-wire" id="fbTp0DownloadBtn" type="button">Download Free Checklist</button>
-            </li>
-            <li class="fb-tp-row">
-              <span class="fb-tp-pad fb-tp-pad-live">TP1</span>
-              <span class="fb-tp-stage">BOM AUDIT</span>
-              <div class="fb-tp-scope"><strong>Shenzhen DFM &amp; LCSC Alternate Map</strong>Line-by-line BOM review, pin-compatible LCSC swaps, and 3-factory quote benchmark. After USD $19 Polar checkout, use the post-checkout TP1 Intake Desk to submit your email for receipt &amp; BOM handoff instructions (bench stays local).</div>
-              <span class="fb-tp-fee">USD $19 once</span>
-              <div style="display:flex;flex-direction:column;gap:6px;">
-                <a class="fb-btn-lime" href="https://buy.polar.sh/polar_cl_v9CSSfmorLjr8EqkOOOvR5GGNmDqT3oVsIxas1sTmCU" target="_blank" rel="noopener">Order USD $19 Audit</a>
-                <button class="fb-btn-wire" type="button" data-fb-tier="tier1_bom_handoff" style="min-height:44px;padding:6px 10px;font-size:11px;">Paid? TP1 Intake Desk ↓</button>
-              </div>
-            </li>
-            <li class="fb-tp-row">
-              <span class="fb-tp-pad">TP2</span>
-              <span class="fb-tp-stage">TURNKEY ODM</span>
-              <div class="fb-tp-scope"><strong>Golden Sample Check + Radio Filing Prep</strong>USD $299 fixed consulting &amp; dossier fee covers Shenzhen ODM sourcing, golden-sample inspection &amp; MY SIRIM / SG IMDA filing prep. Separate pass-through charges billed at cost: physical sample units, courier shipping &amp; statutory SIRIM/IMDA fees.</div>
-              <span class="fb-tp-fee">USD $299 fixed</span>
-              <button class="fb-btn-wire" data-fb-tier="tier2_odm_299" type="button">Request ODM Pack</button>
-            </li>
-            <li class="fb-tp-row">
-              <span class="fb-tp-pad">TP3</span>
-              <span class="fb-tp-stage">BATCH RUN</span>
-              <div class="fb-tp-scope"><strong>Contract Manufacturing QC &amp; Freight Coordination</strong>100–2,000 unit batch QC inspection &amp; consolidation coordination (5% of factory ex-works invoice); DDP freight, import duties, and local taxes are quoted separately at cost.</div>
-              <span class="fb-tp-fee">5% Ex-Works (QC)</span>
-              <button class="fb-btn-wire" data-fb-tier="tier3_batch_5pct" type="button">Scope Batch Run</button>
-            </li>
-          </ol>
-        </section>
-
-        <section class="fb-bottom" id="rfq-spec">
-          <div class="fb-pcb-block" id="intake-panel" style="display:flex;flex-direction:column;">
-            <h2 class="fb-block-title"><span>SIRIM/IMDA CHECKLIST &amp; ODM INTAKE</span><span class="fb-desig">J5</span></h2>
-            <p style="margin:0 0 8px;font-size:13.5px;color:var(--fb-muted);">Download the SIRIM/IMDA modular-reuse checklist immediately in-browser, or submit your email below for TP0 copy, TP1 post-checkout handoff, TP2 ODM Pack, or TP3 5% ex-works batch QC.</p>
-            <div style="margin:0 0 10px;">
-              <button class="fb-btn-wire" id="fbDownloadChecklistBtn" type="button" style="min-height:44px;padding:8px 12px;font-size:12px;width:100%;white-space:normal;">Download Checklist (.TXT · Free)</button>
-            </div>
-            <ul style="list-style:none;padding:8px 10px;margin:0 0 12px;background:var(--fb-dark);border:1px dashed var(--fb-silk);font-family:var(--fb-mono);font-size:11px;color:#A9D1BC;display:flex;flex-direction:column;gap:4px;">
-              <li>01 · Pre-certified FCC/CE RF module test-report verification</li>
-              <li>02 · PCB antenna keep-out &amp; shield compliance checklist</li>
-              <li>03 · MY SIRIM Type Approval + SG IMDA ESER filing steps</li>
-            </ul>
-            <form id="fbLeadForm" style="display:flex;flex-direction:column;gap:9px;">
-              <select class="fb-select" id="fbTierSelect" aria-label="Select FabBench service tier">
-                <option value="tier0_checklist">TP0 · Checklist ($0)</option>
-                <option value="tier1_bom_handoff">TP1 · BOM Audit Receipt Handoff ($19 paid)</option>
-                <option value="tier2_odm_299">TP2 · ODM ($299)</option>
-                <option value="tier3_batch_5pct">TP3 · Batch QC (5%)</option>
-              </select>
-              <div class="fb-tier-caption" id="fbTierCaption">Selected: TP0 · Free SIRIM/IMDA Modular-Reuse Checklist (USD $0)</div>
-              <div id="fbTp3QtyWrap" class="fb-tp3-wrap" hidden>
-                <label for="fbTp3Qty" style="font-family:var(--fb-mono);font-size:11px;color:var(--fb-muted);text-transform:uppercase;">TP3 Request Batch Qty (100–2,000 u · independent of bench):</label>
-                <input class="fb-select" id="fbTp3Qty" type="number" min="100" max="2000" step="1" value="500" placeholder="Enter 100–2,000 units" />
-                <div style="display:flex;gap:6px;flex-wrap:wrap;">
-                  <button class="fb-btn-wire" id="fbSyncBenchQtyBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:11px;flex:1;">Copy Bench Qty (500u)</button>
-                  <button class="fb-btn-wire" id="fbApplyTp3ToBenchBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:11px;flex:1;">Apply to Bench ↑</button>
-                </div>
-                <div id="fbTp3SyncSummary" style="font-family:var(--fb-mono);font-size:11px;color:#A9D1BC;"></div>
-                <div id="fbTp3QtyNote" style="font-family:var(--fb-mono);font-size:11px;color:var(--fb-warn);" hidden></div>
-              </div>
-              <div id="fbIntakePausedNote" class="fb-intake-paused" hidden>
-                <span>Submit paused: fix the custom bench quantity (5–2,000 u) above for TP2 (TP0, TP1 &amp; TP3 remain open).</span>
-                <button class="fb-btn-wire" id="fbFixQtyJumpBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:11px;">Fix Qty ↑</button>
-              </div>
-              <div class="fb-email-row">
-                <input class="fb-email-in" id="fbLeadEmail" type="email" placeholder="engineer@example.com" required aria-label="Hardware engineer email" />
-                <button class="fb-btn-lime" id="fbLeadBtn" type="submit">Submit Request</button>
-              </div>
-              <div id="fbShareNote" style="font-family:var(--fb-mono);font-size:10.5px;color:var(--fb-muted);line-height:1.35;">Shared on submit (TP0): only your email and selected TP0 checklist tier (bench calculation stays local).</div>
-            </form>
-            <div id="fbLeadStatus" style="margin-top:8px;font-family:var(--fb-mono);font-size:12px;color:var(--fb-accent);" role="status"></div>
-            <div class="fb-intake-foot">
-              <span>TP0: EMAIL ONLY · TP2/TP3: SHARES QTY + DIP SPEC</span>
-              <span>ONE REQUEST PER SUBMIT</span>
-            </div>
-          </div>
-
-          <div class="fb-pcb-block" id="rfq-json-panel">
-            <h2 class="fb-block-title">
-              <span>BROWSER-LOCAL BOM RFQ JSON</span>
-              <span class="fb-desig">JSON</span>
-            </h2>
-            <p style="margin:0 0 8px;font-size:13.5px;color:var(--fb-muted);">Directional 2026 Shenzhen PCBA, enclosure, and MY SIRIM / SG IMDA modeling estimates (verify exact factory quotes before tooling).</p>
-            <div class="fb-json-bar" role="toolbar" aria-label="RFQ JSON actions">
-              <button class="fb-btn-wire" id="fbToggleJsonBtn" type="button" aria-expanded="false" aria-controls="fbExportPre">Expand Full JSON ▾</button>
-              <button class="fb-btn-wire" id="fbCopyJsonBtn" type="button">Copy JSON</button>
-              <button class="fb-btn-wire" id="fbDownloadJsonBtn" type="button">Download .JSON</button>
-            </div>
-            <div id="fbExportPausedNote" hidden style="margin:0 0 8px;padding:7px 10px;border:1px dashed var(--fb-warn);background:rgba(251,191,36,0.12);font-family:var(--fb-mono);font-size:11px;color:var(--fb-warn);"></div>
-            <pre class="fb-pre" id="fbExportPre"></pre>
-            <div class="fb-json-cue" id="fbJsonCue">
-              <span id="fbJsonCueText">Collapsed preview — scroll inside or click Expand Full JSON to inspect totals &amp; exclusions.</span>
-            </div>
-            <div class="fb-intake-foot" style="margin-top:10px;">
-              <span>LOCAL RFQ SPEC · COPY OR DOWNLOAD</span>
-              <span>ZERO AUTO-UPLOAD FROM BENCH</span>
-            </div>
-          </div>
-        </section>
+    <section class="fb-foot-cta">
+      <div>
+        <strong>Offline 1,200-Part Pin-Compatible Cross-Ref Pack ($19 once)</strong>
+        <div style="font-size:13.5px;color:var(--fb-muted);">Export this swap CSV free, or unlock the full offline Shenzhen / JLCPCB part library.</div>
       </div>
-    </main>
-  </div>
+      <div class="fb-drop-row">
+        <button class="fb-tab" id="fbExportCsv" type="button">Export Swap CSV</button>
+        <a class="fb-btn-lime" href="https://buy.polar.sh/polar_cl_v9CSSfmorLjr8EqkOOOvR5GGNmDqT3oVsIxas1sTmCU" target="_blank" rel="noopener">Unlock $19 Cross-Ref Pack →</a>
+      </div>
+    </section>
+  </main>
 
   <script>
     (function () {
-      const GATEWAY = 'https://metrics.mutafy.com';
-      const state = { qty: 500, rf: false, rfReuse: false, reuseClearedReason: '', noMold: true, cert: true, alt: true };
-      const reuseChk = document.getElementById('fbReuseChk');
-      const reuseLbl = document.getElementById('fbReuseLbl');
-      const unitOut = document.getElementById('fbUnitOut');
-      const totalOut = document.getElementById('fbTotalOut');
-      const mobUnitOut = document.getElementById('fbMobUnit');
-      const mobTotalOut = document.getElementById('fbMobTotal');
-      const mobReuseOut = document.getElementById('fbMobReuse');
-      const mobScopeOut = document.getElementById('fbMobScope');
-      const deltaProtoEl = document.getElementById('fbDeltaProto');
-      const modRefEl = document.getElementById('fbModRef');
-      const bomList = document.getElementById('fbBomList');
-      const rfAlert = document.getElementById('fbRfAlert');
-      const exportPre = document.getElementById('fbExportPre');
-
-      function downloadChecklistFile() {
-        const text = [
-          'FABBENCH — MY SIRIM & SG IMDA MODULAR RADIO REUSE CHECKLIST (2026)',
-          '==================================================================',
-          '1. Select a pre-certified RF module (e.g. ESP32-S3-WROOM-1, nRF52840 module) with valid FCC ID + CE RED reports.',
-          '2. Preserve exact module antenna keep-out zone, RF shield, and PCB copper clearance from the manufacturer datasheet.',
-          '3. ELIGIBILITY GATE (BEFORE FILING): Confirm with an accredited test lab or local certifier that your specific host PCB, enclosure, and antenna qualify to reuse the module\'s existing FCC/CE RF test reports (if modified, plan for full intentional-radiator RF re-testing).',
-          '4. Collect: FCC/CE RF Test Reports (EN 300 328 / EN 301 489), schematic, block diagram, antenna spec, and datasheet.',
-          '5. Malaysia SIRIM (Type Approval / CoC) & Singapore IMDA (ESER): file under modular reuse ONLY after report acceptance is confirmed for your specific product; otherwise submit full product test reports.',
-          '6. Confirm separately whether host-level unintentional radiator EMC / SAR testing is required for your enclosure and power supply.',
-          'Generated locally by FabBench.'
-        ].join(String.fromCharCode(10));
-        const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement('a');
-        a.href = url;
-        a.download = 'fabbench-sirim-imda-modular-checklist.txt';
-        a.click();
-        setTimeout(() => URL.revokeObjectURL(url), 1000);
-      }
-      const dlBtnTop = document.getElementById('fbDownloadChecklistBtn');
-      const tp0Btn = document.getElementById('fbTp0DownloadBtn');
-      dlBtnTop.addEventListener('click', () => {
-        downloadChecklistFile();
-        dlBtnTop.textContent = 'Downloaded ✓';
-        setTimeout(() => { dlBtnTop.textContent = 'Download Checklist (.TXT · Free)'; }, 2200);
-      });
-      tp0Btn.addEventListener('click', () => {
-        downloadChecklistFile();
-        tp0Btn.textContent = 'Downloaded ✓';
-        setTimeout(() => { tp0Btn.textContent = 'Download Free Checklist'; }, 2400);
-      });
-
-      function renderBomRows(items) {
-        bomList.textContent = '';
-        items.forEach(([k, v, sub, focusId]) => {
-          const li = document.createElement('li');
-          const sp = document.createElement('span');
-          sp.textContent = k;
-          if (sub) {
-            const sm = document.createElement('small');
-            sm.style.display = 'block';
-            sm.style.color = 'var(--fb-muted)';
-            sm.style.fontSize = '11px';
-            sm.style.marginTop = '2px';
-            if (focusId) {
-              const lk = document.createElement('a');
-              lk.href = '#' + focusId;
-              lk.textContent = sub;
-              lk.style.cssText = 'color:var(--fb-accent);text-decoration:underline;font-weight:600;';
-              lk.addEventListener('click', (ev) => {
-                ev.preventDefault();
-                const tgt = document.getElementById(focusId);
-                if (tgt) {
-                  tgt.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                  setTimeout(() => tgt.focus(), 200);
-                }
-              });
-              sm.appendChild(lk);
-            } else {
-              sm.textContent = sub;
-            }
-            sp.appendChild(sm);
-          }
-          const st = document.createElement('strong'); st.textContent = v;
-          li.append(sp, st);
-          bomList.appendChild(li);
-        });
-      }
-
-      function interpTier(q, pts) {
-        if (q <= pts[0][0]) return pts[0][1];
-        for (let i = 1; i < pts.length; i++) {
-          if (q <= pts[i][0]) {
-            const [q0, v0] = pts[i - 1], [q1, v1] = pts[i];
-            const t = (q - q0) / (q1 - q0);
-            return v0 + (v1 - v0) * t;
-          }
-        }
-        return pts[pts.length - 1][1];
-      }
-
-      function syncReuseUi() {
-        const rfReuseActive = state.rf && state.rfReuse;
-        if (reuseChk) {
-          reuseChk.disabled = !state.rf;
-          reuseChk.checked = rfReuseActive;
-        }
-        if (reuseLbl) {
-          reuseLbl.style.opacity = state.rf ? '1' : '0.62';
-          reuseLbl.textContent = !state.rf
-            ? 'Enable DIP 01 (Pre-Certified RF Module) first to confirm lab/certifier modular RF report reuse'
-            : (state.rfReuse
-              ? 'Confirmed: accredited lab/certifier accepted host PCB, enclosure & antenna for FCC/CE modular RF report reuse ($0 RF lab modeled)'
-              : (state.reuseClearedReason
-                ? `${state.reuseClearedReason} — reconfirm accredited lab/certifier accepts the updated build to unlock $0 RF lab`
-                : 'Confirm accredited lab/certifier accepts host PCB, enclosure & antenna for modular RF report reuse (unconfirmed keeps $12k RF lab NRE)'));
-        }
-      }
-
-      function update() {
-        syncReuseUi();
-        if (typeof syncShareNote === 'function') syncShareNote();
-        if (!benchQtyValid) {
-          syncBenchValidityUi();
-          return;
-        }
-        const q = state.qty;
-        const basePcba = interpTier(q, [[5, 29.0], [50, 15.8], [500, 9.4], [2000, 6.1]]);
-        const rfModuleDelta = state.rf ? 1.80 : 0;
-        const pcba = Math.round(((state.alt ? basePcba * 0.80 : basePcba) + rfModuleDelta) * 100) / 100;
-        const encUnitRaw = state.noMold
-          ? interpTier(q, [[5, 18.0], [50, 9.5], [500, 4.8], [2000, 4.2]])
-          : interpTier(q, [[5, 2.2], [50, 2.2], [500, 1.4], [2000, 1.1]]);
-        const encUnit = Math.round(encUnitRaw * 100) / 100;
-        const moldNre = state.noMold ? 0 : 6800;
-        const rfReuseActive = state.rf && state.rfReuse;
-        const rfNre = rfReuseActive ? 0 : 12000;
-        const certNre = state.cert ? (rfReuseActive ? 1450 : 4200) : 0;
-
-        const pcbaTot = Math.round(pcba * q * 100) / 100;
-        const encTot = Math.round(encUnit * q * 100) / 100;
-        const freightTot = Math.round((115 + 1.12 * q) * 100) / 100;
-        const total = Math.round((pcbaTot + encTot + freightTot + moldNre + rfNre + certNre) * 100) / 100;
-        const unit = total / q;
-        const modPcba = Math.round(((state.alt ? basePcba * 0.80 : basePcba) + 1.80) * 100) / 100;
-        const barePcba = Math.round((state.alt ? basePcba * 0.80 : basePcba) * 100) / 100;
-        const bareTotal = Math.round((Math.round(barePcba * q * 100) / 100 + encTot + freightTot + moldNre + 12000 + (state.cert ? 4200 : 0)) * 100) / 100;
-        const bareUnit = bareTotal / q;
-        const modTotal = Math.round((Math.round(modPcba * q * 100) / 100 + encTot + freightTot + moldNre + (state.cert ? 1450 : 0)) * 100) / 100;
-        const modUnit = modTotal / q;
-        const fmtUsdAmt = (v) => v.toLocaleString('en-US', Number.isInteger(v) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-        const deltaProto = unit - 18.0;
-        syncReuseUi();
-        if (typeof syncShareNote === 'function') syncShareNote();
-
-        unitOut.textContent = '$' + unit.toFixed(2);
-        totalOut.textContent = '$' + fmtUsdAmt(total);
-        if (mobUnitOut) mobUnitOut.textContent = '$' + unit.toFixed(2) + '/u';
-        if (mobTotalOut) mobTotalOut.textContent = '$' + fmtUsdAmt(total);
-        const mobReuseLblEl = document.getElementById('fbMobReuseLbl');
-        const modRefLblEl = document.getElementById('fbModRefLbl');
-        if (rfReuseActive) {
-          if (mobReuseLblEl) mobReuseLblEl.textContent = 'Bare-IC ($12k lab) baseline:';
-          if (mobReuseOut) { mobReuseOut.textContent = '$' + bareUnit.toFixed(2) + '/u'; mobReuseOut.style.color = 'var(--fb-warn)'; }
-          if (modRefLblEl) modRefLblEl.textContent = 'Bare-IC ($12k Lab) Baseline';
-          if (modRefEl) { modRefEl.textContent = '$' + bareUnit.toFixed(2) + ' / u'; modRefEl.className = 'fb-proto-v fb-proto-v-warn'; }
-        } else if (state.rf) {
-          if (mobReuseLblEl) mobReuseLblEl.textContent = `If reuse confirmed (vs $${bareUnit.toFixed(2)} bare-IC):`;
-          if (mobReuseOut) { mobReuseOut.textContent = '$' + modUnit.toFixed(2) + '/u'; mobReuseOut.style.color = 'var(--fb-accent)'; }
-          if (modRefLblEl) modRefLblEl.textContent = `Confirmed Reuse (Bare-IC $${bareUnit.toFixed(2)})`;
-          if (modRefEl) { modRefEl.textContent = '$' + modUnit.toFixed(2) + ' / u'; modRefEl.className = 'fb-proto-v fb-proto-v-hi'; }
-        } else {
-          if (mobReuseLblEl) mobReuseLblEl.textContent = 'Module (+$1.80/u) + reuse:';
-          if (mobReuseOut) { mobReuseOut.textContent = '$' + modUnit.toFixed(2) + '/u'; mobReuseOut.style.color = 'var(--fb-accent)'; }
-          if (modRefLblEl) modRefLblEl.textContent = 'Module (+$1.80/u) + Reuse';
-          if (modRefEl) { modRefEl.textContent = '$' + modUnit.toFixed(2) + ' / u'; modRefEl.className = 'fb-proto-v fb-proto-v-hi'; }
-        }
-        const dip1Sub = document.getElementById('fbDip1Sub');
-        if (dip1Sub) {
-          dip1Sub.textContent = 'OFF: bare-IC ($12k intentional-radiator RF lab) · ON: +$1.80/u pre-certified module (confirm reuse eligibility below)';
-        }
-        if (mobScopeOut) {
-          if (!benchQtyValid) {
-            mobScopeOut.textContent = `QTY 5–2,000 ONLY · SHOWING LAST VALID ${q}u`;
-            mobScopeOut.style.color = 'var(--fb-warn)';
-          } else {
-            const scopeParts = [`${q}u`];
-            if (!state.rf) scopeParts.push('BARE-IC');
-            else if (!state.rfReuse) scopeParts.push('MOD UNCONFIRMED');
-            else scopeParts.push('MOD REUSE OK');
-            if (!state.cert) scopeParts.push('NO FILING');
-            scopeParts.push('EXCL. EMC/DUTIES');
-            mobScopeOut.textContent = scopeParts.join(' · ');
-            mobScopeOut.style.color = (!state.rf || !state.rfReuse || !state.cert) ? 'var(--fb-warn)' : 'var(--fb-accent)';
-          }
-        }
-        const scopeSub = document.getElementById('fbScopeSub');
-        if (scopeSub) {
-          if (!benchQtyValid) {
-            scopeSub.textContent = `INVALID CUSTOM QTY · SHOWING LAST VALID ${q.toLocaleString('en-US')} UNITS (JSON COPY & TP2/TP3 INTAKE PAUSED; TP0 & STANDALONE TP1 OPEN)`;
-            scopeSub.style.color = 'var(--fb-warn)';
-          } else {
-            const scopeExclUpper = state.cert
-              ? 'EXCLUDES HOST EMC/SAR TESTING, IMPORT DUTIES & LOCAL SST/GST TAXES'
-              : 'EXCLUDES MY SIRIM/SG IMDA FILING, HOST EMC/SAR TESTING, IMPORT DUTIES & LOCAL SST/GST TAXES';
-            scopeSub.textContent = `MODELED SUBTOTAL FOR ${q.toLocaleString('en-US')} UNITS · ${scopeExclUpper}`;
-            scopeSub.style.color = 'var(--fb-muted)';
-          }
-        }
-        if (deltaProtoEl) {
-          deltaProtoEl.textContent = (deltaProto >= 0 ? '+$' : '-$') + Math.abs(deltaProto).toFixed(2) + ' / u';
-          deltaProtoEl.className = 'fb-proto-v ' + (deltaProto > 5 ? 'fb-proto-v-warn' : 'fb-proto-v-hi');
-        }
-
-        const filingDetail = !state.cert
-          ? '$0'
-          : (rfReuseActive ? '$1,450' : '$4,200');
-        const filingNote = !state.cert
-          ? 'Commercial filing excluded'
-          : (rfReuseActive ? 'Modular reuse filing (saves $2,750 vs full)' : 'Full filing ($1,450 if reuse accepted)');
-        const rfLabVal = !state.rf
-          ? '$12,000'
-          : (rfReuseActive ? '$0 est.' : '$12,000');
-        const rfLabNote = !state.rf
-          ? 'Bare-IC radio layout'
-          : (rfReuseActive ? 'Confirmed lab/certifier modular reuse' : 'Reuse unconfirmed — jump to confirm checkbox ↗');
-        renderBomRows([
-          ['JLCPCB 4L PCBA ' + (state.rf ? '(+$1.80/u RF mod)' : '(bare-IC BOM)'), `$${fmtUsdAmt(pcbaTot)} ($${pcba.toFixed(2)}/u)`],
-          ['Enclosure (' + (state.noMold ? 'Off-Shelf / CNC' : 'Injection Mold Parts') + ')', `$${fmtUsdAmt(encTot)} ($${encUnit.toFixed(2)}/u)`],
-          ['Mold Tooling NRE', moldNre ? `$${fmtUsdAmt(moldNre)}` : '$0 (Skipped)'],
-          ['Intentional-Radiator RF Lab NRE', rfLabVal, rfLabNote, (state.rf && !rfReuseActive) ? 'fbReuseChk' : ''],
-          ['MY SIRIM + SG IMDA Filing', filingDetail, filingNote],
-          ['Shenzhen \u2192 MY/SG Freight Allowance (Excl. Duties & Taxes)', `$${fmtUsdAmt(freightTot)}`]
-        ]);
-
-        const warnMsgs = [];
-        if (!state.rf) {
-          warnMsgs.push('Bare-IC radio layout adds a modeled $12,000 intentional-radiator RF lab NRE at any volume (excl. host product EMC/SAR). Flip DIP 01 ON and confirm lab/certifier reuse eligibility to model modular report reuse.');
-        } else if (!state.rfReuse) {
-          warnMsgs.push('Pre-certified module (+$1.80/u) is selected, but $12,000 RF lab NRE remains included until you confirm accredited lab/certifier acceptance for your host PCB, enclosure, and antenna above.');
-        }
-        if (!state.cert) {
-          warnMsgs.push('DIP 03 is OFF — MY SIRIM / SG IMDA commercial filing is excluded from the subtotal (enable before MY/SG retail sale).');
-        }
-        if (warnMsgs.length > 0) {
-          rfAlert.className = 'fb-rf-alert fb-rf-alert-warn';
-          const prefix = warnMsgs.length > 1 ? 'MULTIPLE RISKS: ' : (!state.rf ? 'RF GRAVEYARD WARNING: ' : (!state.rfReuse ? 'REUSE ELIGIBILITY UNCONFIRMED: ' : 'COMMERCIAL FILING EXCLUDED: '));
-          rfAlert.textContent = prefix + warnMsgs.join(' ');
-        } else {
-          rfAlert.className = 'fb-rf-alert';
-          rfAlert.textContent = `SMART PATH ESTIMATE (${q} units): Confirmed modular RF report reuse models $0 intentional-radiator RF lab NRE (verify actual modular filing lead time with your certifier; modeled subtotal excludes host product EMC/SAR testing).`;
-        }
-
-        lastExportJson = JSON.stringify({
-          quantity: q,
-          precertified_rf_module: state.rf,
-          rf_report_reuse_confirmed: rfReuseActive,
-          enclosure: state.noMold ? 'off_the_shelf_or_cnc' : 'steel_injection_mold',
-          lcsc_domestic_alternates: state.alt,
-          sirim_imda_filing: state.cert,
-          cost_breakdown_usd: {
-            pcba_per_unit_usd: Number(pcba.toFixed(2)),
-            pcba_subtotal_usd: pcbaTot,
-            enclosure_per_unit_usd: Number(encUnit.toFixed(2)),
-            enclosure_subtotal_usd: encTot,
-            mold_tooling_nre_usd: moldNre,
-            intentional_radiator_rf_lab_usd: rfNre,
-            sirim_imda_filing_usd: certNre,
-            freight_allowance_usd: freightTot
-          },
-          exclusions: state.cert
-            ? 'Excludes host product EMC/SAR testing, destination import duties, and local SST/GST taxes.'
-            : 'Excludes MY SIRIM/SG IMDA commercial filing, host product EMC/SAR testing, destination import duties, and local SST/GST taxes.',
-          rf_lab_assumption: rfReuseActive
-            ? 'User confirmed accredited lab/certifier accepts host PCB, enclosure, and antenna for FCC/CE modular RF report reuse ($0 lab modeled)'
-            : (state.rf
-              ? 'Pre-certified module selected, but lab/certifier reuse acceptance for host PCB, enclosure, and antenna is unconfirmed — $12,000 RF lab NRE kept in subtotal'
-              : 'Bare-IC layout triggers modeled $12,000 intentional-radiator RF lab NRE'),
-          est_unit_subtotal_usd: Number(unit.toFixed(2)),
-          est_batch_subtotal_usd: total
-        }, null, 2);
-        exportPre.textContent = lastExportJson;
-        syncMobScrollOffset();
-      }
-      let lastExportJson = '';
-
-      let tp3QtyUserEdited = false;
-      let benchQtyValid = true;
-      let intakeSubmitting = false;
-      const customQtyIn = document.getElementById('fbCustomQty');
-      const customQtyErr = document.getElementById('fbCustomQtyErr');
-      const exportPausedNote = document.getElementById('fbExportPausedNote');
-      const intakePausedNote = document.getElementById('fbIntakePausedNote');
-      const fixQtyJumpBtn = document.getElementById('fbFixQtyJumpBtn');
-      if (fixQtyJumpBtn) {
-        fixQtyJumpBtn.addEventListener('click', () => {
-          if (customQtyIn) {
-            customQtyIn.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(() => customQtyIn.focus(), 220);
-          }
-        });
-      }
-      const copyJsonBtn = document.getElementById('fbCopyJsonBtn');
-      const downloadJsonBtn = document.getElementById('fbDownloadJsonBtn');
-      const toggleJsonBtn = document.getElementById('fbToggleJsonBtn');
-      const jsonCueText = document.getElementById('fbJsonCueText');
-      if (toggleJsonBtn && exportPre) {
-        toggleJsonBtn.addEventListener('click', () => {
-          const expanded = exportPre.classList.toggle('fb-pre-expanded');
-          toggleJsonBtn.setAttribute('aria-expanded', String(expanded));
-          toggleJsonBtn.textContent = expanded ? 'Collapse JSON ▴' : 'Expand Full JSON ▾';
-          if (jsonCueText) {
-            jsonCueText.textContent = expanded
-              ? 'Showing full RFQ JSON including exclusions and batch totals.'
-              : 'Collapsed preview — scroll inside or click Expand Full JSON to inspect totals & exclusions.';
-          }
-        });
-      }
-      const leadBtn = document.getElementById('fbLeadBtn');
-      function syncBenchValidityUi() {
-        const isTp2 = Boolean(tierSel && tierSel.value === 'tier2_odm_299');
-        const isTp3 = Boolean(tierSel && tierSel.value === 'tier3_batch_5pct');
-        if (copyJsonBtn) copyJsonBtn.disabled = !benchQtyValid;
-        if (downloadJsonBtn) downloadJsonBtn.disabled = !benchQtyValid;
-        if (leadBtn) leadBtn.disabled = intakeSubmitting || (!benchQtyValid && isTp2);
-        if (emailIn) emailIn.disabled = intakeSubmitting;
-        if (tierSel) tierSel.disabled = intakeSubmitting;
-        if (tp3QtyIn) tp3QtyIn.disabled = intakeSubmitting || !isTp3;
-        if (syncBenchQtyBtn) syncBenchQtyBtn.disabled = intakeSubmitting || !benchQtyValid || state.qty < 100 || state.qty > 2000;
-        const appBtn = document.getElementById('fbApplyTp3ToBenchBtn');
-        if (appBtn && intakeSubmitting) appBtn.disabled = true;
-        document.querySelectorAll('[data-fb-tier]').forEach(tb => { tb.disabled = intakeSubmitting; });
-        if (intakePausedNote) intakePausedNote.hidden = benchQtyValid || !isTp2;
-        ['fbSwRf', 'fbSwMold', 'fbSwCert', 'fbSwAlt'].forEach(sid => {
-          const sw = document.getElementById(sid);
-          if (sw) {
-            sw.disabled = !benchQtyValid;
-            sw.style.opacity = benchQtyValid ? '' : '0.45';
-            sw.style.cursor = benchQtyValid ? '' : 'not-allowed';
-          }
-        });
-        if (reuseChk) reuseChk.disabled = !benchQtyValid || !state.rf;
-        if (exportPausedNote) {
-          exportPausedNote.hidden = benchQtyValid;
-          exportPausedNote.textContent = benchQtyValid
-            ? ''
-            : `QTY 5–2,000 ONLY · SHOWING LAST VALID ${state.qty.toLocaleString('en-US')}u (RFQ JSON & TP2 PAUSED)`;
-        }
-        if (exportPre) exportPre.style.opacity = benchQtyValid ? '' : '0.58';
-      }
-      function setBenchQty(newQty) {
-        benchQtyValid = true;
-        state.qty = newQty;
-        if (customQtyIn) {
-          if (customQtyIn.value !== String(newQty)) customQtyIn.value = String(newQty);
-          customQtyIn.removeAttribute('aria-invalid');
-        }
-        if (customQtyErr) { customQtyErr.hidden = true; customQtyErr.textContent = ''; }
-        document.querySelectorAll('.fb-vol-btn').forEach(x => {
-          const match = Number(x.dataset.qty) === newQty;
-          x.classList.toggle('fb-vol-btn-on', match);
-          x.setAttribute('aria-pressed', String(match));
-        });
-        syncBenchValidityUi();
-        syncTierCaption();
-        syncTp3QtyFromBench(!tp3QtyUserEdited);
-        update();
-      }
-      document.querySelectorAll('.fb-vol-btn').forEach(b => {
-        b.addEventListener('click', () => setBenchQty(Number(b.dataset.qty)));
-      });
-      if (customQtyIn) {
-        customQtyIn.addEventListener('input', () => {
-          const raw = customQtyIn.value.trim();
-          const bad = Boolean(customQtyIn.validity && customQtyIn.validity.badInput);
-          const v = (bad || raw === '') ? NaN : Number(raw);
-          if (!bad && /^\d+$/.test(raw) && Number.isInteger(v) && v >= 5 && v <= 2000) {
-            setBenchQty(v);
-          } else {
-            benchQtyValid = false;
-            customQtyIn.setAttribute('aria-invalid', 'true');
-            if (customQtyErr) {
-              customQtyErr.hidden = false;
-              customQtyErr.textContent = `Qty 5–2,000 only · showing last valid ${state.qty}u.`;
-            }
-            if (mobScopeOut) {
-              mobScopeOut.textContent = `QTY 5–2,000 ONLY · SHOWING LAST VALID ${state.qty}u (RFQ JSON & TP2 PAUSED; TP0/TP1/TP3 OPEN)`;
-              mobScopeOut.style.color = 'var(--fb-warn)';
-            }
-            const scopeSub = document.getElementById('fbScopeSub');
-            if (scopeSub) {
-              scopeSub.textContent = `QTY 5–2,000 ONLY · SHOWING LAST VALID ${state.qty.toLocaleString('en-US')}u (RFQ JSON & TP2 PAUSED; TP0, TP1 & TP3 OPEN)`;
-              scopeSub.style.color = 'var(--fb-warn)';
-            }
-            syncBenchValidityUi();
-            syncTp3QtyFromBench(false);
-          }
-        });
-      }
-
-      function wireDip(id, stId, markId, key) {
-        const el = document.getElementById(id);
-        const stEl = document.getElementById(stId);
-        const markEl = document.getElementById(markId);
-        el.addEventListener('click', () => {
-          if (!benchQtyValid) return;
-          const wasReuse = state.rfReuse;
-          state[key] = !state[key];
-          if (key === 'rf' && !state.rf) {
-            state.rfReuse = false;
-            state.reuseClearedReason = '';
-          } else if (key === 'noMold' || key === 'alt') {
-            state.rfReuse = false;
-            if (wasReuse && state.rf) {
-              state.reuseClearedReason = key === 'noMold'
-                ? 'Cleared because DIP 02 enclosure changed'
-                : 'Cleared because DIP 04 alternate BOM changed';
-            }
-          }
-          el.setAttribute('aria-pressed', String(state[key]));
-          const label = state[key] ? 'ON' : 'OFF';
-          if (markEl) markEl.textContent = label;
-          if (stEl) {
-            stEl.textContent = label;
-            stEl.style.color = state[key] ? 'var(--fb-accent)' : 'var(--fb-warn)';
-          }
-          update();
-          syncTierCaption();
-        });
-      }
-      wireDip('fbSwRf', 'fbStRf', 'fbMarkRf', 'rf');
-      wireDip('fbSwMold', 'fbStMold', 'fbMarkMold', 'noMold');
-      wireDip('fbSwCert', 'fbStCert', 'fbMarkCert', 'cert');
-      wireDip('fbSwAlt', 'fbStAlt', 'fbMarkAlt', 'alt');
-      if (reuseChk) {
-        reuseChk.addEventListener('change', () => {
-          if (!benchQtyValid) return;
-          state.rfReuse = Boolean(reuseChk.checked);
-          if (state.rfReuse) state.reuseClearedReason = '';
-          update();
-        });
-      }
-
-      copyJsonBtn.addEventListener('click', async () => {
-        if (!benchQtyValid) return;
-        try {
-          await navigator.clipboard.writeText(lastExportJson || exportPre.textContent || '');
-          copyJsonBtn.textContent = 'Copied!';
-          setTimeout(() => { copyJsonBtn.textContent = 'Copy JSON'; }, 1600);
-        } catch {
-          const range = document.createRange();
-          range.selectNodeContents(exportPre);
-          const sel = window.getSelection();
-          sel.removeAllRanges();
-          sel.addRange(range);
-          copyJsonBtn.textContent = 'Selected — Copy or Download .JSON';
-          setTimeout(() => { copyJsonBtn.textContent = 'Copy JSON'; }, 2400);
-        }
-      });
-      if (downloadJsonBtn) {
-        downloadJsonBtn.addEventListener('click', () => {
-          if (!benchQtyValid) return;
-          const blob = new Blob([lastExportJson || exportPre.textContent || '{}'], { type: 'application/json;charset=utf-8' });
-          const url = URL.createObjectURL(blob);
-          const a = document.createElement('a');
-          a.href = url;
-          a.download = `fabbench-rfq-${state.qty}u.json`;
-          a.click();
-          setTimeout(() => URL.revokeObjectURL(url), 1000);
-          downloadJsonBtn.textContent = 'Downloaded ✓';
-          setTimeout(() => { downloadJsonBtn.textContent = 'Download .JSON'; }, 1800);
-        });
-      }
-
-      const tierSel = document.getElementById('fbTierSelect');
-      const tierCap = document.getElementById('fbTierCaption');
-      const tp3QtyWrap = document.getElementById('fbTp3QtyWrap');
-      const tp3QtyIn = document.getElementById('fbTp3Qty');
-      const tp3QtyNote = document.getElementById('fbTp3QtyNote');
-      const tp3SyncSummary = document.getElementById('fbTp3SyncSummary');
-      const syncBenchQtyBtn = document.getElementById('fbSyncBenchQtyBtn');
-      const emailIn = document.getElementById('fbLeadEmail');
-      const TIER_DESCS = {
-        tier0_checklist: 'Selected: TP0 · Free SIRIM/IMDA Modular-Reuse Checklist (USD $0)',
-        tier1_bom_handoff: 'Post-checkout TP1 handoff ($19 paid): submit your email below first, then reply to our confirmation email with both your Polar receipt ID and BOM CSV/XLS (bench stays local).',
-        tier2_odm_299: 'Selected: TP2 · USD $299 fixed consulting & dossier fee covers Shenzhen ODM sourcing, golden-sample inspection & MY SIRIM / SG IMDA filing prep. Separate pass-through charges billed at cost: physical sample units, courier shipping & statutory SIRIM/IMDA fees.',
-        tier3_batch_5pct: 'Selected: TP3 · 5% of Ex-Works covers factory QC inspection & consolidation coordination only (100–2,000 units); DDP freight, import duties & taxes are quoted separately at cost.'
+      const BOARDS = {
+        esp32: [
+          { part: 'STM32 / ESP32-S3-WROOM-1', swap: 'Espressif Direct Reel (LCSC C2913202)', west: 4.85, sz: 2.95 },
+          { part: 'TI TPS54302 Buck 3A', swap: 'MPS MP2359 / XL1509 Pin-Swap', west: 2.65, sz: 0.88 },
+          { part: 'Bosch BME280 Env Sensor', swap: 'Sensirion SHT40 / Direct Reel', west: 5.40, sz: 3.10 },
+          { part: 'USB-C 16-Pin Receptacle + ESD', swap: 'Korean Hroparts TYPE-C-31-M-12', west: 1.90, sz: 0.42 },
+          { part: '4-Layer ENIG PCB + SMT Assembly', swap: 'JLCPCB Economic PCBA (1k)', west: 3.60, sz: 1.85 }
+        ],
+        gan: [
+          { part: '650V GaN HEMT Power Switch', swap: 'Innoscience INN650DA04 Direct', west: 4.90, sz: 2.35 },
+          { part: 'USB-PD 3.1 Protocol Controller', swap: 'Southchip SC2151A Certified', west: 2.10, sz: 0.72 },
+          { part: 'Planar Flyback Transformer', swap: 'Dongguan Custom Wound Lot', west: 4.40, sz: 2.15 },
+          { part: '400V Low-ESR Bulk Caps (×3)', swap: 'AiSHi / Lelon Direct Reel', west: 2.80, sz: 1.18 }
+        ],
+        bldc: [
+          { part: '3-Phase Gate Driver (DRV8302)', swap: 'Fortior FD6288Q Pin-Review', west: 5.80, sz: 1.95 },
+          { part: '60V 100A N-Ch MOSFET (×6)', swap: 'NCEPower NCE60H10 Direct', west: 7.20, sz: 3.10 },
+          { part: 'Current Sense Op-Amp (INA240)', swap: '3PEAK TP181A1 Equivalent', west: 3.40, sz: 1.15 },
+          { part: '2oz Copper Heavy-Trace PCB', swap: 'JLCPCB 2oz Production Panel', west: 4.10, sz: 2.20 }
+        ]
       };
-      function syncTp3QtyFromBench(overwriteInput) {
-        if (!tp3QtyIn) return;
-        if (syncBenchQtyBtn) {
-          syncBenchQtyBtn.disabled = intakeSubmitting || !benchQtyValid || state.qty < 100 || state.qty > 2000;
-          syncBenchQtyBtn.textContent = !benchQtyValid
-            ? 'Bench qty invalid (fix 5–2,000 u)'
-            : (state.qty < 100 ? `Bench (${state.qty}u < 100 min)` : `Use Bench Qty (${state.qty}u)`);
-        }
-        if (overwriteInput) {
-          tp3QtyIn.value = (state.qty >= 100 && state.qty <= 2000) ? String(state.qty) : '';
-        }
-        const nowRaw = tp3QtyIn.value.trim();
-        const nowVal = nowRaw === '' ? NaN : Number(nowRaw);
-        const nowValid = /^\d+$/.test(nowRaw) && Number.isInteger(nowVal) && nowVal >= 100 && nowVal <= 2000;
-        const applyBtn = document.getElementById('fbApplyTp3ToBenchBtn');
-        if (applyBtn) applyBtn.disabled = !nowValid || (benchQtyValid && nowVal === state.qty);
-        if (tp3SyncSummary) {
-          if (nowValid && nowVal === state.qty) {
-            tp3SyncSummary.textContent = `Request qty (${nowVal.toLocaleString('en-US')} u) matches bench above.`;
-          } else if (nowValid) {
-            tp3SyncSummary.textContent = `TP3 request qty: ${nowVal.toLocaleString('en-US')} u (bench stays at ${state.qty.toLocaleString('en-US')} u unless you click Apply to Bench).`;
-          } else {
-            tp3SyncSummary.textContent = `Active bench scenario: ${state.qty.toLocaleString('en-US')} u (TP3 requires 100–2,000 u; bench stays unchanged until you click Apply to Bench).`;
-          }
-        }
-        if (tp3QtyNote) {
-          if (nowValid) {
-            tp3QtyNote.hidden = true;
-            tp3QtyNote.textContent = '';
-          } else {
-            tp3QtyNote.hidden = false;
-            tp3QtyNote.textContent = 'Enter a whole-number TP3 request quantity between 100 and 2,000 units above.';
-          }
-        }
-        if (typeof syncShareNote === 'function') syncShareNote();
-      }
-      if (syncBenchQtyBtn) {
-        syncBenchQtyBtn.addEventListener('click', () => {
-          if (!benchQtyValid || state.qty < 100 || state.qty > 2000) return;
-          tp3QtyIn.value = String(state.qty);
-          tp3QtyUserEdited = true;
-          syncTp3QtyFromBench(false);
+      let current = BOARDS.esp32;
+
+      function render(rows) {
+        current = rows;
+        const west = rows.reduce((s, r) => s + r.west, 0);
+        const sz = rows.reduce((s, r) => s + r.sz, 0);
+        const diff = Math.max(0, west - sz);
+        document.getElementById('fbWestVal').textContent = '$' + west.toFixed(2);
+        document.getElementById('fbSzVal').textContent = '$' + sz.toFixed(2);
+        document.getElementById('fbSaveVal').textContent = '$' + Math.round(diff * 1000).toLocaleString('en-US');
+
+        const list = document.getElementById('fbSwapList');
+        list.textContent = '';
+        rows.forEach(r => {
+          const pct = r.west > 0 ? Math.round(((r.west - r.sz) / r.west) * 100) : 0;
+          const keepW = r.west > 0 ? Math.max(12, Math.round((r.sz / r.west) * 100)) : 100;
+          const row = document.createElement('div'); row.className = 'fb-part-row';
+          const c1 = document.createElement('div');
+          c1.innerHTML = `<div class="fb-part-name"></div><div class="fb-part-swap"></div>`;
+          c1.querySelector('.fb-part-name').textContent = r.part;
+          c1.querySelector('.fb-part-swap').textContent = '↳ ' + r.swap;
+          const c2 = document.createElement('div');
+          c2.innerHTML = `<div class="fb-bar-track"><div class="fb-bar-fill" style="width:${keepW}%"></div></div><div class="fb-bar-lbl"><span>SZ $${r.sz.toFixed(2)}</span><span>Catalog $${r.west.toFixed(2)}</span></div>`;
+          const c3 = document.createElement('div'); c3.className = 'fb-cut-pill';
+          c3.textContent = `-${pct}% ($${(r.west - r.sz).toFixed(2)})`;
+          row.append(c1, c2, c3);
+          list.appendChild(row);
         });
-      }
-      const applyTp3ToBenchBtn = document.getElementById('fbApplyTp3ToBenchBtn');
-      if (applyTp3ToBenchBtn) {
-        applyTp3ToBenchBtn.addEventListener('click', () => {
-          const v = parseStrictTp3Qty(tp3QtyIn && tp3QtyIn.value);
-          if (v === null) return;
-          setBenchQty(v);
-        });
-      }
-      function parseStrictTp3Qty(raw) {
-        const s = String(raw || '').trim();
-        if (!/^\d+$/.test(s)) return null;
-        const v = Number(s);
-        return (Number.isInteger(v) && v >= 100 && v <= 2000) ? v : null;
-      }
-      function syncMobScrollOffset() {
-        const mobBar = document.querySelector('.fb-mob-readout');
-        const targets = ['rf-switches', 'bom-bench', 'mfg-ladder', 'rfq-spec', 'rfq-json-panel'].map(id => document.getElementById(id));
-        document.documentElement.style.scrollPaddingTop = '';
-        if (mobBar && window.innerWidth <= 980) {
-          const h = Math.ceil(mobBar.getBoundingClientRect().height || mobBar.offsetHeight || 108) + 10;
-          targets.forEach(sec => { if (sec) sec.style.scrollMarginTop = h + 'px'; });
-        } else {
-          targets.forEach(sec => { if (sec) sec.style.scrollMarginTop = ''; });
-        }
-      }
-      window.addEventListener('resize', syncMobScrollOffset);
-      if ('ResizeObserver' in window) {
-        const mb = document.querySelector('.fb-mob-readout');
-        if (mb) new ResizeObserver(syncMobScrollOffset).observe(mb);
       }
 
-      if (tp3QtyIn) {
-        tp3QtyIn.addEventListener('input', () => {
-          tp3QtyUserEdited = true;
-          syncTp3QtyFromBench(false);
-          syncTierCaption();
-        });
-      }
-      const shareNoteEl = document.getElementById('fbShareNote');
-      function syncShareNote() {
-        if (!shareNoteEl) return;
-        const isTp3 = tierSel && tierSel.value === 'tier3_batch_5pct';
-        if (!tierSel || tierSel.value === 'tier0_checklist' || tierSel.value === 'tier1_bom_handoff') {
-          shareNoteEl.textContent = tierSel && tierSel.value === 'tier1_bom_handoff'
-            ? 'Shared on submit (TP1 handoff): your email and TP1 handoff tag only — reply to our confirmation email with your BOM CSV/XLS (bench stays local).'
-            : 'Shared on submit (TP0): only your email and TP0 checklist tier (bench calculation stays local).';
-        } else {
-          const reqQ = isTp3 ? (parseStrictTp3Qty(tp3QtyIn && tp3QtyIn.value) || 'invalid') : state.qty;
-          const rfTxt = state.rf ? (state.rfReuse ? 'Pre-cert RF (reuse confirmed)' : 'Pre-cert RF (reuse unconfirmed)') : 'Bare-IC RF';
-          const encTxt = state.noMold ? 'Off-shelf/CNC' : 'Steel mold';
-          const certTxt = state.cert ? 'MY/SG filing ON' : 'Filing OFF';
-          const lcscTxt = state.alt ? 'LCSC alt ON' : 'Original BOM';
-          shareNoteEl.textContent = `Review config shared on submit (${isTp3 ? 'TP3' : 'TP2'}): ${reqQ} u · ${rfTxt} · ${encTxt} · ${certTxt} · ${lcscTxt} + your email.`;
-        }
-      }
-      function syncTierCaption() {
-        if (tierCap) tierCap.textContent = TIER_DESCS[tierSel.value] || '';
-        const isTp3 = tierSel.value === 'tier3_batch_5pct';
-        if (tp3QtyWrap) {
-          tp3QtyWrap.hidden = !isTp3;
-        }
-        if (tp3QtyIn) tp3QtyIn.disabled = !isTp3;
-        if (isTp3) syncTp3QtyFromBench(!tp3QtyUserEdited);
-        syncShareNote();
-        syncBenchValidityUi();
-      }
-      tierSel.addEventListener('change', syncTierCaption);
-      syncTierCaption();
-      document.querySelectorAll('[data-fb-tier]').forEach(b => {
-        b.addEventListener('click', () => {
-          tierSel.value = b.dataset.fbTier;
-          syncTierCaption();
-          const needsTp3Qty = b.dataset.fbTier === 'tier3_batch_5pct' && tp3QtyIn && (!tp3QtyIn.value.trim() || state.qty < 100);
-          const focusTarget = needsTp3Qty ? tp3QtyIn : emailIn;
-          focusTarget.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          setTimeout(() => focusTarget.focus(), 220);
-        });
-      });
+      document.querySelectorAll('[data-board]').forEach(b => b.addEventListener('click', () => {
+        document.querySelectorAll('[data-board]').forEach(x => x.classList.remove('fb-on'));
+        b.classList.add('fb-on');
+        render(BOARDS[b.dataset.board] || BOARDS.esp32);
+      }));
 
-      const form = document.getElementById('fbLeadForm');
-      const btn = document.getElementById('fbLeadBtn');
-      const status = document.getElementById('fbLeadStatus');
-      let pendingIdempotencyKey = '';
-      let pendingPayloadSig = '';
-      function makeIdempotencyKey() {
-        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
-          return 'fb-' + window.crypto.randomUUID();
-        }
-        return 'fb-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
-      }
-      form.addEventListener('submit', async (e) => {
-        e.preventDefault();
-        if (intakeSubmitting) return;
-        const email = emailIn.value.trim();
-        const tier = tierSel.value;
-        if (!benchQtyValid && tier === 'tier2_odm_299') {
-          status.style.color = 'var(--fb-warn)';
-          status.textContent = 'Fix the bench quantity (5–2,000 u) above before submitting TP2.';
-          if (customQtyIn) customQtyIn.focus();
-          return;
-        }
-        let submitQty = benchQtyValid ? state.qty : null;
-        if (tier === 'tier3_batch_5pct') {
-          const rawTp3 = tp3QtyIn ? parseStrictTp3Qty(tp3QtyIn.value) : null;
-          if (rawTp3 === null) {
-            status.style.color = 'var(--fb-warn)';
-            status.textContent = 'TP3 Batch QC requires a whole-number quantity (digits only, 100 to 2,000 units).';
-            if (tp3QtyIn) tp3QtyIn.focus();
-            return;
-          }
-          submitQty = rawTp3;
-        }
-        status.style.color = 'var(--fb-accent)';
-        intakeSubmitting = true;
-        syncBenchValidityUi();
-        btn.textContent = 'Submitting...';
-        status.textContent = '';
-        const ctrl = new AbortController();
-        const t = setTimeout(() => ctrl.abort(), 12000);
-        try {
-          const baseBody = (tier === 'tier0_checklist' || tier === 'tier1_bom_handoff')
-            ? { email, product: 'hardware-bom', tier, source: 'fabbench-pcb' }
-            : {
-                email,
-                product: 'hardware-bom',
-                tier,
-                qty: submitQty,
-                precertified_rf_module: state.rf,
-                rf_report_reuse_confirmed: state.rf && state.rfReuse,
-                enclosure: state.noMold ? 'off_the_shelf_or_cnc' : 'steel_injection_mold',
-                sirim_imda_filing: state.cert,
-                lcsc_domestic_alternates: state.alt,
-                source: 'fabbench-pcb'
-              };
-          const sig = JSON.stringify(baseBody);
-          if (!pendingIdempotencyKey || pendingPayloadSig !== sig) {
-            pendingIdempotencyKey = makeIdempotencyKey();
-            pendingPayloadSig = sig;
-          }
-          const reqBody = Object.assign({ idempotency_key: pendingIdempotencyKey }, baseBody);
-          const r = await fetch(GATEWAY + '/api/lead', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(reqBody),
-            signal: ctrl.signal
+      document.getElementById('fbCsvIn').addEventListener('change', e => {
+        const f = e.target.files && e.target.files[0];
+        if (!f) return;
+        const rd = new FileReader();
+        rd.onload = () => {
+          const parsed = [];
+          String(rd.result || '').split(/\r?\n/).filter(Boolean).forEach(ln => {
+            const cols = ln.split(',').map(s => s.trim().replace(/^"|"$/g, ''));
+            const price = Number((cols.find(c => /^\$?[0-9]+(?:\.[0-9]+)?$/.test(c)) || '').replace('$', ''));
+            if (cols[0] && Number.isFinite(price) && price > 0) {
+              parsed.push({ part: cols[0], swap: 'Shenzhen LCSC / Direct Reel Benchmark', west: price, sz: Math.round(price * 0.56 * 100) / 100 });
+            }
           });
-          if (!r.ok) throw new Error('HTTP ' + r.status);
-          const data = await r.json();
-          const recorded = Boolean(data && data.ok === true && (data.recorded === true || (typeof data.id === 'number' && data.id > 0)));
-          if (!recorded) throw new Error('Unconfirmed response');
-          pendingIdempotencyKey = '';
-          pendingPayloadSig = '';
-          const offerLabels = {
-            tier0_checklist: 'TP0 Free SIRIM/IMDA Checklist',
-            tier1_bom_handoff: 'TP1 $19 BOM Audit Receipt Handoff',
-            tier2_odm_299: 'TP2 Turnkey ODM Filing Pack (USD $299)',
-            tier3_batch_5pct: `TP3 Contract Manufacturing Batch QC (${submitQty} units, 5% of Ex-Works)`
-          };
-          const niceTier = offerLabels[tier] || 'FabBench Engineering Request';
-          const emailSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
-          if (tier === 'tier0_checklist') {
-            downloadChecklistFile();
-            const clPart = data.checklist_sent === true
-              ? `checklist emailed to ${email}`
-              : (data.checklist_sent === false
-                ? `checklist downloaded locally (not emailed)`
-                : `checklist downloaded now`);
-            const confPart = emailSt === 'sent'
-              ? 'confirmation email sent'
-              : (emailSt === 'queued' ? 'confirmation email queued' : `confirmation status: ${emailSt}`);
-            status.textContent = `Request #${data.id || 'ok'} recorded — ${clPart}; ${confPart}.`;
-          } else {
-            status.textContent = (data.email_sent === true || emailSt === 'sent')
-              ? `Recorded #${data.id || 'ok'} (${niceTier}) · confirmation emailed to ${email}.`
-              : (emailSt === 'queued'
-                ? `Recorded #${data.id || 'ok'} (${niceTier}) for ${email} · confirmation email queued separately.`
-                : `Recorded #${data.id || 'ok'} (${niceTier}) for ${email} · email status: ${emailSt}.`);
-          }
-          emailIn.value = '';
-        } catch {
-          status.style.color = 'var(--fb-warn)';
-          status.textContent = 'Not confirmed: your email and selections are still in the form. Press Submit Request again with the same details to retry safely, or download the free checklist now.';
-        } finally {
-          clearTimeout(t);
-          intakeSubmitting = false;
-          btn.textContent = 'Submit Request';
-          syncBenchValidityUi();
-          syncTp3QtyFromBench(false);
-        }
+          if (parsed.length) render(parsed.slice(0, 40));
+        };
+        rd.readAsText(f);
       });
 
-      update();
-      syncMobScrollOffset();
+      document.getElementById('fbExportCsv').addEventListener('click', () => {
+        const csv = 'Part,Shenzhen_Swap,Catalog_USD,Shenzhen_USD\n' + current.map(r => `"${r.part}","${r.swap}",${r.west.toFixed(2)},${r.sz.toFixed(2)}`).join('\n');
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv' }));
+        a.download = 'fabbench-bom-swaps.csv';
+        a.click();
+      });
+
+      render(BOARDS.esp32);
     })();
   </script>
 </body>

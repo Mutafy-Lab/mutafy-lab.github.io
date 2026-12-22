@@ -812,8 +812,8 @@ body.h-mode {
 .tabs.market-grid .tab-btn { white-space: normal; text-align: left; line-height: 1.25; padding: 7px 10px; }
 .tab-btn.active, .mkt-chip.active, .mkt-btn.active { background: rgba(56, 189, 248, 0.20) !important; border-color: #38BDF8 !important; color: #38BDF8 !important; }
 .pill { background: rgba(56, 189, 248, 0.14) !important; color: #7DD3FC !important; border-color: rgba(56, 189, 248, 0.36) !important; }
-.city-bg-stage::after { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(17, 34, 51, 0.62) 0%, rgba(26, 50, 72, 0.50) 100%); pointer-events: none; z-index: 1; }
-.city-bg-stage.phase-day .city-bg-img.active { filter: saturate(0.88) brightness(0.88) hue-rotate(-6deg); }
+.city-bg-stage::after { content: ""; position: fixed; inset: 0; background: linear-gradient(180deg, rgba(17, 34, 51, 0.44) 0%, rgba(26, 50, 72, 0.34) 100%); pointer-events: none; z-index: 1; }
+.city-bg-stage.phase-day .city-bg-img.active { filter: saturate(0.95) brightness(0.94); }
 
 .h-mode .slider-stack { gap: 8px; margin-bottom: 10px; }
 .h-mode .slider-row { padding: 8px 12px; }
