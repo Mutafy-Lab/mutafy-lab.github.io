@@ -1,0 +1,1434 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>DispensaryIndex — MY &amp; SG Clinic Wholesale Specimen Index Drawer</title>
+  <meta name="description" content="Anonymous 20-second box-price comparator for Malaysia and Singapore GP and dental clinics. Compare your pre-tax rep quote against modeled 2026 MY/SG carton-lot planning floors and upfront stock outlay." />
+  <meta property="og:title" content="DispensaryIndex — Weigh Single-Box Rep Quotes Against Modeled Carton Pricing" />
+  <meta property="og:description" content="Compare nitrile gloves, masks, sterilization pouches, and rapid test strips against modeled 2026 MY/SG carton-lot planning floors." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231D4ED8'/%3E%3Cpath d='M16 7v18M7 16h18' stroke='%23FFFFFF' stroke-width='3.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bitter:wght@600;700&family=Overpass+Mono:wght@400;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --di-bg: #EFF4F6; --di-surface: #FFFFFF; --di-washi: #F7FAFC; --di-tint: #E0EBF1; --di-ink: #102027; --di-muted: #455E6A; --di-accent: #1D4ED8; --di-accent-soft: #DBEAFE; --di-ok: #102027; --di-border: #B6CCD8; --di-display: 'Bitter', Georgia, serif; --di-body: 'Source Sans 3', sans-serif; --di-mono: 'Overpass Mono', monospace; }
+    html, .di-drawer-bar, .di-drawer-bar *, .di-page, .di-page * { box-sizing: border-box; }
+    html { background: var(--di-bg); scroll-behavior: smooth; }
+    body { margin: 0; background-color: var(--di-bg); background-image: repeating-linear-gradient(0deg, transparent 0 27px, rgba(29, 78, 216, 0.04) 27px 28px); color: var(--di-ink); font-family: var(--di-body); font-size: 16px; line-height: 1.54; }
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--di-accent); }
+    :focus-visible { outline: 2px solid var(--di-accent); outline-offset: 3px; }
+    .di-drawer-bar { background: #102027; border-bottom: 2px solid var(--di-accent); padding: 8px 18px 9px; color: #EFF4F6; }
+    .di-drawer-inner { max-width: 1160px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+    .di-wordmark { display: flex; align-items: center; gap: 9px; }
+    .di-seal-chop { width: 34px; height: 34px; border: 2px solid #93C5FD; border-radius: 6px; display: grid; place-items: center; font-family: var(--di-display); font-synthesis: none; font-size: 16px; font-weight: 700; color: #FFFFFF; background: var(--di-accent); line-height: 1; }
+    .di-brand { font-family: var(--di-display); font-weight: 700; font-size: 20px; color: #FFFFFF; }
+    .di-idx-code { font-family: var(--di-mono); font-size: 10.5px; color: #DBEAFE; background: rgba(29, 78, 216, 0.35); border: 1px solid rgba(147, 197, 253, 0.45); padding: 2px 7px; border-radius: 6px; }
+    .di-top-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; flex: 1 1 540px; max-width: 740px; align-items: stretch; padding: 6px 0 8px; }
+    .di-tab { border: 2px solid #4A6674; background: linear-gradient(180deg, #1E3845 0%, #142731 100%); color: #EFF4F6; font-family: var(--di-mono); font-size: 11px; font-weight: 700; min-height: 60px; padding: 6px 8px 8px; border-radius: 6px; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 6px; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), inset 0 -3px 0 rgba(0, 0, 0, 0.35), 0 2px 4px rgba(0, 0, 0, 0.25); position: relative; }
+    .di-pull-ring { width: 44px; height: 14px; display: block; color: #BFDBFE; }
+    .di-tab-active .di-pull-ring { color: #FFFFFF; }
+    .di-page { max-width: 1160px; margin: 0 auto; padding: 18px 20px 52px; }
+    .di-hero-head { display: block; margin-bottom: 12px; }
+    .di-floor-jump { appearance: none; width: 100%; background: transparent; border: 0; border-bottom: 1px dashed rgba(182, 204, 216, 0.7); display: grid; grid-template-columns: 20px 1fr auto; align-items: baseline; gap: 6px; padding: 4px 2px; font: inherit; color: inherit; text-align: left; cursor: pointer; }
+    .di-floor-jump:hover, .di-floor-jump-on { background: #EEF4FF; color: var(--di-accent); }
+    .di-floor-jump:last-child { border-bottom: 0; }
+    .di-floor-jump em { font-style: normal; color: var(--di-accent); font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .di-h1 { font-family: var(--di-display); font-size: clamp(1.58rem, 2.8vw, 2.32rem); font-weight: 700; line-height: 1.12; margin: 0 0 7px; text-wrap: balance; }
+    .di-story { margin: 0; color: var(--di-muted); font-size: 15px; }
+    .di-drawer-deck { position: relative; margin-bottom: 20px; padding-bottom: 8px; }
+    .di-label-frame { width: 100%; background: var(--di-surface); color: var(--di-ink); border: 1.5px solid var(--di-border); border-radius: 6px; padding: 4px 9px; display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .di-tab-left { display: inline-flex; align-items: center; gap: 6px; }
+    .di-tab-letter { width: 20px; height: 20px; border-radius: 6px; background: var(--di-washi); border: 1.5px solid var(--di-border); color: var(--di-accent); display: grid; place-items: center; font-size: 10.5px; font-weight: 700; }
+    .di-tab-kanji { font-family: var(--di-display); font-synthesis: none; font-size: 11px; color: var(--di-muted); font-weight: 700; }
+    .di-tab-active { background: var(--di-accent); border-color: #DBEAFE; color: #FFFFFF; transform: translateY(2px); box-shadow: 0 4px 10px rgba(16, 32, 39, 0.35); }
+    .di-tab-active .di-label-frame { border-color: #FFFFFF; background: #FFFFFF; color: var(--di-accent); }
+    .di-tab-active .di-tab-letter { background: var(--di-accent); border-color: var(--di-accent); color: #FFFFFF; }
+    .di-tab-active .di-tab-kanji { color: var(--di-accent); }
+    .di-tab-active .di-pull-ring { border-color: #FFFFFF; }
+    .di-drawer-deck::before, .di-drawer-deck::after { content: ""; position: absolute; left: 14px; right: 14px; height: 10px; background: #E2ECF2; border: 1.5px solid var(--di-border); border-top: 0; border-radius: 0 0 6px 6px; pointer-events: none; }
+    .di-drawer-deck::before { bottom: 2px; z-index: 0; }
+    .di-drawer-deck::after { left: 28px; right: 28px; bottom: -5px; background: #D2E1EA; z-index: -1; }
+@keyframes diCardPull { 0% { transform: translateY(-10px); opacity: 0.84; } 100% { transform: translateY(0); opacity: 1; } }
+    .di-card-pull { animation: diCardPull 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .di-specimen-card { position: relative; z-index: 1; background: var(--di-surface); background-image: radial-gradient(rgba(16, 32, 39, 0.03) 0.8px, transparent 0.8px), repeating-linear-gradient(180deg, transparent 0 31px, rgba(29, 78, 216, 0.035) 31px 32px); background-size: 10px 10px, 100% 32px; border: 2px solid var(--di-accent); border-radius: 6px; box-shadow: 5px 5px 0 0 #D3E3EC; display: grid; grid-template-columns: 34px minmax(0, 1.05fr) 16px minmax(0, 1fr); overflow: hidden; }
+    .di-perf-seam { background-color: var(--di-bg); background-image: radial-gradient(circle, var(--di-border) 3px, transparent 3.4px); background-size: 16px 16px; background-position: center; background-repeat: repeat-y; border-left: 1px dashed var(--di-border); border-right: 1px dashed var(--di-border); }
+    .di-slip-left { padding: 18px 20px; position: relative; background: var(--di-surface); display: flex; flex-direction: column; }
+    .di-left-foot { margin-top: 8px; padding-top: 10px; border-top: 1.5px dashed var(--di-border); display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; font-family: var(--di-mono); font-size: 11px; color: var(--di-muted); }
+    .di-drawer-deck { position: relative; padding-top: 0; }
+    .di-spec-stub { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 7px 11px; margin-bottom: 10px; border: 1.5px dashed var(--di-ink); border-radius: 6px; background: var(--di-washi); font-family: var(--di-mono); font-size: 11px; }
+    .di-spec-chop { display: inline-grid; place-items: center; width: 28px; height: 28px; border: 2px solid var(--di-accent); border-radius: 4px; color: var(--di-accent); font-family: var(--di-display); font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .di-spec-lines { display: flex; flex-wrap: wrap; gap: 3px 14px; flex: 1; min-width: 0; color: var(--di-muted); }
+    .di-spec-lines strong { color: var(--di-ink); font-weight: 700; }
+    .di-specimen-spine { background: #102027; color: #FFFFFF; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: 14px 4px; font-family: var(--di-display); font-synthesis: none; font-size: 13px; font-weight: 700; }
+    .di-spine-group { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .di-spine-code { font-family: var(--di-mono); font-size: 11px; color: #93C5FD; letter-spacing: 0.08em; writing-mode: vertical-rl; transform: rotate(180deg); }
+    .di-spine-full { display: none; }
+    .di-punch-hole { width: 11px; height: 11px; border-radius: 50%; background: var(--di-bg); border: 2px solid var(--di-accent); }
+    .di-spine-stack { display: flex; flex-direction: column; align-items: center; gap: 6px; line-height: 1.08; color: #EFF4F6; }
+    .di-slip-right { padding: 18px 24px; background-color: var(--di-washi); background-image: repeating-linear-gradient(to bottom, transparent 0 27px, rgba(182, 204, 216, 0.28) 27px 28px); display: flex; flex-direction: column; justify-content: flex-start; gap: 11px; }
+    .di-payback-stub { margin-top: 0; }
+    .di-slip-right .di-left-foot { margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--di-border); }
+    .di-spread-meter { background: var(--di-surface); border: 1px solid var(--di-border); border-radius: 6px; padding: 9px 12px; font-family: var(--di-mono); font-size: 11px; }
+    .di-spread-head { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 5px; color: var(--di-muted); }
+    .di-spread-track { height: 10px; border-radius: 6px; background: var(--di-tint); overflow: hidden; display: flex; }
+    .di-spread-base { background: var(--di-ok); height: 100%; min-width: 4px; }
+    .di-spread-gap { background: var(--di-accent); height: 100%; }
+    .di-payback-stub { margin-top: 0; padding: 10px 12px; border-top: 1.5px dashed var(--di-border); background: var(--di-surface); border-radius: 6px; font-family: var(--di-body); font-size: 13.5px; line-height: 1.44; display: flex; flex-direction: column; gap: 3px; }
+    .di-adv-step { margin: -4px 0 8px; padding: 4px 9px; border: 1px dashed var(--di-border); border-radius: 6px; background: var(--di-bg); }
+    .di-adv-step summary { cursor: pointer; font-family: var(--di-mono); font-size: 11px; font-weight: 600; color: var(--di-muted); min-height: 44px; display: flex; align-items: center; justify-content: space-between; list-style: none; }
+    .di-adv-step summary::-webkit-details-marker { display: none; }
+    .di-mob-live-foot { display: none; }
+    .di-payback-k { font-family: var(--di-mono); font-size: 10.5px; font-weight: 700; letter-spacing: 0.04em; color: var(--di-muted); text-transform: uppercase; }
+    .di-payback-txt { color: var(--di-ink); font-weight: 400; }
+    .di-payback-num { font-family: var(--di-body); font-weight: 700; color: var(--di-accent); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+    .di-mob-lic { display: none; }
+    .di-sku-title { font-family: var(--di-display); font-size: 19.5px; margin: 0 0 4px; }
+    .di-sku-spec-det { margin: 0 0 11px; }
+    .di-sku-spec-sum { display: none; }
+@media (min-width: 561px) {
+    .di-sku-spec-det .di-sku-spec { display: block !important; }
+}
+@media (max-width: 560px) {
+    .di-sku-spec-det { margin: 0 0 6px; }
+    .di-sku-spec-sum { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-family: var(--di-mono); font-size: 11px; font-weight: 700; color: var(--di-accent); cursor: pointer; list-style: none; }
+    .di-sku-spec-sum::-webkit-details-marker { display: none; }
+    .di-sku-spec { display: block !important; font-size: 12.5px; line-height: 1.35; margin: 3px 0 0; }
+}
+    .di-market-row { display: flex; gap: 8px; margin-bottom: 11px; }
+    .di-mkt-btn { border: 1.5px solid var(--di-border); background: var(--di-bg); min-height: 44px; padding: 8px 14px; border-radius: 6px; font-family: var(--di-mono); font-size: 12px; font-weight: 600; cursor: pointer; }
+    .di-mkt-btn-on { background: var(--di-ink); border-color: var(--di-ink); color: #FFFFFF; }
+    .di-inputs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 11px; align-items: end; }
+    .di-field label { display: block; font-family: var(--di-mono); font-size: 10.5px; color: var(--di-muted); text-transform: uppercase; margin-bottom: 4px; }
+    .di-input { width: 100%; min-height: 44px; padding: 8px 10px; border: 1.5px solid var(--di-border); border-radius: 6px; background: var(--di-surface); font-family: var(--di-mono); font-size: 15px; }
+    .di-input:focus { border-color: var(--di-accent); outline: 2.5px solid var(--di-accent); outline-offset: 2px; }
+    .di-stamp-box { position: relative; border: 2px solid var(--di-accent); background: var(--di-surface); border-radius: 6px; padding: 13px 16px; background-image: radial-gradient(circle at 0 50%, var(--di-washi) 5.5px, transparent 6px), radial-gradient(circle at 100% 50%, var(--di-washi) 5.5px, transparent 6px); }
+    .di-stub-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 5px; }
+    .di-stub-kanji { font-family: var(--di-display); font-synthesis: none; font-size: 12px; font-weight: 700; color: var(--di-accent); border: 1.5px solid var(--di-accent); border-radius: 6px; padding: 1px 6px; background: var(--di-washi); flex-shrink: 0; }
+    .di-gun-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 2px 0 10px; }
+    .di-price-sticker { background: var(--di-surface); border: 2px solid var(--di-ink); border-radius: 6px; padding: 8px 10px; text-align: center; position: relative; transform: rotate(-1deg); box-shadow: 2px 3px 0 rgba(16, 32, 39, 0.12); background-image: radial-gradient(circle at 0 50%, var(--di-bg) 4.5px, transparent 5px), radial-gradient(circle at 100% 50%, var(--di-bg) 4.5px, transparent 5px); }
+    .di-price-sticker-floor { transform: rotate(0.8deg); border-color: var(--di-accent); background-color: #EEF4FF; }
+    .di-sticker-lbl { font-family: var(--di-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--di-ink); white-space: nowrap; }
+    .di-sticker-num { font-family: var(--di-mono); font-size: 18px; font-weight: 700; color: var(--di-ink); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .di-price-sticker-floor .di-sticker-num { color: var(--di-accent); }
+@keyframes diGunStamp { 0% { transform: scale(1.1) rotate(-2.5deg); } 60% { transform: scale(0.97) rotate(-0.7deg); } 100% { transform: scale(1) rotate(-1deg); } }
+    .di-gun-stamped { animation: diGunStamp 240ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .di-cobalt-mark { display: inline-block; padding: 2px 8px; border: 1.5px solid var(--di-accent); border-radius: 6px; background: var(--di-accent-soft); color: var(--di-accent); font-family: var(--di-mono); font-size: 11px; font-weight: 700; letter-spacing: 0.06em; }
+    .di-method-strip { margin: 0 0 18px; padding: 12px 18px; background: var(--di-surface); border: 1.5px solid var(--di-ink); border-left: 4px solid var(--di-accent); border-radius: 6px; font-family: var(--di-body); font-size: 13.5px; line-height: 1.48; color: var(--di-ink); display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; background-image: radial-gradient(circle at 0 50%, var(--di-bg) 5.5px, transparent 6px), radial-gradient(circle at 100% 50%, var(--di-bg) 5.5px, transparent 6px); }
+    .di-spec-tag { font-family: var(--di-mono); font-size: 10.5px; font-weight: 700; color: var(--di-accent); background: var(--di-accent-soft); border: 1px solid var(--di-accent); border-radius: 6px; padding: 2px 7px; white-space: nowrap; flex-shrink: 0; }
+    .di-pack-note { margin: -4px 0 11px; font-size: 12.5px; color: var(--di-muted); }
+    .di-colophon { margin-top: 18px; padding-top: 14px; border-top: 1.5px dashed var(--di-border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; font-family: var(--di-mono); font-size: 11.5px; color: var(--di-muted); }
+    .di-stamp-big { font-family: var(--di-display); font-size: 28px; font-weight: 700; color: var(--di-accent); line-height: 1.15; margin: 4px 0; font-variant-numeric: tabular-nums; }
+    .di-stamp-ok { color: var(--di-ok); border-color: var(--di-ok); }
+    .di-stamp-warn { color: var(--di-ink); border-color: var(--di-ink); border-style: dashed; background-color: var(--di-tint); }
+    .di-facts { list-style: none; padding: 0; margin: 0; font-size: 14px; }
+    .di-facts li { display: flex; justify-content: space-between; align-items: baseline; padding: 8px 0; border-bottom: 1px dashed var(--di-border); gap: 10px; }
+    .di-facts strong { text-align: right; overflow-wrap: anywhere; min-width: 0; }
+    .di-facts li:last-child { border-bottom: 0; }
+    .di-instant-sheet { margin-bottom: 22px; background: #FFFFFF; border: 1.5px solid var(--di-accent); border-radius: 6px; padding: 16px 18px; }
+    .di-ref-table { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 10px; }
+    .di-ref-table th, .di-ref-table td { padding: 8px 10px; border-bottom: 1px dashed var(--di-border); text-align: left; }
+    .di-ref-table th { font-family: var(--di-mono); font-size: 11px; text-transform: uppercase; color: var(--di-accent); background: var(--di-bg); }
+    .di-req-cabinet { background: var(--di-washi); border: 2px solid var(--di-ink); border-radius: 6px; margin-bottom: 20px; overflow: hidden; box-shadow: 0 6px 0 -2px #DCE7EE, 0 6px 0 0 #B6CCD8; }
+    .di-req-tabs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); background: #E8F0F5; border-bottom: 1.5px dashed var(--di-border); gap: 8px; padding: 10px 16px; }
+    .di-req-tab { border: 1.5px solid var(--di-border); border-right: 2px dashed var(--di-accent); border-radius: 6px; background: var(--di-washi); background-image: radial-gradient(circle at 100% 50%, #E8F0F5 4.5px, transparent 5px); color: var(--di-ink); padding: 8px 12px 8px 10px; min-height: 60px; cursor: pointer; text-align: left; display: flex; flex-direction: column; justify-content: center; gap: 3px; font-family: var(--di-mono); font-size: 11px; }
+    .di-req-tab:hover { border-color: var(--di-accent); background-color: #F5F9FF; }
+    .di-req-tab-active { border-color: var(--di-accent); border-right: 2px dashed var(--di-accent); background-color: #EEF4FF; color: var(--di-ink); box-shadow: inset 0 0 0 1px var(--di-accent); }
+    .di-req-tab-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
+    .di-req-tab-code { display: inline-flex; align-items: center; justify-content: center; padding: 2px 6px; border-radius: 4px; background: #E2ECF2; color: var(--di-ink); font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+    .di-req-tab-active .di-req-tab-code { background: var(--di-accent); color: #FFFFFF; }
+    .di-req-tab-fee { font-size: 10.5px; font-weight: 700; color: var(--di-accent); white-space: nowrap; }
+    .di-req-tab strong { font-family: var(--di-display); font-size: 13.5px; color: var(--di-ink); }
+    .di-req-who { font-family: var(--di-mono); font-size: 11px; color: var(--di-accent); background: #EEF4FF; border: 1px dashed var(--di-accent); border-radius: 6px; padding: 6px 10px; margin: 0 0 10px; }
+    .di-req-body { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr); gap: 18px; padding: 18px 22px; align-items: start; background: var(--di-surface); background-image: radial-gradient(circle at 0 50%, var(--di-bg) 5.5px, transparent 6px), radial-gradient(circle at 100% 50%, var(--di-bg) 5.5px, transparent 6px); }
+    .di-req-card-meta { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+    .di-req-slip-box { background: var(--di-washi); border: 1.5px dashed var(--di-border); border-radius: 6px; padding: 14px 16px; }
+@media (max-width: 760px) {
+    .di-req-tabs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 8px 10px; border-bottom: 1.5px solid var(--di-ink); }
+    .di-req-tab { padding: 8px 9px; min-height: 70px; border-bottom: 1.5px solid var(--di-border); border-radius: 6px; margin-bottom: 0; overflow: hidden; }
+    .di-req-tab-top { flex-direction: column; align-items: flex-start; gap: 3px; }
+    .di-req-tab-fee { white-space: normal; line-height: 1.25; font-size: 10.5px; }
+    .di-req-tab-active { border-bottom-color: var(--di-accent); padding-bottom: 8px; }
+    .di-req-body { grid-template-columns: 1fr; padding: 14px; gap: 14px; }
+}
+    .di-dispense-head { padding: 11px 22px; background: #F4F7F9; color: var(--di-ink); border-bottom: 1.5px dashed var(--di-border); display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; font-family: var(--di-display); font-size: 15px; font-weight: 700; background-image: radial-gradient(circle at 0 50%, var(--di-bg) 5.5px, transparent 6px), radial-gradient(circle at 100% 50%, var(--di-bg) 5.5px, transparent 6px); }
+    .di-dispense-sub { font-family: var(--di-mono); font-size: 11px; font-weight: 600; color: var(--di-accent); }
+    .di-rx-tag { font-family: var(--di-mono); font-size: 11px; font-weight: 700; color: var(--di-ink); border: 1.5px solid var(--di-ink); border-radius: 6px; background: var(--di-washi); display: grid; grid-template-columns: 28px 1fr; overflow: hidden; }
+    .di-rx-chop { background: var(--di-accent); color: #FFFFFF; font-family: var(--di-mono); font-size: 11px; font-weight: 700; display: grid; place-items: center; padding: 5px 0; }
+    .di-rx-num { display: grid; place-items: center; padding: 5px 4px; color: var(--di-accent); }
+    .di-gpo-price { font-family: var(--di-mono); font-size: 15px; font-weight: 700; color: var(--di-accent); }
+    .di-btn-cobalt { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; background: var(--di-accent); color: #FFFFFF; border: 1.5px solid var(--di-accent); border-radius: 6px; font-weight: 600; font-size: 13.5px; padding: 9px 14px; cursor: pointer; white-space: nowrap; }
+    .di-btn-cobalt:hover { filter: brightness(0.92); }
+    .di-btn-plain { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; text-align: center; text-decoration: none; background: var(--di-bg); color: var(--di-ink); border: 1.5px solid var(--di-border); border-radius: 6px; font-weight: 600; font-size: 13px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+    .di-lead-form { display: flex; flex-direction: column; gap: 9px; }
+@media (max-width: 920px) {
+    .di-hero-head { grid-template-columns: 1fr; gap: 12px; }
+    .di-specimen-card { grid-template-columns: 1fr; }
+    .di-specimen-spine { flex-direction: row; padding: 7px 14px; }
+    .di-spine-stack { flex-direction: row; gap: 8px; }
+    .di-perf-seam { height: 14px; border-left: 0; border-right: 0; border-top: 1px dashed var(--di-border); border-bottom: 1px dashed var(--di-border); background-repeat: repeat-x; }
+    .di-dispense-row .di-btn-cobalt, .di-dispense-row .di-btn-plain { width: 100%; }
+}
+@media (max-width: 560px) {
+    .di-drawer-bar { padding: 6px 10px; }
+    .di-idx-code { display: none; }
+    .di-top-nav { width: 100%; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; flex: 1 1 100%; padding: 4px 0 2px; }
+    .di-tab { padding: 4px 2px 5px; font-size: 10px; min-height: 52px; gap: 3px; }
+    .di-label-frame { padding: 2px 3px; justify-content: center; gap: 2px; flex-direction: column; }
+    .di-tab-kanji { display: block; font-size: 9.5px; line-height: 1.1; opacity: 0.85; }
+    .di-tab-letter { width: 16px; height: 16px; font-size: 9.5px; }
+    .di-pull-ring { width: 30px; height: 9px; border-width: 2.5px; }
+    .di-page { padding: 13px 10px 24px; }
+    .di-hero-head { margin-bottom: 8px; }
+    .di-h1 { font-size: 1.22rem; line-height: 1.12; margin-bottom: 4px; }
+    .di-story { display: block; font-size: 12.5px; line-height: 1.32; color: var(--di-muted); margin: 0; }
+    .di-mob-live-foot { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; padding: 7px 10px; margin: 4px 0 4px; background: #EEF4FF; border-left: 3px solid var(--di-accent); border-radius: 4px; font-family: var(--di-mono); font-size: 11.5px; color: var(--di-ink); }
+    .di-mob-live-foot strong { color: var(--di-accent); font-size: 12.5px; }
+    .di-specimen-spine { display: flex; flex-direction: row; align-items: center; justify-content: space-between; padding: 4px 10px; font-size: 11.5px; }
+    .di-spine-group { flex-direction: row; gap: 8px; }
+    .di-spine-stack { display: none; }
+    .di-spine-code { display: none; }
+    .di-spine-full { display: inline; font-family: var(--di-mono); font-size: 11px; color: #93C5FD; font-weight: 700; letter-spacing: 0.04em; }
+    .di-spec-stub { display: none; }
+    .di-sku-spec-det { display: block; margin: 0 0 2px; }
+    .di-sku-spec-sum { min-height: 44px; font-size: 11px; }
+    .di-slip-left, .di-slip-right { padding: 6px 9px; gap: 4px; }
+    .di-sku-title { font-size: 14px; margin-bottom: 2px; }
+    .di-sku-spec { font-size: 12.5px; margin: 2px 0 4px !important; }
+    .di-market-row { margin-bottom: 4px; }
+    .di-mkt-btn { min-height: 44px; padding: 4px 8px; font-size: 12px; flex: 1; }
+    .di-inputs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-bottom: 4px; }
+    .di-field label { font-size: 11.5px; margin-bottom: 2px; text-transform: none; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .di-specimen-card { box-shadow: 0 3px 0 0 #B6CCD8; }
+    .di-gun-pair { display: none; }
+    .di-left-foot { display: none; }
+    .di-mob-lic { display: block; font-family: var(--di-mono); font-size: 11px; color: var(--di-muted); }
+    .di-pack-note { display: block; font-size: 11px; line-height: 1.24; margin: 1px 0 2px; }
+    .di-perf-seam { height: 4px; }
+    .di-stamp-box { display: none; }
+    .di-cobalt-mark { font-size: 10px; padding: 2px 6px; white-space: nowrap; }
+    .di-stamp-big { font-size: 19px; margin: 2px 0; }
+    .di-spread-meter { display: none; }
+    .di-payback-stub { display: flex; padding: 7px 9px; font-size: 12px; }
+    .di-facts li { flex-direction: row; align-items: baseline; justify-content: space-between; padding: 3px 0; font-size: 12.5px; }
+    .di-facts strong { text-align: right; }
+    .di-input { font-size: 16px !important; min-height: 44px; padding: 5px 8px; }
+}
+  </style>
+</head>
+<body>
+  <header class="di-drawer-bar">
+    <div class="di-drawer-inner">
+      <div class="di-wordmark">
+        <span class="di-seal-chop" aria-hidden="true">薬</span>
+        <span class="di-brand">DispensaryIndex</span>
+        <span class="di-idx-code">CABINET · 04</span>
+      </div>
+      <nav class="di-top-nav" aria-label="Alphabetical Apothecary Specimen Drawers">
+        <button class="di-tab di-tab-active" aria-pressed="true" data-item="gloves" type="button">
+          <span class="di-label-frame"><span class="di-tab-left"><span class="di-tab-letter">G</span>Gloves</span><span class="di-tab-kanji" aria-hidden="true">手袋</span></span>
+          <svg class="di-pull-ring" viewBox="0 0 48 16" aria-hidden="true"><path d="M5 4h38v4a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8V4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="di-tab" aria-pressed="false" data-item="masks" type="button">
+          <span class="di-label-frame"><span class="di-tab-left"><span class="di-tab-letter">M</span>Masks</span><span class="di-tab-kanji" aria-hidden="true">マスク</span></span>
+          <svg class="di-pull-ring" viewBox="0 0 48 16" aria-hidden="true"><path d="M5 4h38v4a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8V4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="di-tab" aria-pressed="false" data-item="pouches" type="button">
+          <span class="di-label-frame"><span class="di-tab-left"><span class="di-tab-letter">P</span>Pouches</span><span class="di-tab-kanji" aria-hidden="true">滅菌袋</span></span>
+          <svg class="di-pull-ring" viewBox="0 0 48 16" aria-hidden="true"><path d="M5 4h38v4a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8V4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+        <button class="di-tab" aria-pressed="false" data-item="strips" type="button">
+          <span class="di-label-frame"><span class="di-tab-left"><span class="di-tab-letter">T</span>Tests</span><span class="di-tab-kanji" aria-hidden="true">検査</span></span>
+          <svg class="di-pull-ring" viewBox="0 0 48 16" aria-hidden="true"><path d="M5 4h38v4a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8V4z" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="8" x2="36" y2="8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="di-page">
+    <section class="di-hero-head">
+      <div style="font-family:var(--di-mono);font-size:11px;font-weight:700;color:var(--di-accent);letter-spacing:0.04em;margin-bottom:4px;" id="diHeroKicker">G-01 · MY &amp; SG CLINIC CONSUMABLES · LOCAL 0 UPLOAD</div>
+      <h1 class="di-h1" id="diHeroH1">A clinic ordering 80 boxes/mo of gloves pays RM&nbsp;7,296/yr more via a rep (+55% modeled MY markup).</h1>
+      <p class="di-story" id="diHeroStory" style="max-width:74ch;margin-bottom:4px;">Enter your clinic&rsquo;s own rep price, monthly box count, and wholesale floor below to compare annual unit markup against first&#8209;order cash outlay.</p>
+    </section>
+
+    <section class="di-drawer-deck">
+      <div class="di-specimen-card" id="diSpecimenCard">
+        <div class="di-specimen-spine" aria-hidden="true">
+          <span class="di-punch-hole"></span>
+          <div class="di-spine-group">
+            <span class="di-spine-code" id="diSpineCode">G-01</span>
+            <span class="di-spine-full" id="diSpineFull">G-01 · GLV-100</span>
+            <span class="di-spine-stack"><span>標</span><span>本</span><span>索</span><span>引</span></span>
+          </div>
+          <span class="di-punch-hole"></span>
+        </div>
+
+        <div class="di-slip-left">
+          <div class="di-spec-stub" aria-label="Specimen tear-off header">
+            <span class="di-spec-chop" aria-hidden="true">薬</span>
+            <div class="di-spec-lines">
+              <span>No. <strong id="diCode">G-01 · GLV-100</strong></span>
+              <span>MOQ <strong id="diMoqCell">100 boxes</strong></span>
+              <span>Basis <strong id="diBasisCell">Dec 2026 Baseline</strong></span>
+            </div>
+          </div>
+          <h2 class="di-sku-title" id="diTitle">Powder-Free Nitrile Exam Gloves (Box of 100)</h2>
+
+          <div class="di-gun-pair" id="diRepSticker">
+            <div class="di-price-sticker">
+              <div class="di-sticker-lbl" id="diRepStickerLbl">REP QUOTE · +55% OVER FLOOR</div>
+              <div class="di-sticker-num" id="diRepStamp">RM 21.40 / bx</div>
+            </div>
+            <div class="di-price-sticker di-price-sticker-floor">
+              <div class="di-sticker-lbl" id="diFloorStickerLbl">CARTON FLOOR · BASE</div>
+              <div class="di-sticker-num" id="diFloorStamp">RM 13.80 / bx</div>
+            </div>
+          </div>
+
+          <div class="di-market-row" role="group" aria-label="Clinic country">
+            <button class="di-mkt-btn di-mkt-btn-on" id="diMyBtn" type="button" aria-pressed="true">Malaysia (RM)</button>
+            <button class="di-mkt-btn" id="diSgBtn" type="button" aria-pressed="false">Singapore (S$)</button>
+          </div>
+
+          <div class="di-inputs">
+            <div class="di-field">
+              <label for="diPriceIn" id="diPriceLbl">Rep Price / Box of 100</label>
+              <input class="di-input" id="diPriceIn" type="number" min="0.01" step="0.01" value="21.40" aria-describedby="diPriceErr" />
+              <div id="diPriceErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+            </div>
+            <div class="di-field">
+              <label for="diBoxesIn">Boxes / Month</label>
+              <input class="di-input" id="diBoxesIn" type="number" min="0.01" step="0.01" value="80" placeholder="e.g. 0.5 or 80" aria-describedby="diBoxesErr" />
+              <div id="diBoxesErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+            </div>
+            <div class="di-field">
+              <label for="diFloorIn" id="diFloorLbl">Carton Price / Box</label>
+              <input class="di-input" id="diFloorIn" type="number" min="0.01" step="0.01" value="13.80" aria-describedby="diFloorErr" />
+              <div id="diFloorErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+            </div>
+            <div class="di-field">
+              <label for="diMoqIn">Wholesale MOQ (Boxes)</label>
+              <input class="di-input" id="diMoqIn" type="number" min="1" step="1" value="100" aria-describedby="diMoqErr" />
+              <div id="diMoqErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+            </div>
+          </div>
+          <div class="di-mob-live-foot" id="diMobLiveFoot" aria-live="polite">
+            <strong id="diMobLiveMain">100-box wholesale order: RM 332 less upfront (5.4 wk)</strong>
+            <span id="diMobLiveSub">Annual gap: RM 7,296/yr</span>
+          </div>
+          <div class="di-pack-row" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:-2px 0 8px;">
+            <p class="di-pack-note" id="diPackNote" style="margin:0;">Per box of 100 — normalize other pack sizes to 100 gloves first.</p>
+            <button class="di-btn-plain" id="diResetFloorBtn" type="button" hidden style="min-height:44px;padding:6px 12px;font-size:11.5px;">Reset Baseline</button>
+          </div>
+          <details class="di-adv-step" id="diAdvStepDet">
+            <summary><span id="diStepSummary">Delivery &amp; increments: RM 0 · 10-box increments above minimum</span><span style="color:var(--di-accent);white-space:nowrap;flex-shrink:0;margin-left:8px;">Edit ▾</span></summary>
+            <div class="di-inputs" style="padding:4px 0 2px;margin-bottom:4px;">
+              <div class="di-field">
+                <label for="diRepDelivIn" id="diRepDelivLbl">Rep Delivery / Month (Opt · 1/mo)</label>
+                <input class="di-input" id="diRepDelivIn" type="number" min="0" step="0.01" value="0" placeholder="0" aria-describedby="diRepDelivErr" />
+                <div id="diRepDelivErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+              </div>
+              <div class="di-field">
+                <label for="diCartonDelivIn" id="diCartonDelivLbl">Carton Delivery / Order (Opt)</label>
+                <input class="di-input" id="diCartonDelivIn" type="number" min="0" step="0.01" value="0" placeholder="0" aria-describedby="diCartonDelivErr" />
+                <div id="diCartonDelivErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+              </div>
+            </div>
+            <div class="di-field" style="padding:0 0 6px;">
+              <label for="diStepIn">Order Step Above MOQ (Boxes · e.g. 1, 10, or 100)</label>
+              <input class="di-input" id="diStepIn" type="number" min="1" step="1" value="10" aria-describedby="diStepErr" />
+              <div id="diStepErr" role="alert" style="font-family:var(--di-mono);font-size:10.5px;color:#B91C1C;margin-top:2px;" hidden></div>
+            </div>
+          </details>
+          <details class="di-sku-spec-det" id="diSpecDet" open>
+            <summary class="di-sku-spec-sum">SKU Spec &amp; Pack Grade ▾</summary>
+            <p class="di-sku-spec" id="diSpec" style="margin:0;font-size:13.5px;color:var(--di-muted);">ASTM D6319 medical grade, 3.5g–4.0g palm; editorial Dec 2026 distributor carton estimate (excl. SST/GST &amp; freight).</p>
+          </details>
+          <div class="di-left-foot" style="margin-top:auto;">
+            <span>Verify supplier licence: <a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener">MDA (MY)</a> · <a href="https://eservice.hsa.gov.sg/medics/md/mdEnquiry.do" target="_blank" rel="noopener">HSA (SG)</a></span>
+            <span id="diFootBasis">Dec 2026 baseline</span>
+          </div>
+        </div>
+
+        <div class="di-perf-seam" aria-hidden="true"></div>
+
+        <div class="di-slip-right">
+          <div class="di-stamp-box" id="diStampBox" aria-live="polite">
+            <div class="di-stub-head">
+              <span class="di-cobalt-mark" id="diCobaltMark">ANNUAL REP GAP · EXAMPLE</span>
+              <span class="di-stub-kanji" aria-hidden="true">薬 · 標本</span>
+            </div>
+            <div class="di-stamp-big" id="diSavingsOut">RM 7,296/yr more via rep (+55%)</div>
+            <div style="font-size:13.5px;color:var(--di-muted);" id="diSavingsSub">100-bx wholesale RM 1,380 (5.4 wk) vs 80-bx 1-mo rep RM 1,712 — RM 332 less upfront (before tax &amp; freight).</div>
+          </div>
+          <div class="di-spread-meter" id="diSpreadMeter" aria-hidden="true">
+            <div class="di-spread-head">
+              <span id="diSpreadLeft">Carton Floor Base: RM 13.80</span>
+              <span id="diSpreadRight" style="color:var(--di-accent);font-weight:700;">Rep Quote: +55% over carton floor</span>
+            </div>
+            <div class="di-spread-track">
+              <div class="di-spread-base" id="diSpreadBase" style="width:64%;"></div>
+              <div class="di-spread-gap" id="diSpreadGap" style="width:36%;"></div>
+            </div>
+          </div>
+
+          <ul class="di-facts" id="diFacts"></ul>
+          <div class="di-payback-stub" id="diPaybackStub">
+            <span class="di-payback-k">Month-1 Cash vs Rep Spend</span>
+            <div class="di-payback-txt" id="diPaybackVal">One 100-box carton order costs <span class="di-payback-num">RM&nbsp;1,380</span> upfront — <span class="di-payback-num">RM&nbsp;332</span> less than a month of rep orders (<span class="di-payback-num">RM&nbsp;1,712</span>), covering <span class="di-payback-num">5.4 weeks</span> of stock.</div>
+          </div>
+          <div class="di-left-foot" style="margin-top:auto;">
+            <span id="diRightFreightFoot">Pre-tax · add optional delivery on left</span>
+            <span>100% browser-local</span>
+          </div>
+          <div class="di-mob-lic">Verify supplier licence: <a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener">MDA (MY)</a> · <a href="https://eservice.hsa.gov.sg/medics/md/mdEnquiry.do" target="_blank" rel="noopener">HSA (SG)</a></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="di-method-strip" style="justify-content:space-between;align-items:center;">
+      <div style="display:flex;align-items:baseline;gap:10px;flex:1 1 420px;">
+        <span class="di-spec-tag">METH · 01</span>
+        <span>Default floors are DispensaryIndex editorial Dec 2026 planning assumptions (pre-tax &amp; freight; replace with your live MDA/HSA distributor quote above). Regulators licence distributors but do not publish prices.</span>
+      </div>
+      <button class="di-btn-plain" id="diToggleTableBtn" type="button" aria-expanded="false" aria-controls="diInstantSheet" style="background:var(--di-washi);border:1.5px solid var(--di-accent);color:var(--di-accent);font-family:var(--di-mono);font-size:11.5px;font-weight:700;border-radius:4px;min-height:44px;padding:6px 12px;letter-spacing:0.03em;white-space:nowrap;">SPEC · 4-SKU Formulas ▾</button>
+    </div>
+
+    <section class="di-instant-sheet" id="diInstantSheet" hidden>
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
+        <strong style="font-family:var(--di-display);font-size:18px;">4-SKU Modeled Carton-Lot Formulas &amp; Scope (Excl. Tax &amp; Delivery)</strong>
+        <button class="di-btn-plain" id="diCloseSheetBtn" type="button" style="min-height:44px;padding:6px 12px;">Hide Sheet</button>
+      </div>
+      <p style="margin:8px 0 4px;font-size:13.5px;color:var(--di-muted);">All lot totals below are illustrative editorial planning assumptions chosen by DispensaryIndex (not live distributor quotes) to show how single-box spreads trade off against upfront carton MOQ cash. Regulators (MDA/HSA) licence distributors but do not publish prices — replace defaults with your live distributor quotes before ordering.</p>
+      <div style="overflow-x:auto;">
+        <table class="di-ref-table">
+          <thead><tr><th>Drawer</th><th>SKU &amp; Pack Size</th><th>MY Formula (RM)</th><th>SG Formula (S$)</th><th>MOQ &amp; Order Step</th></tr></thead>
+          <tbody id="diRefTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="di-method-strip" aria-label="How distributor floors are verified" style="margin-top:10px;background:var(--di-surface);border:1.5px solid var(--di-border);border-left:4px solid var(--di-accent);padding:12px 16px;flex-direction:column;align-items:stretch;gap:8px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;">
+        <span class="di-spec-tag">EVID · 01 · HOW CLINICS VERIFY FLOOR QUOTES</span>
+        <span style="font-family:var(--di-mono);font-size:11px;color:var(--di-muted);">3-STEP PRE-ORDER CHECK</span>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;font-size:13px;color:var(--di-ink);">
+        <div><strong style="color:var(--di-accent);font-family:var(--di-mono);font-size:11.5px;display:block;">1. REGISTRY MATCH</strong>Confirm the wholesaler&rsquo;s active establishment licence in the <a href="https://mdar.mda.gov.my/" target="_blank" rel="noopener">MDA establishment register (MY)</a> or <a href="https://eservice.hsa.gov.sg/medics/md/mdEnquiry.do" target="_blank" rel="noopener">HSA MEDICS register (SG)</a> before requesting carton tiers.</div>
+        <div><strong style="color:var(--di-accent);font-family:var(--di-mono);font-size:11.5px;display:block;">2. PACK-SIZE PARITY</strong>Normalize quotes to identical unit counts (e.g., 100 gloves/box, 3.5g–4.0g ASTM D6319 nitrile) and separate GST/SST &amp; cold-chain freight.</div>
+        <div><strong style="color:var(--di-accent);font-family:var(--di-mono);font-size:11.5px;display:block;">3. SHELF-LIFE FLOOR</strong><span id="diEvidShelf">Verify remaining expiry exceeds your wholesale coverage window (above: 5.4 weeks for 100 boxes at 80 bx/mo) before committing to MOQ.</span></div>
+      </div>
+    </section>
+
+    <section class="di-req-cabinet" id="clinic-sheet" aria-label="Apothecary Specimen Requisition Tray">
+      <div class="di-dispense-head">
+        <span>APOTHECARY REQUISITION CABINET · Pull a Drawer Label</span>
+        <span class="di-dispense-sub" id="diPriceHeadNote">LOCAL MYR APPROX. · BILLED IN USD · ZERO OBLIGATION</span>
+      </div>
+      <div class="di-req-tabs" role="group" aria-label="DispensaryIndex procurement drawer labels">
+        <button class="di-req-tab di-req-tab-active" aria-pressed="true" data-req-tier="tier0_floor_sheet" type="button">
+          <span class="di-req-tab-top"><span class="di-req-tab-code">RX-00</span><span class="di-req-tab-fee" id="diTabFee0">Free (USD 0)</span></span>
+          <strong>CSV &amp; Quarterly Alerts</strong>
+        </button>
+        <button class="di-req-tab" aria-pressed="false" data-req-tier="tier1_research_19" type="button">
+          <span class="di-req-tab-top"><span class="di-req-tab-code">RX-01</span><span class="di-req-tab-fee" id="diTabFee1">USD 19 once (~RM 84)</span></span>
+          <strong>Distributor Shortlist</strong>
+        </button>
+        <button class="di-req-tab" aria-pressed="false" data-req-tier="tier2_gpo_pool" type="button">
+          <span class="di-req-tab-top"><span class="di-req-tab-code">RX-02</span><span class="di-req-tab-fee" id="diTabFee2">USD 29/qtr (~RM 129)</span></span>
+          <strong>Clinic GPO Pool Seat</strong>
+        </button>
+        <button class="di-req-tab" aria-pressed="false" data-req-tier="tier3_watchdog_99" type="button">
+          <span class="di-req-tab-top"><span class="di-req-tab-code">RX-03</span><span class="di-req-tab-fee" id="diTabFee3">USD 99/mo (~RM 440)</span></span>
+          <strong>Branch Watchdog</strong>
+        </button>
+      </div>
+      <div class="di-req-body">
+        <div>
+          <div class="di-req-card-meta">
+            <span class="di-rx-tag"><span class="di-rx-chop" id="diReqChop" aria-hidden="true">00</span><span class="di-rx-num" id="diReqCode">RX-00</span></span>
+            <span class="di-gpo-price" id="diReqPrice">Free (USD 0)</span>
+          </div>
+          <h3 style="font-family:var(--di-display);font-size:20px;margin:0 0 6px;" id="diReqTitle">Anonymous Comparator, CSV &amp; Quarterly Alerts</h3>
+          <p class="di-req-who" id="diReqWho">Best for: solo GP or dental buyers checking whether rep quotes are above carton floors</p>
+          <p style="margin:0 0 10px;font-size:14px;color:var(--di-muted);" id="diReqDesc">Compare all 4 clinic consumables locally and download the 2026 MY/SG modeled scenario CSV instantly without giving an email, or file your clinic email on the slip for quarterly scenario alerts.</p>
+          <p style="margin:0 0 12px;font-family:var(--di-mono);font-size:11.5px;color:var(--di-ink);" id="diReqBilling">Instant browser CSV download requires zero email; optional quarterly email alerts carry no fee.</p>
+          <button class="di-btn-plain" id="diTier0CsvBtn" type="button">Download 4-SKU Modeled CSV (No Email)</button>
+        </div>
+        <div class="di-req-slip-box">
+          <div style="font-family:var(--di-mono);font-size:11px;font-weight:700;color:var(--di-accent);letter-spacing:0.05em;margin-bottom:6px;" id="diSlipTitle">REQUISITION SLIP · RX-00 QUARTERLY ALERTS</div>
+          <form class="di-lead-form" id="diLeadForm">
+            <input type="hidden" id="diTierSelect" value="tier0_floor_sheet" />
+            <label for="diLeadEmail" style="font-family:var(--di-mono);font-size:11px;font-weight:600;color:var(--di-muted);text-transform:uppercase;">Clinic Buyer / Manager Email</label>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <input class="di-input" id="diLeadEmail" type="email" placeholder="manager@clinic.com.my" required aria-label="Clinic email" style="flex:1 1 180px;" />
+              <button class="di-btn-cobalt" id="diLeadBtn" type="submit">File Alert Request</button>
+            </div>
+            <div id="diSlipTerms" style="font-family:var(--di-mono);font-size:11px;color:var(--di-ink);line-height:1.4;background:#FFFFFF;border:1px solid var(--di-border);border-radius:4px;padding:6px 8px;">Terms: Optional quarterly email alerts; unsubscribe anytime by reply.</div>
+            <div style="font-family:var(--di-mono);font-size:10.5px;color:var(--di-muted);">Sends only your email, selected specimen option, country, and active drawer tab. Comparator quotes &amp; box volumes stay strictly in your browser.</div>
+            <div id="diLeadStatus" style="font-family:var(--di-mono);font-size:12px;color:var(--di-ok);" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <footer class="di-colophon">
+      <span>DISPENSARYINDEX · INDEPENDENT MY/SG CLINIC MODELED SCENARIOS (DEC 2026 EDITORIAL ASSUMPTIONS · NOT LIVE SUPPLIER QUOTES)</span>
+      <span>COMPARATOR PRICES &amp; VOLUMES STAY LOCAL IN YOUR BROWSER · <a href="#clinic-sheet">INQUIRY DESK</a></span>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      const ITEMS = {
+        gloves: {
+          code: 'G-01 · GLV-100',
+          singular: 'glove',
+          packSize: 'Box of 100',
+          packUnits: '100 gloves',
+          title: 'Powder-Free Nitrile Exam Gloves (Box of 100)',
+          spec: 'ASTM D6319 medical grade, 3.5g–4.0g palm; editorial Dec 2026 planning estimate (excl. SST/GST & freight).',
+          MY: { curr: 'RM ', floor: 13.80, repDefault: 21.40, boxes: 80, moqQty: 100, stepQty: 10, moqLabel: '100 boxes (10 cartons)' },
+          SG: { curr: 'S$', floor: 4.90, repDefault: 7.60, boxes: 80, moqQty: 100, stepQty: 10, moqLabel: '100 boxes (10 cartons)' }
+        },
+        masks: {
+          code: 'M-01 · MSK-50',
+          singular: 'mask',
+          packSize: 'Box of 50',
+          packUnits: '50 masks',
+          title: 'ASTM Level 3 Surgical 3-Ply Earloop Masks (Box of 50)',
+          spec: 'BFE ≥ 99%, PFE ≥ 99%, 160 mmHg fluid resistance; editorial Dec 2026 planning estimate (excl. tax & freight).',
+          MY: { curr: 'RM ', floor: 7.50, repDefault: 12.15, boxes: 60, moqQty: 40, stepQty: 40, moqLabel: '40 boxes (1 carton)' },
+          SG: { curr: 'S$', floor: 2.80, repDefault: 4.50, boxes: 60, moqQty: 40, stepQty: 40, moqLabel: '40 boxes (1 carton)' }
+        },
+        pouches: {
+          code: 'P-01 · PCH-200',
+          singular: 'pouch',
+          packSize: 'Box of 200',
+          packUnits: '200 pouches',
+          title: 'Self-Sealing Sterilization Pouches (Box of 200)',
+          spec: '90mm x 260mm steam + EO indicator strips, ISO 11140 Class 1; editorial Dec 2026 planning estimate (excl. tax & freight).',
+          MY: { curr: 'RM ', floor: 28.00, repDefault: 43.40, boxes: 25, moqQty: 20, stepQty: 10, moqLabel: '20 boxes (2 cartons)' },
+          SG: { curr: 'S$', floor: 9.80, repDefault: 15.20, boxes: 25, moqQty: 20, stepQty: 10, moqLabel: '20 boxes (2 cartons)' }
+        },
+        strips: {
+          code: 'T-01 · RDT-25',
+          singular: 'rapid-test',
+          packSize: 'Box of 25',
+          packUnits: '25 cassettes',
+          title: 'Dengue NS1 / Combo Rapid Test Cassettes (Box of 25)',
+          spec: 'Clinical rapid antigen cassettes with buffer vials & droppers; editorial Dec 2026 planning estimate (excl. tax & freight).',
+          MY: { curr: 'RM ', floor: 215.00, repDefault: 310.00, boxes: 15, moqQty: 10, stepQty: 1, moqLabel: '10 boxes' },
+          SG: { curr: 'S$', floor: 78.00, repDefault: 112.00, boxes: 15, moqQty: 10, stepQty: 1, moqLabel: '10 boxes' }
+        }
+      };
+
+      // Preserve user edits per (itemKey, market) — track quote price and monthly volume independently!
+      const savedQuotes = {};
+      Object.keys(ITEMS).forEach(k => {
+        ['MY', 'SG'].forEach(mkt => {
+          const m = ITEMS[k][mkt];
+          savedQuotes[k + ':' + mkt] = {
+            price: m.repDefault.toFixed(2),
+            boxes: String(m.boxes),
+            floor: m.floor.toFixed(2),
+            moq: String(m.moqQty),
+            step: String(m.stepQty || 10),
+            repDeliv: '0',
+            cartonDeliv: '0',
+            priceEdited: false,
+            boxesEdited: false,
+            floorEdited: false,
+            moqEdited: false,
+            stepEdited: false,
+            delivEdited: false
+          };
+        });
+      });
+
+      let itemKey = 'gloves';
+      let market = 'MY';
+      const priceIn = document.getElementById('diPriceIn');
+      const boxesIn = document.getElementById('diBoxesIn');
+      const floorIn = document.getElementById('diFloorIn');
+      const moqIn = document.getElementById('diMoqIn');
+      const stepIn = document.getElementById('diStepIn');
+      const repDelivIn = document.getElementById('diRepDelivIn');
+      const cartonDelivIn = document.getElementById('diCartonDelivIn');
+      const rightFreightFoot = document.getElementById('diRightFreightFoot');
+      const resetFloorBtn = document.getElementById('diResetFloorBtn');
+      const repStickerLbl = document.getElementById('diRepStickerLbl');
+      const floorStickerLbl = document.getElementById('diFloorStickerLbl');
+      const spreadLeft = document.getElementById('diSpreadLeft');
+      const spreadRight = document.getElementById('diSpreadRight');
+      const spreadBase = document.getElementById('diSpreadBase');
+      const spreadGap = document.getElementById('diSpreadGap');
+      const paybackVal = document.getElementById('diPaybackVal');
+      const heroKicker = document.getElementById('diHeroKicker');
+      const heroH1 = document.getElementById('diHeroH1');
+      const heroStory = document.getElementById('diHeroStory');
+      const stampBox = document.getElementById('diStampBox');
+      const cobaltMark = document.getElementById('diCobaltMark');
+      const savingsOut = document.getElementById('diSavingsOut');
+      const savingsSub = document.getElementById('diSavingsSub');
+      const repSticker = document.getElementById('diRepSticker');
+      const repStamp = document.getElementById('diRepStamp');
+      const floorStamp = document.getElementById('diFloorStamp');
+      const factsEl = document.getElementById('diFacts');
+      const moqCell = document.getElementById('diMoqCell');
+
+      function activeSlot() { return savedQuotes[itemKey + ':' + market]; }
+      function fmtCurrNbsp(curr, numStr) {
+        return curr.endsWith(' ') ? (curr.trim() + '\u00A0' + numStr) : (curr + numStr);
+      }
+
+      function renderFacts(rows) {
+        factsEl.textContent = '';
+        rows.forEach(([k, v]) => {
+          const li = document.createElement('li');
+          const sp = document.createElement('span'); sp.textContent = k;
+          const st = document.createElement('strong'); st.style.fontFamily = 'var(--di-mono)'; st.textContent = v;
+          li.append(sp, st);
+          factsEl.appendChild(li);
+        });
+      }
+
+      function syncInputsFromSlot() {
+        const it = ITEMS[itemKey];
+        const m = it[market];
+        const slot = activeSlot();
+        document.getElementById('diCode').textContent = it.code;
+        const spineCode = document.getElementById('diSpineCode');
+        if (spineCode) spineCode.textContent = it.code.split(' · ')[0];
+        const spineFull = document.getElementById('diSpineFull');
+        if (spineFull) spineFull.textContent = it.code;
+        document.getElementById('diTitle').textContent = it.title;
+        document.getElementById('diSpec').textContent = it.spec;
+        const pLbl = document.getElementById('diPriceLbl');
+        const pNote = document.getElementById('diPackNote');
+        if (pLbl) pLbl.textContent = `Rep Price / ${it.packSize}`;
+        if (pNote) pNote.textContent = `Pre-tax per ${it.packSize.toLowerCase()} (${it.packUnits}) — normalize other pack sizes first.`;
+        const basePct = Math.round(((m.repDefault - m.floor) / m.floor) * 100);
+        const baseAnnual = Math.round((m.repDefault - m.floor) * m.boxes * 12).toLocaleString('en-US');
+        const skuPlural = { gloves: 'gloves', masks: 'masks', pouches: 'pouches', strips: 'rapid tests' }[itemKey] || 'supplies';
+        const skuSingle = { gloves: 'GLOVE', masks: 'MASK', pouches: 'POUCH', strips: 'RAPID-TEST' }[itemKey] || 'CLINIC';
+        const skuCodeShort = it.code.split(' · ')[0];
+        if (heroKicker) {
+          heroKicker.textContent = `${skuCodeShort} · ${market} CLINIC CONSUMABLES · LOCAL 0 UPLOAD`;
+        }
+        if (heroH1) {
+          heroH1.textContent = `A clinic ordering ${m.boxes} boxes/mo of ${skuPlural} pays ${fmtCurrNbsp(m.curr, baseAnnual)}/yr more via a rep (+${basePct}% modeled ${market} markup).`;
+        }
+        if (heroStory) {
+          heroStory.textContent = `Enter your clinic’s own ${market} ${skuPlural} rep price, monthly box count, and wholesale floor below to compare annual unit markup against first-order cash outlay.`;
+        }
+        priceIn.value = slot.price;
+        boxesIn.value = slot.boxes;
+        if (floorIn) floorIn.value = slot.floor;
+        if (moqIn) moqIn.value = slot.moq;
+        if (stepIn) stepIn.value = slot.step;
+        if (repDelivIn) repDelivIn.value = slot.repDeliv;
+        if (cartonDelivIn) cartonDelivIn.value = slot.cartonDeliv;
+        calc(false);
+      }
+
+      function calc(pulse) {
+        const it = ITEMS[itemKey];
+        const m = it[market];
+        const slot = activeSlot();
+        const rawCur = priceIn.value.trim();
+        const rawQty = boxesIn.value.trim();
+        const rawFlr = floorIn ? floorIn.value.trim() : m.floor.toFixed(2);
+        const rawMoq = moqIn ? moqIn.value.trim() : String(m.moqQty);
+        const rawStep = stepIn ? stepIn.value.trim() : String(m.stepQty || 10);
+        const rawRepDeliv = repDelivIn ? repDelivIn.value.trim() : '0';
+        const rawCartonDeliv = cartonDelivIn ? cartonDelivIn.value.trim() : '0';
+        const curBad = Boolean(priceIn.validity && priceIn.validity.badInput);
+        const qtyBad = Boolean(boxesIn.validity && boxesIn.validity.badInput);
+        const flrBad = Boolean(floorIn && floorIn.validity && floorIn.validity.badInput);
+        const moqBad = Boolean(moqIn && moqIn.validity && moqIn.validity.badInput);
+        const stepBad = Boolean(stepIn && stepIn.validity && stepIn.validity.badInput);
+        const repDelivBad = Boolean(repDelivIn && repDelivIn.validity && repDelivIn.validity.badInput);
+        const cartonDelivBad = Boolean(cartonDelivIn && cartonDelivIn.validity && cartonDelivIn.validity.badInput);
+
+        const cur = (curBad || rawCur === '') ? NaN : Number(rawCur);
+        const qty = (qtyBad || rawQty === '') ? NaN : Number(rawQty);
+        const flr = (flrBad || rawFlr === '') ? NaN : Number(rawFlr);
+        const moq = (moqBad || rawMoq === '') ? NaN : Number(rawMoq);
+        const step = (stepBad || rawStep === '') ? NaN : Number(rawStep);
+        const repDeliv = repDelivBad ? NaN : (rawRepDeliv === '' ? 0 : Number(rawRepDeliv));
+        const cartonDeliv = cartonDelivBad ? NaN : (rawCartonDeliv === '' ? 0 : Number(rawCartonDeliv));
+
+        const decRe = /^(?:\d+(?:\.\d{1,2})?|\.\d{1,2})$/;
+        const intRe = /^\d+$/;
+        const validPrice = !curBad && Number.isFinite(cur) && cur > 0 && decRe.test(rawCur);
+        const validBoxes = !qtyBad && Number.isFinite(qty) && qty > 0 && decRe.test(rawQty);
+        const validFloor = !flrBad && Number.isFinite(flr) && flr > 0 && decRe.test(rawFlr);
+        const validMoq = !moqBad && Number.isInteger(moq) && moq >= 1 && intRe.test(rawMoq);
+        const validStep = !stepBad && Number.isInteger(step) && step >= 1 && intRe.test(rawStep);
+        const validRepDeliv = !repDelivBad && Number.isFinite(repDeliv) && repDeliv >= 0 && (rawRepDeliv === '' || decRe.test(rawRepDeliv));
+        const validCartonDeliv = !cartonDelivBad && Number.isFinite(cartonDeliv) && cartonDeliv >= 0 && (rawCartonDeliv === '' || decRe.test(rawCartonDeliv));
+
+        const customFloorPrice = slot.floorEdited;
+        const customAnyBaseline = slot.floorEdited || slot.moqEdited || slot.stepEdited || slot.delivEdited;
+        if (resetFloorBtn) resetFloorBtn.hidden = !customAnyBaseline;
+        const footBasis = document.getElementById('diFootBasis');
+        if (footBasis) footBasis.textContent = customAnyBaseline ? 'Custom carton inputs active' : 'Assumed Dec 2026 baseline';
+        if (moqCell) moqCell.textContent = validMoq ? `${moq} boxes` : 'Check MOQ';
+        const stepSum = document.getElementById('diStepSummary');
+        if (stepSum) {
+          const repDDisp = validRepDeliv ? fmtCurrNbsp(m.curr, repDeliv.toLocaleString('en-US', { maximumFractionDigits: 2 })) : '?';
+          const carDDisp = validCartonDeliv ? fmtCurrNbsp(m.curr, cartonDeliv.toLocaleString('en-US', { maximumFractionDigits: 2 })) : '?';
+          if (!validStep) {
+            stepSum.textContent = 'Delivery & increments: Check input';
+          } else if (validRepDeliv && validCartonDeliv && repDeliv === 0 && cartonDeliv === 0) {
+            stepSum.textContent = `Delivery & increments: ${fmtCurrNbsp(m.curr, '0')} · ${step}-box increments above minimum`;
+          } else {
+            stepSum.textContent = `Delivery: ${repDDisp} / ${carDDisp} · ${step}-box increments above minimum`;
+          }
+        }
+        const hasDeliveryCharges = validRepDeliv && validCartonDeliv && (repDeliv > 0 || cartonDeliv > 0);
+        if (rightFreightFoot) {
+          rightFreightFoot.textContent = hasDeliveryCharges
+            ? 'Pre-tax · incl. delivery entered on left'
+            : 'Pre-tax · add optional delivery on left';
+        }
+
+        const skuShort = { gloves: 'Gloves', masks: 'Masks', pouches: 'Pouches', strips: 'Rapid Tests' }[itemKey] || 'Consumables';
+
+        const setFieldErr = (id, msg) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          el.hidden = !msg;
+          el.textContent = msg || '';
+        };
+        setFieldErr('diPriceErr', validPrice ? '' : 'Enter > 0 (up to 2 decimals, e.g. 21.40)');
+        setFieldErr('diBoxesErr', validBoxes ? '' : 'Enter > 0 (up to 2 decimals, e.g. 0.5 or 80)');
+        setFieldErr('diFloorErr', validFloor ? '' : 'Enter > 0 (up to 2 decimals, e.g. 13.80)');
+        setFieldErr('diMoqErr', validMoq ? '' : 'Enter whole number >= 1 (e.g. 100)');
+        setFieldErr('diStepErr', validStep ? '' : 'Enter whole number >= 1 (e.g. 10)');
+        setFieldErr('diRepDelivErr', validRepDeliv ? '' : 'Enter >= 0 (up to 2 decimals)');
+        setFieldErr('diCartonDelivErr', validCartonDeliv ? '' : 'Enter >= 0 (up to 2 decimals)');
+        if (!validStep || !validRepDeliv || !validCartonDeliv) {
+          const advDet = document.getElementById('diAdvStepDet');
+          if (advDet) advDet.open = true;
+        }
+        if (!validPrice || !validBoxes || !validFloor || !validMoq || !validStep || !validRepDeliv || !validCartonDeliv) {
+          repStamp.textContent = '—';
+          floorStamp.textContent = '—';
+          const badFields = [];
+          if (!validPrice) badFields.push('Rep Price');
+          if (!validBoxes) badFields.push('Boxes/Month');
+          if (!validFloor) badFields.push('Carton Price');
+          if (!validMoq) badFields.push('Carton MOQ');
+          if (!validStep) badFields.push('Order Step');
+          if (!validRepDeliv) badFields.push('Rep Delivery');
+          if (!validCartonDeliv) badFields.push('Carton Delivery');
+          if (priceIn) priceIn.setAttribute('aria-invalid', String(!validPrice));
+          if (boxesIn) boxesIn.setAttribute('aria-invalid', String(!validBoxes));
+          if (floorIn) floorIn.setAttribute('aria-invalid', String(!validFloor));
+          if (moqIn) moqIn.setAttribute('aria-invalid', String(!validMoq));
+          if (stepIn) stepIn.setAttribute('aria-invalid', String(!validStep));
+          if (repDelivIn) repDelivIn.setAttribute('aria-invalid', String(!validRepDeliv));
+          if (cartonDelivIn) cartonDelivIn.setAttribute('aria-invalid', String(!validCartonDeliv));
+          if (spreadLeft && spreadRight && spreadBase && spreadGap) {
+            spreadLeft.textContent = `Fix ${badFields.join(', ')}`;
+            spreadRight.textContent = 'Paused';
+            spreadBase.style.width = '0%';
+            spreadGap.style.width = '0%';
+          }
+          if (paybackVal) paybackVal.textContent = `Paused — fix ${badFields.join(', ')}`;
+          stampBox.className = 'di-stamp-box di-stamp-warn';
+          if (cobaltMark) cobaltMark.textContent = 'CHECK INPUT';
+          savingsOut.className = 'di-stamp-big';
+          savingsOut.style.color = 'var(--di-ink)';
+          savingsOut.textContent = 'INPUT NEEDED';
+          const mobLiveMain = document.getElementById('diMobLiveMain');
+          const mobLiveSub = document.getElementById('diMobLiveSub');
+          if (mobLiveMain) mobLiveMain.textContent = 'PAUSED — CHECK INPUT';
+          if (mobLiveSub) mobLiveSub.textContent = `Fix ${badFields.join(', ')} above`;
+          const evidShelfErr = document.getElementById('diEvidShelf');
+          if (evidShelfErr) evidShelfErr.textContent = 'Verify remaining expiry exceeds your wholesale coverage window before committing to MOQ.';
+          savingsSub.textContent = `Fix ${badFields.join(', ')} (prices & boxes: > 0 up to 2 decimals; MOQ & step: whole integer >= 1).`;
+          const preservedRows = [];
+          if (validFloor) preservedRows.push([customFloorPrice ? 'Your carton quote' : 'Assumed carton floor', `${fmtCurrNbsp(m.curr, flr.toFixed(2))} / box`]);
+          else preservedRows.push(['Carton price', 'Invalid — enter > 0 (max 2 decimals)']);
+          if (validFloor && validMoq) {
+            const customCash = (flr * moq).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+            preservedRows.push([slot.moqEdited ? 'Your MOQ & upfront' : 'Assumed MOQ & upfront', `${moq} bx · ${fmtCurrNbsp(m.curr, customCash)}`]);
+          } else if (validMoq) {
+            preservedRows.push([slot.moqEdited ? 'Your MOQ' : 'Assumed MOQ', `${moq} boxes (upfront paused)`]);
+          } else {
+            preservedRows.push(['Carton MOQ', 'Invalid — enter whole number >= 1']);
+          }
+          if (validMoq && validBoxes) {
+            const mMoq = moq / qty;
+            const cov = mMoq <= 2.5 ? `~${(mMoq * 4.33).toFixed(1)} wk stock` : `${mMoq.toFixed(1)} mo stock`;
+            preservedRows.push(['Single-MOQ stock coverage', cov]);
+          }
+          renderFacts(preservedRows);
+          return;
+        }
+        [priceIn, boxesIn, floorIn, moqIn, stepIn, repDelivIn, cartonDelivIn].forEach(el => { if (el) el.removeAttribute('aria-invalid'); });
+        savingsOut.style.color = '';
+
+        const diff = cur - flr;
+        const annualExact = diff * qty * 12;
+        const pctExact = flr > 0 ? (diff / flr) * 100 : 0;
+        const absPctRaw = Math.abs(pctExact);
+        const absPctDispEarly = absPctRaw < 0.1 ? '<0.1' : (absPctRaw < 1 ? absPctRaw.toFixed(1) : String(Math.round(absPctRaw)));
+        const pctSigned = Math.abs(diff) < 1e-9 ? '0%' : (diff > 0 ? `+${absPctDispEarly}%` : `-${absPctDispEarly}%`);
+        if (repStickerLbl) {
+          const repPrefix = slot.priceEdited ? 'YOUR REP' : 'REP QUOTE';
+          repStickerLbl.textContent = Math.abs(diff) < 1e-9
+            ? `${repPrefix} · MATCHES FLOOR`
+            : (diff > 0 ? `${repPrefix} · ${pctSigned} OVER FLOOR` : `${repPrefix} · ${pctSigned} VS FLOOR`);
+        }
+        if (floorStickerLbl) floorStickerLbl.textContent = slot.floorEdited ? 'YOUR CARTON · BASE' : 'CARTON FLOOR · BASE';
+        repStamp.textContent = `${fmtCurrNbsp(m.curr, cur.toFixed(2))} / bx`;
+        floorStamp.textContent = `${fmtCurrNbsp(m.curr, flr.toFixed(2))} / bx`;
+        if (pulse) {
+          repSticker.classList.remove('di-gun-stamped');
+          void repSticker.offsetWidth;
+          repSticker.classList.add('di-gun-stamped');
+        }
+
+        const hasUserPrice = slot.priceEdited;
+        const hasUserBoxes = slot.boxesEdited;
+        const isPureExample = !hasUserPrice && !hasUserBoxes && !customAnyBaseline;
+        const monthsToMoq = moq / qty;
+        const moqExceedsYear = moq > qty * 12;
+        const wksCover = (monthsToMoq * 4.33).toFixed(1);
+        const coverageTxt = monthsToMoq <= 2.5 ? `${wksCover} wk stock` : `${monthsToMoq.toLocaleString('en-US', { maximumFractionDigits: 1 })} mo stock`;
+        const cadenceTxt = `${coverageTxt} for ${moq} boxes${slot.moqEdited ? ' (your MOQ)' : ''}`;
+        const floorBasisWord = customFloorPrice ? 'your carton quote' : `our assumed ${market} floor`;
+
+        const singleBadge = moqExceedsYear
+          ? 'ANNUALIZED UNIT GAP · MOQ > 1 YR USAGE'
+          : (isPureExample ? 'ANNUAL GAP · EXAMPLE' : 'ANNUAL GAP · CUSTOM');
+        const subjectPhrase = hasUserPrice
+          ? (hasUserBoxes ? 'Your pre-tax rep quote' : `Your pre-tax rep quote (${qty} boxes/mo)`)
+          : (hasUserBoxes ? `Assumed rep quote (${fmtCurrNbsp(m.curr, cur.toFixed(2))}) at ${qty} boxes/mo` : 'Assumed rep quote');
+
+        const moqCashNum = flr * moq;
+        const moqCash = moqCashNum.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+        const annualDisp = Number.isInteger(Math.round(annualExact * 100) / 100)
+          ? Math.round(annualExact).toLocaleString('en-US')
+          : annualExact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+        if (spreadLeft && spreadRight && spreadBase && spreadGap) {
+          const flrMeterLbl = customFloorPrice ? 'Your carton' : 'Carton floor';
+          const repMeterLbl = hasUserPrice ? 'Your rep' : 'Rep quote';
+          if (diff > 0) {
+            const rawBasePct = (flr / cur) * 100;
+            const rawGapPct = 100 - rawBasePct;
+            spreadLeft.textContent = `${flrMeterLbl}: ${fmtCurrNbsp(m.curr, flr.toFixed(2))}/bx`;
+            spreadRight.textContent = `${repMeterLbl}: ${fmtCurrNbsp(m.curr, cur.toFixed(2))}/bx`;
+            spreadBase.style.background = '';
+            spreadGap.style.background = '';
+            spreadBase.style.width = `${Math.max(0, Math.min(100, rawBasePct)).toFixed(2)}%`;
+            spreadGap.style.width = `${Math.max(0, Math.min(100, rawGapPct)).toFixed(2)}%`;
+          } else if (diff < 0) {
+            const repRatioPct = (cur / flr) * 100;
+            const belowMarginPct = 100 - repRatioPct;
+            spreadLeft.textContent = `${repMeterLbl}: ${fmtCurrNbsp(m.curr, cur.toFixed(2))}/bx (${Math.round(repRatioPct)}% of floor)`;
+            spreadRight.textContent = `${flrMeterLbl}: ${fmtCurrNbsp(m.curr, flr.toFixed(2))}/bx`;
+            spreadBase.style.background = '#047857';
+            spreadGap.style.background = '#CBD5E1';
+            spreadBase.style.width = `${Math.max(0, Math.min(100, repRatioPct)).toFixed(2)}%`;
+            spreadGap.style.width = `${Math.max(0, Math.min(100, belowMarginPct)).toFixed(2)}%`;
+          } else {
+            spreadLeft.textContent = `${flrMeterLbl}: ${fmtCurrNbsp(m.curr, flr.toFixed(2))}/bx`;
+            spreadRight.textContent = `${repMeterLbl}: ${fmtCurrNbsp(m.curr, cur.toFixed(2))}/bx (matches)`;
+            spreadBase.style.background = '';
+            spreadGap.style.background = '';
+            spreadBase.style.width = '100%';
+            spreadGap.style.width = '0%';
+          }
+        }
+        const repOrderBoxes = Math.ceil(qty);
+        const repCovMo = repOrderBoxes / qty;
+        const repCovTxt = repCovMo <= 2.5
+          ? `${(repCovMo * 4.33).toFixed(1)} weeks`
+          : `${repCovMo.toLocaleString('en-US', { maximumFractionDigits: 1 })} months`;
+        const repIsWholeBoxRounded = Math.abs(repOrderBoxes - qty) > 1e-9;
+        const repMoGoods = cur * repOrderBoxes;
+        const repMoSpend = repMoGoods + repDeliv;
+        const repAvgMoCost = cur * qty + repDeliv;
+        const boxesForMonth = qty <= moq ? moq : (moq + Math.ceil((qty - moq) / step) * step);
+        const cartonMoGoods = flr * boxesForMonth;
+        const cartonMoCash = cartonMoGoods + cartonDeliv;
+        const extraCash = cartonMoCash - repMoSpend;
+        const pricedCovMo = boxesForMonth / qty;
+        const pricedCovTxt = pricedCovMo <= 2.5
+          ? `${(pricedCovMo * 4.33).toFixed(1)} weeks`
+          : `${pricedCovMo.toLocaleString('en-US', { maximumFractionDigits: 1 })} months`;
+        const orderExceedsYear = boxesForMonth > qty * 12;
+        const repMoStr = fmtCurrNbsp(m.curr, repMoSpend.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+        const repAvgStr = fmtCurrNbsp(m.curr, repAvgMoCost.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+        const repDelivTag = repDeliv > 0 ? ` incl. ${fmtCurrNbsp(m.curr, repDeliv.toFixed(2))} monthly delivery (assumes 1 rep delivery/mo)` : '';
+        const cartonDelivTag = cartonDeliv > 0 ? ` (incl. ${fmtCurrNbsp(m.curr, cartonDeliv.toFixed(2))} delivery/order)` : '';
+        const repOrderTag = repIsWholeBoxRounded
+          ? `the first whole-box rep order (${repOrderBoxes} bx = ${repCovTxt} stock, ${repMoStr}${repDelivTag}; avg ${repAvgStr}/mo)`
+          : `one month of rep orders (${repOrderBoxes} bx = 1 mo stock, ${repMoStr}${repDelivTag})`;
+        const cartonMoStr = fmtCurrNbsp(m.curr, cartonMoCash.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+        if (paybackVal) {
+          const orderPhrase = boxesForMonth > moq
+            ? `Month-1 wholesale order (${boxesForMonth} boxes, ${step}-box step above ${moq}-box MOQ)${cartonDelivTag}`
+            : `One ${moq}-box minimum order${cartonDelivTag}`;
+          function addMono(txt) {
+            const sp = document.createElement('span');
+            sp.className = 'di-payback-num';
+            sp.textContent = txt;
+            return sp;
+          }
+          paybackVal.textContent = '';
+          if (Math.abs(extraCash) < 0.005) {
+            paybackVal.append(
+              document.createTextNode(`${orderPhrase} costs `),
+              addMono(cartonMoStr),
+              document.createTextNode(` upfront — matching ${repOrderTag} for `),
+              addMono(pricedCovTxt),
+              document.createTextNode(` of stock.`)
+            );
+          } else if (extraCash > 0) {
+            const extraStr = fmtCurrNbsp(m.curr, extraCash.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+            paybackVal.append(
+              document.createTextNode(`${orderPhrase} costs `),
+              addMono(cartonMoStr),
+              document.createTextNode(` upfront — `),
+              addMono(extraStr),
+              document.createTextNode(` more than ${repOrderTag}, covering `),
+              addMono(pricedCovTxt),
+              document.createTextNode(` of stock.`)
+            );
+          } else {
+            const lessStr = fmtCurrNbsp(m.curr, Math.abs(extraCash).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }));
+            paybackVal.append(
+              document.createTextNode(`${orderPhrase} costs `),
+              addMono(cartonMoStr),
+              document.createTextNode(` upfront — `),
+              addMono(lessStr),
+              document.createTextNode(` less than ${repOrderTag}, covering `),
+              addMono(pricedCovTxt),
+              document.createTextNode(` of stock.`)
+            );
+          }
+        }
+
+        const repProv = hasUserPrice ? `your ${fmtCurrNbsp(m.curr, cur.toFixed(2))} rep quote` : `assumed ${fmtCurrNbsp(m.curr, cur.toFixed(2))} rep quote`;
+        const flrProv = customFloorPrice ? `your ${fmtCurrNbsp(m.curr, flr.toFixed(2))} carton quote` : `assumed ${fmtCurrNbsp(m.curr, flr.toFixed(2))} carton floor`;
+        const bothUserQuotes = hasUserPrice && customFloorPrice;
+        const absPct = Math.abs(pctExact);
+        const absPctDisp = absPct < 0.1 ? '<0.1' : (absPct < 1 ? absPct.toFixed(1) : String(Math.round(absPct)));
+        const signedPctTag = diff > 0
+          ? `+${absPctDisp}% OVER CARTON`
+          : (diff < 0 ? `-${absPctDisp}% BELOW CARTON` : `0% AT CARTON`);
+        const provTag = bothUserQuotes
+          ? 'YOUR QUOTES'
+          : (hasUserPrice ? 'YOUR REP VS MODELED FLOOR' : (customFloorPrice ? 'MODELED REP VS YOUR CARTON' : 'MODELED EXAMPLE'));
+        const outlayExceedsAnnual = cartonMoCash > annualExact;
+        const basisCell = document.getElementById('diBasisCell');
+        if (basisCell) {
+          basisCell.textContent = customFloorPrice && slot.moqEdited
+            ? 'Your Quote & MOQ'
+            : (customFloorPrice ? 'Your Carton Quote' : (slot.moqEdited ? 'Your MOQ · Est.' : 'Dec 2026 Baseline'));
+        }
+
+        const mobProvLabel = bothUserQuotes
+          ? 'YOUR QUOTES'
+          : (hasUserPrice ? 'VS ASSUMED CARTON' : (customFloorPrice ? 'ASSUMED REP VS YOUR CARTON' : 'SCENARIO'));
+        const shortCovTxt = pricedCovMo <= 2.5
+          ? `${(pricedCovMo * 4.33).toFixed(1)}\u00A0wk`
+          : `${pricedCovMo.toLocaleString('en-US', { maximumFractionDigits: 1 })}\u00A0mo`;
+        const mobRepPhrase = repOrderBoxes !== qty
+          ? `${repOrderBoxes}-box whole-box ${hasUserPrice ? 'rep purchase' : 'modeled rep purchase'} (${repMoStr}; avg ${repAvgStr}/mo)`
+          : `${repMoStr} ${hasUserPrice ? 'for one month from your rep' : 'modeled monthly rep spend'}`;
+        const repBaseShort = repIsWholeBoxRounded
+          ? `first whole-box rep order (${repOrderBoxes} bx = ${repCovTxt})`
+          : `1-mo rep order (${repOrderBoxes} bx)`;
+        const mobCashDeltaTxt = Math.abs(extraCash) < 0.005
+          ? `matches ${repBaseShort}`
+          : (extraCash < 0
+            ? `${fmtCurrNbsp(m.curr, Math.abs(extraCash).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }))} less upfront`
+            : `${fmtCurrNbsp(m.curr, extraCash.toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 2 }))} more upfront`);
+        const covComparisonSuffix = repIsWholeBoxRounded
+          ? ` (${repCovTxt})`
+          : ' (1 mo)';
+        const cashCompareSummary = Math.abs(extraCash) < 0.005
+          ? `${boxesForMonth}-bx wholesale ${cartonMoStr} (${pricedCovTxt}) matches ${repOrderBoxes}-bx rep ${repMoStr}${covComparisonSuffix}`
+          : `${boxesForMonth}-bx wholesale ${cartonMoStr} (${pricedCovTxt}) vs ${repOrderBoxes}-bx rep ${repMoStr}${covComparisonSuffix} — ${mobCashDeltaTxt}`;
+        const evidShelf = document.getElementById('diEvidShelf');
+        if (evidShelf) {
+          evidShelf.textContent = `Verify remaining expiry exceeds your wholesale coverage window (above: ${pricedCovTxt} for ${boxesForMonth} boxes at ${qty} bx/mo) before committing to MOQ.`;
+        }
+        const absAnnualExact = Math.abs(annualExact);
+        const annualAmtTxt = (absAnnualExact > 0 && absAnnualExact < 0.01)
+          ? `<${fmtCurrNbsp(m.curr, '0.01')}`
+          : fmtCurrNbsp(
+              m.curr,
+              Number.isInteger(Math.round(absAnnualExact * 100) / 100)
+                ? Math.round(absAnnualExact).toLocaleString('en-US')
+                : absAnnualExact.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
+            );
+        const plainVerdictHeadline = diff > 0
+          ? `${annualAmtTxt}/yr more via rep (${pctSigned})`
+          : (diff < 0
+            ? `${annualAmtTxt}/yr below wholesale (${pctSigned})`
+            : `Matches wholesale floor (0%)`);
+        const mobLiveMain = document.getElementById('diMobLiveMain');
+        const mobLiveSub = document.getElementById('diMobLiveSub');
+        const mobBasisTag = `${mobProvLabel} · ${hasDeliveryCharges ? 'upfront incl. deliv; annual gap pre-freight' : 'pre-tax & freight'}`;
+        if (mobLiveMain) {
+          if (orderExceedsYear) {
+            mobLiveMain.style.color = '#B45309';
+            mobLiveMain.textContent = `OVERSTOCK (>1 yr · verify shelf life): ${boxesForMonth}-bx (${pricedCovTxt}) · ${diff > 0 ? `${annualAmtTxt}/yr rep gap` : plainVerdictHeadline}`;
+          } else {
+            mobLiveMain.style.color = '';
+            mobLiveMain.textContent = diff > 0
+              ? `${annualAmtTxt}/yr rep gap (${pctSigned}) · ${mobCashDeltaTxt}`
+              : `${plainVerdictHeadline} · ${mobCashDeltaTxt}`;
+          }
+        }
+        if (mobLiveSub) {
+          mobLiveSub.textContent = `${boxesForMonth}-bx wholesale ${cartonMoStr} (${pricedCovTxt}) vs ${repOrderBoxes}-bx ${repIsWholeBoxRounded ? `rep (${repCovTxt})` : '1-mo rep'} ${repMoStr} · ${mobBasisTag}`;
+        }
+        const deskBadge = orderExceedsYear
+          ? 'OVERSTOCK RISK · ORDER > 1 YR USAGE'
+          : (isPureExample ? `ANNUAL REP GAP · MODELED EXAMPLE` : `ANNUAL REP GAP · CUSTOM`);
+        if (diff > 0) {
+          stampBox.className = orderExceedsYear ? 'di-stamp-box di-stamp-warn' : 'di-stamp-box';
+          if (cobaltMark) cobaltMark.textContent = deskBadge;
+          savingsOut.className = 'di-stamp-big';
+          savingsOut.textContent = plainVerdictHeadline;
+          const yrWarn = orderExceedsYear
+            ? `${cashCompareSummary}. Order exceeds 12-mo usage (${(qty * 12).toFixed(2)} bx/yr — verify shelf-life).`
+            : `${cashCompareSummary} (${hasDeliveryCharges ? 'upfront incl. delivery; unit gap pre-freight' : 'before tax & freight'}).`;
+          savingsSub.textContent = yrWarn;
+        } else {
+          const underPerBox = Math.abs(diff);
+          stampBox.className = 'di-stamp-box di-stamp-ok';
+          if (cobaltMark) cobaltMark.textContent = orderExceedsYear ? 'OVERSTOCK RISK · AT/BELOW FLOOR' : (underPerBox === 0 ? 'AT CARTON FLOOR' : 'BELOW CARTON FLOOR');
+          savingsOut.className = 'di-stamp-big di-stamp-ok';
+          savingsOut.textContent = plainVerdictHeadline;
+          const yrWarnBelow = orderExceedsYear ? ` Warning: order (${pricedCovTxt}) exceeds 12-mo usage.` : '';
+          savingsSub.textContent = `${cashCompareSummary}.${yrWarnBelow}`;
+        }
+
+        const moExact = diff * qty;
+        const moAbs = Math.abs(moExact);
+        const moDecs = (moAbs > 0 && moAbs < 0.01) ? 4 : 2;
+        const moFmt = moAbs.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: moDecs });
+        const moLabel = diff >= 0 ? 'Monthly unit-price gap' : 'Below floor each month';
+        const moVal = diff >= 0 ? `+${fmtCurrNbsp(m.curr, moFmt)} / mo` : `-${fmtCurrNbsp(m.curr, moFmt)} / mo`;
+        const repRowVal = repIsWholeBoxRounded
+          ? `${repMoStr} (${repOrderBoxes} bx = ${repCovTxt}${repDeliv > 0 ? ' + deliv' : ''}) · avg ${repAvgStr}/mo`
+          : `${repMoStr} / mo (${repOrderBoxes} bx${repDeliv > 0 ? ' + deliv' : ''})`;
+        const perBoxDiffStr = Math.abs(diff) < 1e-9
+          ? `${fmtCurrNbsp(m.curr, '0.00')} / box (0% — matches carton)`
+          : (diff > 0
+            ? `+${fmtCurrNbsp(m.curr, diff.toFixed(2))} / box (+${absPctDisp}%)`
+            : `-${fmtCurrNbsp(m.curr, Math.abs(diff).toFixed(2))} / box (-${absPctDisp}%)`);
+        const delivNoteRow = hasDeliveryCharges
+          ? [['Entered delivery', `Rep ${fmtCurrNbsp(m.curr, repDeliv.toFixed(2))}/mo (1/mo) · Carton ${fmtCurrNbsp(m.curr, cartonDeliv.toFixed(2))}/order`]]
+          : [];
+        renderFacts([
+          ['Per-box spread (pre-freight)', perBoxDiffStr],
+          [moLabel, moVal],
+          [boxesForMonth > moq ? `1st wholesale order (${boxesForMonth} bx${cartonDeliv > 0 ? ' + deliv' : ''})` : `MOQ upfront (${moq} bx${cartonDeliv > 0 ? ' + deliv' : ''})`, cartonMoStr],
+          [hasUserPrice ? (repIsWholeBoxRounded ? '1st whole-box rep order' : 'Your rep spend') : (repIsWholeBoxRounded ? '1st whole-box rep order (est.)' : 'Modeled rep spend'), repRowVal],
+          ...delivNoteRow,
+          ['Stock coverage', repIsWholeBoxRounded ? `Wholesale ${pricedCovTxt} vs ${repOrderBoxes}-bx rep ${repCovTxt}` : pricedCovTxt]
+        ]);
+      }
+
+      function syncHeroIndex() {
+        const lbl = document.getElementById('diHeroMktLbl');
+        if (lbl) lbl.textContent = market === 'MY' ? 'DEC 2026 · MY' : 'DEC 2026 · SG';
+        const map = { diMiniG: 'gloves', diMiniM: 'masks', diMiniP: 'pouches', diMiniT: 'strips' };
+        Object.keys(map).forEach(id => {
+          const el = document.getElementById(id);
+          if (el) el.textContent = fmtCurrNbsp(ITEMS[map[id]][market].curr, ITEMS[map[id]][market].floor.toFixed(2));
+        });
+        document.querySelectorAll('[data-jump-item]').forEach(btnEl => {
+          btnEl.classList.toggle('di-floor-jump-on', btnEl.dataset.jumpItem === itemKey);
+        });
+        const isMy = market === 'MY';
+        const ph = document.getElementById('diPriceHeadNote');
+        if (ph) ph.textContent = isMy ? 'LOCAL MYR APPROX. · BILLED IN USD · ZERO OBLIGATION' : 'LOCAL SGD APPROX. · BILLED IN USD · ZERO OBLIGATION';
+        const tf1 = document.getElementById('diTabFee1');
+        const tf2 = document.getElementById('diTabFee2');
+        const tf3 = document.getElementById('diTabFee3');
+        if (tf1) tf1.textContent = isMy ? 'USD 19 once (~RM 84)' : 'USD 19 once (~S$25)';
+        if (tf2) tf2.textContent = isMy ? 'USD 29/qtr (~RM 129)' : 'USD 29/qtr (~S$39)';
+        if (tf3) tf3.textContent = isMy ? 'USD 99/mo (~RM 440)' : 'USD 99/mo (~S$133)';
+        if (typeof renderReqCard === 'function') renderReqCard();
+      }
+
+      const specDetEl = document.getElementById('diSpecDet');
+      let lastIsMobileWidth = window.innerWidth <= 560;
+      if (specDetEl) specDetEl.open = !lastIsMobileWidth;
+      window.addEventListener('resize', () => {
+        const nowMobile = window.innerWidth <= 560;
+        if (nowMobile !== lastIsMobileWidth) {
+          lastIsMobileWidth = nowMobile;
+          if (specDetEl) specDetEl.open = !nowMobile;
+        }
+      });
+
+      function renderRefFormulaTable() {
+        const tbody = document.getElementById('diRefTableBody');
+        if (!tbody) return;
+        tbody.textContent = '';
+        const order = [
+          ['G', 'gloves', 'Nitrile Exam Gloves (100/box)'],
+          ['M', 'masks', 'ASTM L3 Surgical Masks (50/box)'],
+          ['P', 'pouches', 'Autoclave Pouches (200/box)'],
+          ['T', 'strips', 'Dengue NS1/Combo Test (25/box)']
+        ];
+        order.forEach(([letter, key, shortName]) => {
+          const it = ITEMS[key];
+          const myLotNum = Number((it.MY.floor * it.MY.moqQty).toFixed(2));
+          const sgLotNum = Number((it.SG.floor * it.SG.moqQty).toFixed(2));
+          const fmtLot = (v) => v.toLocaleString('en-US', Number.isInteger(v) ? { maximumFractionDigits: 0 } : { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+          const tr = document.createElement('tr');
+          const c0 = document.createElement('td');
+          const st = document.createElement('strong'); st.textContent = letter; c0.appendChild(st);
+          const c1 = document.createElement('td'); c1.textContent = shortName;
+          const c2 = document.createElement('td'); c2.textContent = `RM ${fmtLot(myLotNum)} ÷ ${it.MY.moqQty} bx = RM ${it.MY.floor.toFixed(2)}`;
+          const c3 = document.createElement('td'); c3.textContent = `S$${fmtLot(sgLotNum)} ÷ ${it.SG.moqQty} bx = S$${it.SG.floor.toFixed(2)}`;
+          const c4 = document.createElement('td');
+          c4.textContent = it.MY.moqLabel === it.SG.moqLabel
+            ? `${it.MY.moqLabel} · step ${it.MY.stepQty} bx`
+            : `MY: ${it.MY.moqLabel} (step ${it.MY.stepQty}) / SG: ${it.SG.moqLabel} (step ${it.SG.stepQty})`;
+          tr.append(c0, c1, c2, c3, c4);
+          tbody.appendChild(tr);
+        });
+      }
+      renderRefFormulaTable();
+
+      function selectDrawer(targetItem) {
+        if (itemKey === targetItem) return;
+        document.querySelectorAll('.di-tab').forEach(t => {
+          const on = t.dataset.item === targetItem;
+          t.classList.toggle('di-tab-active', on);
+          t.setAttribute('aria-pressed', String(on));
+        });
+        itemKey = targetItem;
+        const cardEl = document.getElementById('diSpecimenCard');
+        if (cardEl) {
+          cardEl.classList.remove('di-card-pull');
+          void cardEl.offsetWidth;
+          cardEl.classList.add('di-card-pull');
+        }
+        document.querySelectorAll('[data-jump-item]').forEach(btnEl => {
+          btnEl.classList.toggle('di-floor-jump-on', btnEl.dataset.jumpItem === targetItem);
+        });
+        syncInputsFromSlot();
+      }
+      document.querySelectorAll('.di-tab').forEach(tab => {
+        tab.addEventListener('click', () => selectDrawer(tab.dataset.item));
+      });
+      document.querySelectorAll('[data-jump-item]').forEach(btnEl => {
+        btnEl.addEventListener('click', () => {
+          selectDrawer(btnEl.dataset.jumpItem);
+          const cardEl = document.getElementById('diSpecimenCard');
+          if (cardEl) cardEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        });
+      });
+
+      const myBtn = document.getElementById('diMyBtn');
+      const sgBtn = document.getElementById('diSgBtn');
+      myBtn.addEventListener('click', () => {
+        if (market === 'MY') return;
+        market = 'MY';
+        myBtn.classList.add('di-mkt-btn-on'); myBtn.setAttribute('aria-pressed', 'true');
+        sgBtn.classList.remove('di-mkt-btn-on'); sgBtn.setAttribute('aria-pressed', 'false');
+        syncHeroIndex();
+        syncInputsFromSlot();
+      });
+      sgBtn.addEventListener('click', () => {
+        if (market === 'SG') return;
+        market = 'SG';
+        sgBtn.classList.add('di-mkt-btn-on'); sgBtn.setAttribute('aria-pressed', 'true');
+        myBtn.classList.remove('di-mkt-btn-on'); myBtn.setAttribute('aria-pressed', 'false');
+        syncHeroIndex();
+        syncInputsFromSlot();
+      });
+      priceIn.addEventListener('input', () => {
+        const s = activeSlot(); s.price = priceIn.value; s.priceEdited = true; calc(true);
+      });
+      boxesIn.addEventListener('input', () => {
+        const s = activeSlot(); s.boxes = boxesIn.value; s.boxesEdited = true; calc(true);
+      });
+      if (floorIn) {
+        floorIn.addEventListener('input', () => {
+          const s = activeSlot(); s.floor = floorIn.value; s.floorEdited = true; calc(false);
+        });
+      }
+      if (moqIn) {
+        moqIn.addEventListener('input', () => {
+          const s = activeSlot(); s.moq = moqIn.value; s.moqEdited = true; calc(false);
+        });
+      }
+      if (stepIn) {
+        stepIn.addEventListener('input', () => {
+          const s = activeSlot(); s.step = stepIn.value; s.stepEdited = true; calc(false);
+        });
+      }
+      if (repDelivIn) {
+        repDelivIn.addEventListener('input', () => {
+          const s = activeSlot(); s.repDeliv = repDelivIn.value; s.delivEdited = true; calc(false);
+        });
+      }
+      if (cartonDelivIn) {
+        cartonDelivIn.addEventListener('input', () => {
+          const s = activeSlot(); s.cartonDeliv = cartonDelivIn.value; s.delivEdited = true; calc(false);
+        });
+      }
+      if (resetFloorBtn) {
+        resetFloorBtn.addEventListener('click', () => {
+          const m = ITEMS[itemKey][market];
+          const s = activeSlot();
+          s.floor = m.floor.toFixed(2);
+          s.moq = String(m.moqQty);
+          s.step = String(m.stepQty || 10);
+          s.repDeliv = '0';
+          s.cartonDeliv = '0';
+          s.floorEdited = false;
+          s.moqEdited = false;
+          s.stepEdited = false;
+          s.delivEdited = false;
+          if (floorIn) floorIn.value = s.floor;
+          if (moqIn) moqIn.value = s.moq;
+          if (stepIn) stepIn.value = s.step;
+          if (repDelivIn) repDelivIn.value = s.repDeliv;
+          if (cartonDelivIn) cartonDelivIn.value = s.cartonDeliv;
+          calc(false);
+        });
+      }
+
+      const instantSheet = document.getElementById('diInstantSheet');
+      const toggleSheetBtn = document.getElementById('diToggleTableBtn');
+      function setSheetOpen(open) {
+        instantSheet.hidden = !open;
+        toggleSheetBtn.setAttribute('aria-expanded', String(open));
+        toggleSheetBtn.textContent = open ? 'Hide 4-SKU Formulas ▴' : 'Show 4-SKU Formulas ▾';
+      }
+      toggleSheetBtn.addEventListener('click', () => {
+        const nextOpen = instantSheet.hidden;
+        setSheetOpen(nextOpen);
+        if (nextOpen) instantSheet.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      });
+      document.getElementById('diCloseSheetBtn').addEventListener('click', () => {
+        setSheetOpen(false);
+        toggleSheetBtn.focus();
+      });
+
+      function downloadBenchmarkCsv() {
+        const order = [['G', 'gloves'], ['M', 'masks'], ['P', 'pouches'], ['T', 'strips']];
+        const rows = ['Drawer,SKU,MY_Scenario_Floor_RM,MY_MOQ_Boxes,MY_Order_Lot,MY_Step_Boxes,MY_Lot_Total_RM,SG_Scenario_Floor_SGD,SG_MOQ_Boxes,SG_Order_Lot,SG_Step_Boxes,SG_Lot_Total_SGD,Basis'];
+        order.forEach(([letter, key]) => {
+          const it = ITEMS[key];
+          const myTot = (it.MY.floor * it.MY.moqQty).toFixed(2);
+          const sgTot = (it.SG.floor * it.SG.moqQty).toFixed(2);
+          rows.push([
+            letter,
+            `"${it.title}"`,
+            it.MY.floor.toFixed(2),
+            it.MY.moqQty,
+            `"${it.MY.moqLabel}"`,
+            it.MY.stepQty,
+            myTot,
+            it.SG.floor.toFixed(2),
+            it.SG.moqQty,
+            `"${it.SG.moqLabel}"`,
+            it.SG.stepQty,
+            sgTot,
+            '"Dec 2026 modeled editorial scenario (not observed supplier quote), pre-tax & freight"'
+          ].join(','));
+        });
+        const csv = rows.join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'dispensaryindex-2026-my-sg-modeled-scenarios.csv';
+        a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      document.getElementById('diTier0CsvBtn').addEventListener('click', downloadBenchmarkCsv);
+
+      const GATEWAY = 'https://metrics.mutafy.com';
+      const tierSel = document.getElementById('diTierSelect');
+      const emailIn = document.getElementById('diLeadEmail');
+      const reqChop = document.getElementById('diReqChop');
+      const reqCode = document.getElementById('diReqCode');
+      const reqPrice = document.getElementById('diReqPrice');
+      const reqTitle = document.getElementById('diReqTitle');
+      const reqWho = document.getElementById('diReqWho');
+      const reqDesc = document.getElementById('diReqDesc');
+      const reqBilling = document.getElementById('diReqBilling');
+      const slipTitle = document.getElementById('diSlipTitle');
+      const slipTerms = document.getElementById('diSlipTerms');
+      const csvBtnEl = document.getElementById('diTier0CsvBtn');
+      const btn = document.getElementById('diLeadBtn');
+      const REQ_SPECS = {
+        tier0_floor_sheet: {
+          chop: '00', code: 'RX-00',
+          priceMy: 'Free (USD 0)', priceSg: 'Free (USD 0)',
+          who: 'Best for: solo GP or dental buyers checking whether rep quotes are above carton floors',
+          title: 'Anonymous Comparator, CSV & Quarterly Alerts',
+          desc: 'Compare all 4 clinic consumables locally and download the 2026 MY/SG modeled scenario CSV instantly without giving an email, or file your clinic email on the slip for quarterly scenario alerts.',
+          billing: 'Instant browser CSV download requires zero email; optional quarterly email alerts carry no fee.',
+          termsShort: 'Terms: Optional quarterly email alerts; unsubscribe anytime by reply.',
+          slip: 'REQUISITION SLIP · RX-00 QUARTERLY ALERTS',
+          cta: 'File Alert Request',
+          showCsv: true
+        },
+        tier1_research_19: {
+          chop: '01', code: 'RX-01',
+          priceMy: 'USD 19 once (~RM 84)', priceSg: 'USD 19 once (~S$25)',
+          who: 'Best for: single clinics buying their own cartons directly from licensed distributors · One-time setup',
+          title: 'Distributor Shortlist + RFQ Script',
+          desc: 'Curated MDA/HSA-licensed MY & SG wholesale distributor shortlist for gloves, masks, pouches, and dengue kits plus ready-to-send carton RFQ script.',
+          billing: 'Billing terms: Submit inquiry now ($0 today); we reply with a USD 19 one-time payment link (non-renewing) and deliver the shortlist within 24 hours of payment.',
+          termsShort: 'Terms: One-time USD 19 fee (non-renewing, $0 charged today).',
+          slip: 'REQUISITION SLIP · RX-01 SHORTLIST INQUIRY',
+          cta: 'Request Shortlist ($0 Today)',
+          showCsv: false
+        },
+        tier2_gpo_pool: {
+          chop: '02', code: 'RX-02',
+          priceMy: 'USD 29/qtr (~USD 9.67/mo · ~RM 129/qtr)', priceSg: 'USD 29/qtr (~USD 9.67/mo · ~S$39/qtr)',
+          who: 'Best for: clinics wanting carton rates without holding 100+ boxes solo · ~USD 9.67/mo billed quarterly',
+          title: 'Quarterly Clinic GPO Pool Seat',
+          desc: 'Pool monthly volume with nearby GP and dental clinics to unlock carton pricing without holding 100+ boxes solo.',
+          billing: 'Billing terms: USD 29/qtr seat fee begins only after you approve your first quarterly pooled rate; renews quarterly until cancelled — email cancel anytime before the next quarter billing date with zero penalty (separate from supplier stock invoices).',
+          termsShort: 'Renewal & cancel: $0 today; after you approve your 1st pooled rate, renews quarterly at USD 29/qtr. Cancel anytime by email before next quarter billing with no penalty.',
+          slip: 'REQUISITION SLIP · RX-02 GPO POOL SEAT',
+          cta: 'Request Pool Seat ($0 Today)',
+          showCsv: false
+        },
+        tier3_watchdog_99: {
+          chop: '03', code: 'RX-03',
+          priceMy: 'USD 99/mo (~RM 440/mo)', priceSg: 'USD 99/mo (~S$133/mo)',
+          who: 'Best for: 3+ branch GP or dental groups auditing supplier price creep every month · USD 99/mo',
+          title: 'Multi-Branch Invoice Price-Creep Watchdog',
+          desc: 'Monthly line-item audit returned within 48 hours of statement upload, flagging silent supplier price hikes across GP and dental chains.',
+          billing: 'Billing terms: Submit inquiry now ($0 today) to scope branch count; USD 99/mo begins only after onboarding sign-off and renews monthly (cancel anytime by email before next billing date).',
+          termsShort: 'Renewal & cancel: $0 today; renews monthly at USD 99/mo after sign-off. Cancel anytime by email before next month billing.',
+          slip: 'REQUISITION SLIP · RX-03 BRANCH WATCHDOG',
+          cta: 'Scope Watchdog ($0 Today)',
+          showCsv: false
+        }
+      };
+      function renderReqCard() {
+        const key = (tierSel && tierSel.value) || 'tier0_floor_sheet';
+        const sp = REQ_SPECS[key] || REQ_SPECS.tier0_floor_sheet;
+        if (reqChop) reqChop.textContent = sp.chop;
+        if (reqCode) reqCode.textContent = sp.code;
+        if (reqPrice) reqPrice.textContent = market === 'MY' ? sp.priceMy : sp.priceSg;
+        if (reqTitle) reqTitle.textContent = sp.title;
+        if (reqWho) reqWho.textContent = sp.who;
+        if (reqDesc) reqDesc.textContent = sp.desc;
+        if (reqBilling) reqBilling.textContent = sp.billing;
+        if (slipTitle) slipTitle.textContent = sp.slip;
+        if (slipTerms) slipTerms.textContent = sp.termsShort || '';
+        if (csvBtnEl) csvBtnEl.hidden = !sp.showCsv;
+        if (btn && !btn.disabled) btn.textContent = sp.cta;
+      }
+      let reqSubmitting = false;
+      const reqTabs = Array.from(document.querySelectorAll('[data-req-tier]'));
+      const form = document.getElementById('diLeadForm');
+      const status = document.getElementById('diLeadStatus');
+      const tierStatuses = {};
+      reqTabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+          if (reqSubmitting) return;
+          const tKey = tab.dataset.reqTier;
+          if (tierSel) tierSel.value = tKey;
+          reqTabs.forEach(b => {
+            const on = b === tab;
+            b.classList.toggle('di-req-tab-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          if (status) {
+            const saved = tierStatuses[tKey];
+            status.textContent = saved ? saved.text : '';
+            status.style.color = saved ? saved.color : 'var(--di-ok)';
+          }
+          renderReqCard();
+        });
+      });
+      renderReqCard();
+
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (reqSubmitting) return;
+        const email = emailIn.value.trim();
+        const tier = tierSel.value;
+        reqSubmitting = true;
+        btn.disabled = true;
+        emailIn.disabled = true;
+        reqTabs.forEach(b => { b.disabled = true; });
+        btn.textContent = 'Submitting...';
+        status.textContent = '';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8500);
+        try {
+          const r = await fetch(GATEWAY + '/api/lead', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, product: 'clinic-supply-floor', tier, market, item: itemKey, source: 'dispensaryindex' }),
+            signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && data.ok === true && data.recorded === true);
+          if (!recorded) throw new Error('Unconfirmed response');
+          const tierNames = {
+            tier0_floor_sheet: 'RX-00 Quarterly Scenario Alerts (Free)',
+            tier1_research_19: 'RX-01 Distributor Shortlist Inquiry (USD 19)',
+            tier2_gpo_pool: 'RX-02 Clinic GPO Pool Seat Inquiry (USD 29/qtr)',
+            tier3_watchdog_99: 'RX-03 Multi-Branch Watchdog Inquiry (USD 99/mo)'
+          };
+          const nice = tierNames[tier] || 'Clinic Inquiry';
+          const reqRef = data.id ? `#${data.id}` : 'logged';
+          const emailSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          const nextStep = tier === 'tier0_floor_sheet'
+            ? (emailSt === 'sent' ? `confirmation email sent to ${email}` : `confirmation email ${emailSt} for ${email}`)
+            : (emailSt === 'sent' ? `receipt email sent to ${email}; desk replies manually with payment & delivery details` : `receipt email ${emailSt} for ${email}; desk replies manually with payment & delivery details`);
+          const okMsg = `Recorded (${reqRef}): ${nice} — ${nextStep}.`;
+          tierStatuses[tier] = { text: okMsg, color: 'var(--di-ok)' };
+          if (tierSel.value === tier) {
+            status.style.color = 'var(--di-ok)';
+            status.textContent = okMsg;
+          }
+          emailIn.value = '';
+        } catch {
+          const errMsg = 'Clinic desk unreachable right now. Please retry shortly.';
+          tierStatuses[tier] = { text: errMsg, color: '#B91C1C' };
+          if (tierSel.value === tier) {
+            status.style.color = '#B91C1C';
+            status.textContent = errMsg;
+          }
+        } finally {
+          clearTimeout(t);
+          reqSubmitting = false;
+          btn.disabled = false;
+          emailIn.disabled = false;
+          reqTabs.forEach(b => { b.disabled = false; });
+          renderReqCard();
+        }
+      });
+
+      syncHeroIndex();
+      syncInputsFromSlot();
+    })();
+  </script>
+</body>
+</html>

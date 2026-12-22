@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>KilnCraft — Hand-Finished Walnut NFC &amp; DuitNow Counter Stand</title>
+  <meta name="description" content="Replace cheap acrylic counter signs with a hand-sanded smoked-walnut NFC &amp; DuitNow / Google Review stand. Built strictly to prepaid batch order (zero speculative stock)." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='10' fill='%23231A15'/%3E%3Crect x='9' y='6' width='14' height='20' rx='4' fill='none' stroke='%23D4845A' stroke-width='2.4'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --kc-bg: #231A15;
+      --kc-timber: #30241D;
+      --kc-deep: #18110D;
+      --kc-ink: #F5ECE1;
+      --kc-muted: #C7B6A4;
+      --kc-accent: #D4845A;
+      --kc-border: rgba(212, 132, 90, 0.34);
+      --kc-display: 'Playfair Display', Georgia, serif;
+      --kc-body: 'Lato', sans-serif;
+      --kc-mono: 'DM Mono', monospace;
+    }
+    html, .kc-gallery, .kc-gallery *, .kc-bottom-dock, .kc-bottom-dock * { box-sizing: border-box; }
+    html { background: var(--kc-bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: radial-gradient(circle at 50% 0%, #34261E 0%, #231A15 58%, #19120E 100%);
+      color: var(--kc-ink);
+      font-family: var(--kc-body);
+      font-size: 16px;
+      line-height: 1.6;
+      padding-bottom: 18px;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--kc-accent); }
+    :focus-visible { outline: 2px solid var(--kc-accent); outline-offset: 3px; }
+
+    .kc-gallery {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 40px 22px 36px;
+    }
+
+    .kc-masthead {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 38px;
+    }
+    .kc-atelier-tag {
+      font-family: var(--kc-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--kc-accent);
+      margin-bottom: 12px;
+    }
+    .kc-h1 {
+      font-family: var(--kc-display);
+      font-size: clamp(2.1rem, 4.4vw, 3.45rem);
+      font-weight: 500;
+      line-height: 1.08;
+      margin: 0 0 14px;
+    }
+    .kc-story {
+      margin: 0;
+      color: var(--kc-muted);
+      font-size: 17px;
+    }
+
+    /* Tactile Studio Customizer Showcase */
+    .kc-showcase {
+      background: var(--kc-timber);
+      border: 1px solid var(--kc-border);
+      border-radius: 28px;
+      padding: 30px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      gap: 32px;
+      align-items: center;
+      margin-bottom: 30px;
+    }
+    .kc-pedestal {
+      background: var(--kc-deep);
+      border-radius: 22px;
+      padding: 28px 20px;
+      text-align: center;
+      border: 1px solid rgba(245, 236, 225, 0.08);
+    }
+    .kc-stand-svg {
+      width: 100%;
+      max-width: 240px;
+      height: auto;
+      display: block;
+      margin: 0 auto 12px;
+    }
+    .kc-caption {
+      font-family: var(--kc-mono);
+      font-size: 11.5px;
+      color: var(--kc-muted);
+    }
+
+    .kc-ctrl-group { margin-bottom: 18px; }
+    .kc-ctrl-lbl {
+      font-family: var(--kc-mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--kc-accent);
+      margin-bottom: 8px;
+      display: block;
+    }
+    .kc-swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+    .kc-swatch {
+      background: var(--kc-deep);
+      border: 1px solid var(--kc-border);
+      border-radius: 99px;
+      min-height: 44px;
+      padding: 8px 15px;
+      font-size: 13.5px;
+      cursor: pointer;
+      color: var(--kc-muted);
+    }
+    .kc-swatch-on {
+      background: var(--kc-accent);
+      border-color: var(--kc-accent);
+      color: #18110D;
+      font-weight: 700;
+    }
+    .kc-engraving-in {
+      width: 100%;
+      padding: 11px 15px;
+      border-radius: 16px;
+      border: 1px solid var(--kc-border);
+      background: var(--kc-deep);
+      color: var(--kc-ink);
+      font-size: 15px;
+    }
+    .kc-batch-note {
+      margin-top: 14px;
+      padding: 12px 15px;
+      border-radius: 16px;
+      background: rgba(212, 132, 90, 0.11);
+      border: 1px solid var(--kc-border);
+      font-family: var(--kc-mono);
+      font-size: 12px;
+      color: var(--kc-ink);
+    }
+
+    /* Kyoto Atelier Edition Price List (Horizontal Copper-Ruled Rows — NOT a SaaS Card Grid) */
+    .kc-edition-sheet {
+      background: var(--kc-timber);
+      border: 1px solid var(--kc-border);
+      border-radius: 24px;
+      padding: 10px 24px;
+      margin-bottom: 26px;
+    }
+    .kc-edition-row {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 160px 180px;
+      gap: 16px;
+      align-items: center;
+      padding: 16px 0;
+      border-bottom: 1px solid var(--kc-border);
+    }
+    .kc-edition-row:last-child { border-bottom: 0; }
+    .kc-ed-num { font-family: var(--kc-mono); font-size: 12px; color: var(--kc-accent); letter-spacing: 0.08em; }
+    .kc-price { font-family: var(--kc-display); font-size: 20px; color: var(--kc-accent); }
+    .kc-btn-copper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--kc-accent);
+      color: #18110D;
+      border: 0;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 13.5px;
+      padding: 10px 16px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .kc-reserve-box {
+      background: var(--kc-timber);
+      border: 1px solid var(--kc-border);
+      border-radius: 26px;
+      padding: 22px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+
+    /* In-Flow Craft Studio Dock (Zero Occlusion on Full-Page Renders!) */
+    .kc-bottom-dock {
+      position: sticky;
+      bottom: 14px;
+      z-index: 25;
+      width: fit-content;
+      max-width: calc(100vw - 24px);
+      margin: 0 auto 22px;
+      background: rgba(24, 17, 13, 0.94);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.42);
+      border: 1px solid var(--kc-border);
+      border-radius: 99px;
+      padding: 4px 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .kc-dock-a {
+      color: var(--kc-ink);
+      text-decoration: none;
+      font-family: var(--kc-mono);
+      font-size: 11.5px;
+      white-space: nowrap;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 8px;
+    }
+    .kc-dock-a:hover { color: var(--kc-accent); }
+
+    @media (max-width: 880px) {
+      .kc-showcase { grid-template-columns: 1fr; padding: 20px; }
+      .kc-edition-row { grid-template-columns: minmax(0, 1fr); row-gap: 10px; }
+      .kc-edition-row .kc-btn-copper, .kc-edition-row .kc-swatch { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      body { display: flex; flex-direction: column; }
+      .kc-gallery { padding: 14px 12px 28px; }
+      .kc-masthead { margin-bottom: 18px; }
+      .kc-h1 { font-size: 1.7rem; }
+      .kc-story { font-size: 14.5px; }
+      .kc-showcase { padding: 16px; gap: 18px; border-radius: 20px; }
+      .kc-edition-sheet { padding: 6px 16px; border-radius: 20px; }
+      .kc-stand-svg { max-width: 175px; }
+      .kc-engraving-in { font-size: 16px; min-height: 46px; padding: 10px 14px; }
+      .kc-bottom-dock { order: -1; position: sticky; top: 8px; bottom: auto; margin: 10px auto 0; padding: 4px 10px; gap: 4px; max-width: calc(100vw - 16px); }
+      .kc-dock-a { font-size: 11px; padding: 4px 7px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="kc-gallery">
+    <header class="kc-masthead">
+      <div class="kc-atelier-tag">KILNCRAFT ATELIER · PASSIVE NFC · ZERO RF CERTIFICATION</div>
+      <h1 class="kc-h1">Forty happy guests leave your counter daily. Only one remembers to review.</h1>
+      <p class="kc-story">Cheap plastic QR signs get ignored. KilnCraft carves a hand-oiled walnut and burnished-copper tabletop object with passive NTAG215 NFC—inviting one effortless phone tap for Google Reviews, DuitNow QR, or clinic guides.</p>
+    </header>
+
+    <section class="kc-showcase" id="customizer" aria-live="polite">
+      <div class="kc-pedestal">
+        <svg class="kc-stand-svg" viewBox="0 0 220 260" aria-label="KilnCraft countertop NFC stand preview">
+          <ellipse cx="110" cy="236" rx="74" ry="12" fill="rgba(0,0,0,0.45)"/>
+          <rect x="44" y="206" width="132" height="28" rx="10" id="kcSvgBase" fill="#4A3224" stroke="#D4845A" stroke-width="1.5"/>
+          <rect x="52" y="28" width="116" height="184" rx="22" id="kcSvgBody" fill="#5A3D2B" stroke="#D4845A" stroke-width="2"/>
+          <circle cx="110" cy="86" r="24" fill="none" stroke="#D4845A" stroke-width="2" stroke-dasharray="4 3"/>
+          <text id="kcSvgTap" x="110" y="90" text-anchor="middle" fill="#F5ECE1" font-family="DM Mono, monospace" font-size="11">TAP NFC</text>
+          <text id="kcSvgName" x="110" y="146" text-anchor="middle" fill="#F5ECE1" font-family="Playfair Display, Georgia, serif" font-size="14">Klinik Harmoni</text>
+          <text id="kcSvgMode" x="110" y="170" text-anchor="middle" fill="#D4845A" font-family="DM Mono, monospace" font-size="10">GOOGLE REVIEW</text>
+        </svg>
+        <div class="kc-caption" id="kcCaption">Smoked Walnut · Burnished Copper Inlay · Passive NTAG215</div>
+      </div>
+
+      <div>
+        <div class="kc-ctrl-group">
+          <span class="kc-ctrl-lbl">1 · Timber &amp; Stone Finish</span>
+          <div class="kc-swatch-row" role="group" aria-label="Timber and stone finish">
+            <button class="kc-swatch kc-swatch-on" data-finish="walnut" aria-pressed="true" type="button">Smoked Walnut</button>
+            <button class="kc-swatch" data-finish="ash" aria-pressed="false" type="button">Kiln-Dried Ash</button>
+            <button class="kc-swatch" data-finish="slate" aria-pressed="false" type="button">Matte Basalt</button>
+          </div>
+        </div>
+
+        <div class="kc-ctrl-group">
+          <span class="kc-ctrl-lbl">2 · Passive NFC Tap Action</span>
+          <div class="kc-swatch-row" role="group" aria-label="Passive NFC tap action">
+            <button class="kc-swatch kc-swatch-on" data-mode="GOOGLE REVIEW" aria-pressed="true" type="button">Google Review</button>
+            <button class="kc-swatch" data-mode="DUITNOW + REVIEW" aria-pressed="false" type="button">DuitNow + Review</button>
+            <button class="kc-swatch" data-mode="PATIENT GUIDE" aria-pressed="false" type="button">Clinic Patient Guide</button>
+          </div>
+        </div>
+
+        <div class="kc-ctrl-group">
+          <span class="kc-ctrl-lbl">3 · Countertop Laser Engraving</span>
+          <input class="kc-engraving-in" id="kcEngrave" type="text" maxlength="24" value="Klinik Harmoni" aria-label="Shop or clinic name to engrave" />
+        </div>
+
+        <div class="kc-batch-note">
+          BATCH 01 ZERO-STOCK RULE: Join free ($0 today) for an engraving proof. Once 20 counters confirm their Batch-01 slot, we send payment links and begin kiln production once 20 paid orders clear (passive NFC needs zero SIRIM/IMDA active RF certification).
+        </div>
+      </div>
+    </section>
+
+    <section class="kc-edition-sheet" id="batch-pricing" aria-label="KilnCraft Batch-01 Edition List">
+      <div class="kc-edition-row">
+        <span class="kc-ed-num">NO. 00</span>
+        <div><strong style="font-family:var(--kc-display);font-size:17px;">Engraving Proof &amp; Waitlist Reservation</strong><div style="font-size:14px;color:var(--kc-muted);">Receive a laser-engraving proof and hold a Batch-01 queue slot with zero deposit until 20 stands fill.</div></div>
+        <span class="kc-price">RM 0</span>
+        <button class="kc-swatch" data-kc-tier="tier0_waitlist" type="button">Reserve Proof</button>
+      </div>
+      <div class="kc-edition-row">
+        <span class="kc-ed-num">NO. 01</span>
+        <div><strong style="font-family:var(--kc-display);font-size:17px;">Single Counter Stand (Batch 01)</strong><div style="font-size:14px;color:var(--kc-muted);">One hand-oiled walnut, ash, or basalt passive NTAG215 NFC + QR stand shipped to MY or SG.</div></div>
+        <span class="kc-price">RM 119 / S$45</span>
+        <button class="kc-btn-copper" data-kc-tier="tier1_single" type="button">Reserve 1 Stand</button>
+      </div>
+      <div class="kc-edition-row">
+        <span class="kc-ed-num">NO. 02</span>
+        <div><strong style="font-family:var(--kc-display);font-size:17px;">5-Branch Counter Pack</strong><div style="font-size:14px;color:var(--kc-muted);">Five engraved counter stands pre-programmed per branch for clinics, cafes, or studios.</div></div>
+        <span class="kc-price">RM 499 / S$189</span>
+        <button class="kc-swatch" data-kc-tier="tier2_fivepack" type="button">Reserve 5-Pack</button>
+      </div>
+      <div class="kc-edition-row">
+        <span class="kc-ed-num">NO. 03</span>
+        <div><strong style="font-family:var(--kc-display);font-size:17px;">Optional Dynamic Tap Link &amp; Counter</strong><div style="font-size:14px;color:var(--kc-muted);">Change your NFC destination anytime (Review, DuitNow, Menu) and view monthly tap counts.</div></div>
+        <span class="kc-price">RM 39 / S$15 mo</span>
+        <button class="kc-swatch" data-kc-tier="tier3_analytics" type="button">Add Dynamic Link</button>
+      </div>
+    </section>
+
+    <section class="kc-reserve-box" id="reserve-slot">
+      <div>
+        <strong style="font-family:var(--kc-display);font-size:21px;display:block;">Reserve Your Batch-01 Counter Stand (Zero Payment Until 20 Orders)</strong>
+        <span style="font-size:14.5px;color:var(--kc-muted);">We email your engraving proof and Batch-01 dispatch timeline once the batch fills.</span>
+      </div>
+      <form id="kcLeadForm" style="display:flex;flex-direction:column;gap:9px;flex:1 1 300px;max-width:460px;">
+        <select class="kc-engraving-in" id="kcTierSelect" aria-label="Select KilnCraft batch reservation">
+          <option value="tier1_single">T1 · Single Stand (RM 119 / S$45)</option>
+          <option value="tier2_fivepack">T2 · 5-Branch Pack (RM 499 / S$189)</option>
+          <option value="tier0_waitlist">T0 · Proof Only (RM 0)</option>
+        </select>
+        <label style="display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--kc-muted);cursor:pointer;">
+          <input type="checkbox" id="kcDynAddon" style="width:17px;height:17px;accent-color:var(--kc-accent);" />
+          <span>Add Optional Dynamic Tap Link &amp; Counter (+RM 39 / S$15 mo)</span>
+        </label>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <input class="kc-engraving-in" id="kcLeadEmail" type="email" placeholder="owner@clinic-or-cafe.com" required aria-label="Owner email" style="flex:1 1 190px;" />
+          <button class="kc-btn-copper" id="kcLeadBtn" type="submit">Reserve Batch-01 Slot</button>
+        </div>
+      </form>
+      <div id="kcLeadStatus" style="width:100%;font-family:var(--kc-mono);font-size:12px;color:var(--kc-accent);" role="status"></div>
+    </section>
+  </main>
+
+  <nav class="kc-bottom-dock" aria-label="KilnCraft studio dock">
+    <a class="kc-dock-a" href="#customizer">Studio</a>
+    <a class="kc-dock-a" href="#batch-pricing">Pricing</a>
+    <a class="kc-dock-a" href="#reserve-slot" style="color:var(--kc-accent);font-weight:500;">Reserve Batch 01</a>
+  </nav>
+
+  <script>
+    (function () {
+      const FINISHES = {
+        walnut: { body: '#5A3D2B', base: '#432B1D', ink: '#F5ECE1', accent: '#D4845A', label: 'Smoked Walnut · Burnished Copper Inlay · Passive NTAG215' },
+        ash: { body: '#C6B094', base: '#A68E70', ink: '#18110D', accent: '#5A3018', label: 'Kiln-Dried Pale Ash · Dark Bronze Inlay · Passive NTAG215' },
+        slate: { body: '#363A3F', base: '#25282C', ink: '#F5ECE1', accent: '#D4845A', label: 'Matte Basalt Stone · Copper Ring · Passive NTAG215' }
+      };
+      let finish = 'walnut';
+      let mode = 'GOOGLE REVIEW';
+      const svgBody = document.getElementById('kcSvgBody');
+      const svgBase = document.getElementById('kcSvgBase');
+      const svgTap = document.getElementById('kcSvgTap');
+      const svgName = document.getElementById('kcSvgName');
+      const svgMode = document.getElementById('kcSvgMode');
+      const caption = document.getElementById('kcCaption');
+      const engrave = document.getElementById('kcEngrave');
+
+      document.querySelectorAll('[data-finish]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-finish]').forEach(b => { b.classList.remove('kc-swatch-on'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('kc-swatch-on');
+          btn.setAttribute('aria-pressed', 'true');
+          finish = btn.dataset.finish;
+          const f = FINISHES[finish];
+          svgBody.setAttribute('fill', f.body);
+          svgBase.setAttribute('fill', f.base);
+          svgTap.setAttribute('fill', f.ink);
+          svgName.setAttribute('fill', f.ink);
+          svgMode.setAttribute('fill', f.accent);
+          caption.textContent = f.label;
+        });
+      });
+
+      document.querySelectorAll('[data-mode]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('[data-mode]').forEach(b => { b.classList.remove('kc-swatch-on'); b.setAttribute('aria-pressed', 'false'); });
+          btn.classList.add('kc-swatch-on');
+          btn.setAttribute('aria-pressed', 'true');
+          mode = btn.dataset.mode;
+          svgMode.textContent = mode;
+        });
+      });
+
+      engrave.addEventListener('input', () => {
+        const txt = engrave.value.trim() || 'Your Studio Name';
+        svgName.textContent = txt;
+        svgName.setAttribute('font-size', txt.length > 18 ? '9.5' : (txt.length > 13 ? '11.5' : '14'));
+      });
+
+      const tierSel = document.getElementById('kcTierSelect');
+      const dynChk = document.getElementById('kcDynAddon');
+      const emailEl = document.getElementById('kcLeadEmail');
+      function syncKcAddonState() {
+        if (!dynChk) return;
+        const proofOnly = tierSel.value === 'tier0_waitlist';
+        if (proofOnly) dynChk.checked = false;
+        dynChk.disabled = proofOnly;
+      }
+      tierSel.addEventListener('change', syncKcAddonState);
+      syncKcAddonState();
+      document.querySelectorAll('[data-kc-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (b.dataset.kcTier === 'tier3_analytics') {
+            if (tierSel.value === 'tier0_waitlist') tierSel.value = 'tier1_single';
+            syncKcAddonState();
+            if (dynChk) dynChk.checked = true;
+          } else {
+            tierSel.value = b.dataset.kcTier;
+            syncKcAddonState();
+          }
+          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailEl.focus(), 220);
+        });
+      });
+
+      const form = document.getElementById('kcLeadForm');
+      const btn = document.getElementById('kcLeadBtn');
+      const stat = document.getElementById('kcLeadStatus');
+      let pendingKcKey = '', pendingKcSig = '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const tier = tierSel.value;
+        const withDynamicLink = Boolean(dynChk && dynChk.checked);
+        btn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; if (dynChk) dynChk.disabled = true; btn.textContent = 'Reserving...';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const base = { email, product: 'counter-stand', tier, dynamic_link_addon: withDynamicLink, finish, mode, engraving: engrave.value.trim(), source: 'kilncraft-atelier' };
+          const sig = JSON.stringify(base);
+          if (!pendingKcKey || pendingKcSig !== sig) {
+            pendingKcKey = (window.crypto && crypto.randomUUID) ? ('kc-' + crypto.randomUUID()) : ('kc-' + Date.now().toString(36));
+            pendingKcSig = sig;
+          }
+          const r = await fetch('https://metrics.mutafy.com/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ idempotency_key: pendingKcKey }, base)), signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingKcKey = ''; pendingKcSig = '';
+          const offerNames = {
+            tier0_waitlist: 'Free Engraving Proof & Waitlist Slot',
+            tier1_single: 'Single Counter Stand (RM 119 / S$45)',
+            tier2_fivepack: '5-Branch Counter Pack (RM 499 / S$189)',
+            tier3_analytics: 'Dynamic Tap Link & Counter (RM 39 / S$15 mo)'
+          };
+          const niceBase = offerNames[tier] || 'Batch-01 Reservation';
+          const nice = withDynamicLink ? `${niceBase} + Dynamic Tap Link (RM 39/mo)` : niceBase;
+          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          stat.textContent = (emSt === 'sent')
+            ? `Batch-01 reservation (${nice}) confirmed for ${email}.`
+            : `Batch-01 slot (#${data.id || 'ok'}, ${nice}) recorded for ${email} — confirmation email ${emSt}.`;
+          emailEl.value = '';
+        } catch {
+          stat.textContent = 'Atelier desk unreachable right now. Press Reserve Batch-01 Slot again with the same details to retry safely.';
+        } finally { clearTimeout(t); btn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; if (dynChk) dynChk.disabled = false; btn.textContent = 'Reserve Batch-01 Slot'; }
+      });
+    })();
+  </script>
+</body>
+</html>

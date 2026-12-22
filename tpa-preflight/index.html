@@ -1,0 +1,552 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PanelCheck — MY &amp; SG Clinic TPA Panel Claims Pre-Flight Clipboard</title>
+  <meta name="description" content="Catch PMCare, MiCare, CompuMed, Mednefits, and CHAS outpatient cap overruns and missing ICD-10 pairings at the clinic reception desk before clawbacks happen." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23132A2E'/%3E%3Cpath d='M9 17l5 5 9-11' fill='none' stroke='%23D95D39' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Mono:wght@400;500;700&family=Nunito+Sans:wght@400;600;700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --pc-bg: #E4F1EE;
+      --pc-sheet: #FFFFFF;
+      --pc-clip: #38494D;
+      --pc-ink: #132A2E;
+      --pc-muted: #4D676C;
+      --pc-accent: #D95D39;
+      --pc-ok: #0F766E;
+      --pc-border: #C2DBD5;
+      --pc-display: 'Outfit', sans-serif;
+      --pc-body: 'Nunito Sans', sans-serif;
+      --pc-mono: 'Fira Mono', monospace;
+    }
+    html, .pc-stage, .pc-stage * { box-sizing: border-box; }
+    html { background: var(--pc-bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--pc-bg);
+      color: var(--pc-ink);
+      font-family: var(--pc-body);
+      font-size: 16px;
+      line-height: 1.54;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--pc-accent); }
+    :focus-visible { outline: 2px solid var(--pc-accent); outline-offset: 3px; }
+
+    .pc-stage {
+      max-width: 920px;
+      margin: 0 auto;
+      padding: 28px 18px 60px;
+    }
+
+    /* Physical Metal Clipboard Top Clip */
+    .pc-clip-bar {
+      width: 220px;
+      height: 36px;
+      margin: 0 auto -16px;
+      position: relative;
+      z-index: 2;
+      background: linear-gradient(180deg, #52686D, #2D3D41);
+      border-radius: 10px 10px 4px 4px;
+      border: 2px solid #1C292C;
+      display: grid;
+      place-items: center;
+      color: #E4F1EE;
+      font-family: var(--pc-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+    }
+
+    .pc-clipboard {
+      background: var(--pc-sheet);
+      border: 2px solid var(--pc-border);
+      border-radius: 14px;
+      box-shadow: 0 18px 40px rgba(19, 42, 46, 0.11);
+      padding: 34px 28px 28px;
+    }
+
+    /* Clipboard Step Pills */
+    .pc-step-pills {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+    .pc-pill {
+      text-decoration: none;
+      background: var(--pc-bg);
+      color: var(--pc-ink);
+      font-family: var(--pc-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 13px;
+      border-radius: 99px;
+      border: 1px solid var(--pc-border);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .pc-pill:hover { background: var(--pc-accent); color: #FFFFFF; border-color: var(--pc-accent); }
+
+    .pc-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 24px;
+    }
+    .pc-h1 {
+      font-family: var(--pc-display);
+      font-size: clamp(1.8rem, 3.6vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.08;
+      margin: 0 0 10px;
+    }
+    .pc-story {
+      margin: 0;
+      color: var(--pc-muted);
+      font-size: 16px;
+    }
+
+    /* Reception Triage Simulator */
+    .pc-triage-box {
+      background: #F7FBFA;
+      border: 1.5px solid var(--pc-border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .pc-form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .pc-field label {
+      display: block;
+      font-family: var(--pc-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pc-muted);
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+    .pc-select, .pc-input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1.5px solid var(--pc-border);
+      border-radius: 10px;
+      background: #FFFFFF;
+      font-size: 15px;
+    }
+    .pc-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 20px;
+      margin-bottom: 16px;
+      font-size: 14.5px;
+    }
+    .pc-checks label { display: flex; align-items: center; gap: 8px; cursor: pointer; min-height: 44px; }
+    .pc-checks input { accent-color: var(--pc-accent); }
+
+    .pc-verdict-card {
+      border-radius: 12px;
+      padding: 16px 18px;
+      border: 2px solid var(--pc-accent);
+      background: #FFF6F3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .pc-verdict-ok {
+      border-color: var(--pc-ok);
+      background: #F0FAF8;
+    }
+    .pc-verdict-h {
+      font-family: var(--pc-display);
+      font-size: 21px;
+      font-weight: 700;
+      margin: 0 0 3px;
+    }
+    .pc-badge-risk {
+      font-family: var(--pc-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: var(--pc-accent);
+      color: #FFFFFF;
+      white-space: nowrap;
+    }
+    .pc-badge-safe { background: var(--pc-ok); }
+
+    /* Clipboard Reception Checklist Ladder (Stacked Triage Rows) */
+    .pc-tiers {
+      display: flex;
+      flex-direction: column;
+      border: 1.5px solid var(--pc-border);
+      border-radius: 12px;
+      margin-bottom: 22px;
+      overflow: hidden;
+    }
+    .pc-tier {
+      padding: 14px 16px;
+      border-bottom: 1.5px dashed var(--pc-border);
+      display: grid;
+      grid-template-columns: 32px minmax(0, 1fr) 130px 180px;
+      gap: 12px;
+      align-items: center;
+      background: #FFFFFF;
+    }
+    .pc-tier:last-child { border-bottom: 0; }
+    .pc-tier-hl { background: #FFF8F5; }
+    .pc-chk-box {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      border: 2px solid var(--pc-accent);
+      display: grid;
+      place-items: center;
+      font-family: var(--pc-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--pc-accent);
+    }
+    .pc-price { font-family: var(--pc-mono); font-size: 15px; font-weight: 700; color: var(--pc-accent); }
+    .pc-btn-coral {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--pc-accent);
+      color: #FFFFFF;
+      border: 0;
+      border-radius: 10px;
+      font-family: var(--pc-display);
+      font-weight: 700;
+      font-size: 14px;
+      padding: 10px 15px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .pc-lead-bar {
+      background: var(--pc-bg);
+      border-radius: 12px;
+      padding: 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    @media (max-width: 720px) {
+      .pc-tier { grid-template-columns: 1fr; gap: 7px; }
+      .pc-tier .pc-btn-coral, .pc-tier .pc-pill { width: 100%; }
+    }
+    @media (max-width: 640px) {
+      .pc-stage { padding: 14px 10px 44px; }
+      .pc-clipboard { padding: 22px 14px 18px; }
+      .pc-head { margin-bottom: 14px; }
+      .pc-h1 { font-size: 1.48rem; }
+      .pc-story { font-size: 14px; }
+      .pc-triage-box { padding: 14px; }
+      .pc-form-grid { grid-template-columns: 1fr; }
+      .pc-select, .pc-input { font-size: 16px; min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="pc-stage">
+    <div class="pc-clip-bar">PANELCHECK · TRIAGE</div>
+    <div class="pc-clipboard">
+      <nav class="pc-step-pills" aria-label="Clipboard steps">
+        <a class="pc-pill" href="#triage-desk">1. Reception Pre-Check</a>
+        <a class="pc-pill" href="#clinic-tiers">2. Clinic Desk Tiers</a>
+        <a class="pc-pill" href="#sop-sheet">3. Free TPA Tariff Sheet</a>
+      </nav>
+
+      <header class="pc-head">
+        <h1 class="pc-h1">Catch panel clawbacks at the counter—before the patient walks out.</h1>
+        <p class="pc-story">Independent MY &amp; SG clinics lose corporate TPA claims weeks later over missing ICD-10 pairings, unapproved chronic drugs, or exceeded outpatient caps (e.g. 30 missed RM 45 co-pays = RM 1,350/mo). Run a directional 15-second pre-flight check locally at reception (zero patient PII uploaded).</p>
+      </header>
+
+      <section class="pc-triage-box" id="triage-desk" aria-live="polite">
+        <div class="pc-form-grid">
+          <div class="pc-field">
+            <label for="pcPanel">TPA / Corporate Panel</label>
+            <select class="pc-select" id="pcPanel">
+              <option value="PMCare">PMCare (Malaysia Corporate GP)</option>
+              <option value="MiCare">MiCare (Malaysia TPA)</option>
+              <option value="CompuMed">CompuMed (Malaysia TPA)</option>
+              <option value="Mednefits">Mednefits (Malaysia · RM)</option>
+              <option value="Mednefits_SG">Mednefits (Singapore · S$)</option>
+              <option value="CHAS">CHAS / MG / PG (Singapore · S$)</option>
+            </select>
+          </div>
+          <div class="pc-field">
+            <label for="pcVisit">Visit Type &amp; Diagnosis Coding</label>
+            <select class="pc-select" id="pcVisit">
+              <option value="acute">Acute URTI / Fever (J06.9)</option>
+              <option value="chronic">Chronic Hypertension / Diabetes Refill</option>
+              <option value="proc">Minor Procedure + Dressing</option>
+            </select>
+          </div>
+          <div class="pc-field">
+            <label for="pcBill">Total Visit Bill (<span id="pcCurrLbl1">RM</span>)</label>
+            <input class="pc-input" id="pcBill" type="number" min="0.01" step="0.5" value="145" />
+          </div>
+          <div class="pc-field">
+            <label for="pcCap">Patient Per-Visit Cap (<span id="pcCurrLbl2">RM</span>)</label>
+            <input class="pc-input" id="pcCap" type="number" min="0.01" step="0.5" value="100" />
+          </div>
+        </div>
+
+        <div class="pc-checks">
+          <label><input type="checkbox" id="pcIcd" checked /> ICD-10 code paired with dispensed medication</label>
+          <label><input type="checkbox" id="pcGl" /> <span id="pcGlLbl">Pre-approval / GL logged for chronic or procedure</span></label>
+          <label><input type="checkbox" id="pcSupp" checked /> Non-panel supplements billed separately to cash</label>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+          <button class="pc-pill" id="pcDemoClean" type="button" style="cursor:pointer;">Load Clean Panel Claim</button>
+          <button class="pc-pill" id="pcDemoTrap" type="button" style="cursor:pointer;">Load Over-Cap + Missing GL Trap</button>
+        </div>
+
+        <div class="pc-verdict-card" id="pcVerdictBox">
+          <div>
+            <h2 class="pc-verdict-h" id="pcVerdictH">CLAWBACK RISK: Collect 45 Co-Pay at Counter Now</h2>
+            <div style="font-size:14.5px;color:var(--pc-muted);" id="pcVerdictSub">Bill exceeds per-visit TPA cap by 45. Collect balance now before patient exits.</div>
+          </div>
+          <span class="pc-badge-risk" id="pcBadge">CLAWBACK ALERT</span>
+        </div>
+      </section>
+
+      <section class="pc-tiers" id="clinic-tiers" aria-label="PanelCheck Reception Desk Tiers">
+        <div class="pc-tier">
+          <span class="pc-chk-box">0</span>
+          <div><strong>Reception Triage Clipboard (Zero PII Upload)</strong><div style="font-size:13.5px;color:var(--pc-muted);">Browser-local TPA cap &amp; ICD-10 pre-check + free emailed tariff checklist.</div></div>
+          <span class="pc-price">USD $0</span>
+          <button class="pc-pill" data-pc-tier="tier0_sop" type="button" style="cursor:pointer;">Email Free SOP</button>
+        </div>
+        <div class="pc-tier pc-tier-hl">
+          <span class="pc-chk-box">1</span>
+          <div><strong>Laminated Counter SOP Pack (5 Panels)</strong><div style="font-size:13.5px;color:var(--pc-muted);">Printable desk reference for PMCare, MiCare, CompuMed, Mednefits &amp; CHAS.</div></div>
+          <span class="pc-price">USD $29 once</span>
+          <button class="pc-btn-coral" data-pc-tier="tier1_sop_29" type="button">Request USD $29 SOP</button>
+        </div>
+        <div class="pc-tier">
+          <span class="pc-chk-box">2</span>
+          <div><strong>Per-Branch Rejection Trend Audit</strong><div style="font-size:13.5px;color:var(--pc-muted);">Custom clinic panel tariff rules and monthly rejection trend audit.</div></div>
+          <span class="pc-price">USD $49/mo</span>
+          <button class="pc-pill" data-pc-tier="tier2_branch_49" type="button" style="cursor:pointer;">Request Branch Trial</button>
+        </div>
+        <div class="pc-tier">
+          <span class="pc-chk-box">3</span>
+          <div><strong>Multi-Branch Private-VPC Shadow Pilot</strong><div style="font-size:13.5px;color:var(--pc-muted);">14-day read-only reconciliation pilot across multi-branch GP/dental groups.</div></div>
+          <span class="pc-price">USD $1,500 once</span>
+          <button class="pc-pill" data-pc-tier="tier3_vpc_1500" type="button" style="cursor:pointer;">Scope Group Pilot</button>
+        </div>
+      </section>
+
+      <section class="pc-lead-bar" id="sop-sheet">
+        <div>
+          <strong style="font-family:var(--pc-display);font-size:17px;display:block;">Clinic Reception TPA Checklist &amp; Branch Desk Inquiry</strong>
+          <span style="font-size:13.5px;color:var(--pc-muted);">Print beside your billing terminal or request a branch/group trial.</span>
+        </div>
+        <form id="pcLeadForm" style="display:flex;flex-direction:column;gap:8px;flex:1 1 280px;max-width:440px;">
+          <select class="pc-select" id="pcTierSelect" aria-label="Select PanelCheck inquiry">
+            <option value="tier0_sop">T0 · Free TPA Checklist ($0)</option>
+            <option value="tier1_sop_29">T1 · Laminated 5-Panel SOP Pack ($29)</option>
+            <option value="tier2_branch_49">T2 · Branch Trial ($49/mo)</option>
+            <option value="tier3_vpc_1500">T3 · Group VPC Pilot ($1,500)</option>
+          </select>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="pc-input" id="pcLeadEmail" type="email" placeholder="frontdesk@example.com" required aria-label="Clinic reception email" style="flex:1 1 180px;" />
+            <button class="pc-btn-coral" id="pcLeadBtn" type="submit">Submit Request</button>
+          </div>
+        </form>
+        <div id="pcLeadStatus" style="width:100%;font-family:var(--pc-mono);font-size:12px;color:var(--pc-ok);" role="status"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const panelEl = document.getElementById('pcPanel');
+      const visitEl = document.getElementById('pcVisit');
+      const billEl = document.getElementById('pcBill');
+      const capEl = document.getElementById('pcCap');
+      const icdEl = document.getElementById('pcIcd');
+      const glEl = document.getElementById('pcGl');
+      const suppEl = document.getElementById('pcSupp');
+      const box = document.getElementById('pcVerdictBox');
+      const vh = document.getElementById('pcVerdictH');
+      const vs = document.getElementById('pcVerdictSub');
+      const badge = document.getElementById('pcBadge');
+
+      const currLbl1 = document.getElementById('pcCurrLbl1');
+      const currLbl2 = document.getElementById('pcCurrLbl2');
+
+      function fmtAmt(v) {
+        const cents = Math.round(v * 100);
+        return (cents % 100 === 0) ? (cents / 100).toLocaleString('en-US') : (cents / 100).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+
+      function check() {
+        const panelVal = panelEl.value;
+        const isSg = panelVal === 'CHAS' || panelVal === 'Mednefits_SG';
+        const panelName = panelVal === 'Mednefits_SG' ? 'Mednefits (SG)' : panelVal;
+        const curr = isSg ? 'S$' : 'RM ';
+        if (currLbl1) currLbl1.textContent = isSg ? 'S$' : 'RM';
+        if (currLbl2) currLbl2.textContent = isSg ? 'S$' : 'RM';
+        const rawBill = billEl.value.trim();
+        const rawCap = capEl.value.trim();
+        const bill = rawBill === '' ? NaN : Number(rawBill);
+        const cap = rawCap === '' ? NaN : Number(rawCap);
+        if (!Number.isFinite(bill) || bill <= 0 || !Number.isFinite(cap) || cap <= 0) {
+          box.className = 'pc-verdict-card';
+          vh.textContent = 'Enter Visit Bill & Panel Cap';
+          vs.textContent = 'Provide positive amounts for both Total Visit Bill and Patient Per-Visit Cap to run triage.';
+          badge.className = 'pc-badge-risk';
+          badge.textContent = 'INPUT REQ';
+          return;
+        }
+        const PANEL_RULES = {
+          PMCare: { needsGlChronic: true, needsGlProc: true, authMsg: 'PMCare corporate policy typically requires GL / chronic pre-approval' },
+          MiCare: { needsGlChronic: true, needsGlProc: true, authMsg: 'MiCare TPA typically requires GL / chronic pre-approval' },
+          CompuMed: { needsGlChronic: true, needsGlProc: true, authMsg: 'CompuMed TPA typically requires GL / chronic pre-approval' },
+          Mednefits: { needsGlChronic: false, needsGlProc: true, authMsg: 'Verify Mednefits e-card procedure eligibility / pre-auth' },
+          Mednefits_SG: { needsGlChronic: false, needsGlProc: true, authMsg: 'Verify Mednefits SG e-card procedure coverage & cap' },
+          CHAS: { needsGlChronic: false, needsGlProc: false, authMsg: 'Verify valid CHAS/MG/PG card & CDMP chronic balance (no corporate GL needed)' }
+        };
+        const rule = PANEL_RULES[panelVal] || PANEL_RULES.PMCare;
+        const glLblEl = document.getElementById('pcGlLbl');
+        if (glLblEl) {
+          glLblEl.textContent = panelVal === 'CHAS'
+            ? 'Active CHAS / MG / PG card & CDMP chronic subsidy verified at portal'
+            : ((panelVal === 'Mednefits' || panelVal === 'Mednefits_SG')
+              ? 'Mednefits e-card balance & benefit coverage verified'
+              : 'Pre-approval / GL logged for chronic or procedure');
+        }
+        const diffCents = Math.round(bill * 100) - Math.round(cap * 100);
+        const issues = [];
+        if (!suppEl.checked) {
+          issues.push('Move non-panel supplements onto a separate cash receipt first, then enter the panel-eligible visit bill to compute co-pay');
+        } else if (diffCents > 0) {
+          issues.push(`Collect ${curr}${fmtAmt(diffCents / 100)} co-pay over ${panelName} visit cap`);
+        }
+        if (!icdEl.checked) issues.push('Missing ICD-10 diagnosis-to-drug pairing');
+        if (visitEl.value === 'chronic' && rule.needsGlChronic && !glEl.checked) issues.push(rule.authMsg);
+        if (visitEl.value === 'proc' && rule.needsGlProc && !glEl.checked) issues.push(rule.authMsg);
+        if (panelVal === 'CHAS' && visitEl.value === 'chronic' && !glEl.checked) issues.push('Confirm active CHAS/CDMP subsidy eligibility at portal (no corporate GL required)');
+
+        if (issues.length === 0) {
+          box.className = 'pc-verdict-card pc-verdict-ok';
+          vh.textContent = `CLEAR TO SUBMIT (${panelName})`;
+          vs.textContent = `Within ${curr}${fmtAmt(cap)} cap with ICD-10 and separation rules satisfied (directional desk check only — confirm live TPA portal rules).`;
+          badge.className = 'pc-badge-risk pc-badge-safe';
+          badge.textContent = 'READY';
+        } else {
+          box.className = 'pc-verdict-card';
+          vh.textContent = `${issues.length} Clawback Trap${issues.length > 1 ? 's' : ''} Caught at Counter`;
+          vs.textContent = issues.join(' · ');
+          badge.className = 'pc-badge-risk';
+          badge.textContent = 'HOLD & FIX';
+        }
+      }
+
+      let prevIsSg = false;
+      panelEl.addEventListener('change', () => {
+        const nowIsSg = panelEl.value === 'CHAS' || panelEl.value === 'Mednefits_SG';
+        glEl.checked = false;
+        capEl.value = '';
+        if (nowIsSg !== prevIsSg) billEl.value = '';
+        prevIsSg = nowIsSg;
+        check();
+      });
+      visitEl.addEventListener('change', () => {
+        glEl.checked = false;
+        check();
+      });
+
+      [billEl, capEl, icdEl, glEl, suppEl].forEach(el => {
+        el.addEventListener('input', check);
+        el.addEventListener('change', check);
+      });
+      document.getElementById('pcDemoClean').addEventListener('click', () => {
+        visitEl.value = 'acute'; billEl.value = 85; capEl.value = 100; icdEl.checked = true; glEl.checked = true; suppEl.checked = true; check();
+      });
+      document.getElementById('pcDemoTrap').addEventListener('click', () => {
+        visitEl.value = 'chronic'; billEl.value = 145; capEl.value = 100; icdEl.checked = true; glEl.checked = false; suppEl.checked = true; check();
+      });
+
+      const tierSel = document.getElementById('pcTierSelect');
+      const emailEl = document.getElementById('pcLeadEmail');
+      document.querySelectorAll('[data-pc-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          tierSel.value = b.dataset.pcTier;
+          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailEl.focus(), 220);
+        });
+      });
+
+      const form = document.getElementById('pcLeadForm');
+      const btn = document.getElementById('pcLeadBtn');
+      const stat = document.getElementById('pcLeadStatus');
+      let pendingPcKey = '', pendingPcSig = '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const tier = tierSel.value;
+        btn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; btn.textContent = 'Submitting...';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const base = { email, product: 'tpa-preflight', tier, panel: panelEl.value, source: 'panelcheck-clipboard' };
+          const sig = JSON.stringify(base);
+          if (!pendingPcKey || pendingPcSig !== sig) {
+            pendingPcKey = (window.crypto && crypto.randomUUID) ? ('pc-' + crypto.randomUUID()) : ('pc-' + Date.now().toString(36));
+            pendingPcSig = sig;
+          }
+          const r = await fetch('https://metrics.mutafy.com/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ idempotency_key: pendingPcKey }, base)), signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingPcKey = ''; pendingPcSig = '';
+          const offerNames = {
+            tier0_sop: 'Free TPA Reception Checklist',
+            tier1_sop_29: 'Laminated 5-Panel Counter SOP Pack ($29)',
+            tier2_branch_49: 'Per-Branch Rejection Trend Audit ($49/mo)',
+            tier3_vpc_1500: 'Multi-Branch Private-VPC Shadow Pilot ($1,500)'
+          };
+          const nice = offerNames[tier] || 'PanelCheck Inquiry';
+          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          stat.textContent = (emSt === 'sent')
+            ? `Confirmed (${nice}) — sent to ${email}.`
+            : `Request recorded (#${data.id || 'ok'}, ${nice}) for ${email} — confirmation email ${emSt}.`;
+          emailEl.value = '';
+        } catch {
+          stat.textContent = 'Checklist desk unreachable right now. Press Submit Request again with the same details to retry safely.';
+        } finally { clearTimeout(t); btn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; btn.textContent = 'Submit Request'; }
+      });
+
+      check();
+    })();
+  </script>
+</body>
+</html>

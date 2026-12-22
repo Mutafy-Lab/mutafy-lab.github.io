@@ -1,0 +1,1158 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>ClaimGauge — MY &amp; SG Car Insurance Betterment &amp; Renewal Trap Cockpit</title>
+  <meta name="description" content="Slide your vehicle age and sum-insured ratio to estimate Malaysia PIAM betterment fees (15%–40%), average-clause deductions, and NCD forfeit before renewing." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23141618'/%3E%3Cpath d='M7 22a9 9 0 0 1 18 0' fill='none' stroke='%23F5B700' stroke-width='3'/%3E%3Cline x1='16' y1='22' x2='22' y2='13' stroke='%23F5B700' stroke-width='2.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Chakra+Petch:wght@600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <style>
+    :root { --cg-bg: #CBD2D9; --cg-sheet: #F8F9FA; --cg-bezel: #141618; --cg-bezel-2: #202428; --cg-ink: #141618; --cg-muted: #45505C; --cg-accent: #F5B700; --cg-danger: #DC2626; --cg-safe: #15803D; --cg-chamfer: polygon(12px 0, calc(100% - 12px) 0, 100% 12px, 100% calc(100% - 12px), calc(100% - 12px) 100%, 12px 100%, 0 calc(100% - 12px), 0 12px); --cg-display: 'Chakra Petch', sans-serif; --cg-body: 'Barlow', sans-serif; --cg-mono: 'Share Tech Mono', monospace; }
+    html, .cg-wrap, .cg-wrap *, .cg-highway-dock, .cg-highway-dock * { box-sizing: border-box; }
+    html { background: var(--cg-bg); scroll-behavior: smooth; }
+    body { margin: 0; background: var(--cg-bg); color: var(--cg-ink); font-family: var(--cg-body); font-size: 16px; line-height: 1.5; padding-bottom: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    :focus-visible { outline: 3px solid var(--cg-accent); outline-offset: 2px; }
+    .cg-chevron-bar { height: 8px; background: repeating-linear-gradient( -45deg, var(--cg-accent), var(--cg-accent) 18px, var(--cg-bezel) 18px, var(--cg-bezel) 36px ); border-bottom: 2px solid var(--cg-bezel); }
+    .cg-wrap { max-width: 1140px; margin: 0 auto; padding: 8px 20px 20px; }
+    .cg-header-plate { margin-bottom: 8px; text-align: center; }
+    .cg-brand-lockup { display: inline-flex; align-items: center; gap: 9px; background: var(--cg-bezel); color: var(--cg-accent); padding: 4px 14px 4px 10px; clip-path: polygon(7px 0, calc(100% - 7px) 0, 100% 7px, 100% calc(100% - 7px), calc(100% - 7px) 100%, 7px 100%, 0 calc(100% - 7px), 0 7px); margin-bottom: 6px; }
+    .cg-brand-word { font-family: var(--cg-display); font-size: 16px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: #F6F5F0; }
+    .cg-brand-tag { font-family: var(--cg-mono); font-size: 11px; color: var(--cg-accent); border-left: 1px solid #454D56; padding-left: 8px; white-space: nowrap; }
+    .cg-h1 { font-family: var(--cg-display); font-size: clamp(1.36rem, 2.55vw, 2.02rem); font-weight: 700; line-height: 1.04; margin: 0 auto 4px; max-width: 28ch; text-transform: uppercase; text-wrap: balance; }
+    .cg-story { margin: 0 auto; max-width: 760px; color: var(--cg-muted); font-size: 13.5px; font-weight: 500; text-wrap: balance; }
+    .cg-cockpit-shadow { filter: drop-shadow(0 14px 24px rgba(20, 22, 24, 0.28)); margin-bottom: 12px; }
+    .cg-cockpit-frame { background: var(--cg-accent); padding: 2px; clip-path: var(--cg-chamfer); }
+    .cg-cockpit { background: var(--cg-bezel); color: #F6F5F0; clip-path: var(--cg-chamfer); padding: 10px 16px; display: grid; grid-template-columns: minmax(0, 1fr) 326px minmax(0, 1fr); grid-template-areas: "left dial right" "throttle throttle throttle" "note note note"; gap: 9px; align-items: stretch; }
+    .cg-pod-left { grid-area: left; }
+    .cg-dial-pod { grid-area: dial; }
+    .cg-pod-right { grid-area: right; }
+    .cg-throttle-deck { grid-area: throttle; }
+    .cg-assume-note { grid-area: note; }
+    .cg-side-pod { background: var(--cg-bezel-2); clip-path: var(--cg-chamfer); padding: 9px 13px; border-top: 2px solid #3A4047; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; height: 100%; }
+    .cg-pod-foot { margin-top: 0; border-top: 1px solid #353C44; padding-top: 7px; }
+    .cg-pod-tip { background: #141618; border-left: 2px solid var(--cg-accent); padding: 6px 9px; font-family: var(--cg-mono); font-size: 12px; color: #DCE2E8; line-height: 1.4; }
+    .cg-share-bar { height: 10px; background: #141618; border: 1px solid #3A4047; display: flex; overflow: hidden; margin-top: 6px; }
+    .cg-share-ins { background: #22C55E; height: 100%; transition: width 160ms ease; }
+    .cg-share-oop { background: #DC2626; height: 100%; transition: width 160ms ease; }
+    .cg-led-meter { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; margin-top: 6px; }
+    .cg-led-meter-7 { grid-template-columns: repeat(7, 1fr); }
+    .cg-led-meter-3 { grid-template-columns: repeat(3, 1fr); }
+    .cg-led-seg { font-family: var(--cg-mono); font-size: 12px; text-align: center; padding: 5px 2px; background: #141618; border: 1px solid #454D56; color: #DCE2E8; white-space: nowrap; }
+    .cg-led-seg-safe { background: #15803D; border-color: #22C55E; color: #FFFFFF; font-weight: 700; }
+    .cg-led-seg-on { background: var(--cg-accent); border-color: var(--cg-accent); color: #141618; font-weight: 700; }
+    .cg-led-seg-red { background: #DC2626; border-color: #DC2626; color: #FFFFFF; font-weight: 700; }
+    .cg-mob-split { display: none; font-family: var(--cg-body); font-size: 12px; color: #E2E8F0; background: #101316; border: 1px solid #353C44; padding: 6px 8px; margin-top: 6px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; text-align: center; }
+    .cg-mob-split-row { display: flex; flex-direction: column; align-items: center; gap: 1px; }
+    .cg-mob-split-row strong { font-family: var(--cg-mono); font-size: 13px; color: #FFFFFF; font-variant-numeric: tabular-nums; }
+    .cg-dock-live { display: none; font-family: var(--cg-mono); font-size: 11px; font-weight: 700; background: var(--cg-bezel); color: var(--cg-accent); padding: 2px 8px; text-align: center; }
+    .cg-dial-pod { background: #1A1E22; clip-path: var(--cg-chamfer); padding: 11px 12px 10px; text-align: center; border-top: 2px solid var(--cg-accent); }
+    .cg-gauge-svg { width: 100%; max-width: 236px; height: auto; display: block; margin: 0 auto; }
+    .cg-odo-strip { margin-top: 6px; display: inline-block; background: #0B0D0F; border: 1.5px solid var(--cg-accent); padding: 6px 14px; font-family: var(--cg-mono); font-size: 20px; font-weight: 700; color: var(--cg-accent); letter-spacing: 0.04em; }
+    .cg-readout-sub { font-family: var(--cg-mono); font-size: 12.5px; color: #DCE2E8; margin-top: 4px; line-height: 1.38; text-wrap: balance; }
+    .cg-parts-excl { display: none; font-family: var(--cg-mono); font-size: 10.5px; color: #A6B2BE; margin-top: 2px; }
+    .cg-tel-lbl { font-family: var(--cg-mono); font-size: 12px; color: #CBD5E1; text-transform: uppercase; }
+    .cg-tel-num { font-family: var(--cg-mono); font-size: 20px; color: #FFFFFF; font-variant-numeric: tabular-nums; margin-top: 2px; }
+    .cg-tel-danger { color: #F87171; }
+    .cg-tel-warn { color: var(--cg-accent); }
+    .cg-tel-sub { font-size: 13px; color: #CBD5E1; }
+    .cg-throttle-deck { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: stretch; border-top: 1px solid #32383F; padding-top: 11px; }
+    .cg-slider-box { background: var(--cg-bezel-2); border-left: 3px solid var(--cg-accent); padding: 6px 10px 7px; display: grid; grid-template-rows: 26px 36px 30px 18px 20px; align-items: center; row-gap: 3px; }
+    .cg-slider-subrow { display: flex; align-items: center; min-height: 34px; padding: 3px 8px; background: #0F1215; border: 1px solid #2A3037; font-family: var(--cg-mono); font-size: 12px; color: #B4C0CC; }
+    .cg-ins-thresh-note { font-family: var(--cg-mono); font-size: 12px; color: #86EFAC; text-align: right; margin-top: 1px; }
+    .cg-slider-top { display: flex; justify-content: space-between; align-items: center; min-height: 44px; gap: 8px; flex-wrap: nowrap; margin-bottom: 2px; font-family: var(--cg-display); font-weight: 600; font-size: 13px; }
+    .cg-slider-val { font-family: var(--cg-mono); font-size: 15px; color: var(--cg-accent); white-space: nowrap; }
+    .cg-range { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: transparent; cursor: pointer; }
+    .cg-range:disabled { opacity: 0.42; cursor: not-allowed; }
+    .cg-snap-note { font-family: var(--cg-mono); font-size: 11px; color: #A6B2BE; margin-top: 2px; }
+    .cg-check-box { background: #ECEFF2; border-left: 3px solid var(--cg-bezel); padding: 10px 12px; font-size: 13px; color: var(--cg-ink); }
+    .cg-check-box strong { display: block; font-family: var(--cg-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; margin-bottom: 5px; }
+    .cg-check-box ul { margin: 0; padding-left: 16px; display: grid; gap: 3px; color: var(--cg-muted); }
+    .cg-range::-webkit-slider-runnable-track { height: 10px; border: 1px solid #0B0D0F; }
+    .cg-range::-moz-range-track { height: 10px; border: 1px solid #0B0D0F; }
+    .cg-range-age::-webkit-slider-runnable-track { background: linear-gradient(90deg, #22C55E 0 11px, transparent 11px calc(100% - 11px), #DC2626 calc(100% - 11px) 100%), linear-gradient(90deg, #22C55E 0% 30.8%, #F5B700 30.8% 69.2%, #DC2626 69.2% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-age::-moz-range-track { background: linear-gradient(90deg, #22C55E 0 11px, transparent 11px calc(100% - 11px), #DC2626 calc(100% - 11px) 100%), linear-gradient(90deg, #22C55E 0% 30.8%, #F5B700 30.8% 69.2%, #DC2626 69.2% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-age-sg::-webkit-slider-runnable-track { background: linear-gradient(90deg, #22C55E 0 11px, transparent 11px calc(100% - 11px), #DC2626 calc(100% - 11px) 100%), linear-gradient(90deg, #22C55E 0% 38.5%, #F5B700 38.5% 61.5%, #DC2626 61.5% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-age-sg::-moz-range-track { background: linear-gradient(90deg, #22C55E 0 11px, transparent 11px calc(100% - 11px), #DC2626 calc(100% - 11px) 100%), linear-gradient(90deg, #22C55E 0% 38.5%, #F5B700 38.5% 61.5%, #DC2626 61.5% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-ins::-webkit-slider-runnable-track { background: linear-gradient(90deg, #DC2626 0 11px, transparent 11px calc(100% - 11px), #22C55E calc(100% - 11px) 100%), linear-gradient(90deg, #DC2626 0% 75%, #F5B700 75% 87.5%, #22C55E 87.5% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-ins::-moz-range-track { background: linear-gradient(90deg, #DC2626 0 11px, transparent 11px calc(100% - 11px), #22C55E calc(100% - 11px) 100%), linear-gradient(90deg, #DC2626 0% 75%, #F5B700 75% 87.5%, #22C55E 87.5% 100%) 11px 0 / calc(100% - 22px) 100% no-repeat; }
+    .cg-range-neutral::-webkit-slider-runnable-track { background: linear-gradient(90deg, #3A424A 0%, var(--cg-accent) 100%); }
+    .cg-range-neutral::-moz-range-track { background: linear-gradient(90deg, #3A424A 0%, var(--cg-accent) 100%); }
+    .cg-range::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 32px; margin-top: -12px; background: #F6F5F0; border: 2px solid #0B0D0F; box-shadow: inset 0 0 0 2px var(--cg-accent); cursor: grab; }
+    .cg-range::-moz-range-thumb { width: 22px; height: 32px; background: #F6F5F0; border: 2px solid #0B0D0F; border-radius: 0; cursor: grab; }
+    .cg-tick-track { position: relative; height: 18px; margin: 4px 11px 0; font-family: var(--cg-mono); font-size: 12.5px; color: #CBD5E1; }
+    .cg-tk { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+    .cg-tk-l { left: 0%; transform: none; }
+    .cg-tk-r { left: 100%; transform: translateX(-100%); }
+    .cg-tk-amber { color: var(--cg-accent); }
+    .cg-tk-red { color: #F87171; }
+    .cg-seg-bar { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .cg-seg-btn { border: 1.5px solid #454D55; background: #141618; color: #DCE2E8; font-family: var(--cg-display); font-weight: 700; font-size: 12px; min-height: 44px; padding: 7px 8px; cursor: pointer; text-transform: uppercase; }
+    .cg-seg-btn-on { background: var(--cg-accent); border-color: var(--cg-accent); color: #141618; }
+    .cg-assume-note { font-family: var(--cg-mono); font-size: 12px; color: #DCE2E8; margin: 0; padding: 5px 11px; background: #0F1215; border: 1px solid #353C44; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); line-height: 1.38; }
+    .cg-sheet-frame { background: var(--cg-bezel); padding: 2px; clip-path: var(--cg-chamfer); margin-bottom: 20px; }
+    .cg-workshop-sheet { background: var(--cg-sheet); clip-path: var(--cg-chamfer); display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); }
+    .cg-sheet-col { padding: 20px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .cg-workshop-sheet :focus-visible { outline: 2.5px solid #141618; outline-offset: 2px; }
+    .cg-sheet-col + .cg-sheet-col { border-left: 2px dashed var(--cg-bezel); }
+    .cg-sheet-h2 { font-family: var(--cg-display); font-size: 18.5px; font-weight: 700; text-transform: uppercase; margin: 0 0 6px; border-bottom: 2px solid var(--cg-bezel); padding-bottom: 6px; }
+    .cg-form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; align-items: start; }
+    .cg-field label { display: block; font-family: var(--cg-mono); font-size: 11px; text-transform: uppercase; color: var(--cg-muted); margin-bottom: 4px; }
+    .cg-input, .cg-select { width: 100%; min-height: 44px; padding: 8px 10px; border: 2px solid var(--cg-bezel); background: #FFFFFF; font-family: var(--cg-mono); font-size: 13px; }
+    .cg-btn-yellow { background: var(--cg-accent); color: var(--cg-bezel); border: 2px solid var(--cg-bezel); font-family: var(--cg-display); font-weight: 700; font-size: 13px; min-height: 44px; text-transform: uppercase; padding: 9px 14px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .cg-btn-dark { background: var(--cg-bezel); color: var(--cg-accent); border: 2px solid var(--cg-bezel); font-family: var(--cg-display); font-weight: 700; font-size: 12px; min-height: 44px; text-transform: uppercase; padding: 8px 12px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .cg-ladder-list { list-style: none; padding: 0; margin: 0; }
+    .cg-ladder-item { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px dashed #9CA6B0; }
+    .cg-ladder-cta { min-width: 192px; flex-shrink: 0; }
+    .cg-ladder-item:last-child { border-bottom: 0; }
+    .cg-wrap { padding: 4px 20px 24px; }
+    .cg-header-plate { margin-bottom: 4px; }
+    .cg-cockpit-shadow { margin-bottom: 10px; }
+    .cg-cockpit { padding: 6px 14px 7px; gap: 5px; grid-template-columns: minmax(0, 1fr) 388px minmax(0, 1fr); }
+    .cg-dial-pod { padding: 4px 10px 5px; }
+    .cg-gauge-svg { max-width: 244px; }
+    .cg-odo-strip { white-space: nowrap; font-size: 20px; }
+    .cg-slider-box { padding: 6px 10px 7px; }
+    .cg-slider-top { min-height: 26px; margin-bottom: 0; }
+    .cg-sg-toggle { min-height: 34px; margin-top: 2px; padding: 3px 8px; font-size: 12px; }
+    .cg-range { height: 30px; }
+    .cg-slider-foot { font-family: var(--cg-mono); font-size: 12px; color: #CBD5E1; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .cg-highway-dock { position: sticky; bottom: 0; z-index: 25; background: var(--cg-accent); border-top: 3px solid var(--cg-bezel); border-bottom: 3px solid var(--cg-bezel); padding: 4px 14px; color: var(--cg-bezel); margin: 0 0 18px; clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 10px, 100% calc(100% - 10px), calc(100% - 10px) 100%, 10px 100%, 0 calc(100% - 10px), 0 10px); }
+    .cg-sign-inner { max-width: 1100px; margin: 0 auto; }
+    .cg-tick-track-ins { height: 18px; }
+    .cg-mob-story { display: none; }
+    .cg-scale-note { font-family: var(--cg-mono); font-size: 12px; color: #CBD5E1; margin-top: 2px; text-wrap: balance; }
+    #cg-pack-tier1 { scroll-margin-top: 24px; }
+    .cg-parts-num { width: 96px; padding: 3px 6px; background: #0B0D0F; border: 1px solid #454D56; color: var(--cg-accent); font-family: var(--cg-mono); font-size: 14px; text-align: right; }
+    .cg-sg-toggle { display: none; align-items: center; gap: 9px; width: 100%; min-height: 44px; margin-top: 6px; padding: 6px 10px; background: #0F1215; border: 1px solid #353C44; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); font-family: var(--cg-mono); font-size: 11px; color: #DCE2E8; cursor: pointer; }
+    .cg-sg-toggle input { accent-color: var(--cg-accent); width: 18px; height: 18px; flex-shrink: 0; }
+    .cg-sign-inner { border: 2px solid var(--cg-bezel); clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); padding: 2px 12px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 14px; }
+    .cg-exit-links { display: flex; flex-wrap: nowrap; gap: 8px 18px; }
+    .cg-exit-a { color: var(--cg-bezel); text-decoration: none; font-family: var(--cg-display); font-size: 12.5px; font-weight: 700; text-transform: uppercase; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; white-space: nowrap; }
+    .cg-exit-a:hover { text-decoration: underline; }
+    .cg-exit-a:focus-visible { outline: 2.5px solid #141618; outline-offset: -3px; background: rgba(20, 22, 24, 0.14); }
+    .cg-exit-tab { background: var(--cg-bezel); color: var(--cg-accent); font-family: var(--cg-mono); font-size: 10.5px; padding: 2px 7px; clip-path: polygon(4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px), 0 4px); }
+    .cg-disclaimer { font-family: var(--cg-mono); font-size: 11px; color: var(--cg-bezel); font-weight: 700; }
+    .cg-sheet-frame { margin-top: 0; }
+    .cg-mob-details-btn { display: none; grid-area: toggle; width: 100%; min-height: 44px; padding: 8px 12px; background: #1C2024; border: 1px solid #6B7280; clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px), 0 8px); color: var(--cg-accent); font-family: var(--cg-mono); font-size: 12px; font-weight: 700; cursor: pointer; }
+@media (max-width: 960px) {
+    .cg-cockpit { grid-template-columns: 1fr; grid-template-areas: "dial" "throttle" "toggle" "left" "right" "note"; }
+    .cg-throttle-deck { grid-template-columns: 1fr; border-top: 0; padding-top: 0; }
+    .cg-workshop-sheet { grid-template-columns: 1fr; }
+    .cg-sheet-col + .cg-sheet-col { border-left: 0; border-top: 2px dashed var(--cg-bezel); }
+}
+@media (max-width: 560px) {
+    .cg-mob-sticky-bar.cg-sticky-on { display: none; }
+    .cg-chevron-bar { height: 6px; }
+    html { scroll-padding-bottom: 64px; }
+    body { padding-bottom: 0; }
+    .cg-wrap { padding: 4px 10px 14px; }
+    .cg-header-plate { margin-bottom: 1px; }
+    .cg-brand-lockup { margin-bottom: 2px; padding: 2px 8px 2px 6px; max-width: 100%; }
+    .cg-brand-word { font-size: 13px; }
+    .cg-brand-tag { font-size: 12px; padding-left: 6px; }
+    .cg-h1 { font-size: 1.18rem; line-height: 1.06; margin-bottom: 1px; }
+    .cg-story { display: none; }
+    .cg-mob-story { display: block; margin: 0 0 2px; font-size: 12px; line-height: 1.24; color: var(--cg-muted); text-wrap: balance; }
+    .cg-cockpit-shadow { margin-bottom: 8px; }
+    .cg-cockpit { padding: 4px 8px 6px; gap: 4px; grid-template-columns: 1fr; }
+    .cg-dial-pod { padding: 3px 6px; }
+    .cg-seg-bar { margin-bottom: 2px !important; }
+    .cg-seg-btn { min-height: 44px; padding: 3px 6px; font-size: 12px; }
+    #cgMarketHint { display: none; }
+    .cg-gauge-svg { max-width: 162px; }
+    .cg-odo-strip { font-size: 13.5px; padding: 2px 8px; margin-top: 1px; white-space: nowrap; }
+    .cg-readout-sub { display: block; font-size: 11px; margin-top: 1px; color: #F5B700; }
+    .cg-parts-excl { display: block; font-family: var(--cg-mono); font-size: 11px; color: #E2E8F0; margin-top: 0; }
+    .cg-scale-note { display: block; font-size: 11px; margin-top: 0; color: #CBD5E1; }
+    .cg-mob-split { display: none; }
+    .cg-cockpit[data-mob-details="open"] .cg-mob-split { display: grid; padding: 4px 7px; font-size: 11.5px; margin-top: 2px; gap: 2px 6px; }
+    .cg-mob-split-row strong { font-size: 12px; }
+    .cg-mob-split-note { display: none; }
+    .cg-dock-live { display: none; }
+    .cg-dock-live.cg-dock-live-vis { display: block; font-family: var(--cg-mono); font-size: 11.5px; font-weight: 700; text-align: center; padding-bottom: 2px; color: var(--cg-bezel); }
+    .cg-throttle-deck { gap: 2px; padding-top: 2px; }
+    .cg-slider-box { display: flex; flex-direction: column; align-items: stretch; padding: 2px 8px 3px; row-gap: 0; border-left: 0; border-top: 2px solid var(--cg-accent); }
+    .cg-slider-subrow { display: none; }
+    .cg-slider-subrow.cg-snap-note-active { display: flex; min-height: 22px; margin-top: 1px; font-size: 11.5px; color: var(--cg-accent); }
+    .cg-slider-top { flex-direction: row; justify-content: space-between; align-items: center; min-height: 19px; font-size: 12px; margin-bottom: 0; }
+    .cg-slider-val { font-size: 12px; }
+    .cg-parts-num { width: 84px; font-size: 16px; min-height: 44px; padding: 2px 5px; }
+    .cg-range { height: 44px; margin: 0; }
+    .cg-range::-webkit-slider-thumb { height: 22px; margin-top: -7px; width: 22px; }
+    .cg-tick-track { align-self: stretch; width: calc(100% - 22px); height: 16px; margin: -3px 11px 1px; font-size: 12px; }
+    .cg-sg-toggle { min-height: 44px; margin-top: 1px; margin-bottom: 1px; padding: 4px 8px; font-size: 12px; }
+    .cg-tk-mid-hide { display: none; }
+    .cg-tick-track-ins { height: 16px; }
+    .cg-slider-foot { display: none; }
+    .cg-ins-thresh-note { font-size: 12px; margin-top: 0; text-align: right; white-space: nowrap; }
+    .cg-snap-note { display: none; }
+    .cg-snap-note.cg-snap-note-active { display: block; margin-top: 0; }
+    .cg-form-grid { grid-template-columns: 1fr; }
+    .cg-input, .cg-select { font-size: 16px; }
+    .cg-mob-details-btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 4px; min-height: 44px; padding: 4px 10px; font-size: 12px; }
+    .cg-ladder-cta { min-width: 0; width: 100%; }
+    .cg-cockpit[data-mob-details="closed"] .cg-pod-left, .cg-cockpit[data-mob-details="closed"] .cg-pod-right, .cg-cockpit[data-mob-details="closed"] .cg-assume-note { display: none; }
+    .cg-ladder-item { flex-direction: column; align-items: stretch; gap: 8px; }
+    .cg-ladder-item > a, .cg-ladder-item > button { width: 100%; }
+    .cg-ladder-item > div:last-child { width: 100%; justify-content: stretch !important; }
+    .cg-ladder-item > div:last-child > a, .cg-ladder-item > div:last-child > button { flex: 1; }
+    .cg-disclaimer { display: none; }
+    .cg-highway-dock { position: sticky; bottom: 0; z-index: 30; margin: 8px -10px 12px; clip-path: none; padding: 4px 8px calc(4px + env(safe-area-inset-bottom)); }
+    .cg-sign-inner { padding: 2px 4px; gap: 3px; }
+    .cg-exit-links { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .cg-exit-a { font-size: 11.5px; gap: 4px; min-height: 44px; }
+}
+  </style>
+</head>
+<body>
+  <div class="cg-chevron-bar" aria-hidden="true"></div>
+
+  <main class="cg-wrap">
+    <header class="cg-header-plate">
+      <div class="cg-brand-lockup">
+        <svg width="20" height="20" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 23a11 11 0 0 1 22 0" fill="none" stroke="#F5B700" stroke-width="3.2"/><line x1="16" y1="23" x2="23" y2="12" stroke="#F5B700" stroke-width="2.8" stroke-linecap="round"/><circle cx="16" cy="23" r="2.5" fill="#F5B700"/></svg>
+        <span class="cg-brand-word">CLAIMGAUGE</span>
+        <span class="cg-brand-tag" id="cgBrandTag">MY · PIAM SCALE</span>
+      </div>
+      <h1 class="cg-h1" id="cgHeroH1">One Fender&#8209;Bender. RM&nbsp;6,400 Out&#8209;of&#8209;Pocket (MY Example).</h1>
+      <p class="cg-story" id="cgHeroStory">Example: 8 claim-free years (55% NCD carried over) feel bulletproof — until a 7-year-old car insured for 80% of market value gets an RM&nbsp;16,000 parts bill: RM&nbsp;4,000 betterment + RM&nbsp;2,400 average&#8209;clause cut (excl. excess).</p>
+      <p class="cg-mob-story" id="cgMobStory">Example: 8 claim-free years (55% NCD) feel bulletproof — until a 7y car at 80% cover hits RM&nbsp;6,400 out&#8209;of&#8209;pocket (excl. excess).</p>
+    </header>
+
+    <div class="cg-cockpit-shadow" id="betterment-gauge">
+      <div class="cg-cockpit-frame">
+      <section class="cg-cockpit" id="cgCockpit" data-mob-details="closed">
+        <!-- LEFT TELEMETRY POD -->
+        <div class="cg-side-pod cg-pod-left">
+          <div>
+            <div class="cg-tel-lbl">Est. Betterment Cash Hit (Parts)</div>
+            <div class="cg-tel-num cg-tel-danger" id="cgCashHit">RM 4,000</div>
+            <div class="cg-tel-sub" id="cgBetSub">25% of RM 16,000 OEM parts</div>
+          </div>
+          <div>
+            <div class="cg-tel-lbl" id="cgAgeMeterLbl">Age Scale Band (Exact PIAM Steps)</div>
+            <div class="cg-led-meter cg-led-meter-7" id="cgAgeMeter" aria-hidden="true">
+              <span class="cg-led-seg" data-step="0">0%</span>
+              <span class="cg-led-seg" data-step="15">15%</span>
+              <span class="cg-led-seg" data-step="20">20%</span>
+              <span class="cg-led-seg cg-led-seg-on" data-step="25">25%</span>
+              <span class="cg-led-seg" data-step="30">30%</span>
+              <span class="cg-led-seg" data-step="35">35%</span>
+              <span class="cg-led-seg" data-step="40">40%</span>
+            </div>
+          </div>
+          <div class="cg-pod-tip" id="cgLeftTip">PIAM betterment applies to brand-new OEM replacement parts on cars aged 5+ years.</div>
+          <div class="cg-pod-foot">
+            <div class="cg-tel-lbl">Parts Covered (Excl. Excess)</div>
+            <div class="cg-tel-num" id="cgInsurerPay">RM 9,600</div>
+            <div class="cg-tel-sub" id="cgInsurerSub">60% of OEM parts before excess/labour</div>
+            <div class="cg-share-bar" aria-hidden="true">
+              <span class="cg-share-ins" id="cgBarIns" style="width:60%;"></span>
+              <span class="cg-share-oop" id="cgBarOop" style="width:40%;"></span>
+            </div>
+            <div style="display:flex;justify-content:space-between;font-family:var(--cg-mono);font-size:12px;color:#DCE2E8;margin-top:4px;">
+              <span>INSURER SHARE</span><span>OUT-OF-POCKET</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- CENTER ANALOG INSTRUMENT GAUGE (0%-88% EXACT TICK-ALIGNED BANDS + MARKET TOGGLE!) -->
+        <div class="cg-dial-pod">
+          <div class="cg-seg-bar" style="margin-bottom:4px;" role="group" aria-label="Insurance market">
+            <button class="cg-seg-btn cg-seg-btn-on" id="cgMyBtn" type="button" aria-pressed="true">Malaysia PIAM</button>
+            <button class="cg-seg-btn" id="cgSgBtn" type="button" aria-pressed="false">SG Policy Est.</button>
+          </div>
+          <div id="cgMarketHint" style="font-family:var(--cg-mono);font-size:12px;color:#C2CDD8;margin-bottom:6px;">MY PIAM industry scale (5y–10y+) · NCD 55%→0%</div>
+          <svg class="cg-gauge-svg" id="cgGaugeSvg" role="img" aria-label="Total out of pocket radial gauge showing 40 percent effective hit and RM 6,400 estimated out of pocket" viewBox="0 0 280 186">
+            <path d="M 28 148 A 112 112 0 0 1 252 148" fill="none" stroke="#363D44" stroke-width="2" stroke-dasharray="3 5"/>
+            <!-- Dynamic risk-calibrated r=102 arc bands around (140,148): green 0..15%, amber 15..30%, red 30..dialMax% -->
+            <path id="cgArcGreen" d="M 38 148 A 102 102 0 0 1 52.3 96.0" fill="none" stroke="#22C55E" stroke-width="15"/>
+            <path id="cgArcAmber" d="M 52.3 96.0 A 102 102 0 0 1 91.1 58.5" fill="none" stroke="#F5B700" stroke-width="15"/>
+            <path id="cgArcRed" d="M 91.1 58.5 A 102 102 0 0 1 242 148" fill="none" stroke="#DC2626" stroke-width="15"/>
+            <g stroke="#DCE2E8" stroke-width="1.8">
+              <line x1="38" y1="148" x2="26" y2="148"/>
+              <line x1="67.9" y1="75.9" x2="58.7" y2="66.7"/>
+              <line x1="140" y1="46" x2="140" y2="33"/>
+              <line x1="212.1" y1="75.9" x2="221.3" y2="66.7"/>
+              <line x1="242" y1="148" x2="254" y2="148"/>
+            </g>
+            <text x="36" y="182" text-anchor="middle" fill="#DCE2E8" font-family="Share Tech Mono, monospace" font-size="25" font-weight="700">0%</text>
+            <text id="cgTickQ1" x="18" y="57" fill="#F5B700" font-family="Share Tech Mono, monospace" font-size="25" font-weight="700">22%</text>
+            <text id="cgTickMid" x="140" y="23" text-anchor="middle" fill="#F87171" font-family="Share Tech Mono, monospace" font-size="25" font-weight="700">44%</text>
+            <text id="cgTickQ3" x="206" y="57" fill="#F87171" font-family="Share Tech Mono, monospace" font-size="25" font-weight="700">66%</text>
+            <text id="cgTickMax" x="232" y="182" text-anchor="middle" fill="#F87171" font-family="Share Tech Mono, monospace" font-size="22" font-weight="700">88% MAX*</text>
+            <g id="cgNeedle" transform="rotate(-8.2 140 148)">
+              <line x1="140" y1="148" x2="140" y2="58" stroke="#F5B700" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="140" cy="148" r="10" fill="#F5B700" stroke="#141618" stroke-width="2"/>
+            </g>
+          </svg>
+          <div class="cg-scale-note" id="cgScaleNote">*88% = 10y+ car at 20% cover</div>
+          <div class="cg-odo-strip" id="cgPctOut" aria-live="polite">TOTAL HIT 40% · RM 6,400</div>
+          <div class="cg-readout-sub" id="cgZoneOut">Y7: 25% betterment + 20% of 75% = 40%</div>
+          <div class="cg-parts-excl" id="cgPartsExcl">MY PIAM scale · parts only, excl. excess</div>
+          <div class="cg-mob-split" id="cgMobSplit">
+            <div class="cg-mob-split-row"><span>Betterment</span><strong>RM 4,000</strong></div>
+            <div class="cg-mob-split-row"><span>Under-insurance</span><strong>RM 2,400</strong></div>
+            <div class="cg-mob-split-row"><span>Insurer share</span><strong>RM 9,600</strong></div>
+            <div class="cg-mob-split-row"><span>Illustrative max-NCD drop</span><strong style="color:var(--cg-accent);">55% → 0%</strong></div>
+            <div class="cg-mob-split-note">Parts only · excl. excess · Illustrative max-NCD at-fault drop: 55% → 0%</div>
+          </div>
+        </div>
+
+        <!-- RIGHT TELEMETRY POD -->
+        <div class="cg-side-pod cg-pod-right">
+          <div>
+            <div class="cg-tel-lbl" id="cgUnderLbl">Average-Clause Cut (Scenario)</div>
+            <div class="cg-tel-num" id="cgUnderHit">RM 2,400</div>
+            <div class="cg-tel-sub" id="cgUnderSub">20% deduction on RM 12,000 remaining</div>
+          </div>
+          <div>
+            <div class="cg-tel-lbl" id="cgInsMeterLbl">Coverage Ratio (90%+ = 0% Avg-Clause Cut)</div>
+            <div class="cg-led-meter" id="cgInsMeter" aria-hidden="true">
+              <span class="cg-led-seg" data-min="20" data-max="59">20–59</span>
+              <span class="cg-led-seg" data-min="60" data-max="69">60–69</span>
+              <span class="cg-led-seg" data-min="70" data-max="79">70–79</span>
+              <span class="cg-led-seg cg-led-seg-on" data-min="80" data-max="89">80–89</span>
+              <span class="cg-led-seg" data-min="90" data-max="99">90–99</span>
+              <span class="cg-led-seg" data-min="100" data-max="100">100%</span>
+            </div>
+          </div>
+          <div class="cg-pod-tip" id="cgRightTip" style="text-wrap:balance;">Insuring ≥90% of market value (or Agreed Value) avoids average-clause cuts; age betterment still applies.</div>
+          <div class="cg-pod-foot" style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+            <div>
+              <div class="cg-tel-lbl">Parts-Only Out-of-Pocket</div>
+              <div class="cg-tel-num cg-tel-danger" id="cgTotalHit">RM 6,400</div>
+              <div class="cg-tel-sub">Excl. policy excess</div>
+            </div>
+            <div>
+              <div class="cg-tel-lbl">Illustrative NCD Drop</div>
+              <div class="cg-tel-num cg-tel-warn" id="cgNcdOut">55% → 0%</div>
+              <div class="cg-tel-sub" id="cgNcdSub">Max NCD, at-fault scenario</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- THROTTLE QUADRANT SLIDERS (DIRECTLY UNDER DIAL ON MOBILE!) -->
+        <div class="cg-throttle-deck">
+          <div class="cg-slider-box">
+            <div class="cg-slider-top">
+              <label for="cgAgeSlider">Vehicle Age Throttle</label>
+              <span class="cg-slider-val" id="cgAgeLabel">7 Years</span>
+            </div>
+            <div class="cg-slider-subrow" id="cgAgeSubRow">MY PIAM scale · 5y (15%) to 10y+ (40%)</div>
+            <input class="cg-range cg-range-age" id="cgAgeSlider" type="range" min="1" max="14" value="7" aria-label="Vehicle age in years" />
+            <div class="cg-tick-track" id="cgAgeTicks" aria-hidden="true">
+              <span class="cg-tk cg-tk-l">1y</span>
+              <span class="cg-tk cg-tk-amber" id="cgAgeTk1" style="left:30.8%;">5y</span>
+              <span class="cg-tk cg-tk-red" id="cgAgeTk2" style="left:69.2%;">10y</span>
+              <span class="cg-tk cg-tk-r cg-tk-red">14y</span>
+            </div>
+            <div class="cg-slider-foot" id="cgAgeFoot">0% under 5y · caps at 40% (10y+)</div>
+          </div>
+
+          <div class="cg-slider-box">
+            <div class="cg-slider-top">
+              <label for="cgPartsSlider">New OEM Parts Bill</label>
+              <span style="display:inline-flex;align-items:center;gap:6px;">
+                <span class="cg-slider-val" id="cgPartsCurr">RM</span>
+                <input class="cg-parts-num" id="cgPartsNum" type="number" min="1" max="100000" step="0.01" value="16000" aria-label="Exact OEM parts quote amount" aria-describedby="cgPartsErr" />
+              </span>
+            </div>
+            <div class="cg-slider-subrow" id="cgPartsSnapNote">±500 quick slider · type exact quote above</div>
+            <input class="cg-range cg-range-neutral" id="cgPartsSlider" type="range" min="1" max="100000" step="1" value="16000" aria-label="OEM parts bill slider from 1 to 100,000" />
+            <div class="cg-tick-track" aria-hidden="true">
+              <span class="cg-tk cg-tk-l">1</span>
+              <span class="cg-tk" style="left:50%;">50k</span>
+              <span class="cg-tk cg-tk-r">100k</span>
+            </div>
+            <div class="cg-slider-foot">OEM parts only · excl. excess &amp; labour</div>
+            <div id="cgPartsErr" role="alert" style="font-family:var(--cg-mono);font-size:11px;color:#FCA5A5;margin:2px 0;" hidden></div>
+          </div>
+
+          <div class="cg-slider-box">
+            <div class="cg-slider-top">
+              <label for="cgInsuredSlider">Sum Insured / Market (20%–100%)</label>
+              <span class="cg-slider-val" id="cgInsuredLabel">80% · −20%</span>
+            </div>
+            <label class="cg-sg-toggle" id="cgMyAgreedWrap" style="display:flex;">
+              <input type="checkbox" id="cgMyAgreedChk" />
+              <span>My policy uses Agreed Value (waives &lt;90% avg-clause cut)</span>
+            </label>
+            <label class="cg-sg-toggle" id="cgSgAvgWrap">
+              <input type="checkbox" id="cgSgAvgChk" />
+              <span>Apply SG &lt;90% average-clause cut (optional)</span>
+            </label>
+            <input class="cg-range cg-range-ins" id="cgInsuredSlider" type="range" min="20" max="100" step="1" value="80" aria-label="Sum insured to market value coverage percentage" />
+            <div class="cg-tick-track cg-tick-track-ins" aria-hidden="true">
+              <span class="cg-tk cg-tk-l cg-tk-red">20%</span>
+              <span class="cg-tk cg-tk-red cg-tk-mid-hide" style="left:37.5%;">50%</span>
+              <span class="cg-tk" id="cgTk90" style="left:87.5%;transform:translateX(-100%);color:#86EFAC;font-weight:700;padding-right:3px;border-right:1.5px solid #86EFAC;font-size:10.5px;">90%</span>
+              <span class="cg-tk cg-tk-r" style="color:#86EFAC;font-weight:700;font-size:10.5px;">100%</span>
+            </div>
+            <div class="cg-ins-thresh-note" id="cgInsThreshNote">20%–100% range · ≥90% = no avg cut</div>
+          </div>
+        </div>
+
+        <!-- BREAKDOWN TOGGLE BELOW THROTTLES IN DOM (Interactive controls come directly after the dial on mobile!) -->
+        <button class="cg-mob-details-btn" id="cgMobDetailsBtn" type="button" aria-expanded="false">Breakdown, LED Scales &amp; Assumptions ▾</button>
+
+        <p class="cg-assume-note" id="cgAssumeNote">MY Market Value: PIAM scale (5y 15%–10y+ 40%), own-damage NCD 55%→0%, &lt;90% average-clause cut · Parts only (excl. excess).</p>
+      </section>
+      </div>
+    </div>
+
+    <nav class="cg-highway-dock" aria-label="Highway exit navigation">
+      <div class="cg-sign-inner">
+        <span class="cg-dock-live" id="cgDockLive">TOTAL HIT 40% · RM 6,400</span>
+        <div class="cg-exit-links">
+          <a class="cg-exit-a" href="#betterment-gauge"><span class="cg-exit-tab">EX 01</span> GAUGE</a>
+          <a class="cg-exit-a" href="#renewal-lock"><span class="cg-exit-tab">EX 02</span> ALERT</a>
+          <a class="cg-exit-a" href="#cg-pack-tier1"><span class="cg-exit-tab">EX 03</span> US$5 PACK</a>
+        </div>
+        <span class="cg-disclaimer">CLAIMGAUGE · PARTS-ONLY ESTIMATE · NOT LICENSED INSURANCE ADVICE</span>
+      </div>
+    </nav>
+
+    <div class="cg-sheet-frame">
+      <section class="cg-workshop-sheet">
+        <div class="cg-sheet-col" id="renewal-lock">
+          <div>
+            <h2 class="cg-sheet-h2">Renewal Alert &amp; Inquiry Desk</h2>
+            <p style="margin:0;color:var(--cg-muted);font-size:14.5px;">Enter your real policy expiry date for a free 21-day reminder (or an immediate pre-renewal checklist if expiry is under 21 days away), or request a policy review or fleet quote.</p>
+            <form id="cgLeadForm" lang="en-GB">
+              <div class="cg-form-grid">
+                <div class="cg-field">
+                  <label for="cgTier">Request Type</label>
+                  <select class="cg-select" id="cgTier">
+                    <option value="tier0_renewal_alert">T0 · Free Alert (US$0)</option>
+                    <option value="tier1_playbook_5">T1 · Dispute Playbook (US$5)</option>
+                    <option value="tier2_policy_review_19">T2 · Policy Review (US$19)</option>
+                    <option value="tier3_fleet_199">T3 · Fleet (US$199/yr+)</option>
+                  </select>
+                </div>
+                <div class="cg-field">
+                  <label for="cgDate" id="cgDateLbl">Policy Expiry (DD/MM/YYYY)</label>
+                  <input class="cg-input" id="cgDate" type="text" inputmode="numeric" maxlength="10" placeholder="DD/MM/YYYY" autocomplete="off" required />
+                </div>
+                <div id="cgDateHint" style="grid-column:1/-1;font-family:var(--cg-mono);font-size:11px;color:var(--cg-muted);margin-top:-4px;">Required for Tier 0 21-day reminder</div>
+                <div class="cg-field" style="grid-column:1/-1;">
+                  <label for="cgEmail">Driver / Fleet Email</label>
+                  <input class="cg-input" id="cgEmail" type="email" placeholder="driver@email.com" required />
+                </div>
+              </div>
+              <div style="margin-top:12px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+                <button class="cg-btn-yellow" id="cgLeadBtn" type="submit">Submit Request</button>
+                <span id="cgLeadStatus" style="font-family:var(--cg-mono);font-size:12.5px;color:var(--cg-safe);" role="status"></span>
+              </div>
+            </form>
+          </div>
+          <div class="cg-check-box">
+            <strong>What the 21-day reminder email includes</strong>
+            <ul>
+              <li>Agreed-Value vs Market-Value renewal clause check</li>
+              <li>Windscreen cover add-on so glass claims preserve NCD</li>
+              <li>Betterment-waiver eligibility check for vehicles 5y+</li>
+              <li>Sum-Insured &ge; 90% audit to avoid average-clause cuts</li>
+            </ul>
+          </div>
+          <p style="margin:0;font-family:var(--cg-mono);font-size:11.5px;color:var(--cg-muted);">Privacy: your email and expiry date are used solely for your requested alert or inquiry. Never sold to telemarketers.</p>
+        </div>
+
+        <div class="cg-sheet-col" id="dispute-pack">
+          <div>
+            <h2 class="cg-sheet-h2">Driver Protection Ladder</h2>
+            <p style="margin:-2px 0 8px;font-family:var(--cg-mono);font-size:12px;color:var(--cg-muted);">Paid tiers below log a manual email inquiry (nothing charged today) — our desk replies with next steps.</p>
+            <ul class="cg-ladder-list">
+              <li class="cg-ladder-item">
+                <div><strong>Tier 0 · Cockpit Betterment Gauge</strong><div style="font-size:13.5px;color:var(--cg-muted);">Instant MY/SG crash estimate (<a href="#betterment-gauge" style="color:var(--cg-ink);font-weight:600;">use gauge above ↑</a>) + free 21-day pre-renewal reminder (sends an immediate checklist if expiry is under 21 days away).</div></div>
+                <button class="cg-btn-yellow cg-ladder-cta" data-cg-tier="tier0_renewal_alert" type="button">Set Free Alert</button>
+              </li>
+              <li class="cg-ladder-item" id="cg-pack-tier1">
+                <div><strong>Tier 1 · Workshop Dispute Playbook</strong><div id="cgTier1Copy" style="font-size:13.5px;color:var(--cg-muted);">US$5 (~RM 22): crash-scene photo checklist, OEM vs aftermarket parts log, and adjuster question scripts for documenting disputed repair items. Requests email follow-up (no charge today).</div></div>
+                <button class="cg-btn-yellow cg-ladder-cta" data-cg-tier="tier1_playbook_5" type="button">Inquire — US$5 Pack</button>
+              </li>
+              <li class="cg-ladder-item">
+                <div><strong>Tier 2 · Pre-Renewal Policy Check</strong><div style="font-size:13.5px;color:var(--cg-muted);">US$19 (~RM 84 / S$25): Agreed-Value, windscreen NCD, and betterment-waiver review before renewal.</div></div>
+                <button class="cg-btn-dark cg-ladder-cta" data-cg-tier="tier2_policy_review_19" type="button">Inquire — US$19</button>
+              </li>
+              <li class="cg-ladder-item">
+                <div><strong>Tier 3 · SME Commercial Fleet Tracker</strong><div style="font-size:13.5px;color:var(--cg-muted);">From US$199/yr (~RM 885 / S$266): multi-van renewal, NCD &amp; claim ledger for MY/SG fleets.</div></div>
+                <button class="cg-btn-dark cg-ladder-cta" data-cg-tier="tier3_fleet_199" type="button">Request Fleet Quote</button>
+              </li>
+            </ul>
+          </div>
+          <p style="margin:0;font-family:var(--cg-mono);font-size:11.5px;color:var(--cg-muted);">Notice: Directional estimate only — not licensed insurance or financial advice. Always verify exact terms in your policy schedule.</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const GATEWAY = 'https://metrics.mutafy.com';
+      let market = 'MY';
+      let scenarioEdited = false;
+      const ageSlider = document.getElementById('cgAgeSlider');
+      const partsSlider = document.getElementById('cgPartsSlider');
+      const partsNum = document.getElementById('cgPartsNum');
+      const partsErr = document.getElementById('cgPartsErr');
+      const partsSnapNote = document.getElementById('cgPartsSnapNote');
+      const myAgreedWrap = document.getElementById('cgMyAgreedWrap');
+      const myAgreedChk = document.getElementById('cgMyAgreedChk');
+      const sgAvgWrap = document.getElementById('cgSgAvgWrap');
+      const sgAvgChk = document.getElementById('cgSgAvgChk');
+      const underLbl = document.getElementById('cgUnderLbl');
+      const insuredSlider = document.getElementById('cgInsuredSlider');
+      const ageLabel = document.getElementById('cgAgeLabel');
+      const partsCurr = document.getElementById('cgPartsCurr');
+      const insMeterLbl = document.getElementById('cgInsMeterLbl');
+      const insuredLabel = document.getElementById('cgInsuredLabel');
+      const pctOut = document.getElementById('cgPctOut');
+      const zoneOut = document.getElementById('cgZoneOut');
+      const assumeNote = document.getElementById('cgAssumeNote');
+      const needle = document.getElementById('cgNeedle');
+      const gaugeSvg = document.getElementById('cgGaugeSvg');
+      const cashHit = document.getElementById('cgCashHit');
+      const betSub = document.getElementById('cgBetSub');
+      const insurerPay = document.getElementById('cgInsurerPay');
+      const insurerSub = document.getElementById('cgInsurerSub');
+      const underHit = document.getElementById('cgUnderHit');
+      const underSub = document.getElementById('cgUnderSub');
+      const totalHit = document.getElementById('cgTotalHit');
+      const ncdOut = document.getElementById('cgNcdOut');
+      const myBtn = document.getElementById('cgMyBtn');
+      const sgBtn = document.getElementById('cgSgBtn');
+      const ageMeter = document.getElementById('cgAgeMeter');
+      const ageMeterLbl = document.getElementById('cgAgeMeterLbl');
+      const ageTk1 = document.getElementById('cgAgeTk1');
+      const ageTk2 = document.getElementById('cgAgeTk2');
+      const mobSplit = document.getElementById('cgMobSplit');
+      const dockLive = document.getElementById('cgDockLive');
+      const mobStickyBar = document.getElementById('cgMobStickyBar');
+      const stickyTotal = document.getElementById('cgStickyTotal');
+      const barIns = document.getElementById('cgBarIns');
+      const barOop = document.getElementById('cgBarOop');
+
+      function rebuildAgeMeter() {
+        const steps = market === 'MY' ? [0, 15, 20, 25, 30, 35, 40] : [0, 15, 25];
+        ageMeter.className = 'cg-led-meter ' + (market === 'MY' ? 'cg-led-meter-7' : 'cg-led-meter-3');
+        if (ageMeterLbl) {
+          ageMeterLbl.textContent = market === 'MY'
+            ? 'Age Scale Band (PIAM Industry Steps)'
+            : 'SG Illustrative Age Scale (Policy-Dependent)';
+        }
+        ageMeter.textContent = '';
+        steps.forEach(s => {
+          const sp = document.createElement('span');
+          sp.className = 'cg-led-seg';
+          sp.dataset.step = String(s);
+          sp.textContent = s + '%';
+          ageMeter.appendChild(sp);
+        });
+        ageSlider.className = 'cg-range ' + (market === 'MY' ? 'cg-range-age' : 'cg-range-age-sg');
+        if (ageTk1 && ageTk2) {
+          ageTk1.style.left = market === 'MY' ? '30.8%' : '38.5%';
+          ageTk1.textContent = market === 'MY' ? '5y' : '6y';
+          ageTk2.style.left = market === 'MY' ? '69.2%' : '61.5%';
+          ageTk2.textContent = market === 'MY' ? '10y' : '9y';
+        }
+      }
+
+      function piamRate(age) {
+        if (age < 5) return 0;
+        if (age === 5) return 15;
+        if (age === 6) return 20;
+        if (age === 7) return 25;
+        if (age === 8) return 30;
+        if (age === 9) return 35;
+        return 40;
+      }
+      function sgEstRate(age) {
+        if (age < 6) return 0;
+        if (age <= 8) return 15;
+        return 25;
+      }
+
+      function recalc() {
+        const age = Number(ageSlider.value);
+        const curr = market === 'MY' ? 'RM\u00A0' : 'S$';
+        const ratioPct = Number(insuredSlider.value);
+        const pct = market === 'MY' ? piamRate(age) : sgEstRate(age);
+        const myAgreedOn = Boolean(myAgreedChk && myAgreedChk.checked);
+        const avgClauseOn = market === 'MY' ? !myAgreedOn : Boolean(sgAvgChk && sgAvgChk.checked);
+        const cutPct = (avgClauseOn && ratioPct < 90) ? (100 - ratioPct) : 0;
+
+        ageLabel.textContent = `${age} Year${age > 1 ? 's' : ''}`;
+        if (partsCurr) partsCurr.textContent = market === 'MY' ? 'RM' : 'S$';
+        if (myAgreedWrap) myAgreedWrap.style.display = market === 'MY' ? 'flex' : 'none';
+        if (sgAvgWrap) sgAvgWrap.style.display = market === 'SG' ? 'flex' : 'none';
+        if (insMeterLbl) {
+          insMeterLbl.textContent = !avgClauseOn
+            ? (market === 'MY' ? 'MY Coverage Ratio (Agreed Value — 0% Avg-Clause Cut)' : 'SG Coverage Ratio (Avg-Clause Cut Disabled)')
+            : 'Coverage Ratio (90%+ = 0% Avg-Clause Cut)';
+        }
+        if (underLbl) underLbl.textContent = market === 'MY' ? (myAgreedOn ? 'Average-Clause Cut (Agreed Value · Off)' : 'Average-Clause Cut (Market Value)') : (avgClauseOn ? 'SG Avg-Clause Assumption (Optional)' : 'SG Avg-Clause Assumption (Disabled)');
+        insuredSlider.disabled = !avgClauseOn;
+        insuredSlider.className = 'cg-range ' + (avgClauseOn ? 'cg-range-ins' : 'cg-range-neutral');
+        const tk90 = document.getElementById('cgTk90');
+        const insThreshNote = document.getElementById('cgInsThreshNote');
+        if (tk90) tk90.hidden = !avgClauseOn;
+        if (insThreshNote) insThreshNote.hidden = !avgClauseOn;
+        const ageSubRow = document.getElementById('cgAgeSubRow');
+        if (ageSubRow) ageSubRow.textContent = market === 'MY' ? 'MY PIAM scale · 5y (15%) to 10y+ (40%)' : 'SG policy est. · 6y (15%) to 9y+ (25%)';
+        insuredLabel.textContent = !avgClauseOn ? (market === 'MY' ? 'Agreed Value · 0%' : `${ratioPct}% · Off`) : (ratioPct >= 90 ? `${ratioPct}% · 0% Cut` : `${ratioPct}% · −${cutPct}%`);
+        ncdOut.textContent = market === 'MY' ? '55% → 0%' : '50% → 20%';
+
+        document.querySelectorAll('#cgAgeMeter .cg-led-seg').forEach(seg => {
+          const st = Number(seg.dataset.step);
+          const match = pct === st;
+          const cls = !match ? '' : (pct === 0 ? ' cg-led-seg-safe' : (pct >= 30 || (market === 'SG' && pct >= 25) ? ' cg-led-seg-red' : ' cg-led-seg-on'));
+          seg.className = 'cg-led-seg' + cls;
+        });
+        document.querySelectorAll('#cgInsMeter .cg-led-seg').forEach(seg => {
+          const lo = Number(seg.dataset.min);
+          const hi = Number(seg.dataset.max);
+          const match = ratioPct >= lo && ratioPct <= hi;
+          const cls = !match ? '' : (!avgClauseOn || ratioPct >= 90 ? ' cg-led-seg-safe' : (ratioPct < 80 ? ' cg-led-seg-red' : ' cg-led-seg-on'));
+          seg.className = 'cg-led-seg' + cls;
+        });
+
+        const dialMax = market === 'MY' ? 88 : 85;
+        const tkQ1 = document.getElementById('cgTickQ1');
+        const tkMid = document.getElementById('cgTickMid');
+        const tkQ3 = document.getElementById('cgTickQ3');
+        const tkMax = document.getElementById('cgTickMax');
+        const scaleNoteEl = document.getElementById('cgScaleNote');
+        const partsExclEl = document.getElementById('cgPartsExcl');
+        const tickColor = (v) => v <= 15 ? '#86EFAC' : (v <= 30 ? '#F5B700' : '#F87171');
+        const q1Val = Math.round(dialMax * 0.25);
+        const midVal = Math.round(dialMax * 0.5);
+        const q3Val = Math.round(dialMax * 0.75);
+        if (tkQ1) { tkQ1.textContent = `${q1Val}%`; tkQ1.setAttribute('fill', tickColor(q1Val)); }
+        if (tkMid) { tkMid.textContent = `${midVal}%`; tkMid.setAttribute('fill', tickColor(midVal)); }
+        if (tkQ3) { tkQ3.textContent = `${q3Val}%`; tkQ3.setAttribute('fill', tickColor(q3Val)); }
+        if (tkMax) { tkMax.textContent = `${dialMax}% MAX*`; tkMax.setAttribute('fill', tickColor(dialMax)); }
+        if (scaleNoteEl) {
+          scaleNoteEl.textContent = market === 'MY'
+            ? (myAgreedOn
+              ? '*88% = 10y+ car at 20% cover · Agreed Value caps at 40%'
+              : '*88% = 10y+ car at 20% cover')
+            : (avgClauseOn
+              ? '*85% = 9y+ SG est. at 20% cover'
+              : '*85% = 9y+ SG est. at 20% cover · avg-clause OFF caps at 25%');
+        }
+        function setGaugeArc(id, p0, p1, maxP) {
+          const el = document.getElementById(id);
+          if (!el) return;
+          const a0 = Math.max(0, Math.min(maxP, p0));
+          const a1 = Math.max(a0, Math.min(maxP, p1));
+          if (a1 - a0 < 0.05) {
+            el.setAttribute('visibility', 'hidden');
+            return;
+          }
+          el.removeAttribute('visibility');
+          const r = 102, cx = 140, cy = 148;
+          const rad0 = Math.PI * (1 - a0 / maxP);
+          const rad1 = Math.PI * (1 - a1 / maxP);
+          const x0 = (cx + r * Math.cos(rad0)).toFixed(1);
+          const y0 = (cy - r * Math.sin(rad0)).toFixed(1);
+          const x1 = (cx + r * Math.cos(rad1)).toFixed(1);
+          const y1 = (cy - r * Math.sin(rad1)).toFixed(1);
+          el.setAttribute('d', `M ${x0} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y1}`);
+        }
+        setGaugeArc('cgArcGreen', 0, Math.min(15, dialMax), dialMax);
+        setGaugeArc('cgArcAmber', Math.min(15, dialMax), Math.min(30, dialMax), dialMax);
+        setGaugeArc('cgArcRed', Math.min(30, dialMax), dialMax, dialMax);
+        if (partsExclEl) {
+          partsExclEl.textContent = market === 'SG'
+            ? 'SG illustrative policy est. · parts only (excl. excess)'
+            : 'Parts only · excludes policy excess';
+        }
+
+        const rawExactStr = partsNum ? partsNum.value.trim() : String(partsSlider.value);
+        const partsBadInput = Boolean(partsNum && partsNum.validity && (partsNum.validity.badInput || partsNum.validity.stepMismatch));
+        const dec2Re = /^\d+(?:\.\d{1,2})?$/;
+        const exactRaw = (partsBadInput || rawExactStr === '') ? NaN : Number(rawExactStr);
+        const exactValid = !partsBadInput && dec2Re.test(rawExactStr) && Number.isFinite(exactRaw) && exactRaw >= 1 && exactRaw <= 100000;
+        if (!exactValid) {
+          const errMsg = `Enter an OEM parts quote between ${curr}1 and ${curr}100,000 (max 2 decimals).`;
+          if (partsErr) { partsErr.hidden = false; partsErr.textContent = errMsg; }
+          if (partsNum) partsNum.setAttribute('aria-invalid', 'true');
+          pctOut.textContent = 'CHECK PARTS BILL INPUT';
+          if (dockLive) dockLive.textContent = 'CHECK PARTS BILL INPUT';
+          if (stickyTotal) stickyTotal.textContent = 'CHECK PARTS BILL INPUT';
+          zoneOut.textContent = errMsg.toUpperCase();
+          needle.setAttribute('visibility', 'hidden');
+          gaugeSvg.setAttribute('aria-label', 'Gauge paused pending valid OEM parts quote between 1 and 100,000');
+          if (barIns && barOop) { barIns.style.width = '0%'; barOop.style.width = '0%'; }
+          cashHit.textContent = '—';
+          betSub.textContent = 'Awaiting valid parts quote (1–100,000, max 2 decimals; quick slider starts at 1,000)';
+          if (insurerPay) insurerPay.textContent = '—';
+          if (insurerSub) insurerSub.textContent = 'Enter a valid quote to compute insurer share';
+          underHit.textContent = '—';
+          underSub.textContent = 'Awaiting valid parts quote';
+          totalHit.textContent = '—';
+          if (mobSplit) {
+            mobSplit.textContent = '';
+            const spanErr = document.createElement('div');
+            spanErr.style.gridColumn = '1 / -1';
+            spanErr.style.color = '#FCA5A5';
+            spanErr.style.fontWeight = '700';
+            spanErr.textContent = errMsg;
+            mobSplit.appendChild(spanErr);
+          }
+          if (heroH1 && heroStory) {
+            heroH1.textContent = 'Check OEM Parts Quote Below.';
+            heroStory.textContent = `Paused: enter a parts quote between ${curr}1 and ${curr}100,000 (max 2 decimals) to update your estimate.`;
+          }
+          const mobStoryErr = document.getElementById('cgMobStory');
+          if (mobStoryErr) mobStoryErr.textContent = `Paused: enter a parts quote between ${curr}1 and ${curr}100,000 below.`;
+          return;
+        }
+        if (partsErr) { partsErr.hidden = true; partsErr.textContent = ''; }
+        if (partsNum) partsNum.removeAttribute('aria-invalid');
+        const parts = exactRaw;
+        const partsCents = Math.round(parts * 100);
+        const betCents = Math.round((partsCents * pct) / 100);
+        const postBetCents = partsCents - betCents;
+        const underCents = cutPct > 0 ? Math.round((postBetCents * cutPct) / 100) : 0;
+        const totCents = betCents + underCents;
+        const insPaysCents = Math.max(0, partsCents - totCents);
+        const showCents = [partsCents, betCents, postBetCents, underCents, totCents, insPaysCents].some(v => v % 100 !== 0);
+        const fmt = (cents) => (cents / 100).toLocaleString('en-US', showCents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+        const effExact = pct + ((100 - pct) * cutPct) / 100;
+        const effPctTxt = Math.abs(effExact - Math.round(effExact)) < 0.05 ? String(Math.round(effExact)) : effExact.toFixed(1);
+        const insPctExact = Math.max(0, 100 - effExact);
+        const insPctTxt = Math.abs(insPctExact - Math.round(insPctExact)) < 0.05 ? String(Math.round(insPctExact)) : insPctExact.toFixed(1);
+        const cashRoundNote = (partsCents > 0 && (Math.abs((totCents / partsCents) * 100 - effExact) >= 0.05 || (effExact > 0 && totCents === 0))) ? ' (cent-rounded)' : '';
+        const odoPrefix = cashRoundNote ? 'RATE' : 'TOTAL HIT';
+
+        pctOut.textContent = `${odoPrefix} ${effPctTxt}% · ${curr}${fmt(totCents)}${cashRoundNote ? ' (rounded)' : ''}`;
+        if (dockLive) dockLive.textContent = `${odoPrefix} ${effPctTxt}% · ${curr}${fmt(totCents)}`;
+        if (stickyTotal) stickyTotal.textContent = `${odoPrefix} ${effPctTxt}% · ${curr}${fmt(totCents)}`;
+
+        if (pct === 0 && cutPct > 0) {
+          zoneOut.textContent = `Betterment ${curr}0 + Under-ins. ${curr}${fmt(underCents)} (${cutPct}% cut)`;
+        } else if (pct === 0) {
+          zoneOut.textContent = `Betterment ${curr}0 · Under-ins. ${curr}0 (0% parts hit)`;
+        } else {
+          zoneOut.textContent = cutPct > 0
+            ? `Betterment ${curr}${fmt(betCents)} (${pct}%) + Under-ins. ${curr}${fmt(underCents)} (${cutPct}%)`
+            : `Betterment ${curr}${fmt(betCents)} (${pct}%) · Under-ins. ${curr}0`;
+        }
+        if (partsSnapNote) {
+          const isDecimal = Math.abs(parts - Math.round(parts)) > 0.004;
+          partsSnapNote.classList.toggle('cg-snap-note-active', isDecimal);
+          partsSnapNote.textContent = isDecimal
+            ? `Exact decimal quote (${curr}${fmt(partsCents)}) active · slider tracks whole units`
+            : '';
+        }
+
+        const cgPartsExclNote = document.getElementById('cgPartsExcl');
+        if (cgPartsExclNote) {
+          cgPartsExclNote.textContent = market === 'MY'
+            ? (myAgreedOn ? 'MY PIAM scale · Agreed Value (parts only, excl. excess)' : 'MY PIAM scale · parts only, excl. excess')
+            : (avgClauseOn ? 'SG policy-dependent est. (avg-clause ON) · parts only, excl. excess' : 'SG policy-dependent est. (varies by insurer) · parts only, excl. excess');
+        }
+        assumeNote.textContent = market === 'MY'
+          ? (myAgreedOn
+            ? 'MY Agreed Value: average-clause cut waived · PIAM scale (5y 15%–10y+ 40%) & NCD 55%→0% still apply · Parts only (excl. excess).'
+            : 'MY Market Value: PIAM scale (5y 15%–10y+ 40%), own-damage NCD 55%→0%, <90% average-clause cut · Parts only (excl. excess).')
+          : (avgClauseOn
+            ? 'SG Policy Est.: illustrative 15%–25% betterment (6y+ / 9y+) + optional <90% avg-clause ON · NCD 50%→20% · Parts only (excl. excess).'
+            : 'SG Policy Est.: illustrative 15%–25% betterment (6y+ / 9y+) · optional <90% avg-clause OFF · NCD 50%→20% · Parts only (excl. excess).');
+
+        const deg = -90 + (Math.min(dialMax, effExact) / dialMax) * 180;
+        needle.removeAttribute('visibility');
+        needle.setAttribute('transform', `rotate(${deg.toFixed(1)} 140 148)`);
+        gaugeSvg.setAttribute('aria-label', `Total out of pocket radial gauge showing ${effPctTxt} percent effective hit out of ${dialMax} percent max scale (${pct} percent betterment) and ${curr}${fmt(totCents)} estimated out of pocket`);
+        cashHit.textContent = curr + fmt(betCents);
+        cashHit.className = 'cg-tel-num' + (betCents > 0 ? ' cg-tel-danger' : '');
+        betSub.textContent = `${pct}% of ${curr}${fmt(partsCents)} OEM parts${cashRoundNote}`;
+        if (insurerPay) insurerPay.textContent = curr + fmt(insPaysCents);
+        if (insurerSub) insurerSub.textContent = `${insPctTxt}% of OEM parts before excess/labour`;
+        if (barIns && barOop) {
+          barIns.style.width = `${Math.max(0, 100 - effExact).toFixed(1)}%`;
+          barOop.style.width = `${Math.min(100, effExact).toFixed(1)}%`;
+        }
+        if (mobSplit) {
+          const ncdTxt = market === 'MY' ? '55% → 0%' : '50% → 20%';
+          mobSplit.textContent = '';
+          [
+            ['Betterment', `${curr}${fmt(betCents)}${cashRoundNote}`, false],
+            ['Under-insurance', `${curr}${fmt(underCents)}${cashRoundNote}`, false],
+            ['Insurer share', `${curr}${fmt(insPaysCents)}`, false],
+            ['Illustrative max-NCD drop', ncdTxt, true]
+          ].forEach(([lbl, val, isWarn]) => {
+            const row = document.createElement('div');
+            row.className = 'cg-mob-split-row';
+            const sp = document.createElement('span'); sp.textContent = lbl;
+            const st = document.createElement('strong'); st.textContent = val;
+            if (isWarn) st.style.color = 'var(--cg-accent)';
+            row.append(sp, st);
+            mobSplit.appendChild(row);
+          });
+          const note = document.createElement('div');
+          note.className = 'cg-mob-split-note';
+          const sgTag = market === 'SG' ? (avgClauseOn ? ' · SG Avg-Clause: ON' : ' · SG Avg-Clause: OFF') : '';
+          note.textContent = `Parts only · excl. excess · Illustrative max-NCD at-fault drop: ${ncdTxt}${sgTag}`;
+          mobSplit.appendChild(note);
+        }
+        if (myAgreedWrap) {
+          const myLbl = myAgreedWrap.querySelector('span');
+          if (myLbl) myLbl.textContent = myAgreedOn ? 'My policy uses Agreed Value (0% avg-clause cut active)' : 'My policy uses Agreed Value (waives <90% avg-clause cut)';
+        }
+        if (sgAvgWrap) {
+          const sgLbl = sgAvgWrap.querySelector('span');
+          if (sgLbl) sgLbl.textContent = avgClauseOn ? 'Apply SG <90% average-clause cut (ON)' : 'Apply SG <90% average-clause cut (optional)';
+        }
+        underHit.textContent = curr + fmt(underCents);
+        underHit.className = 'cg-tel-num' + (underCents > 0 ? ' cg-tel-danger' : '');
+        underSub.textContent = underCents > 0
+          ? `${cutPct}% ${market === 'SG' ? 'modeled SG assumption ' : 'deduction '}on ${curr}${fmt(postBetCents)} remaining`
+          : (avgClauseOn ? 'No average-clause deduction (≥90% insured)' : (market === 'MY' ? 'Waived under Agreed Value policy' : 'Optional SG average-clause assumption disabled'));
+        totalHit.textContent = curr + fmt(totCents);
+        const leftTip = document.getElementById('cgLeftTip');
+        const rightTip = document.getElementById('cgRightTip');
+        if (leftTip) {
+          leftTip.textContent = market === 'MY'
+            ? 'PIAM betterment applies to brand-new OEM replacement parts on cars aged 5+ years.'
+            : 'SG betterment is policy-dependent; modeled here at 15% (6–8y) and 25% (9y+).';
+        }
+        if (rightTip) {
+          rightTip.textContent = market === 'MY'
+            ? (myAgreedOn
+              ? 'Agreed Value is ON — average-clause under-insurance cuts are waived (untick for Market Value).'
+              : 'Insuring ≥90% of market value (or switching to Agreed Value) avoids the average-clause cut.')
+            : (avgClauseOn
+              ? 'Optional SG <90% average-clause cut is ON — untick below if your policy uses Agreed Value.'
+              : 'Optional SG <90% average-clause cut is OFF — tick below to stress-test under-insurance.');
+        }
+        if (heroH1 && heroStory) {
+          const basisPhrase = market === 'MY'
+            ? (myAgreedOn ? 'Agreed Value policy' : `insured for ${ratioPct}% of market value`)
+            : (avgClauseOn ? `insured for ${ratioPct}% of market value (opt-in SG avg-clause ON)` : 'opt-in SG avg-clause OFF');
+          const isDefaultMyExample = (market === 'MY' && age === 7 && partsCents === 1600000 && !myAgreedOn && ratioPct === 80);
+          heroH1.textContent = isDefaultMyExample
+            ? `One Fender\u2011Bender. ${curr}${fmt(totCents)} Out\u2011of\u2011Pocket (MY Example).`
+            : `One Fender\u2011Bender. ${curr}${fmt(totCents)} Estimated Parts Out\u2011of\u2011Pocket (${market}).`;
+          const mobStoryEl = document.getElementById('cgMobStory');
+          if (isDefaultMyExample) {
+            heroStory.textContent = `Example: 8 claim-free years (55% NCD carried over) feel bulletproof — until a 7-year-old car insured for 80% of market value gets an RM\u00A016,000 parts bill: RM\u00A04,000 betterment + RM\u00A02,400 average\u2011clause cut (excl. excess).`;
+            if (mobStoryEl) mobStoryEl.textContent = `Example: 8 claim-free years (55% NCD) feel bulletproof — until a 7y car at 80% cover hits RM\u00A06,400 out\u2011of\u2011pocket (excl. excess).`;
+          } else if (betCents > 0 && underCents > 0) {
+            heroStory.textContent = `Live scenario: a ${age}-year-old car (${basisPhrase}) with a ${curr}${fmt(partsCents)} parts bill triggers ${curr}${fmt(betCents)} betterment + ${curr}${fmt(underCents)} average\u2011clause cut (excl. excess).`;
+            if (mobStoryEl) mobStoryEl.textContent = `${age}-year-old car (${basisPhrase}): ${curr}${fmt(betCents)} betterment + ${curr}${fmt(underCents)} under\u2011insurance deduction (excl. excess).`;
+          } else if (betCents > 0) {
+            heroStory.textContent = `Live scenario: a ${age}-year-old car (${basisPhrase}) with a ${curr}${fmt(partsCents)} parts bill triggers a ${curr}${fmt(betCents)} betterment bill (excl. excess).`;
+            if (mobStoryEl) mobStoryEl.textContent = `${age}y car (${basisPhrase}): ${curr}${fmt(betCents)} betterment bill (excl. excess).`;
+          } else if (underCents > 0) {
+            heroStory.textContent = `Live scenario: a ${age}-year-old car (${basisPhrase}) with a ${curr}${fmt(partsCents)} parts bill triggers a ${curr}${fmt(underCents)} average\u2011clause cut (excl. excess).`;
+            if (mobStoryEl) mobStoryEl.textContent = `${age}y car (${basisPhrase}): ${curr}${fmt(underCents)} average\u2011clause cut (excl. excess).`;
+          } else {
+            heroStory.textContent = `Live scenario: on a ${age}-year-old car (${basisPhrase}), modeled OEM parts deductions drop to ${curr}0 (parts only; policy excess, labour, and NCD impact are not modeled).`;
+            if (mobStoryEl) mobStoryEl.textContent = `${age}y car (${basisPhrase}): ${curr}0 modeled OEM parts deductions (parts only).`;
+          }
+        }
+      }
+
+      const marketParts = { MY: 16000, SG: 6000 };
+      const marketHint = document.getElementById('cgMarketHint');
+      const brandTag = document.getElementById('cgBrandTag');
+      const heroH1 = document.getElementById('cgHeroH1');
+      const heroStory = document.getElementById('cgHeroStory');
+
+      const tier1Copy = document.getElementById('cgTier1Copy');
+      function updateHeroForMarket() {
+        if (market === 'MY') {
+          if (brandTag) brandTag.textContent = 'MY · PIAM SCALE';
+          if (tier1Copy) tier1Copy.textContent = 'US$5 (~RM 22): crash-scene photo checklist, OEM vs aftermarket parts log, and adjuster question scripts for documenting disputed repair items. Requests email follow-up (no charge today).';
+        } else {
+          if (brandTag) brandTag.textContent = 'SG · POLICY EST.';
+          if (tier1Copy) tier1Copy.textContent = 'US$5 (~S$7): crash-scene photo checklist, OEM vs aftermarket parts log, and adjuster question scripts for documenting disputed repair items. Requests email follow-up (no charge today).';
+        }
+      }
+
+      function isValidPartsInput(str) {
+        const s = String(str || '').trim();
+        if (!/^\d+(?:\.\d{1,2})?$/.test(s)) return false;
+        const n = Number(s);
+        return Number.isFinite(n) && n >= 1 && n <= 100000;
+      }
+
+      myBtn.addEventListener('click', () => {
+        if (market === 'MY') return;
+        const curStr = partsNum ? partsNum.value : String(partsSlider.value);
+        if (isValidPartsInput(curStr) && !(partsNum && partsNum.validity && (partsNum.validity.badInput || partsNum.validity.stepMismatch))) {
+          marketParts.SG = Number(curStr);
+        }
+        market = 'MY';
+        partsSlider.value = String(Math.min(100000, Math.max(1, Math.round(marketParts.MY))));
+        if (partsNum) partsNum.value = String(marketParts.MY);
+        myBtn.classList.add('cg-seg-btn-on'); myBtn.setAttribute('aria-pressed', 'true');
+        sgBtn.classList.remove('cg-seg-btn-on'); sgBtn.setAttribute('aria-pressed', 'false');
+        if (marketHint) marketHint.textContent = 'MY PIAM industry scale (5y–10y+) · NCD 55%→0%';
+        updateHeroForMarket();
+        rebuildAgeMeter();
+        recalc();
+      });
+      sgBtn.addEventListener('click', () => {
+        if (market === 'SG') return;
+        const curStr = partsNum ? partsNum.value : String(partsSlider.value);
+        if (isValidPartsInput(curStr) && !(partsNum && partsNum.validity && (partsNum.validity.badInput || partsNum.validity.stepMismatch))) {
+          marketParts.MY = Number(curStr);
+        }
+        market = 'SG';
+        partsSlider.value = String(Math.min(100000, Math.max(1, Math.round(marketParts.SG))));
+        if (partsNum) partsNum.value = String(marketParts.SG);
+        sgBtn.classList.add('cg-seg-btn-on'); sgBtn.setAttribute('aria-pressed', 'true');
+        myBtn.classList.remove('cg-seg-btn-on'); myBtn.setAttribute('aria-pressed', 'false');
+        if (marketHint) marketHint.textContent = 'SG illustrative policy-dependent est. · NCD 50%→20% (typical 30 percentage-point drop)';
+        updateHeroForMarket();
+        rebuildAgeMeter();
+        recalc();
+      });
+      partsSlider.addEventListener('input', () => {
+        scenarioEdited = true;
+        const v = Number(partsSlider.value);
+        marketParts[market] = v;
+        if (partsNum) partsNum.value = String(v);
+        recalc();
+      });
+      if (partsNum) {
+        partsNum.addEventListener('input', () => {
+          scenarioEdited = true;
+          const raw = partsNum.value.trim();
+          const bad = Boolean(partsNum.validity && (partsNum.validity.badInput || partsNum.validity.stepMismatch));
+          if (!bad && isValidPartsInput(raw)) {
+            const v = Number(raw);
+            marketParts[market] = v;
+            partsSlider.value = String(Math.min(100000, Math.max(1, Math.round(v))));
+          }
+          recalc();
+        });
+      }
+      if (myAgreedChk) myAgreedChk.addEventListener('change', () => { scenarioEdited = true; updateHeroForMarket(); recalc(); });
+      if (sgAvgChk) sgAvgChk.addEventListener('change', () => { scenarioEdited = true; updateHeroForMarket(); recalc(); });
+      [ageSlider, insuredSlider].forEach(el => el.addEventListener('input', () => { scenarioEdited = true; recalc(); }));
+      const cockpitEl = document.getElementById('cgCockpit');
+      const mobDetailsBtn = document.getElementById('cgMobDetailsBtn');
+      if (cockpitEl && mobDetailsBtn) {
+        mobDetailsBtn.addEventListener('click', () => {
+          const isClosed = cockpitEl.dataset.mobDetails === 'closed';
+          cockpitEl.dataset.mobDetails = isClosed ? 'open' : 'closed';
+          mobDetailsBtn.setAttribute('aria-expanded', String(isClosed));
+          mobDetailsBtn.textContent = isClosed ? 'Hide Breakdown, LED Scales & Assumptions ▴' : 'Breakdown, LED Scales & Assumptions ▾';
+        });
+      }
+      if ('IntersectionObserver' in window && pctOut) {
+        const dockObs = new IntersectionObserver(entries => {
+          if (entries[0]) {
+            const outOfView = !entries[0].isIntersecting;
+            if (dockLive) dockLive.classList.toggle('cg-dock-live-vis', outOfView);
+            if (mobStickyBar) mobStickyBar.classList.toggle('cg-sticky-on', outOfView);
+          }
+        }, { threshold: 0.1 });
+        dockObs.observe(pctOut);
+      }
+
+      const tierSel = document.getElementById('cgTier');
+      const dateEl = document.getElementById('cgDate');
+      const dateLbl = document.getElementById('cgDateLbl');
+      const dateHint = document.getElementById('cgDateHint');
+      const emailEl = document.getElementById('cgEmail');
+      function todayMySgIso() {
+        return new Date(Date.now() + 8 * 3600000).toISOString().slice(0, 10);
+      }
+      const TIER_DATE_HINTS = {
+        tier0_renewal_alert: 'Required for Tier 0 21-day reminder (no charge).',
+        tier1_playbook_5: 'Optional — submits a manual inquiry for the US$5 Workshop Dispute Playbook (our desk replies by email; no charge today).',
+        tier2_policy_review_19: 'Optional — submits a manual inquiry for the US$19 Pre-Renewal Policy Check (our desk follows up by email; no charge today).',
+        tier3_fleet_199: 'Optional — submits a fleet tracker quote inquiry (our desk replies by email; no charge today).'
+      };
+
+      function parseDmyToIso(raw) {
+        const s = (raw || '').trim();
+        const m = /^(\d{2})\/(\d{2})\/(\d{4})$/.exec(s);
+        if (!m) return null;
+        const dd = Number(m[1]), mm = Number(m[2]), yyyy = Number(m[3]);
+        const dt = new Date(Date.UTC(yyyy, mm - 1, dd));
+        if (dt.getUTCFullYear() !== yyyy || dt.getUTCMonth() + 1 !== mm || dt.getUTCDate() !== dd) return null;
+        return `${String(yyyy).padStart(4, '0')}-${String(mm).padStart(2, '0')}-${String(dd).padStart(2, '0')}`;
+      }
+
+      dateEl.addEventListener('input', () => {
+        const digits = dateEl.value.replace(/\D/g, '').slice(0, 8);
+        let out = digits;
+        if (digits.length > 4) out = digits.slice(0, 2) + '/' + digits.slice(2, 4) + '/' + digits.slice(4);
+        else if (digits.length > 2) out = digits.slice(0, 2) + '/' + digits.slice(2);
+        if (dateEl.value !== out) dateEl.value = out;
+        updateDateHint();
+      });
+
+      function updateDateHint() {
+        if (!dateHint) return;
+        const tier = tierSel.value;
+        const isAlert = tier === 'tier0_renewal_alert';
+        const defaultHint = TIER_DATE_HINTS[tier] || 'Optional for paid inquiry.';
+        if (!dateEl.value.trim()) {
+          dateHint.style.color = 'var(--cg-muted)';
+          dateHint.textContent = defaultHint;
+          return;
+        }
+        const iso = parseDmyToIso(dateEl.value);
+        if (!iso) {
+          dateHint.style.color = 'var(--cg-danger)';
+          dateHint.textContent = 'Enter a valid DD/MM/YYYY date (e.g. 25/02/2027) or clear the field if optional.';
+          return;
+        }
+        if (!isAlert) {
+          dateHint.style.color = 'var(--cg-safe)';
+          dateHint.textContent = `Expiry ${dateEl.value.trim()} attached. ${defaultHint}`;
+          return;
+        }
+        const todayNow = todayMySgIso();
+        const daysAway = Math.round((Date.parse(iso + 'T00:00:00Z') - Date.parse(todayNow + 'T00:00:00Z')) / 86400000);
+        if (daysAway < 0) {
+          dateHint.style.color = 'var(--cg-danger)';
+          dateHint.textContent = 'Past date (MY/SG time) — enter an upcoming renewal date.';
+        } else if (daysAway < 21) {
+          dateHint.style.color = '#92400E';
+          dateHint.textContent = `Only ${daysAway} day(s) to expiry (MY/SG time) — 21-day window passed; submitting sends an immediate checklist request.`;
+        } else {
+          dateHint.style.color = 'var(--cg-safe)';
+          dateHint.textContent = `Eligible for 21-day pre-renewal reminder (${daysAway} days away, MY/SG time).`;
+        }
+      }
+
+      function syncDateRequirement() {
+        const isAlert = tierSel.value === 'tier0_renewal_alert';
+        dateEl.required = isAlert;
+        dateLbl.textContent = 'Policy Expiry (DD/MM/YYYY)';
+        updateDateHint();
+      }
+      tierSel.addEventListener('change', syncDateRequirement);
+      dateEl.addEventListener('change', updateDateHint);
+      syncDateRequirement();
+
+      document.querySelectorAll('[data-cg-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          tierSel.value = b.dataset.cgTier;
+          syncDateRequirement();
+          const targetEl = b.dataset.cgTier === 'tier0_renewal_alert' ? dateEl : emailEl;
+          targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => targetEl.focus(), 240);
+        });
+      });
+
+      const form = document.getElementById('cgLeadForm');
+      const btn = document.getElementById('cgLeadBtn');
+      const status = document.getElementById('cgLeadStatus');
+      let pendingCgKey = '';
+      let pendingCgSig = '';
+      function makeCgIdemKey() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'cg-' + window.crypto.randomUUID();
+        return 'cg-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const rawDate = dateEl.value.trim();
+        const expIso = rawDate ? parseDmyToIso(rawDate) : null;
+        const tier = tierSel.value;
+        let isShortWindow = false;
+        if (rawDate && !expIso) {
+          status.style.color = 'var(--cg-danger)';
+          status.textContent = 'Invalid policy expiry date — use DD/MM/YYYY (e.g. 25/02/2027) or leave blank for optional inquiries.';
+          if (dateHint) {
+            dateHint.style.color = 'var(--cg-danger)';
+            dateHint.textContent = 'Invalid date — enter DD/MM/YYYY (e.g. 25/02/2027) or clear the field.';
+          }
+          dateEl.focus();
+          return;
+        }
+        if (tier === 'tier0_renewal_alert') {
+          if (!expIso) {
+            status.style.color = 'var(--cg-danger)';
+            status.textContent = 'Enter a valid upcoming policy expiry date in DD/MM/YYYY format.';
+            dateEl.focus();
+            return;
+          }
+          const todayMs = Date.parse(todayMySgIso() + 'T00:00:00Z');
+          const expMs = Date.parse(expIso + 'T00:00:00Z');
+          const daysAway = Math.round((expMs - todayMs) / 86400000);
+          if (!Number.isFinite(daysAway) || daysAway < 0) {
+            status.style.color = 'var(--cg-danger)';
+            status.textContent = 'Expiry date is in the past — enter an upcoming renewal date.';
+            dateEl.focus();
+            return;
+          }
+          isShortWindow = daysAway < 21;
+        }
+        status.style.color = 'var(--cg-safe)';
+        btn.disabled = true; btn.textContent = 'Submitting...'; status.textContent = '';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 8500);
+        try {
+          const basePayload = { email, product: 'car-betterment', market, tier, expiry_date: expIso, immediate_checklist: isShortWindow, source: 'claimgauge-cockpit' };
+          const sig = JSON.stringify(basePayload);
+          if (!pendingCgKey || pendingCgSig !== sig) {
+            pendingCgKey = makeCgIdemKey();
+            pendingCgSig = sig;
+          }
+          const reqPayload = Object.assign({ idempotency_key: pendingCgKey }, basePayload);
+          const r = await fetch(GATEWAY + '/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(reqPayload),
+            signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const explicitFailure = !data || data.ok === false || Boolean(data.error) || data.recorded === false;
+          const recorded = !explicitFailure && data.ok === true && (data.recorded === true || (typeof data.id === 'number' && data.id > 0));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingCgKey = '';
+          pendingCgSig = '';
+          const labelMap = {
+            tier0_renewal_alert: isShortWindow ? `Immediate renewal checklist (${rawDate})` : `21-day reminder (${rawDate})`,
+            tier1_playbook_5: 'US$5 Workshop Dispute Playbook request',
+            tier2_policy_review_19: 'US$19 Pre-Renewal Policy Check request',
+            tier3_fleet_199: 'SME Fleet Tracker quote inquiry (from US$199/yr)'
+          };
+          const desc = labelMap[tier] || 'Request';
+          if (tier === 'tier0_renewal_alert') {
+            if (data.reminder_mode === 'immediate_checklist') {
+              status.textContent = (data.checklist_sent === true && data.email_sent === true)
+                ? `Immediate 5-point renewal checklist emailed by ClaimGauge to ${email} (expiry ${rawDate} is within 21 days).`
+                : `Immediate checklist request logged by ClaimGauge for ${email} (email delivery not confirmed yet).`;
+            } else if (data.reminder_scheduled === true && data.remind_on_date) {
+              status.textContent = (data.email_sent === true)
+                ? `21-day reminder scheduled by ClaimGauge for ${data.remind_on_date} (automated worker dispatch) — confirmation & checklist emailed to ${email}.`
+                : `21-day reminder scheduled by ClaimGauge for ${data.remind_on_date} (automated worker dispatch) for ${email}.`;
+            } else {
+              status.style.color = '#92400E';
+              status.textContent = `Request received by ClaimGauge for ${email} (scheduling pending server confirmation — not marked set yet).`;
+            }
+          } else {
+            status.textContent = (data.email_sent === true)
+              ? `Inquiry logged by ClaimGauge (${desc}) — acknowledgement emailed to ${email}; our desk follows up manually with next steps.`
+              : `Inquiry logged by ClaimGauge (${desc}) for ${email}; our desk follows up manually with next steps.`;
+          }
+          emailEl.value = '';
+        } catch {
+          status.style.color = 'var(--cg-danger)';
+          status.textContent = 'Gateway could not confirm your request right now. Please retry shortly.';
+        } finally { clearTimeout(t); btn.disabled = false; btn.textContent = 'Submit Request'; }
+      });
+
+      updateHeroForMarket();
+      rebuildAgeMeter();
+      recalc();
+    })();
+  </script>
+</body>
+</html>

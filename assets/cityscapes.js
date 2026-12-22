@@ -565,19 +565,9 @@
     const info = cities[code];
     if (!info) return null;
 
-    const p = info.palette;
-    const r = document.documentElement.style;
-    r.setProperty("--bg", p.bg);
-    r.setProperty("--surface", p.surface);
-    r.setProperty("--surface-alt", p.surfaceAlt);
-    r.setProperty("--ink", p.ink);
-    r.setProperty("--muted", p.muted);
-    r.setProperty("--border", p.border);
-    r.setProperty("--border-strong", p.borderStrong);
-    r.setProperty("--accent", p.accent);
-    r.setProperty("--accent-hover", p.accentHover);
-    r.setProperty("--accent-soft", p.accentSoft);
-    r.setProperty("--accent-border", p.accentBorder);
+    // Preserve Mutafy's locked Dark Navy (#1A3248 / #112233) + Sky Blue (#38BDF8) palette
+    // across all 14 Asian capitals — switch only the illustrated backdrop, landmarks, and timezone.
+    document.documentElement.dataset.city = code;
 
     const stage = ensureStage();
     const imgUrl = `${assetPrefix()}assets/cityscapes/${code.toLowerCase()}.webp`;

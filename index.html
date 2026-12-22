@@ -143,7 +143,7 @@
 
               <div class="actions" style="margin-top:0;">
                 <button id="heroCtaPrimaryEl" class="btn btn-primary" type="button" data-jump="2">Compare Factory Costs</button>
-                <button id="heroCtaAuditEl" class="btn btn-jade btn-sm" type="button" data-jump="4">Start $2 Audit</button>
+                <button id="heroCtaAuditEl" class="btn btn-jade btn-sm" type="button" data-jump="4">Pricing ($0 → $2 → $49/mo → 3%)</button>
                 <a id="heroOpenFullBtn" class="btn btn-ghost btn-sm" href="./profit/">Deep Auditor</a>
               </div>
             </div>
@@ -155,7 +155,7 @@
                     <label class="slider-label" for="hSellNum">Selling Price</label>
                     <div class="slider-input-wrap">
                       <span class="slider-cur hcur">RM</span>
-                      <input id="hSellNum" type="number" step="0.5" min="1" value="49.90" aria-label="Selling price" />
+                      <input id="hSellNum" type="number" step="0.1" min="0.1" value="49.90" aria-label="Selling price" />
                     </div>
                   </div>
                   <input id="hSellRange" class="range" type="range" min="10" max="250" step="0.5" value="49.90" aria-label="Selling price slider" />
@@ -443,7 +443,7 @@
         <div class="h-split" style="align-items:stretch;">
           <div class="h-glass-dark" style="display:flex;flex-direction:column;justify-content:space-between;">
             <div>
-              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(255,184,153,0.16);color:#ffb899;border-color:rgba(255,184,153,0.35);">INDEPENDENT AUDITOR &amp; SOURCING PARTNER</span></div>
+              <div style="margin-bottom:8px;"><span class="pill" style="background:rgba(56,189,248,0.16);color:#7DD3FC;border-color:rgba(56,189,248,0.38);">INDEPENDENT AUDITOR &amp; SOURCING PARTNER</span></div>
               <div class="setup-price-hero">
                 <span class="sp-big">$2</span>
                 <span class="sp-local" id="setupLocalPrice">≈ RM 8.92 one-time</span>
@@ -452,20 +452,20 @@
               <p id="setupLeadEl" style="font-size:13.5px;margin:0;">We work as your independent cost auditor first and your direct sourcing resource second. Prove the unit-cost savings across your SKUs before committing a cent to inventory.</p>
 
               <ul class="setup-checklist">
-                <li><span>✓</span><div><strong>1,000-SKU Offline Margin &amp; Overpay Audit</strong> (flags every SKU where middlemen or fee taxes erode profit)</div></li>
-                <li><span>✓</span><div><strong>Direct Factory Cost-Matching Shortlist</strong> (Shenzhen, Dongguan, Yiwu, Ningbo &amp; Guangzhou benchmark quotes)</div></li>
-                <li><span>✓</span><div><strong>14-Market Landed-Cost &amp; FX Spread Templates</strong> calibrated to local 2026 taxes and duties</div></li>
-                <li><span>✓</span><div><strong>100% Private Browser-Local Workflow</strong> (zero store OAuth tokens, zero recurring SaaS fees)</div></li>
+                <li><span>T0</span><div><strong>Tier 0 · USD $0 Free Browser Auditors</strong> — Unlimited local margin, 14-currency FX, and factory SKU matching (zero login)</div></li>
+                <li><span>T1</span><div><strong>Tier 1 · USD $2 Starter Catalog Audit</strong> — Curated factory benchmark shortlist &amp; landed-cost check (instant card checkout below; separate bulk <a href="./pro-csv/" style="color:#38BDF8;">Pro CSV Pack</a> also available)</div></li>
+                <li><span>T2</span><div><strong>Tier 2 · USD $49/mo Multi-SKU Margin Watch</strong> — Monthly fee-tax, FX spread &amp; landed-cost drift alerts for active SEA catalogs</div></li>
+                <li><span>T3</span><div><strong>Tier 3 · 3% Ex-Works Direct Sourcing Desk</strong> — Vetted factory negotiation, sample consolidation &amp; pre-shipment QC (no retainer)</div></li>
               </ul>
             </div>
 
-            <div style="font-size:12px;color:#c7b8aa;border-top:1px solid rgba(255,255,255,0.12);padding-top:10px;">
+            <div style="font-size:12px;color:#B8C9D9;border-top:1px solid rgba(56,189,248,0.20);padding-top:10px;">
               Explore:
-              <a href="./source/" style="color:#7ae8c7;font-weight:700;text-decoration:none;">20 Factory Guides</a> ·
-              <a href="./profit/" style="color:#ffb899;font-weight:700;text-decoration:none;">Unit Auditor</a> ·
-              <a href="./currency-converter/" style="color:#ffb899;font-weight:700;text-decoration:none;">FX Spreads</a> ·
-              <a href="./pro-csv/" style="color:#ffb899;font-weight:700;text-decoration:none;">Bulk CSV</a> ·
-              <a href="./landmarks/" style="color:#7ae8c7;font-weight:700;text-decoration:none;">58 Landmarks</a>
+              <a href="./source/" style="color:#34D399;font-weight:700;text-decoration:none;">20 Factory Guides</a> ·
+              <a href="./profit/" style="color:#38BDF8;font-weight:700;text-decoration:none;">Unit Auditor</a> ·
+              <a href="./currency-converter/" style="color:#38BDF8;font-weight:700;text-decoration:none;">FX Spreads</a> ·
+              <a href="./pro-csv/" style="color:#38BDF8;font-weight:700;text-decoration:none;">Bulk CSV</a> ·
+              <a href="./landmarks/" style="color:#34D399;font-weight:700;text-decoration:none;">58 Landmarks</a>
             </div>
           </div>
 
@@ -476,6 +476,13 @@
 
               <form id="setup2Form" novalidate>
                 <div class="form-grid" style="grid-template-columns:1fr;gap:11px;">
+                  <label class="field">Engagement Tier
+                    <select id="s2Tier">
+                      <option value="tier1_audit_2">Tier 1 · USD $2 Catalog Audit (One-Time)</option>
+                      <option value="tier2_watch_49">Tier 2 · USD $49/mo Multi-SKU Margin Watch</option>
+                      <option value="tier3_sourcing_3pct">Tier 3 · 3% Ex-Works Direct Sourcing Desk</option>
+                    </select>
+                  </label>
                   <label class="field">Your Email
                     <input id="s2Email" type="email" placeholder="you@brand.com" required autocomplete="email" />
                   </label>
@@ -500,7 +507,7 @@
                   </label>
                 </div>
                 <div class="actions" style="margin-top:12px;">
-                  <a id="s2DirectPay" class="btn btn-primary" data-polar-csv href="https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV" target="_blank" rel="noopener" style="flex:1;text-align:center;">Pay $2 Card / Checkout →</a>
+                  <a id="s2DirectPay" class="btn btn-primary" href="https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV" target="_blank" rel="noopener" style="flex:1;text-align:center;">Pay $2 Card / Checkout →</a>
                   <button id="s2SubmitBtn" class="btn btn-jade" type="submit">Email Brief</button>
                   <button id="s2CopyUsdcBtn" class="btn btn-ghost" type="button">$2 USDC</button>
                 </div>
@@ -669,7 +676,7 @@
 
       function recalcHero() {
         const p = presetObj();
-        const sell = Math.max(1, Number($("hSellNum").value || 0));
+        const sell = Math.max(0.01, Number($("hSellNum").value || 0));
         const cogs = Math.max(0, Number($("hCogsNum").value || 0));
         const ad = Math.max(0, Number($("hAdNum").value || 0));
 
@@ -831,7 +838,10 @@
         });
       }
 
+      let photoAbstained = false;
+
       function renderSkuComparison(forcedBenchmark, forcedMeta) {
+        photoAbstained = false;
         const cur = MutafyFX.getPreferredCurrency();
         document.querySelectorAll(".sku-cur-lbl").forEach(el => { el.textContent = cur; });
         const q = ($("skuQuery").value || "").trim();
@@ -883,7 +893,15 @@
           $("skuOutMonthly").textContent = "Custom SKU review";
           $("skuKpiUnit").className = "kpi warn";
           $("skuKpiAnnual").className = "kpi warn";
-          $("skuBreakdownBody").innerHTML = `<tr><td colspan="2" style="color:var(--muted);">No direct benchmark matched "${q || "blank query"}". Try uploading a product photo, tapping a preset, or requesting a $2 manual factory match.</td></tr>`;
+          const tb = $("skuBreakdownBody");
+          tb.textContent = "";
+          const tr = document.createElement("tr");
+          const td = document.createElement("td");
+          td.colSpan = 2;
+          td.style.color = "var(--muted)";
+          td.textContent = `No direct benchmark matched "${q || "blank query"}". Try uploading a product photo, tapping a preset, or requesting a $2 manual factory match.`;
+          tr.appendChild(td);
+          tb.appendChild(tr);
           return;
         }
 
@@ -934,11 +952,11 @@
           $("skuKpiAnnual").className = "kpi good";
         } else {
           $("skuOutUnitSave").textContent = f(0);
-          $("skuOutSavePct").textContent = `Est. ${selShip.marginPct.toFixed(0)}% margin`;
-          $("skuOutAnnual").textContent = f(selShip.netProfitLocal * monthlyUnits * 12);
-          $("skuOutMonthly").textContent = `${f(selShip.netProfitLocal * monthlyUnits)} / mo est. net`;
+          $("skuOutSavePct").textContent = "Current supplier competitive";
+          $("skuOutAnnual").textContent = f(0);
+          $("skuOutMonthly").textContent = `${f(0)} / mo lift (no saving)`;
           $("skuKpiUnit").className = "kpi warn";
-          $("skuKpiAnnual").className = "kpi good";
+          $("skuKpiAnnual").className = "kpi warn";
         }
 
         const extraRow = activePhotoSig
@@ -1077,6 +1095,16 @@
             renderSkuComparison(top.item, top);
           } else {
             // HONEST ABSTENTION: Never force a bogus cardboard box match!
+            photoAbstained = true;
+            currentMatchedItem = null;
+            currentForcedMeta = null;
+            $("skuAltSection").style.display = "none";
+            $("seaDaysEl").textContent = "Custom";
+            $("seaLandedEl").textContent = "Custom";
+            $("seaMetaEl").textContent = "Request quote";
+            $("airDaysEl").textContent = "Custom";
+            $("airLandedEl").textContent = "Custom";
+            $("airMetaEl").textContent = "Request quote";
             $("skuPhotoSub").textContent = "Not in our 42 instant benchmarks yet — type 1–2 words below to narrow down, or request a $2 custom factory photo quote.";
             renderPhotoCandidatesBar();
             $("skuMatchBanner").className = "shock-bar";
@@ -1145,10 +1173,10 @@
         const f = v => MutafyFX.formatMoney(v, cur);
         if (!skuBenchmarks.skus || !skuBenchmarks.skus.length) return;
 
-        // Scale default MYR sample COGS cleanly into active currency so every market sees realistic numbers!
+        // Scale default MYR or imported-currency sample COGS cleanly into active currency!
         const scaledRows = activeCatalogRows.map(r => {
-          const isDefault = r._custom !== true;
-          const localCogs = isDefault ? MutafyFX.convert(r.cogs, "MYR", cur, 0) : r.cogs;
+          const srcCur = r._custom ? (r._currency || cur) : "MYR";
+          const localCogs = srcCur === cur ? r.cogs : MutafyFX.convert(r.cogs, srcCur, cur, 0);
           return Object.assign({}, r, { cogs: localCogs });
         });
 
@@ -1203,13 +1231,14 @@
           const iCogs = head.findIndex(h => h.includes("cogs") || h.includes("cost") || h.includes("landed"));
           const iUnits = head.findIndex(h => h.includes("unit") || h.includes("qty") || h.includes("vol"));
           const parsed = [];
-          for (let i = 1; i < Math.min(lines.length, 51); i++) {
+          const importCur = MutafyFX.getPreferredCurrency();
+          for (let i = 1; i < Math.min(lines.length, 1001); i++) {
             const cols = lines[i].split(",").map(s => s.trim().replace(/^"|"$/g, ""));
             const title = (iTitle >= 0 ? cols[iTitle] : cols[0]) || ("SKU-" + i);
             const sku = (iSku >= 0 ? cols[iSku] : ("ROW-" + i)) || ("ROW-" + i);
             const cogs = Number((iCogs >= 0 ? cols[iCogs] : cols[2]) || 0);
             const units = Math.max(1, Number((iUnits >= 0 ? cols[iUnits] : 100) || 100));
-            if (title) parsed.push({ sku, title, cogs, monthly_units: units, _custom: true });
+            if (title) parsed.push({ sku, title, cogs, monthly_units: units, _custom: true, _currency: importCur });
           }
           if (parsed.length) {
             activeCatalogRows = parsed;
@@ -1275,6 +1304,9 @@
       document.querySelectorAll("[data-ship-mode]").forEach(btn => {
         btn.addEventListener("click", () => {
           activeShipMode = btn.dataset.shipMode === "air" ? "air" : "sea";
+          $("shipSeaCard").classList.toggle("active", activeShipMode === "sea");
+          $("shipAirCard").classList.toggle("active", activeShipMode === "air");
+          if (photoAbstained) return;
           if (currentMatchedItem) renderSkuComparison(currentMatchedItem, currentForcedMeta);
           else renderSkuComparison();
         });
@@ -1328,35 +1360,81 @@
         if (opt) $("s2Market").value = opt.value;
       }
 
+      function syncTierActionControls() {
+        const tier = ($("s2Tier") && $("s2Tier").value) || "tier1_audit_2";
+        const isT1 = tier === "tier1_audit_2";
+        if ($("s2DirectPay")) $("s2DirectPay").style.display = isT1 ? "" : "none";
+        if ($("s2CopyUsdcBtn")) $("s2CopyUsdcBtn").style.display = isT1 ? "" : "none";
+        if ($("s2SubmitBtn")) {
+          $("s2SubmitBtn").textContent = isT1
+            ? "Email Brief"
+            : (tier === "tier2_watch_49" ? "Request $49/mo Margin Watch" : "Request 3% Sourcing Desk");
+        }
+      }
+      if ($("s2Tier")) {
+        $("s2Tier").addEventListener("change", syncTierActionControls);
+        syncTierActionControls();
+      }
+
       $("setup2Form").addEventListener("submit", e => {
         e.preventDefault();
         const email = $("s2Email").value.trim();
         const market = $("s2Market").value;
+        const tier = ($("s2Tier") && $("s2Tier").value) || "tier1_audit_2";
+        const tierLabels = {
+          tier1_audit_2: "Tier 1 · USD $2 Catalog Audit",
+          tier2_watch_49: "Tier 2 · USD $49/mo Multi-SKU Margin Watch",
+          tier3_sourcing_3pct: "Tier 3 · 3% Ex-Works Direct Sourcing Desk"
+        };
+        const tierLabel = tierLabels[tier] || tierLabels.tier1_audit_2;
         const msg = $("s2Msg");
         if (!email || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
           msg.style.display = "block";
           msg.style.background = "var(--bad-bg)";
           msg.style.borderColor = "var(--bad-border)";
-          msg.textContent = "Enter a valid email address so we know where to send your $2 audit & factory benchmark pack.";
+          msg.textContent = "Enter a valid email address so we know where to send your audit & factory benchmark pack.";
           $("s2Email").focus();
           return;
         }
-        try { localStorage.setItem("mutafy_setup_pref", JSON.stringify({ email, market, ts: Date.now() })); } catch (_) {}
+        try { localStorage.setItem("mutafy_setup_pref", JSON.stringify({ email, market, tier, ts: Date.now() })); } catch (_) {}
         const payHref = ($("s2DirectPay") && $("s2DirectPay").href) || "https://buy.polar.sh/polar_cl_zifNunlIOJ2uuCq4mUZc4HUo4O8gx8tCpxZum23B5zV";
         const wallet = "0x5e82a77d9BA8fB504E97033502bb1fc24fc11F2E";
         const skuVal = ($("skuQuery") && $("skuQuery").value) || "Catalog Audit";
         const addrVal = ($("skuShipAddr") && $("skuShipAddr").value) || market;
-        const mailSubj = encodeURIComponent(`Mutafy $2 Audit & Direct Sourcing Request (${skuVal})`);
-        const mailBody = encodeURIComponent(`Hi Mutafy Audit Desk,\n\nEmail: ${email}\nPrimary Market: ${market}\nDeliver To: ${addrVal}\nTarget SKU / Product: ${skuVal}\n\nPlease send my direct factory options.`);
+        const mailSubj = encodeURIComponent(`Mutafy ${tierLabel} Request (${skuVal})`);
+        const mailBody = encodeURIComponent(`Hi Mutafy Audit Desk,\n\nSelected Tier: ${tierLabel}\nEmail: ${email}\nPrimary Market: ${market}\nDeliver To: ${addrVal}\nTarget SKU / Product: ${skuVal}\n\nPlease reply with next steps and direct factory options.`);
         msg.style.display = "block";
         msg.style.background = "var(--jade-soft)";
         msg.style.borderColor = "var(--jade-border)";
-        msg.innerHTML = `
-          <strong>Audit ready for ${email}:</strong><br/>
-          1) <a href="${payHref}" target="_blank" rel="noopener" style="color:var(--accent);font-weight:800;">Pay $2 Now via Polar Card Checkout →</a><br/>
-          2) <a href="mailto:mutafy-agent@agentmail.to?subject=${mailSubj}&body=${mailBody}" style="color:var(--ink);font-weight:700;">Email Audit Brief to mutafy-agent@agentmail.to</a><br/>
-          3) Or send <strong>$2 Base USDC</strong> to <code style="font-size:11px;word-break:break-all;">${wallet}</code>
-        `;
+        msg.textContent = "";
+        const strong1 = document.createElement("strong");
+        strong1.textContent = `${tierLabel} ready for ${email}:`;
+        const a2 = document.createElement("a");
+        a2.href = `mailto:hello@mutafy.com?subject=${mailSubj}&body=${mailBody}`;
+        a2.style.cssText = "color:var(--accent);font-weight:800;";
+        a2.textContent = `Send ${tierLabel} Brief to hello@mutafy.com →`;
+        if (tier === "tier1_audit_2") {
+          const a1 = document.createElement("a");
+          a1.href = payHref; a1.target = "_blank"; a1.rel = "noopener";
+          a1.style.cssText = "color:var(--accent);font-weight:800;";
+          a1.textContent = "Pay $2 Now via Polar Card Checkout (Tier 1) →";
+          const strong2 = document.createElement("strong");
+          strong2.textContent = "$2 Base USDC (Tier 1 Audit)";
+          const codeW = document.createElement("code");
+          codeW.style.cssText = "font-size:11px;word-break:break-all;";
+          codeW.textContent = wallet;
+          msg.append(
+            strong1, document.createElement("br"),
+            document.createTextNode("1) "), a1, document.createElement("br"),
+            document.createTextNode("2) "), a2, document.createElement("br"),
+            document.createTextNode("3) Or send "), strong2, document.createTextNode(" to "), codeW
+          );
+        } else {
+          msg.append(
+            strong1, document.createElement("br"),
+            document.createTextNode("No upfront charge today — "), a2
+          );
+        }
       });
 
       $("s2CopyUsdcBtn").addEventListener("click", () => {
@@ -1384,16 +1462,21 @@
         $("qFxAmt").value = "100"; $("qFxFrom").value = "CNY"; $("qFxSpread").value = "0.5"; renderQuickFx();
       });
 
+      let userEditedSkuCost = false;
+      let userEditedShipAddr = false;
+      if ($("skuCurrentCost")) $("skuCurrentCost").addEventListener("input", () => { userEditedSkuCost = true; });
+      if ($("skuShipAddr")) $("skuShipAddr").addEventListener("input", () => { userEditedShipAddr = true; });
+
       MutafyFX.onUpdate(ev => {
         if (ev && ev.type === "currency" && ev.preset && MutafyFX.MARKET_PRESETS[ev.preset]) {
           setPreset(ev.preset);
           const cur = MutafyFX.getPreferredCurrency();
           const cinfo = MutafyFX.CURRENCIES[cur];
-          if (cinfo && $("skuShipAddr")) {
+          if (cinfo && $("skuShipAddr") && !userEditedShipAddr) {
             $("skuShipAddr").value = `${cinfo.capital}, ${cinfo.name.replace(/.*?\s/, "")}`;
           }
           const activeSampleBtn = document.querySelector("[data-sku-sample].active");
-          if (activeSampleBtn) {
+          if (activeSampleBtn && !userEditedSkuCost) {
             const [, myrCost] = activeSampleBtn.dataset.skuSample.split("|");
             const localCost = MutafyFX.convert(Number(myrCost), "MYR", cur, 0);
             $("skuCurrentCost").value = localCost.toFixed(cur === "IDR" || cur === "VND" || cur === "KRW" || cur === "JPY" ? 0 : 2);
@@ -1402,7 +1485,8 @@
           recalcHero();
         }
         renderQuickFx();
-        if (currentMatchedItem) renderSkuComparison(currentMatchedItem, currentForcedMeta);
+        if (photoAbstained) { /* preserve abstention state */ }
+        else if (currentMatchedItem) renderSkuComparison(currentMatchedItem, currentForcedMeta);
         else renderSkuComparison();
         renderCatalogAudit();
         updateSetupLocalPrice();

@@ -1,0 +1,9 @@
+# SignalPress
+> Swiss-broadsheet AI protocol readiness wire-scanner and self-hosted 5-pillar kit for ChatGPT & Claude discovery.
+
+## Core Pages
+- [SignalPress Broadsheet & Live Wire Scanner](https://mutafy.com/chatgpt-traffic-kit/)
+
+## Protocol Basics
+- [Root Robots Policy](https://mutafy.com/robots.txt)
+- [Root LLMs Index](https://mutafy.com/llms.txt)

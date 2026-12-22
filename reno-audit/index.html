@@ -1,0 +1,1560 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>PlumbLine — MY &amp; SG Renovation Quote Redline Studio</title>
+  <meta name="description" content="Audit Malaysia and Singapore renovation quotations on a cyanotype drafting sheet. Scale carpentry by ft-run, spot redlined overcharges, and model variation-order exposure locally." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230F3D64'/%3E%3Cpath d='M8 24V8h10a6 6 0 0 1 0 12H8' fill='none' stroke='%23FF5C35' stroke-width='3'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Space+Mono:wght@400;700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root { --pl-bg: #0F3D64; --pl-vellum: #154D7A; --pl-deep: #0A2C49; --pl-ink: #F2F7FB; --pl-muted: #B6D3EA; --pl-grid: rgba(242, 247, 251, 0.11); --pl-line: rgba(242, 247, 251, 0.36); --pl-accent: #FF5C35; --pl-redline-text: #FF8E6E; --pl-display: 'Space Grotesk', sans-serif; --pl-body: 'Work Sans', sans-serif; --pl-mono: 'Space Mono', monospace; }
+    html, .pl-draft-frame, .pl-draft-frame *, .pl-ruler-header, .pl-ruler-header * { box-sizing: border-box; }
+    html { background: var(--pl-bg); scroll-behavior: smooth; }
+    body { margin: 0; background-color: var(--pl-bg); background-image: linear-gradient(var(--pl-grid) 1px, transparent 1px), linear-gradient(90deg, var(--pl-grid) 1px, transparent 1px), linear-gradient(rgba(242,247,251,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(242,247,251,0.04) 1px, transparent 1px); background-size: 80px 80px, 80px 80px, 16px 16px, 16px 16px; color: var(--pl-ink); font-family: var(--pl-body); font-size: 15px; line-height: 1.54; }
+    [hidden] { display: none !important; }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--pl-ink); }
+    :focus-visible { outline: 2px dashed var(--pl-accent); outline-offset: 3px; }
+    .pl-ruler-header { background: var(--pl-deep); border-bottom: 2px solid var(--pl-ink); }
+    .pl-ruler-top { max-width: 1260px; margin: 0 auto; padding: 8px 20px 6px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px 16px; font-family: var(--pl-mono); font-size: 12px; }
+    .pl-wordmark-head { font-family: var(--pl-display); font-size: 18px; font-weight: 700; letter-spacing: 0.08em; color: var(--pl-ink); display: inline-flex; align-items: center; gap: 8px; }
+    .pl-wordmark-badge { font-family: var(--pl-mono); font-size: 12px; color: #081A2A; background: var(--pl-accent); padding: 1px 7px; font-weight: 700; }
+    .pl-plan-card { border: 1.5px solid var(--pl-ink); background: var(--pl-deep); margin-bottom: 10px; padding: 8px 10px; }
+    .pl-plan-head { display: flex; justify-content: space-between; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-redline-text); font-weight: 700; margin-bottom: 5px; }
+    .pl-plan-svg { width: 100%; height: auto; display: block; }
+    .pl-metric-wrap { max-width: 1260px; margin: 0 auto; padding: 0 20px; border-top: 1px solid var(--pl-line); }
+    .pl-metric-track { position: relative; height: 22px; background-image: repeating-linear-gradient(90deg, rgba(242,247,251,0.45) 0 1px, transparent 1px 5%), repeating-linear-gradient(90deg, rgba(242,247,251,0.95) 0 1.5px, transparent 1.5px 20%); background-size: 100% 6px, 100% 11px; background-position: top left; background-repeat: no-repeat; }
+    .pl-tick-lbl { position: absolute; bottom: 1px; transform: translateX(-50%); font-family: var(--pl-mono); font-size: 12px; color: var(--pl-muted); line-height: 1; }
+    .pl-ruler-links { position: relative; height: 48px; border-top: 1px dashed rgba(242, 247, 251, 0.2); }
+    .pl-tick-link { position: absolute; top: 2px; transform: none; font-family: var(--pl-mono); font-size: 12px; font-weight: 700; color: var(--pl-ink); text-decoration: none; min-height: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 5px; border-left: 2px solid var(--pl-accent); background: rgba(15, 61, 100, 0.72); padding: 4px 12px; white-space: nowrap; }
+    .pl-tick-link:hover { color: var(--pl-redline-text); background: rgba(255, 92, 53, 0.14); }
+    .pl-tick-start { left: 0%; transform: none; }
+    .pl-tick-end { left: 100%; transform: translateX(-100%); }
+    .pl-canvas { max-width: 1260px; margin: 0 auto; padding: 18px 20px 56px; }
+    .pl-draft-frame { position: relative; border: 1.5px solid var(--pl-line); background: rgba(10, 44, 73, 0.74); padding: 20px 22px 22px; }
+    .pl-crop { position: absolute; width: 14px; height: 14px; border-color: var(--pl-ink); border-style: solid; pointer-events: none; }
+    .pl-crop-tl { top: -4px; left: -4px; border-width: 2px 0 0 2px; }
+    .pl-crop-tr { top: -4px; right: -4px; border-width: 2px 2px 0 0; }
+    .pl-crop-bl { bottom: -4px; left: -4px; border-width: 0 0 2px 2px; }
+    .pl-crop-br { bottom: -4px; right: -4px; border-width: 0 2px 2px 0; }
+    .pl-tsquare { display: flex; align-items: center; margin: -20px -22px 18px; border-bottom: 2px solid var(--pl-ink); background: linear-gradient(180deg, rgba(242,247,251,0.16), rgba(242,247,251,0.06)); height: 30px; }
+    .pl-tsquare-head { width: 44px; height: 100%; background: var(--pl-accent); color: #081A2A; display: grid; place-items: center; border-right: 2px solid var(--pl-ink); flex-shrink: 0; }
+    .pl-tsquare-blade { flex: 1; min-width: 0; padding: 0 12px; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-ink); display: flex; justify-content: space-between; align-items: center; gap: 10px; overflow: hidden; white-space: nowrap; }
+    #plTsqReadout { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+    .pl-tsq-short { display: none; }
+    .pl-titleblock { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; border-bottom: 1.5px solid var(--pl-line); padding-bottom: 10px; margin-bottom: 10px; align-items: stretch; }
+    .pl-hero-left { display: flex; flex-direction: column; justify-content: flex-start; align-items: stretch; min-width: 0; gap: 9px; }
+    .pl-hero-foot-meta { margin-top: auto; padding-top: 7px; border-top: 1px dashed var(--pl-line); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; font-family: var(--pl-mono); font-size: 11px; color: var(--pl-muted); }
+    .pl-hero-callout { margin: 2px 0 0; padding: 8px 11px; border: 1.5px solid var(--pl-accent); border-left: 4px solid var(--pl-accent); background: rgba(255, 92, 53, 0.12); font-family: var(--pl-mono); font-size: 12.5px; line-height: 1.4; color: var(--pl-ink); }
+    .pl-hero-metrics { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+    .pl-hero-metric-box { padding: 7px 10px; background: var(--pl-deep); border: 1px solid var(--pl-line); font-family: var(--pl-mono); }
+    .pl-hero-metric-k { display: block; font-size: 10.5px; color: var(--pl-muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .pl-hero-metric-v { display: block; font-size: 15px; font-weight: 700; color: var(--pl-redline-text); margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .pl-hero-right { display: grid; grid-template-rows: auto auto; gap: 5px; align-content: start; }
+    .pl-hero-right .pl-plan-card { margin-bottom: 0; }
+    .pl-hero-right .pl-arch-block { align-self: stretch; }
+    .pl-arch-head span { white-space: nowrap; }
+    .pl-row-extras { grid-column: 1 / -1; display: flex; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: 6px 16px; border-top: 1px dashed rgba(242,247,251,0.12); padding-top: 4px; }
+    .pl-row-extras .pl-scope-chk { width: auto; margin-top: 0; padding: 4px 0; }
+    .pl-row-extras .pl-ft-try-btn { width: auto; margin-top: 0; padding: 6px 12px; }
+    .pl-brand-code { font-family: var(--pl-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--pl-redline-text); text-transform: uppercase; margin-bottom: 5px; }
+    .pl-h1 { font-family: var(--pl-display); font-size: clamp(1.48rem, 3.2vw, 2.55rem); font-weight: 700; line-height: 1.08; letter-spacing: -0.025em; margin: 0 0 8px; text-wrap: balance; }
+    .pl-story { margin: 0; max-width: 720px; color: var(--pl-muted); font-size: 15px; line-height: 1.5; }
+    .pl-arch-block { border: 1.5px solid var(--pl-ink); background: var(--pl-deep); font-family: var(--pl-mono); font-size: 12px; align-self: end; }
+    .pl-arch-head { padding: 5px 9px; background: var(--pl-vellum); border-bottom: 1px solid var(--pl-line); color: var(--pl-redline-text); font-weight: 700; letter-spacing: 0.08em; display: flex; justify-content: space-between; }
+    .pl-arch-cells { display: grid; grid-template-columns: 1fr 1fr; }
+    .pl-arch-cell { padding: 6px 9px; border-right: 1px solid var(--pl-grid); border-bottom: 1px solid var(--pl-grid); display: flex; flex-direction: column; gap: 2px; }
+    .pl-arch-cell:nth-child(2n) { border-right: 0; }
+    .pl-arch-cell:nth-last-child(-n+2) { border-bottom: 0; }
+    .pl-arch-k { font-size: 12px; color: var(--pl-muted); letter-spacing: 0.04em; }
+    .pl-arch-v { font-size: 13px; color: var(--pl-ink); font-weight: 700; }
+    .pl-sheet-toolbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 12px; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px dashed var(--pl-line); }
+    .pl-preset-group { display: inline-flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pl-action-group { display: inline-flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+    .pl-mode-btn { padding: 9px 11px; min-height: 44px; background: var(--pl-deep); border: 1px solid var(--pl-line); color: var(--pl-ink); font-family: var(--pl-mono); font-size: 11.5px; cursor: pointer; }
+    .pl-mode-btn-active { background: var(--pl-accent); border-color: var(--pl-accent); color: #081A2A; font-weight: 700; }
+    .pl-line-rows { display: flex; flex-direction: column; gap: 11px; margin-bottom: 16px; }
+    .pl-line-row { border: 1px solid var(--pl-line); background: rgba(21, 77, 122, 0.54); padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1.05fr) 236px minmax(0, 1.2fr); gap: 14px; align-items: center; }
+    .pl-line-row-over { border-color: var(--pl-accent); background: rgba(255, 92, 53, 0.09); }
+    .pl-line-name { font-family: var(--pl-display); font-weight: 700; font-size: 15.5px; }
+    .pl-line-bench { font-family: var(--pl-mono); font-size: 12px; color: var(--pl-muted); margin-top: 2px; }
+    .pl-carp-pair { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 6px; }
+    .pl-ft-det > summary { display: none; }
+    .pl-mini-lbl { display: block; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-muted); text-transform: uppercase; margin-bottom: 3px; }
+    .pl-num-input { width: 100%; min-height: 42px; padding: 8px 9px; background: #072137; border: 1px solid var(--pl-line); color: var(--pl-ink); font-family: var(--pl-mono); font-size: 14px; font-variant-numeric: tabular-nums; }
+    .pl-num-input::placeholder, .pl-email-input::placeholder { color: #AED1EB; opacity: 1; }
+    .pl-ruler-viz { min-width: 0; }
+    .pl-bar-track { position: relative; height: 20px; border-bottom: 1.5px solid var(--pl-ink); background: repeating-linear-gradient(90deg, rgba(242,247,251,0.22) 0 1px, transparent 1px 10%); margin-bottom: 3px; }
+    .pl-fair-band { position: absolute; top: 4px; bottom: 1px; background: rgba(242, 247, 251, 0.24); border-left: 2px solid var(--pl-ink); border-right: 2px solid var(--pl-ink); }
+    .pl-quote-pin { position: absolute; top: -2px; width: 3px; height: 24px; background: var(--pl-ink); transform: translateX(-50%); }
+    .pl-quote-pin-over { background: var(--pl-accent); width: 4px; }
+    .pl-axis-nums { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 2px 8px; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-muted); margin-bottom: 6px; }
+    .pl-axis-mid { color: var(--pl-ink); white-space: nowrap; }
+    .pl-sample-chip { display: inline-block; margin-right: 6px; padding: 1px 6px; border: 1px dashed var(--pl-redline-text); font-family: var(--pl-mono); font-size: 11px; color: var(--pl-redline-text); white-space: nowrap; vertical-align: baseline; }
+    .pl-scope-chk { display: flex; align-items: center; gap: 8px; margin-top: 4px; min-height: 44px; padding: 8px 0; width: 100%; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-muted); cursor: pointer; }
+    .pl-scope-chk input { accent-color: var(--pl-accent); width: 18px; height: 18px; margin: 0; flex: 0 0 auto; }
+    .pl-ft-try-btn { margin-top: 6px; width: 100%; min-height: 44px; background: rgba(10, 44, 73, 0.72); border: 1px dashed var(--pl-line); color: var(--pl-redline-text); font-family: var(--pl-mono); font-size: 11.5px; font-weight: 700; padding: 6px 10px; cursor: pointer; }
+    .pl-band-basis { font-family: var(--pl-mono); font-size: 11.5px; color: var(--pl-muted); margin: -4px 0 10px; padding: 4px 10px; background: rgba(10, 44, 73, 0.78); border: 1px dashed var(--pl-line); border-left: 3px solid var(--pl-accent); }
+    .pl-band-basis summary { cursor: pointer; color: var(--pl-ink); font-weight: 700; min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 10px; list-style: none; }
+    .pl-band-basis summary::-webkit-details-marker { display: none; }
+    .pl-scope-chevron { display: inline-block; color: var(--pl-redline-text); font-size: 13px; transition: transform 160ms ease; margin-right: 6px; }
+    .pl-band-basis[open] .pl-scope-chevron { transform: rotate(90deg); }
+    .pl-scope-pill { font-size: 11px; padding: 2px 7px; border: 1px solid var(--pl-line); color: var(--pl-redline-text); white-space: nowrap; flex-shrink: 0; }
+    .pl-band-basis[open] .pl-scope-pill::after { content: "HIDE"; }
+    .pl-band-basis:not([open]) .pl-scope-pill::after { content: "SHOW"; }
+    .pl-band-basis p { margin: 5px 0 6px; font-size: 12px; line-height: 1.48; }
+    .pl-verdict-redline { position: relative; display: inline-block; padding-bottom: 5px; }
+    .pl-verdict-underline { position: absolute; left: 0; right: 0; bottom: -2px; width: 100%; height: 8px; pointer-events: none; }
+    .pl-redline-note { font-family: var(--pl-mono); font-size: 11.5px; display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+    .pl-circled-fig { position: relative; display: inline-block; padding: 3px 12px; margin: 0 10px; color: #FFF4F0; font-weight: 700; letter-spacing: 0.02em; }
+    .pl-circled-svg { position: absolute; inset: -6px -9px; width: calc(100% + 18px); height: calc(100% + 12px); pointer-events: none; }
+    .pl-fair-note { background: rgba(255, 92, 53, 0.18); border: 1px dashed var(--pl-accent); color: #FFD9CF; padding: 2px 7px; font-weight: 700; }
+    .pl-grease-txt { color: var(--pl-redline-text); font-weight: 700; }
+    .pl-calm-mark { color: var(--pl-ink); opacity: 0.9; }
+    .pl-reset-banner { margin: 0 0 8px; padding: 7px 10px; background: rgba(10, 44, 73, 0.85); border-left: 3px solid var(--pl-accent); font-family: var(--pl-mono); font-size: 11.5px; color: var(--pl-redline-text); }
+    .pl-clause-strip { border: 1px dashed var(--pl-line); background: var(--pl-vellum); padding: 14px 16px; margin-bottom: 16px; }
+    .pl-clause-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin-top: 9px; }
+    .pl-clause-item { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; cursor: pointer; min-height: 44px; padding: 4px 0; }
+    .pl-clause-item input { margin-top: 3px; accent-color: var(--pl-accent); }
+    .pl-verdict-box { border: 2px solid var(--pl-accent); background: rgba(255, 92, 53, 0.14); padding: 16px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 24px; }
+    .pl-verdict-clean { border-color: var(--pl-ink); background: rgba(242, 247, 251, 0.08); }
+    .pl-verdict-big { font-family: var(--pl-display); font-size: 21.5px; font-weight: 700; margin: 0 0 4px; }
+    .pl-btn-redline { background: var(--pl-accent); color: #081A2A; border: 1.5px solid var(--pl-accent); font-family: var(--pl-mono); font-size: 12px; font-weight: 700; min-height: 44px; padding: 10px 15px; text-transform: uppercase; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .pl-btn-ghost { background: transparent; color: var(--pl-ink); border: 1.5px solid var(--pl-line); font-family: var(--pl-mono); font-size: 11.5px; min-height: 44px; padding: 10px 13px; cursor: pointer; white-space: nowrap; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+    .pl-sched-wrap { overflow-x: auto; border: 2px solid var(--pl-ink); outline: 1px dashed var(--pl-line); outline-offset: 4px; margin-bottom: 18px; background: var(--pl-deep); }
+    .pl-sched-tbl { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.48; }
+    .pl-sched-tbl th { text-align: left; font-family: var(--pl-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; padding: 10px 12px; border-bottom: 1.5px solid var(--pl-line); background: var(--pl-vellum); }
+    .pl-sched-tbl td { padding: 11px 12px; border-bottom: 1px solid var(--pl-grid); vertical-align: top; }
+    .pl-sched-tbl tr:last-child td { border-bottom: 0; }
+    .pl-tier-col { white-space: nowrap; min-width: 76px; font-family: var(--pl-mono); font-size: 12.5px; }
+    .pl-price-mono { font-family: var(--pl-mono); font-weight: 700; color: var(--pl-redline-text); white-space: nowrap; }
+    .pl-partner-strip { border: 1px dashed var(--pl-line); background: rgba(21, 77, 122, 0.45); padding: 12px 16px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; font-size: 13.5px; }
+    .pl-intake-bar { border: 1.5px solid var(--pl-line); background: var(--pl-vellum); padding: 18px; display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 18px; align-items: start; }
+    .pl-intake-form { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .pl-email-input, .pl-select { width: 100%; min-height: 44px; padding: 10px 11px; background: var(--pl-deep); border: 1px solid var(--pl-line); color: var(--pl-ink); font-family: var(--pl-mono); font-size: 12.5px; }
+    .pl-method-note { margin-top: 14px; font-family: var(--pl-mono); font-size: 11px; color: var(--pl-muted); border-top: 1px solid var(--pl-grid); padding-top: 10px; }
+    .pl-mob-readout { display: none; justify-content: space-between; align-items: center; gap: 8px; padding: 5px 9px; margin-bottom: 6px; background: var(--pl-deep); border: 1px solid var(--pl-line); font-family: var(--pl-mono); font-size: 11px; color: var(--pl-ink); }
+    .pl-mob-readout strong { color: var(--pl-redline-text); }
+@media (max-width: 1080px) {
+    .pl-titleblock { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 960px) {
+    .pl-line-row { grid-template-columns: 1fr; gap: 9px; }
+    .pl-row-extras { grid-column: auto; }
+    .pl-clause-grid, .pl-intake-bar, .pl-intake-form { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    .pl-ruler-links { position: relative; height: 46px; }
+    .pl-tick-link { position: absolute; top: 1px; transform: none; padding: 4px 8px; font-size: 12px; }
+    .pl-tsq-full { display: none; }
+    .pl-tsq-short { display: inline; }
+    .pl-sched-wrap { overflow-x: visible; }
+    .pl-sched-tbl, .pl-sched-tbl tbody, .pl-sched-tbl tr, .pl-sched-tbl td { display: block; width: 100%; }
+    .pl-sched-tbl thead { display: none; }
+    .pl-sched-tbl tr { padding: 12px; border-bottom: 1.5px solid var(--pl-line); display: flex; flex-direction: column; gap: 6px; }
+    .pl-sched-tbl tr:last-child { border-bottom: 0; }
+    .pl-sched-tbl td { padding: 0; border-bottom: 0; }
+    .pl-sched-tbl td .pl-btn-redline, .pl-sched-tbl td .pl-btn-ghost { width: 100%; margin-top: 4px; }
+}
+    .pl-plan-mob-grid { display: none; }
+@media (max-width: 560px) {
+    .pl-ruler-top { padding: 3px 10px 2px; font-size: 12px; }
+    .pl-ruler-top .pl-ruler-sub { display: none; }
+    .pl-wordmark-head { font-size: 15px; }
+    .pl-metric-wrap { padding: 0 10px; }
+    .pl-metric-track { display: block; height: 22px; background-size: 100% 7px; background-repeat: no-repeat; background-position: top left; }
+    .pl-tick-lbl { top: 8px; font-size: 10.5px; }
+    .pl-tick-mid-hide { display: none; }
+    .pl-ruler-links { height: 48px; }
+    .pl-tick-link { top: 2px; font-size: 12px; padding: 3px 10px; }
+    .pl-canvas { padding: 3px 10px 28px; }
+    .pl-draft-frame { padding: 5px 8px; }
+    .pl-tsquare { height: 20px; margin: -6px -9px 5px; }
+    .pl-tsquare-head { width: 28px; }
+    .pl-tsquare-blade { padding: 0 8px; font-size: 11.5px; }
+    .pl-brand-code { display: none; }
+    .pl-titleblock { padding-bottom: 3px; margin-bottom: 3px; gap: 3px; grid-template-columns: 1fr; }
+    .pl-hero-right { display: block; }
+    .pl-arch-block { display: none; }
+    .pl-plan-card { margin-top: 2px; }
+    .pl-tsquare, .pl-brand-code { display: none; }
+    .pl-plan-head { display: flex; font-size: 11px; margin-bottom: 4px; }
+    .pl-plan-svg { display: none; }
+    .pl-hero-foot-meta, #plHeroSummary, .pl-hero-metrics { display: none; }
+    .pl-plan-mob-grid { display: grid; grid-template-columns: 1.08fr 1fr 1fr; grid-template-rows: 44px 44px; gap: 0; padding: 2px; border: 1.5px solid #F2F7FB; background: rgba(8, 26, 42, 0.72); }
+    .pl-plan-mob-btn { min-height: 44px; padding: 2px 3px; border: 1px solid rgba(242,247,251,0.48); border-radius: 0; background: rgba(242,247,251,0.05); color: var(--pl-ink); font-family: var(--pl-mono); font-size: 11.5px; font-weight: 700; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 0; cursor: pointer; text-align: center; position: relative; }
+    #plMobZ0 { grid-column: 1; grid-row: 1 / 3; min-height: 88px; }
+    #plMobZ1 { grid-column: 2; grid-row: 1; }
+    #plMobZ2 { grid-column: 2; grid-row: 2; }
+    #plMobZ3 { grid-column: 3; grid-row: 1; }
+    #plMobZ4 { grid-column: 3; grid-row: 2; }
+    .pl-plan-mob-btn-over { border: 1px solid rgba(242, 247, 251, 0.25); background: rgba(255, 92, 53, 0.16); }
+    .pl-plan-mob-btn-over::after { content: ""; position: absolute; inset: 2px; border: 1.5px dashed var(--pl-accent); border-radius: 0; pointer-events: none; }
+    .pl-plan-mob-val { color: var(--pl-muted); font-size: 12px; font-weight: 700; }
+    .pl-plan-mob-btn-over .pl-plan-mob-val { color: #FF8E6E; }
+    .pl-mob-readout { display: flex; flex-wrap: wrap; padding: 6px 9px; margin: 5px 0 6px; font-size: 13px; gap: 3px 10px; line-height: 1.35; }
+    .pl-h1 { font-size: 1.2rem; margin-bottom: 4px; line-height: 1.1; }
+    .pl-story { display: block; font-size: 13px; line-height: 1.38; margin: 0 0 6px; }
+    #plMobEditHint { margin: 2px 0 6px !important; font-size: 11.5px !important; line-height: 1.35; }
+    .pl-band-basis { display: block; margin: 1px 0 2px; padding: 0 7px; font-size: 11px; }
+    .pl-band-basis summary { min-height: 44px; padding: 2px 0; font-size: 11.5px; }
+    .pl-band-basis summary { min-height: 44px; padding: 8px 0; font-size: 12px; display: flex; align-items: center; justify-content: space-between; }
+    .pl-sheet-toolbar { padding-bottom: 3px; margin-bottom: 3px; gap: 3px; }
+    .pl-preset-group { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; gap: 4px; }
+    .pl-mode-btn { padding: 3px 4px; min-height: 44px; font-size: 11.5px; text-align: center; }
+    .pl-action-group { display: flex; flex-wrap: wrap; width: 100%; gap: 4px; }
+    .pl-action-group button { flex: 1; min-height: 44px; padding: 3px 6px; font-size: 11.5px; }
+    .pl-action-group .pl-btn-redline { min-height: 48px; }
+    .pl-carp-pair { grid-template-columns: 1fr; gap: 4px; }
+    .pl-ft-det > summary { list-style: none; cursor: pointer; font-family: var(--pl-mono); font-size: 12px; color: var(--pl-redline-text); min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 4px 0; }
+    .pl-ft-det > summary::-webkit-details-marker { display: none; }
+    .pl-band-basis { margin: 0 0 3px; padding: 0 7px; font-size: 11px; }
+    .pl-line-row { padding: 6px 8px; gap: 4px; display: flex; flex-direction: column; align-items: stretch; }
+    .pl-line-row > div { width: 100%; }
+    .pl-line-row > :nth-child(1) { order: 0; }
+    .pl-line-row > :nth-child(2) { order: 1; }
+    .pl-line-row > .pl-ruler-viz { order: 2; border-top: 1px dashed var(--pl-grid); padding-top: 5px; width: 100%; }
+    .pl-line-row > .pl-row-extras { order: 3; width: 100%; justify-content: flex-start; }
+    .pl-scope-chk { min-height: 44px; padding: 10px 0; font-size: 12px; }
+    .pl-num-input, .pl-email-input, .pl-select { width: 100%; font-size: 16px; min-height: 44px; }
+}
+  </style>
+</head>
+<body>
+  <header class="pl-ruler-header">
+    <div class="pl-ruler-top">
+      <span class="pl-wordmark-head">PLUMBLINE <span class="pl-wordmark-badge">DWG MY·SG</span></span>
+      <span class="pl-ruler-sub" style="color:var(--pl-muted);">SCALE 1:50 · RENOVATION QUOTE REDLINER</span>
+    </div>
+    <nav class="pl-metric-wrap" aria-label="Metric scale section navigation">
+      <div class="pl-metric-track" aria-hidden="true">
+        <span class="pl-tick-lbl pl-tick-start">0m</span>
+        <span class="pl-tick-lbl" style="left:20%;">2m</span>
+        <span class="pl-tick-lbl pl-tick-mid-hide" style="left:40%;">4m</span>
+        <span class="pl-tick-lbl" style="left:50%;color:var(--pl-ink);font-weight:700;">5m</span>
+        <span class="pl-tick-lbl pl-tick-mid-hide" style="left:60%;">6m</span>
+        <span class="pl-tick-lbl" style="left:80%;">8m</span>
+        <span class="pl-tick-lbl pl-tick-end">10m</span>
+      </div>
+      <div class="pl-ruler-links">
+        <a class="pl-tick-link" style="left:20%;" href="#redline-desk">Redline</a>
+        <a class="pl-tick-link" style="left:50%;" href="#drawing-schedule">Tiers</a>
+        <a class="pl-tick-link" style="left:80%;" href="#intake-desk">Intake</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="pl-canvas">
+    <div class="pl-draft-frame">
+      <span class="pl-crop pl-crop-tl" aria-hidden="true"></span>
+      <span class="pl-crop pl-crop-tr" aria-hidden="true"></span>
+      <span class="pl-crop pl-crop-bl" aria-hidden="true"></span>
+      <span class="pl-crop pl-crop-br" aria-hidden="true"></span>
+
+      <div class="pl-tsquare" aria-hidden="true">
+        <div class="pl-tsquare-head">
+          <svg width="24" height="18" viewBox="0 0 24 18"><path d="M2 2h7v14H2zM9 7h13v4H9z" fill="#081A2A"/></svg>
+        </div>
+        <div class="pl-tsquare-blade">
+          <span class="pl-tsq-full">PLUMBLINE · DWG PL-01 · SCALE 1:50 · REV A</span>
+          <span class="pl-tsq-short">PLUMBLINE · 1:50</span>
+          <span id="plTsqReadout">MY CONDO</span>
+        </div>
+      </div>
+
+      <section class="pl-titleblock">
+        <div class="pl-hero-left">
+          <div>
+            <div class="pl-brand-code">PLUMBLINE · MY &amp; SG RENOVATION REDLINE SHEET</div>
+            <h1 class="pl-h1">Redline your renovation quote before your deposit clears.</h1>
+            <p class="pl-story" id="plStoryLine">A vague &ldquo;1 lump sum&rdquo; carpentry quote with no written VO cap invites an RM&nbsp;18,000 mid-build ambush (e.g., RM&nbsp;11,500 extra laminate/drawers + RM&nbsp;6,500 concealed wiring billed after hacking starts). Separately, our MY Condo sheet below models RM&nbsp;11,000 in pre-signing overages and ~RM&nbsp;12,400 in illustrative VO risk.</p>
+          </div>
+          <p class="pl-hero-callout" id="plHeroSummary">Flag trades above indicative Dec 2026 bands and missing contract clauses locally before signing — bands are editorial planning estimates &amp; VO % are illustrative.</p>
+          <div class="pl-hero-metrics" aria-live="polite">
+            <div class="pl-hero-metric-box"><span class="pl-hero-metric-k" id="plHmOverLbl">OVER CEILINGS (EXAMPLE)</span><span class="pl-hero-metric-v" id="plHmOverVal">RM 11,000</span></div>
+            <div class="pl-hero-metric-box"><span class="pl-hero-metric-k">ILLUSTRATIVE VO RISK</span><span class="pl-hero-metric-v" id="plHmVoVal">~RM 12,400</span></div>
+          </div>
+          <div class="pl-hero-foot-meta">
+            <span>CLICK ANY FLOOR-PLAN ZONE → JUMPS TO TRADE</span>
+            <span>100% BROWSER-LOCAL · ZERO UPLOAD</span>
+          </div>
+        </div>
+        <div class="pl-hero-right">
+          <div class="pl-plan-card" aria-label="Live cyanotype unit floor plan with grease-pencil overage rings">
+            <div class="pl-plan-head"><span>PRICE PLAN · TAP ZONE TO JUMP</span><span id="plPlanFlags">3 ABOVE RANGE</span></div>
+            <svg class="pl-plan-svg" viewBox="0 0 420 128" role="group" aria-label="Interactive cyanotype floor plan highlighting carpentry, hacking, wet works, electrical, and painting zones">
+              <rect x="3" y="3" width="414" height="122" fill="none" stroke="#F2F7FB" stroke-width="1.6"/>
+              <line x1="146" y1="3" x2="146" y2="125" stroke="#F2F7FB" stroke-opacity="0.55" stroke-width="1.2"/>
+              <line x1="282" y1="3" x2="282" y2="125" stroke="#F2F7FB" stroke-opacity="0.55" stroke-width="1.2"/>
+              <line x1="146" y1="64" x2="417" y2="64" stroke="#F2F7FB" stroke-opacity="0.55" stroke-width="1.2"/>
+              <!-- Zone 0: Carpentry -->
+              <g id="plZone0" role="button" tabindex="0" style="cursor:pointer;" aria-label="Jump to Carpentry quote input">
+                <rect x="8" y="8" width="133" height="112" fill="rgba(255,92,53,0.16)" stroke="#FF5C35" stroke-width="1.5" stroke-dasharray="4 2"/>
+                <ellipse id="plRing0" cx="74" cy="64" rx="59" ry="30" fill="none" stroke="#FF5C35" stroke-width="2.2"/>
+                <text x="74" y="59" text-anchor="middle" fill="#F2F7FB" font-family="Space Mono, monospace" font-size="14" font-weight="700">CARPENTRY</text>
+                <text id="plZTxt0" x="74" y="79" text-anchor="middle" fill="#FF8E6E" font-family="Space Mono, monospace" font-size="14" font-weight="700">+RM 8.5k</text>
+              </g>
+              <!-- Zone 1: Hacking -->
+              <g id="plZone1" role="button" tabindex="0" style="cursor:pointer;" aria-label="Jump to Hacking and demolition quote input">
+                <rect x="151" y="8" width="126" height="51" fill="rgba(255,92,53,0.16)" stroke="#FF5C35" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <ellipse id="plRing1" cx="214" cy="33.5" rx="58" ry="22" fill="none" stroke="#FF5C35" stroke-width="1.8"/>
+                <text x="214" y="29" text-anchor="middle" fill="#F2F7FB" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">HACKING</text>
+                <text id="plZTxt1" x="214" y="46" text-anchor="middle" fill="#FF8E6E" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">+RM 2.0k</text>
+              </g>
+              <!-- Zone 2: Wet Works -->
+              <g id="plZone2" role="button" tabindex="0" style="cursor:pointer;" aria-label="Jump to Wet works and tiling quote input">
+                <rect x="151" y="69" width="126" height="51" fill="rgba(242,247,251,0.06)" stroke="rgba(242,247,251,0.35)" stroke-width="1"/>
+                <ellipse id="plRing2" cx="214" cy="94.5" rx="58" ry="22" fill="none" stroke="#FF5C35" stroke-width="1.8" visibility="hidden"/>
+                <text x="214" y="90" text-anchor="middle" fill="#F2F7FB" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">WET WORKS</text>
+                <text id="plZTxt2" x="214" y="107" text-anchor="middle" fill="#B6D3EA" font-family="Space Mono, monospace" font-size="11.5">IN BAND</text>
+              </g>
+              <!-- Zone 3: Electrical -->
+              <g id="plZone3" role="button" tabindex="0" style="cursor:pointer;" aria-label="Jump to Electrical and lighting quote input">
+                <rect x="287" y="8" width="125" height="51" fill="rgba(255,92,53,0.16)" stroke="#FF5C35" stroke-width="1.3" stroke-dasharray="3 2"/>
+                <ellipse id="plRing3" cx="349.5" cy="33.5" rx="58" ry="22" fill="none" stroke="#FF5C35" stroke-width="1.8"/>
+                <text x="349.5" y="29" text-anchor="middle" fill="#F2F7FB" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">ELECTRICAL</text>
+                <text id="plZTxt3" x="349.5" y="46" text-anchor="middle" fill="#FF8E6E" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">+RM 0.5k</text>
+              </g>
+              <!-- Zone 4: Painting -->
+              <g id="plZone4" role="button" tabindex="0" style="cursor:pointer;" aria-label="Jump to Painting quote input">
+                <rect x="287" y="69" width="125" height="51" fill="rgba(242,247,251,0.06)" stroke="rgba(242,247,251,0.35)" stroke-width="1"/>
+                <ellipse id="plRing4" cx="349.5" cy="94.5" rx="58" ry="22" fill="none" stroke="#FF5C35" stroke-width="1.8" visibility="hidden"/>
+                <text x="349.5" y="90" text-anchor="middle" fill="#F2F7FB" font-family="Space Mono, monospace" font-size="12.5" font-weight="700">PAINTING</text>
+                <text id="plZTxt4" x="349.5" y="107" text-anchor="middle" fill="#B6D3EA" font-family="Space Mono, monospace" font-size="11.5">IN BAND</text>
+              </g>
+            </svg>
+            <div class="pl-plan-mob-grid" aria-label="Unit plan zone shortcuts">
+              <button class="pl-plan-mob-btn pl-plan-mob-btn-over" id="plMobZ0" type="button"><span>CARPENTRY</span><span class="pl-plan-mob-val" id="plMobZTxt0">+RM 8.5k</span></button>
+              <button class="pl-plan-mob-btn pl-plan-mob-btn-over" id="plMobZ1" type="button"><span>HACKING</span><span class="pl-plan-mob-val" id="plMobZTxt1">+RM 2.0k</span></button>
+              <button class="pl-plan-mob-btn" id="plMobZ2" type="button"><span>WET WORKS</span><span class="pl-plan-mob-val" id="plMobZTxt2">IN BAND</span></button>
+              <button class="pl-plan-mob-btn pl-plan-mob-btn-over" id="plMobZ3" type="button"><span>ELECTRICAL</span><span class="pl-plan-mob-val" id="plMobZTxt3">+RM 0.5k</span></button>
+              <button class="pl-plan-mob-btn" id="plMobZ4" type="button"><span>PAINTING</span><span class="pl-plan-mob-val" id="plMobZTxt4">IN BAND</span></button>
+            </div>
+          </div>
+          <div class="pl-arch-block" aria-label="Architectural sheet title block">
+            <div class="pl-arch-head"><span>DWG PL-01</span><span>SCALE 1:50</span></div>
+            <div class="pl-arch-cells">
+              <div class="pl-arch-cell"><span class="pl-arch-k">SHEET</span><span class="pl-arch-v" id="plTbSheet">MY CONDO</span></div>
+              <div class="pl-arch-cell"><span class="pl-arch-k" id="plTbSubLbl">EXAMPLE SUBTOTAL</span><span class="pl-arch-v" id="plTbTotal">RM 73,000</span><span id="plTbSub" style="font-size:12px;color:var(--pl-muted);">5 of 5 trades · excl. unlisted</span></div>
+              <div class="pl-arch-cell"><span class="pl-arch-k">FLAGGED LINES</span><span class="pl-arch-v" id="plTbFlags">3 REDLINE</span></div>
+              <div class="pl-arch-cell"><span class="pl-arch-k">REV / DATE</span><span class="pl-arch-v">REV A · DEC 2026</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="redline-desk">
+        <div class="pl-mob-readout" id="plMobReadout" aria-live="polite">
+          <span><span id="plMobSubLbl">EXAMPLE SUBTOTAL</span> (<span id="plMobCount">5</span>/5): <strong id="plMobTotal">RM 73,000</strong></span>
+          <span>FLAGGED: <strong id="plMobFlags">3 REDLINE</strong></span>
+          <span style="width:100%;color:var(--pl-redline-text);font-weight:700;" id="plMobExposure">Over ceiling: RM&nbsp;11,000 · Illustrative VO risk: ~RM&nbsp;12,400</span>
+        </div>
+        <div class="pl-sheet-toolbar">
+          <div class="pl-preset-group" role="group" aria-label="Property preset">
+            <button class="pl-mode-btn pl-mode-btn-active" data-preset="my_condo" type="button" aria-pressed="true">MY Condo (RM)</button>
+            <button class="pl-mode-btn" data-preset="sg_hdb" type="button" aria-pressed="false">SG HDB (S$)</button>
+            <button class="pl-mode-btn" data-preset="my_landed" type="button" aria-pressed="false">MY Landed (RM)</button>
+          </div>
+          <div class="pl-action-group">
+            <button class="pl-btn-redline" id="plClearBtn" type="button">Start Blank Sheet</button>
+            <button class="pl-btn-ghost" id="plLoadSampleBtn" type="button">Load Example</button>
+            <button class="pl-btn-ghost" id="plUndoBtn" type="button" hidden>Undo Reset</button>
+          </div>
+        </div>
+        <div class="pl-reset-banner" id="plResetBanner" hidden style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span id="plResetBannerTxt"></span>
+          <button class="pl-btn-ghost" id="plClearSampleOnlyBtn" type="button" style="min-height:44px;padding:6px 10px;font-size:11.5px;">Clear Remaining Sample Rows</button>
+        </div>
+        <div id="plMobEditHint" style="font-family:var(--pl-mono);font-size:11.5px;color:var(--pl-muted);margin:0 0 6px;">Editorial Dec 2026 bands · first price edit clears sample rows.</div>
+
+        <div class="pl-line-rows" id="plRows"></div>
+
+        <details class="pl-band-basis">
+          <summary><span><span class="pl-scope-chevron" aria-hidden="true">▸</span>Indicative band basis, date &amp; scope exclusions</span><span class="pl-scope-pill" aria-hidden="true"></span></summary>
+          <p><strong>Basis &amp; Date (Dec 2026):</strong> Illustrative editorial budgeting assumptions (not a statistical survey) compiled by PlumbLine for standard laminate/plywood scope (MY Condo ~1,000 sqft; SG 4-Room BTO; MY 2-Storey Terrace interior refresh). Always verify against 2–3 competing contractor quotes. Excludes luxury sintered stone, structural extensions, loose appliances, and concealed M&amp;E rerouting — tick "Custom scope (exclude)" on any trade whose scope differs materially.</p>
+          <p><strong>Non-Overlapping VO Math:</strong> Clause risk percentages apply to benchmark-capped trade values (`min(quoted, indicative max)`). When both the carpentry lump-sum flag (+20%) and quote-wide VO-cap flag (+20%) are checked, the quote-wide VO flag applies only to non-carpentry trades so carpentry is never double-counted.</p>
+        </details>
+
+        <div class="pl-clause-strip">
+          <strong style="font-family:var(--pl-mono);font-size:12px;letter-spacing:0.06em;text-transform:uppercase;">Contract Red Flags · Variation Order (VO) &amp; Payment Risk</strong>
+          <p style="margin:4px 0 8px;font-size:13px;color:var(--pl-muted);" id="plClauseBaseNote">Tick any clause missing from your quote to estimate mid-build extra cost risk (see band-basis note above for exact math).</p>
+          <div class="pl-clause-grid" id="plClauseGrid">
+            <label class="pl-clause-item"><input type="checkbox" class="pl-risk-chk" data-pct="0.20" data-scope="carp" data-kind="vo" value="lump_sum" /><span><strong>VO Flag:</strong> Vague "1 Lump Sum" carpentry with no ft-run or plywood grade (+20% carpentry VO risk)</span></label>
+            <label class="pl-clause-item"><input type="checkbox" class="pl-risk-chk" data-pct="0.20" data-scope="all" data-kind="vo" value="no_vo_cap" /><span id="plNoVoCapLbl"><strong>VO Flag:</strong> No written Variation-Order (VO) cap or sign-off rule (+20% VO risk on remaining trades)</span></label>
+            <label class="pl-clause-item"><input type="checkbox" class="pl-risk-chk" data-pct="0.08" data-scope="all" data-kind="contract" value="high_deposit" /><span><strong>Payment Flag:</strong> Demands &gt;20% deposit before site handover (+8% payment exposure)</span></label>
+            <label class="pl-clause-item"><input type="checkbox" class="pl-risk-chk" data-pct="0.05" data-scope="all" data-kind="contract" value="no_dlp" /><span><strong>Defect Flag:</strong> Missing 12-month workmanship defect-liability period (+5% defect risk)</span></label>
+          </div>
+        </div>
+
+        <div class="pl-verdict-box" id="plVerdictBox" aria-live="polite">
+          <div>
+            <h2 class="pl-verdict-big" id="plVerdictHead">REDLINE EXPOSURE</h2>
+            <p style="margin:0;font-size:13.5px;color:var(--pl-ink);" id="plVerdictSub"></p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <a class="pl-btn-redline" id="plWaLink" aria-disabled="true" style="opacity:0.45;pointer-events:none;" target="_blank" rel="noopener">Share Redline via WhatsApp</a>
+            <button class="pl-btn-ghost" id="plCopyBtn" type="button" disabled>Copy Summary</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="drawing-schedule">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;margin-bottom:8px;border-bottom:1.5px solid var(--pl-line);padding-bottom:4px;">
+          <div class="pl-brand-code" style="margin:0;">DWG SCHEDULE PL-02 · REVISION &amp; AUDIT ISSUE REGISTER</div>
+          <span style="font-family:var(--pl-mono);font-size:11px;color:var(--pl-muted);">USD BILLING · APPROX. MYR / SGD SHOWN</span>
+        </div>
+        <div class="pl-sched-wrap">
+          <table class="pl-sched-tbl">
+            <thead>
+              <tr><th>Rev</th><th>Drawing / Audit Issue Scope</th><th>Fee Schedule</th><th>Issue Action</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="pl-tier-col"><strong>REV 00</strong></td>
+                <td>Browser-local quote redline sheet + plain-text 12 Clauses Before Deposit checklist.</td>
+                <td class="pl-price-mono">USD 0</td>
+                <td><button class="pl-btn-ghost" data-pl-tier="tier0_clauses" type="button">Email Checklist (USD 0)</button></td>
+              </tr>
+              <tr>
+                <td class="pl-tier-col"><strong>REV 01</strong></td>
+                <td>3-Contractor Side-by-Side Comparison Excel + Payment Milestone &amp; VO-Cap Clause Template (budgeting guide, not legal advice). Manual email follow-up with invoice &amp; pack delivery details.</td>
+                <td class="pl-price-mono">USD 9 (~RM 40 / S$12)</td>
+                <td><button class="pl-btn-redline" data-pl-tier="tier1_pack_9" type="button">Request USD 9 Pack</button></td>
+              </tr>
+              <tr>
+                <td class="pl-tier-col"><strong>REV 02</strong></td>
+                <td>24-Hour Line-by-Line Redline Review of one PDF contractor quotation with counter-negotiation notes.</td>
+                <td class="pl-price-mono">USD 49 (~RM 218 / S$66)</td>
+                <td><button class="pl-btn-ghost" data-pl-tier="tier2_pdf_audit_49" type="button">Request USD 49 Audit</button></td>
+              </tr>
+              <tr>
+                <td class="pl-tier-col"><strong>REV 03</strong></td>
+                <td>48-Hour Full-Project 3-Quote Tender Audit + Pre-Deposit Milestone &amp; VO-Cap Review across up to 3 competing contractors (clock starts once all PDF quotes are received).</td>
+                <td class="pl-price-mono">USD 149 (~RM 663 / S$200)</td>
+                <td><button class="pl-btn-ghost" data-pl-tier="tier3_tender_149" type="button">Request USD 149 Tender Audit</button></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="pl-partner-strip">
+          <div>
+            <strong style="font-family:var(--pl-mono);font-size:11px;color:var(--pl-redline-text);">ADDENDUM A · SEPARATE OPTIONAL REFERRAL (OUTSIDE PAID LADDER) · USD 0 TO HOMEOWNER</strong>
+            <div>Need competing quotes? Request an optional introduction to 2 CaseTrust (SG) / CIDB (MY) registered contractors accepting written VO caps (partner-funded referral fee).</div>
+          </div>
+          <button class="pl-btn-ghost" data-pl-tier="partner_id_match" type="button">Request 2 Contractor Introductions (USD 0)</button>
+        </div>
+      </section>
+
+      <section id="intake-desk" style="border:2px solid var(--pl-ink);background:var(--pl-deep);">
+        <div style="padding:7px 14px;background:var(--pl-vellum);border-bottom:1.5px solid var(--pl-line);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-family:var(--pl-mono);font-size:11px;font-weight:700;">
+          <span style="color:var(--pl-redline-text);">TRANSMITTAL BLOCK · PL-03 · CHECKLIST &amp; QUOTE INTAKE</span>
+          <span style="color:var(--pl-muted);">MATH STAYS IN BROWSER TAB</span>
+        </div>
+        <div class="pl-intake-bar" style="border:0;background:transparent;">
+        <div>
+          <strong style="font-family:var(--pl-display);font-size:19px;display:block;margin-bottom:4px;">Checklist, Redline Audit &amp; Quote Intake Desk</strong>
+          <span style="font-size:13.5px;color:var(--pl-muted);">Quote math above stays in your browser tab. Tier 0 (USD 0) sends the 12-clause checklist by email after submission. Tier 1 (USD 9 / ~RM 40 / S$12) logs a manual follow-up request and our desk replies by email with payment &amp; workbook delivery details. For Tier 2 (USD 49, 24h) or Tier 3 (USD 149, 48h), our confirmation email instructs you to reply directly with your PDF quotation(s) attached — the review clock starts once your PDF(s) arrive.</span>
+        </div>
+        <form class="pl-intake-form" id="plLeadForm">
+          <div>
+            <label class="pl-mini-lbl" for="plTierSelect">Service Tier</label>
+            <select class="pl-select" id="plTierSelect" aria-label="Select PlumbLine service">
+              <option value="tier0_clauses">T0 · Free Checklist (USD 0)</option>
+              <option value="tier1_pack_9">T1 · 3-Contractor Pack (USD 9)</option>
+              <option value="tier2_pdf_audit_49">T2 · 24h Audit (USD 49)</option>
+              <option value="tier3_tender_149">T3 · 3-Quote Tender (USD 149)</option>
+              <option value="partner_id_match">Referral · 2 Contractor Introductions (USD 0)</option>
+            </select>
+          </div>
+          <div>
+            <label class="pl-mini-lbl" for="plProjectNote">Unit Type &amp; Key Collection</label>
+            <input class="pl-email-input" id="plProjectNote" type="text" placeholder="e.g. MY Condo · Q2 2027" aria-label="Unit type and target month" />
+          </div>
+          <div>
+            <label class="pl-mini-lbl" for="plLeadEmail">Homeowner Email</label>
+            <input class="pl-email-input" id="plLeadEmail" type="email" placeholder="homeowner@example.com" required aria-label="Homeowner email" />
+          </div>
+          <div style="display:flex;align-items:flex-end;">
+            <button class="pl-btn-redline" id="plLeadBtn" type="submit" style="width:100%;">Submit Intake Request</button>
+          </div>
+          <div id="plLeadStatus" style="grid-column:1/-1;font-family:var(--pl-mono);font-size:12px;color:var(--pl-ink);" role="status"></div>
+        </form>
+        </div>
+      </section>
+
+      <p class="pl-method-note">METHODOLOGY &amp; ASSUMPTIONS: Price bands are directional editorial budgeting estimates for standard laminate/plywood MY/SG renovations; clause risk percentages (+20%/+20%/+8%/+5%) are illustrative scenario assumptions. Not formal quantity-surveyor or legal advice.</p>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const GATEWAY = 'https://metrics.mutafy.com';
+      const PRESETS = {
+        my_condo: {
+          curr: 'RM ',
+          shortLabel: 'MY CONDO',
+          label: 'MY Condo (~1,000 sqft)',
+          carpUnit: { lowRate: 380, highRate: 580, sampleTotal: 36500, sampleFt: 52 },
+          items: [
+            { id: 'carp', name: 'Kitchen & Wardrobe Carpentry', isCarp: true, low: 18000, high: 28000, scope: 'Std laminate/plywood (~48–52 ft run)' },
+            { id: 'hack', name: 'Hacking, Haulage & Floor Protection', low: 3500, high: 6500, sample: 8500, scope: 'Ref: 1 kitchen + 2 baths non-structural; larger scope not comparable' },
+            { id: 'wet', name: 'Wet Works, Waterproofing & Tiling', low: 8500, high: 14000, sample: 11000, scope: 'Ref: std 2-bath + kitchen floor/wall tiles; full-unit retiling not comparable' },
+            { id: 'elec', name: 'Electrical Points, DB Box & Plaster Ceiling', low: 6500, high: 11500, sample: 12000, scope: 'Ref: ~20–28 pts + basic L-box; full concealed rewiring not comparable' },
+            { id: 'paint', name: 'Whole-Unit Painting (2 Coats)', low: 3200, high: 5500, sample: 5000, scope: 'Ref: ~1,000 sqft 2-coat emulsion; limewash/skimming not comparable' }
+          ]
+        },
+        sg_hdb: {
+          curr: 'S$',
+          shortLabel: 'SG HDB',
+          label: 'SG HDB 4-Room BTO',
+          carpUnit: { lowRate: 300, highRate: 460, sampleTotal: 30700, sampleFt: 48 },
+          items: [
+            { id: 'carp', name: 'Kitchen & Master Carpentry', isCarp: true, low: 14000, high: 22000, scope: 'Std laminate/plywood (~45–48 ft run)' },
+            { id: 'hack', name: 'Hacking, Debris Removal & HDB Permit', low: 2500, high: 4800, sample: 7400, scope: 'Ref: 1–2 non-structural walls + permit; full resale hack not comparable' },
+            { id: 'wet', name: 'Masonry, Vinyl / Tiles & Waterproofing', low: 7000, high: 12500, sample: 11800, scope: 'Ref: BTO kitchen/2-bath base + overlay vinyl; resale full-hack not comparable' },
+            { id: 'elec', name: 'Electrical, Lighting & Aircon Trunking', low: 4500, high: 7800, sample: 10900, scope: 'Ref: ~20–25 pts + std trunking; smart-home rewiring not comparable' },
+            { id: 'paint', name: 'Whole-Flat Painting & Acid Wash', low: 1800, high: 3200, sample: 2900, scope: 'Ref: 4-room 2-coat Nippon/Dulux; heavy plaster skim not comparable' }
+          ]
+        },
+        my_landed: {
+          curr: 'RM ',
+          shortLabel: 'MY LANDED',
+          label: 'MY 2-Storey Terrace (Interior Scope)',
+          carpUnit: { lowRate: 400, highRate: 600, sampleTotal: 64000, sampleFt: 80 },
+          items: [
+            { id: 'carp', name: 'Dry/Wet Kitchen & Wardrobes', isCarp: true, low: 28000, high: 46000, scope: 'Std laminate/plywood (~75–80 ft run)' },
+            { id: 'hack', name: 'Interior Hacking, Demolition & Haulage (Non-Structural)', low: 12000, high: 22000, sample: 29500, scope: 'Ref: interior partition/tile strip only; structural extension not comparable' },
+            { id: 'wet', name: 'Tiling, Bathrooms & Waterproofing', low: 18000, high: 30000, sample: 27500, scope: 'Ref: 3 baths + kitchen tiling; car-porch/extension masonry not comparable' },
+            { id: 'elec', name: '3-Phase Rewiring & Ceiling', low: 14000, high: 24000, sample: 29500, scope: 'Ref: ~45–60 pts + flat plaster ceiling; EV/solar/smart-home not comparable' },
+            { id: 'paint', name: 'Interior & Exterior Painting', low: 7500, high: 12500, sample: 11200, scope: 'Ref: std 20x70 2-storey 2-coat; scaffolding/textured facade not comparable' }
+          ]
+        }
+      };
+
+      const savedState = {};
+      Object.keys(PRESETS).forEach(k => {
+        const p = PRESETS[k];
+        if (k === 'my_condo') {
+          savedState[k] = {
+            carpTotal: String(p.carpUnit.sampleTotal),
+            carpFt: '',
+            prevCarpFt: '',
+            ftIsPreview: false,
+            values: p.items.map((it, i) => i === 0 ? '' : String(it.sample)),
+            outOfScope: [false, false, false, false, false],
+            clauses: { lump_sum: true, no_vo_cap: true, high_deposit: false, no_dlp: false },
+            demoClauses: { lump_sum: true, no_vo_cap: true, high_deposit: false, no_dlp: false },
+            isExample: true,
+            demoFlags: [true, true, true, true, true]
+          };
+        } else {
+          savedState[k] = {
+            carpTotal: '', carpFt: '', prevCarpFt: '', ftIsPreview: false, values: ['', '', '', '', ''],
+            outOfScope: [false, false, false, false, false],
+            clauses: { lump_sum: false, no_vo_cap: false, high_deposit: false, no_dlp: false },
+            demoClauses: { lump_sum: false, no_vo_cap: false, high_deposit: false, no_dlp: false },
+            isExample: false,
+            demoFlags: [false, false, false, false, false]
+          };
+        }
+      });
+
+      let activeKey = 'my_condo';
+      const rowsEl = document.getElementById('plRows');
+      const boxEl = document.getElementById('plVerdictBox');
+      const headEl = document.getElementById('plVerdictHead');
+      const subEl = document.getElementById('plVerdictSub');
+      const waLink = document.getElementById('plWaLink');
+      const tsqEl = document.getElementById('plTsqReadout');
+
+      function fmt(curr, n) {
+        const prefix = curr.endsWith(' ') ? (curr.trim() + '\u00A0') : curr;
+        const cents = Math.round(Number(n) * 100);
+        const hasCents = cents % 100 !== 0;
+        return prefix + (cents / 100).toLocaleString('en-US', hasCents ? { minimumFractionDigits: 2, maximumFractionDigits: 2 } : { maximumFractionDigits: 0 });
+      }
+      function fmtK(curr, n) {
+        const prefix = curr.endsWith(' ') ? (curr.trim() + '\u00A0') : curr;
+        return n >= 1000 ? prefix + (n / 1000).toFixed(n % 1000 === 0 ? 0 : 1) + 'k' : fmt(curr, n);
+      }
+
+      function makeCircledFigure(text) {
+        const span = document.createElement('span');
+        span.className = 'pl-circled-fig';
+        span.textContent = text;
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 116 36');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('class', 'pl-circled-svg');
+        svg.setAttribute('aria-hidden', 'true');
+        const ring = document.createElementNS(ns, 'path');
+        ring.setAttribute('d', 'M10 27 C3 13, 16 3, 58 3 C100 3, 114 13, 107 24 C100 33, 20 34, 12 24');
+        ring.setAttribute('fill', 'none');
+        ring.setAttribute('stroke', '#FF5C35');
+        ring.setAttribute('stroke-width', '2.5');
+        ring.setAttribute('stroke-linecap', 'round');
+        svg.append(ring);
+        span.appendChild(svg);
+        return span;
+      }
+      function makeVerdictRedline(labelText) {
+        const wrap = document.createElement('span');
+        wrap.className = 'pl-verdict-redline';
+        wrap.textContent = labelText;
+        const ns = 'http://www.w3.org/2000/svg';
+        const svg = document.createElementNS(ns, 'svg');
+        svg.setAttribute('viewBox', '0 0 220 12');
+        svg.setAttribute('preserveAspectRatio', 'none');
+        svg.setAttribute('class', 'pl-verdict-underline');
+        svg.setAttribute('aria-hidden', 'true');
+        const p1 = document.createElementNS(ns, 'path');
+        p1.setAttribute('d', 'M2 7 Q60 2, 115 6 T218 5');
+        p1.setAttribute('fill', 'none');
+        p1.setAttribute('stroke', '#FF5C35');
+        p1.setAttribute('stroke-width', '2.6');
+        p1.setAttribute('stroke-linecap', 'round');
+        const p2 = document.createElementNS(ns, 'path');
+        p2.setAttribute('d', 'M14 10 Q110 7, 208 9');
+        p2.setAttribute('fill', 'none');
+        p2.setAttribute('stroke', 'rgba(255, 92, 53, 0.65)');
+        p2.setAttribute('stroke-width', '1.5');
+        p2.setAttribute('stroke-linecap', 'round');
+        svg.append(p1, p2);
+        wrap.appendChild(svg);
+        return wrap;
+      }
+
+      const resetBannerEl = document.getElementById('plResetBanner');
+      const resetBannerTxt = document.getElementById('plResetBannerTxt');
+      const clearSampleOnlyBtn = document.getElementById('plClearSampleOnlyBtn');
+      const clauseBaseNoteEl = document.getElementById('plClauseBaseNote');
+      function syncClausesToDom() {
+        const cl = savedState[activeKey].clauses;
+        document.querySelectorAll('.pl-risk-chk').forEach(chk => { chk.checked = Boolean(cl[chk.value]); });
+      }
+      function markUserEdited(st, idx, isAmount, keepFt, rawValStr) {
+        if (isAmount && typeof idx === 'number' && st.demoFlags) {
+          const s = String(rawValStr === undefined ? '' : rawValStr).trim();
+          const isValidPersonalAmt = /^\d+(?:\.\d{1,2})?$/.test(s) && Number.isFinite(Number(s)) && Number(s) >= 0;
+          if (rawValStr !== undefined && !isValidPersonalAmt) return;
+          const hasOtherSampleRows = st.demoFlags.some((f, j) => f && j !== idx);
+          if (!st.userEnteredPrice && (st.isExample || hasOtherSampleRows)) {
+            undoSnapshots[activeKey] = clonePresetState(st);
+            refreshUndoVisibility();
+            // On the first personal price entry, auto-clear all untouched sample rows & default demo VO flags
+            for (let j = 0; j < 5; j++) {
+              if (j === idx) {
+                st.demoFlags[j] = false;
+              } else if (st.demoFlags[j]) {
+                st.demoFlags[j] = false;
+                if (j === 0) {
+                  st.carpTotal = '';
+                  const ct = document.getElementById('plCarpTot');
+                  if (ct) ct.value = '';
+                } else {
+                  st.values[j] = '';
+                  const li = document.getElementById('plLine' + j);
+                  if (li) li.value = '';
+                }
+              }
+            }
+            Object.keys(st.demoClauses || {}).forEach(k => {
+              if (st.demoClauses[k]) {
+                st.clauses[k] = false;
+                st.demoClauses[k] = false;
+              }
+            });
+            syncClausesToDom();
+          } else {
+            st.demoFlags[idx] = false;
+          }
+          st.userEnteredPrice = true;
+        }
+        if (!keepFt && st.ftIsPreview) {
+          st.carpFt = st.prevCarpFt || '';
+          st.ftIsPreview = false;
+          const ftIn = document.getElementById('plCarpFt');
+          if (ftIn) ftIn.value = st.carpFt;
+        }
+        if (st.isExample) {
+          st.isExample = false;
+        }
+      }
+
+      function renderRows() {
+        const p = PRESETS[activeKey];
+        const st = savedState[activeKey];
+        tsqEl.textContent = p.shortLabel;
+        document.getElementById('plTbSheet').textContent = p.shortLabel;
+        syncClausesToDom();
+        rowsEl.textContent = '';
+
+        p.items.forEach((it, idx) => {
+          const row = document.createElement('div');
+          row.className = 'pl-line-row';
+          row.dataset.idx = String(idx);
+
+          const col1 = document.createElement('div');
+          const title = document.createElement('div'); title.className = 'pl-line-name';
+          title.textContent = it.name;
+          const benchWrap = document.createElement('div'); benchWrap.className = 'pl-line-bench';
+          const sampChip = document.createElement('span');
+          sampChip.className = 'pl-sample-chip';
+          sampChip.id = 'plSampChip' + idx;
+          sampChip.textContent = 'SAMPLE';
+          sampChip.hidden = !(st.demoFlags && st.demoFlags[idx]);
+          const bench = document.createElement('span'); bench.id = 'plBench' + idx;
+          bench.textContent = it.isCarp
+            ? `Preset Band: ${fmt(p.curr, it.low)}–${fmt(p.curr, it.high)} (${p.curr}${p.carpUnit.lowRate}–${p.carpUnit.highRate}/ft)`
+            : `Preset Band: ${fmt(p.curr, it.low)}–${fmt(p.curr, it.high)} · ${it.scope || 'Standard interior scope'}`;
+          benchWrap.append(sampChip, bench);
+          col1.append(title, benchWrap);
+
+          const col2 = document.createElement('div');
+          if (it.isCarp) {
+            const pair = document.createElement('div'); pair.className = 'pl-carp-pair';
+            const d1 = document.createElement('div');
+            const l1 = document.createElement('label'); l1.className = 'pl-mini-lbl'; l1.textContent = 'Lump Sum (' + p.curr.trim() + ')'; l1.htmlFor = 'plCarpTot';
+            const i1 = document.createElement('input'); i1.id = 'plCarpTot'; i1.className = 'pl-num-input'; i1.type = 'number'; i1.min = '0'; i1.step = '0.01'; i1.placeholder = 'Quoted sum'; i1.value = st.carpTotal;
+            i1.addEventListener('input', e => { markUserEdited(st, idx, true, false, e.target.value); st.carpTotal = e.target.value; updateRulersAndVerdict(); });
+            d1.append(l1, i1);
+
+            const d2 = document.createElement('details');
+            d2.className = 'pl-ft-det';
+            d2.id = 'plFtDet';
+            d2.open = window.innerWidth > 560 || Boolean(st.carpFt && st.carpFt.trim());
+            const d2Sum = document.createElement('summary');
+            d2Sum.textContent = 'Optional ft-run (scale per-ft band) ▾';
+            const l2 = document.createElement('label'); l2.className = 'pl-mini-lbl'; l2.htmlFor = 'plCarpFt';
+            l2.textContent = 'Ft-Run (opt)';
+            const i2 = document.createElement('input'); i2.id = 'plCarpFt'; i2.className = 'pl-num-input'; i2.type = 'number'; i2.min = '0.1'; i2.step = '0.1'; i2.placeholder = 'e.g. ' + p.carpUnit.sampleFt; i2.value = st.carpFt;
+            const tryBtn = document.createElement('button');
+            tryBtn.type = 'button';
+            tryBtn.id = 'plFtTryBtn';
+            tryBtn.className = 'pl-ft-try-btn';
+            tryBtn.hidden = !st.isExample;
+            function syncFtTryLabel() {
+              const isPreview = Boolean(st.ftIsPreview);
+              const restoreLbl = st.prevCarpFt ? `Restore previous ${st.prevCarpFt} ft-run` : `Restore blank ft-run (preset band)`;
+              tryBtn.textContent = isPreview ? restoreLbl : `Preview ${p.carpUnit.sampleFt} ft-run scaling`;
+            }
+            syncFtTryLabel();
+            i2.addEventListener('input', e => {
+              st.ftIsPreview = false;
+              markUserEdited(st, idx, false, true);
+              st.carpFt = e.target.value;
+              st.prevCarpFt = st.carpFt;
+              syncFtTryLabel();
+              updateRulersAndVerdict();
+            });
+            d2.append(d2Sum, l2, i2);
+            pair.append(d1);
+            tryBtn.addEventListener('click', () => {
+              if (!st.isExample) return;
+              if (st.ftIsPreview) {
+                st.carpFt = st.prevCarpFt || '';
+                st.ftIsPreview = false;
+              } else {
+                st.prevCarpFt = st.carpFt;
+                st.carpFt = String(p.carpUnit.sampleFt);
+                st.ftIsPreview = true;
+                d2.open = true;
+              }
+              i2.value = st.carpFt;
+              syncFtTryLabel();
+              updateRulersAndVerdict();
+            });
+            const scopeLbl = document.createElement('label'); scopeLbl.className = 'pl-scope-chk'; scopeLbl.title = 'Exclude non-standard trade scope from benchmark band';
+            const scopeChk = document.createElement('input'); scopeChk.type = 'checkbox'; scopeChk.checked = Boolean(st.outOfScope && st.outOfScope[idx]);
+            scopeChk.addEventListener('change', () => {
+              markUserEdited(st, idx, false);
+              if (!st.outOfScope) st.outOfScope = [false, false, false, false, false];
+              st.outOfScope[idx] = scopeChk.checked;
+              updateRulersAndVerdict();
+            });
+            const scopeSpan = document.createElement('span'); scopeSpan.textContent = 'Custom scope';
+            scopeLbl.append(scopeChk, scopeSpan);
+            const extras = document.createElement('div');
+            extras.className = 'pl-row-extras';
+            if (window.innerWidth <= 560) {
+              extras.append(d2, tryBtn, scopeLbl);
+            } else {
+              pair.append(d2);
+              extras.append(tryBtn, scopeLbl);
+            }
+            col2.append(pair);
+            row._extras = extras;
+          } else {
+            const lbl = document.createElement('label'); lbl.className = 'pl-mini-lbl'; lbl.textContent = 'Quoted Trade Total (' + p.curr.trim() + ')'; lbl.htmlFor = 'plLine' + idx;
+            const inp = document.createElement('input'); inp.id = 'plLine' + idx; inp.className = 'pl-num-input'; inp.type = 'number'; inp.min = '0'; inp.step = '0.01'; inp.placeholder = 'Enter quote'; inp.value = st.values[idx];
+            inp.addEventListener('input', e => { markUserEdited(st, idx, true, false, e.target.value); st.values[idx] = e.target.value; updateRulersAndVerdict(); });
+            const scopeLbl = document.createElement('label'); scopeLbl.className = 'pl-scope-chk'; scopeLbl.title = 'Exclude non-standard trade scope from benchmark band';
+            const scopeChk = document.createElement('input'); scopeChk.type = 'checkbox'; scopeChk.checked = Boolean(st.outOfScope && st.outOfScope[idx]);
+            scopeChk.addEventListener('change', () => {
+              markUserEdited(st, idx, false);
+              if (!st.outOfScope) st.outOfScope = [false, false, false, false, false];
+              st.outOfScope[idx] = scopeChk.checked;
+              updateRulersAndVerdict();
+            });
+            const scopeSpan = document.createElement('span'); scopeSpan.textContent = 'Custom scope';
+            scopeLbl.append(scopeChk, scopeSpan);
+            col2.append(lbl, inp);
+            const extras = document.createElement('div');
+            extras.className = 'pl-row-extras';
+            extras.append(scopeLbl);
+            row._extras = extras;
+          }
+
+          const col3 = document.createElement('div'); col3.className = 'pl-ruler-viz';
+          const track = document.createElement('div'); track.className = 'pl-bar-track';
+          const band = document.createElement('div'); band.className = 'pl-fair-band';
+          const pin = document.createElement('div'); pin.className = 'pl-quote-pin';
+          track.append(band, pin);
+          const axis = document.createElement('div'); axis.className = 'pl-axis-nums';
+          const note = document.createElement('div'); note.className = 'pl-redline-note';
+          col3.append(track, axis, note);
+
+          row.append(col1, col2, col3);
+          if (row._extras) row.append(row._extras);
+          rowsEl.appendChild(row);
+        });
+        updateRulersAndVerdict();
+      }
+
+      function updateRulersAndVerdict() {
+        const p = PRESETS[activeKey];
+        const st = savedState[activeKey];
+        let overTotal = 0, overLines = 0, enteredTotal = 0, fairCappedTotal = 0, fairCappedCarp = 0, enteredCount = 0, benchmarkedCount = 0, benchmarkedCarpEntered = false, benchmarkedNonCarpCount = 0, excludedCount = 0, invalidCount = 0, belowCount = 0;
+
+        p.items.forEach((it, idx) => {
+          const row = rowsEl.children[idx];
+          let val = null, low = it.low, high = it.high, extraNote = '', lengthInvalid = false;
+
+          const dec2Re = /^\d+(?:\.\d{1,2})?$/;
+          const dec1Re = /^\d+(?:\.\d)?$/;
+          const isExcludedScope = Boolean(st.outOfScope && st.outOfScope[idx]);
+          if (it.isCarp) {
+            const totEl = document.getElementById('plCarpTot');
+            const ftEl = document.getElementById('plCarpFt');
+            const totBad = Boolean(totEl && totEl.validity && (totEl.validity.badInput || totEl.validity.stepMismatch));
+            const ftBad = Boolean(ftEl && ftEl.validity && (ftEl.validity.badInput || ftEl.validity.stepMismatch || ftEl.validity.rangeUnderflow));
+            const rawTot = st.carpTotal.trim();
+            const rawFt = st.carpFt.trim();
+            if (totBad) {
+              val = NaN;
+            } else if (rawTot !== '') {
+              const t = Number(rawTot);
+              val = (dec2Re.test(rawTot) && Number.isFinite(t) && t >= 0) ? t : NaN;
+            }
+            const bEl = document.getElementById('plBench0');
+            if (isExcludedScope) {
+              lengthInvalid = false;
+              if (bEl) bEl.textContent = 'Custom scope excluded — ft-run & band comparison skipped (quoted amount kept in subtotal)';
+            } else if (ftBad) {
+              lengthInvalid = true;
+              if (bEl) bEl.textContent = 'Invalid ft-run: enter >= 0.1 ft in 0.1 ft steps (or leave blank for preset band)';
+            } else if (rawFt !== '') {
+              const ft = Number(rawFt);
+              if (!dec1Re.test(rawFt) || !Number.isFinite(ft) || ft < 0.1) {
+                lengthInvalid = true;
+                if (bEl) bEl.textContent = 'Invalid ft-run: enter >= 0.1 ft in 0.1 ft steps (or leave blank for preset band)';
+              } else {
+                low = ft * p.carpUnit.lowRate;
+                high = ft * p.carpUnit.highRate;
+                if (bEl) bEl.textContent = `Scaled Band (${ft} ft): ${fmt(p.curr, low)}–${fmt(p.curr, high)} (${p.curr.trim()}\u00A0${p.carpUnit.lowRate}–${p.carpUnit.highRate}/ft) · Std laminate/plywood`;
+                if (val !== null && !Number.isNaN(val)) extraNote = ` (${p.curr}${Math.round(val / ft)}/ft)`;
+              }
+            } else {
+              if (bEl) bEl.textContent = `Preset Band (blank ft-run): ${fmt(p.curr, it.low)}–${fmt(p.curr, it.high)} · ${it.scope}`;
+              if (val !== null && !Number.isNaN(val)) extraNote = ' — demand itemized ft-run & plywood thickness';
+            }
+          } else {
+            const lineEl = document.getElementById('plLine' + idx);
+            const lineBad = Boolean(lineEl && lineEl.validity && (lineEl.validity.badInput || lineEl.validity.stepMismatch));
+            const raw = st.values[idx].trim();
+            if (lineBad) {
+              val = NaN;
+            } else if (raw !== '') {
+              const n = Number(raw);
+              val = (dec2Re.test(raw) && Number.isFinite(n) && n >= 0) ? n : NaN;
+            }
+          }
+
+          const maxScale = Math.max(high * 1.6, (val && !Number.isNaN(val)) ? val * 1.12 : high * 1.6);
+          const track = row.querySelector('.pl-bar-track');
+          const band = row.querySelector('.pl-fair-band');
+          const pin = row.querySelector('.pl-quote-pin');
+          const axis = row.querySelector('.pl-axis-nums');
+          const note = row.querySelector('.pl-redline-note');
+
+          const bandLeftPct = (low / maxScale) * 100;
+          const bandWidthPct = ((high - low) / maxScale) * 100;
+          band.style.left = Math.min(100, Math.max(0, bandLeftPct)) + '%';
+          band.style.width = Math.max(0, Math.min(100 - bandLeftPct, bandWidthPct)) + '%';
+
+          const sampChip = document.getElementById('plSampChip' + idx);
+          if (sampChip) sampChip.hidden = !(st.demoFlags && st.demoFlags[idx] && val !== null && !Number.isNaN(val));
+
+          axis.textContent = '';
+          const spL = document.createElement('span'); spL.textContent = fmt(p.curr, 0);
+          const spMid = document.createElement('span'); spMid.className = 'pl-axis-mid';
+          spMid.textContent = 'Indicative ' + fmtK(p.curr, low) + '–' + fmtK(p.curr, high);
+          const spR = document.createElement('span'); spR.textContent = fmtK(p.curr, maxScale);
+          axis.append(spL, spMid, spR);
+
+          row.classList.remove('pl-line-row-over');
+          note.textContent = '';
+          track.hidden = isExcludedScope;
+          axis.hidden = isExcludedScope;
+
+          if (Number.isNaN(val)) {
+            invalidCount += 1;
+            pin.style.display = 'none';
+            const sp = document.createElement('span'); sp.className = 'pl-grease-txt';
+            sp.textContent = 'INVALID AMOUNT — enter positive figure (max 2 decimals)';
+            note.appendChild(sp);
+          } else if (lengthInvalid) {
+            invalidCount += 1;
+            pin.style.display = 'none';
+            if (val !== null) {
+              enteredCount += 1;
+              enteredTotal += val;
+            }
+            const sp = document.createElement('span'); sp.className = 'pl-grease-txt';
+            sp.textContent = val !== null
+              ? `INVALID FT-RUN — ${fmt(p.curr, val)} kept in quoted total; enter >= 0.1 ft or leave blank to benchmark`
+              : 'INVALID FT-RUN — enter >= 0.1 ft (0.1 steps) or leave blank';
+            note.appendChild(sp);
+          } else if (val === null) {
+            pin.style.display = 'none';
+            const sp = document.createElement('span'); sp.className = 'pl-calm-mark';
+            sp.textContent = isExcludedScope ? 'COMPARISON DISABLED (CUSTOM SCOPE) — excluded from bands and VO base' : 'BLANK — enter amount to plot on scale';
+            note.appendChild(sp);
+          } else if (isExcludedScope) {
+            enteredCount += 1;
+            excludedCount += 1;
+            enteredTotal += val;
+            pin.style.display = 'none';
+            const sp = document.createElement('span'); sp.className = 'pl-calm-mark';
+            sp.style.display = 'block';
+            sp.style.padding = '8px 10px';
+            sp.style.border = '1px dashed var(--pl-line)';
+            sp.style.background = 'rgba(10, 44, 73, 0.72)';
+            sp.textContent = `QUOTED ${fmt(p.curr, val)} · COMPARISON DISABLED (Custom scope excluded from illustrative band & VO base)`;
+            note.appendChild(sp);
+          } else {
+            enteredCount += 1;
+            benchmarkedCount += 1;
+            enteredTotal += val;
+            const capped = Math.min(val, high);
+            fairCappedTotal += capped;
+            if (it.isCarp) { fairCappedCarp = capped; benchmarkedCarpEntered = true; }
+            else { benchmarkedNonCarpCount += 1; }
+            pin.style.display = 'block';
+            pin.style.left = Math.min(100, Math.max(0, (val / maxScale) * 100)) + '%';
+            const zRing = document.getElementById('plRing' + idx);
+            const zGroup = document.getElementById('plZone' + idx);
+            const zTxt = document.getElementById('plZTxt' + idx);
+            const zRect = document.querySelector('#plZone' + idx + ' rect');
+            if (Math.round(val * 100) > Math.round(high * 100)) {
+              const diff = Math.round((val - high) * 100) / 100;
+              overTotal = Math.round((overTotal + diff) * 100) / 100;
+              overLines += 1;
+              row.classList.add('pl-line-row-over');
+              pin.className = 'pl-quote-pin pl-quote-pin-over';
+              const txt = document.createElement('span'); txt.className = 'pl-grease-txt';
+              txt.textContent = `+${fmt(p.curr, diff)} above indicative range${extraNote}`;
+              const fairChip = document.createElement('span'); fairChip.className = 'pl-fair-note';
+              fairChip.textContent = 'Indicative high ' + fmt(p.curr, high);
+              note.append(txt, makeCircledFigure(fmt(p.curr, val)), fairChip);
+              if (zRing) zRing.setAttribute('visibility', 'visible');
+              if (zTxt) { zTxt.textContent = '+' + fmtK(p.curr, diff); zTxt.setAttribute('fill', '#FF8E6E'); }
+              if (zRect) { zRect.setAttribute('fill', 'rgba(255,92,53,0.18)'); zRect.setAttribute('stroke', '#FF5C35'); }
+              if (zGroup) zGroup.setAttribute('aria-label', `${it.name}: +${fmt(p.curr, diff)} above indicative range — jump to quote input`);
+              const mz = document.getElementById('plMobZ' + idx), mzt = document.getElementById('plMobZTxt' + idx);
+              if (mz) mz.classList.add('pl-plan-mob-btn-over');
+              if (mzt) mzt.textContent = '+' + fmtK(p.curr, diff);
+            } else if (Math.round(val * 100) < Math.round(low * 100)) {
+              belowCount += 1;
+              pin.className = 'pl-quote-pin';
+              const sp = document.createElement('span'); sp.className = 'pl-calm-mark';
+              sp.textContent = `BELOW BAND (${fmt(p.curr, val)}): verify hidden exclusions${extraNote}`;
+              note.appendChild(sp);
+              if (zRing) zRing.setAttribute('visibility', 'hidden');
+              if (zTxt) { zTxt.textContent = 'LOW'; zTxt.setAttribute('fill', '#B6D3EA'); }
+              if (zRect) { zRect.setAttribute('fill', 'rgba(242,247,251,0.06)'); zRect.setAttribute('stroke', 'rgba(242,247,251,0.35)'); }
+              if (zGroup) zGroup.setAttribute('aria-label', `${it.name}: below typical band (${fmt(p.curr, val)}) — jump to quote input`);
+              const mz = document.getElementById('plMobZ' + idx), mzt = document.getElementById('plMobZTxt' + idx);
+              if (mz) mz.classList.remove('pl-plan-mob-btn-over');
+              if (mzt) mzt.textContent = 'LOW';
+            } else {
+              pin.className = 'pl-quote-pin';
+              const sp = document.createElement('span'); sp.className = 'pl-calm-mark';
+              sp.textContent = `IN TYPICAL BAND (${fmt(p.curr, val)})${extraNote}`;
+              note.appendChild(sp);
+              if (zRing) zRing.setAttribute('visibility', 'hidden');
+              if (zTxt) { zTxt.textContent = 'IN BAND'; zTxt.setAttribute('fill', '#B6D3EA'); }
+              if (zRect) { zRect.setAttribute('fill', 'rgba(242,247,251,0.06)'); zRect.setAttribute('stroke', 'rgba(242,247,251,0.35)'); }
+              if (zGroup) zGroup.setAttribute('aria-label', `${it.name}: within typical band (${fmt(p.curr, val)}) — jump to quote input`);
+              const mz = document.getElementById('plMobZ' + idx), mzt = document.getElementById('plMobZTxt' + idx);
+              if (mz) mz.classList.remove('pl-plan-mob-btn-over');
+              if (mzt) mzt.textContent = 'IN BAND';
+            }
+          }
+          if (val === null || Number.isNaN(val) || lengthInvalid || isExcludedScope) {
+            const zGroup = document.getElementById('plZone' + idx);
+            const zRing = document.getElementById('plRing' + idx);
+            const zTxt = document.getElementById('plZTxt' + idx);
+            const zRect = document.querySelector('#plZone' + idx + ' rect');
+            const zStatus = isExcludedScope ? 'custom scope' : (val === null ? 'not entered' : 'check input');
+            if (zRing) zRing.setAttribute('visibility', 'hidden');
+            if (zTxt) { zTxt.textContent = isExcludedScope ? 'CUSTOM' : (val === null ? '—' : 'CHECK'); zTxt.setAttribute('fill', '#B6D3EA'); }
+            if (zRect) { zRect.setAttribute('fill', 'rgba(242,247,251,0.05)'); zRect.setAttribute('stroke', 'rgba(242,247,251,0.3)'); }
+            if (zGroup) zGroup.setAttribute('aria-label', `${it.name}: ${zStatus} — jump to quote input`);
+            const mz = document.getElementById('plMobZ' + idx), mzt = document.getElementById('plMobZTxt' + idx);
+            if (mz) mz.classList.remove('pl-plan-mob-btn-over');
+            if (mzt) mzt.textContent = isExcludedScope ? 'CUSTOM' : (val === null ? '—' : 'CHECK');
+          }
+        });
+
+        const ftTryBtn = document.getElementById('plFtTryBtn');
+        if (ftTryBtn) ftTryBtn.hidden = !st.isExample;
+        let voExposure = 0, contractRisk = 0, voCount = 0, otherCount = 0, carpFlagMissingAmt = false, quoteVoFlagMissingAmt = false, hasVoBase = false, hasContractBase = false;
+        const carpVoChecked = Boolean(st.clauses && st.clauses.lump_sum);
+        const noVoCapLbl = document.getElementById('plNoVoCapLbl');
+        if (noVoCapLbl) {
+          noVoCapLbl.textContent = '';
+          const stStrong = document.createElement('strong');
+          stStrong.textContent = 'VO Flag:';
+          noVoCapLbl.append(
+            stStrong,
+            document.createTextNode(
+              carpVoChecked
+                ? ' No written Variation-Order (VO) cap or sign-off rule (+20% on benchmark-capped non-carpentry trades while carpentry flag is on)'
+                : ' No written Variation-Order (VO) cap or sign-off rule (+20% on all benchmark-capped trades, including carpentry)'
+            )
+          );
+        }
+        document.querySelectorAll('.pl-risk-chk').forEach(chk => {
+          if (chk.checked) {
+            const pct = Number(chk.dataset.pct || 0);
+            const isCarpScope = chk.dataset.scope === 'carp';
+            const isQuoteVo = !isCarpScope && chk.dataset.kind === 'vo';
+            const base = isCarpScope
+              ? fairCappedCarp
+              : (isQuoteVo && carpVoChecked ? Math.max(0, fairCappedTotal - fairCappedCarp) : fairCappedTotal);
+            const baseEntered = isCarpScope
+              ? benchmarkedCarpEntered
+              : (isQuoteVo && carpVoChecked ? benchmarkedNonCarpCount > 0 : benchmarkedCount > 0);
+            if (isCarpScope && !benchmarkedCarpEntered) carpFlagMissingAmt = true;
+            if (isQuoteVo && !baseEntered) quoteVoFlagMissingAmt = true;
+            const amt = Math.round(base * pct);
+            if (chk.dataset.kind === 'contract') {
+              if (baseEntered) hasContractBase = true;
+              contractRisk += amt; otherCount += 1;
+            } else {
+              if (baseEntered) hasVoBase = true;
+              voExposure += amt; voCount += 1;
+            }
+          }
+        });
+        const totalClauseRisk = voExposure + contractRisk;
+        const checkedClauseCount = voCount + otherCount;
+        const combinedRisk = overTotal + totalClauseRisk;
+        const clauseParts = [];
+        if (voCount > 0) {
+          if (hasVoBase) {
+            clauseParts.push(`~${fmt(p.curr, voExposure)} VO RISK`);
+          } else if (carpFlagMissingAmt && quoteVoFlagMissingAmt) {
+            clauseParts.push('VO FLAGS CHECKED (ENTER CARPENTRY & OTHER TRADES)');
+          } else if (carpFlagMissingAmt) {
+            clauseParts.push('CARPENTRY VO FLAG (ENTER CARPENTRY AMOUNT)');
+          } else if (carpVoChecked) {
+            clauseParts.push('QUOTE VO FLAG (ENTER NON-CARPENTRY TRADES)');
+          } else {
+            clauseParts.push('QUOTE VO FLAG (ENTER AT LEAST ONE TRADE QUOTE)');
+          }
+        }
+        if (otherCount > 0) {
+          clauseParts.push(hasContractBase
+            ? `~${fmt(p.curr, contractRisk)} PAYMENT/DLP RISK`
+            : `PAYMENT/DLP FLAG (ENTER TRADE QUOTES)`);
+        }
+        const clauseSummaryHead = clauseParts.length ? clauseParts.join(' · ') : 'NO CLAUSE FLAGS';
+        const baseScopeLabel = benchmarkedCount === 0
+          ? `0 benchmarked trades (${excludedCount} custom scope)`
+          : `${benchmarkedCount}/5 benchmarked trades${excludedCount > 0 ? ` (${excludedCount} custom scope excluded)` : ''}`;
+        if (clauseBaseNoteEl) {
+          const pendBits = [];
+          if (carpFlagMissingAmt) pendBits.push('enter carpentry quote for carpentry VO flag');
+          if (quoteVoFlagMissingAmt) pendBits.push(carpVoChecked ? 'enter a non-carpentry trade for quote-wide VO flag' : 'enter at least one trade quote for VO flag');
+          const pendNote = pendBits.length ? ' Pending: ' + pendBits.join('; ') + '.' : '';
+          clauseBaseNoteEl.textContent = benchmarkedCount > 0
+            ? `Benchmark-capped base ${fmt(p.curr, fairCappedTotal)} across ${baseScopeLabel} (each trade capped at indicative max): VO risk ${fmt(p.curr, voExposure)}, payment/DLP risk ${fmt(p.curr, contractRisk)}.${pendNote}`
+            : `No benchmarked trades entered yet — flags calculate against benchmark-capped trade values (min of quoted or indicative max).${pendNote}`;
+        }
+
+        const remDemoCount = (st.demoFlags || []).filter((isDemo, i) => {
+          if (!isDemo) return false;
+          return i === 0 ? st.carpTotal.trim() !== '' : st.values[i].trim() !== '';
+        }).length;
+        const remDemoClauseCount = Object.keys(st.demoClauses || {}).filter(k => st.demoClauses[k] && st.clauses[k]).length;
+        const mixedBits = [];
+        if (!st.isExample && remDemoCount > 0) mixedBits.push(`${remDemoCount} sample row${remDemoCount === 1 ? '' : 's'}`);
+        if (!st.isExample && remDemoClauseCount > 0) mixedBits.push(`${remDemoClauseCount} default VO flag${remDemoClauseCount === 1 ? '' : 's'}`);
+        if (resetBannerEl && resetBannerTxt) {
+          if (mixedBits.length > 0) {
+            resetBannerEl.hidden = false;
+            resetBannerTxt.textContent = `Modified example (${mixedBits.join(' + ')} left) — untouched sample rows & default VO flags are still included below.`;
+          } else {
+            resetBannerEl.hidden = true;
+          }
+        }
+        const subTitleText = st.isExample ? 'EXAMPLE SUBTOTAL' : (mixedBits.length > 0 ? 'MIXED SUBTOTAL' : 'YOUR SUBTOTAL');
+        const mobSubLbl = document.getElementById('plMobSubLbl');
+        if (mobSubLbl) mobSubLbl.textContent = subTitleText;
+        const tbSubLbl = document.getElementById('plTbSubLbl');
+        if (tbSubLbl) tbSubLbl.textContent = subTitleText;
+        const mobExpEl = document.getElementById('plMobExposure');
+        if (mobExpEl) {
+          if (invalidCount > 0) {
+            mobExpEl.textContent = `Check input: ${invalidCount} invalid value${invalidCount === 1 ? '' : 's'}`;
+          } else if (enteredCount === 0) {
+            mobExpEl.textContent = `Blank sheet · Enter amounts or load example`;
+          } else if (benchmarkedCount === 0) {
+            mobExpEl.textContent = `No comparable trades (${excludedCount} custom)`;
+          } else {
+            let voBit = 'Illustrative VO risk: 0';
+            if (voExposure > 0) {
+              voBit = `Illustrative VO risk: ~${fmt(p.curr, voExposure)}`;
+              if (carpFlagMissingAmt || quoteVoFlagMissingAmt) voBit += ' (+ pending)';
+            } else if (carpFlagMissingAmt || quoteVoFlagMissingAmt) {
+              voBit = 'Illustrative VO risk: pending';
+            }
+            mobExpEl.textContent = `Above range: ${fmt(p.curr, overTotal)} · ${voBit}`;
+          }
+        }
+        const mixedTag = mixedBits.length ? ` · MIXED (${mixedBits.join(' + ')} LEFT)` : '';
+        const partialTag = (benchmarkedCount < 5 ? ` · ${benchmarkedCount}/5 BENCHMARKED` : ` (${benchmarkedCount}/5 BENCHMARKED)`) + (excludedCount > 0 ? ` · ${excludedCount} CUSTOM` : '') + mixedTag;
+
+        if (invalidCount > 0) {
+          boxEl.className = 'pl-verdict-box';
+          headEl.textContent = `CHECK INPUT: ${invalidCount} Invalid Value`;
+          subEl.textContent = 'Fix invalid quote amounts or carpentry ft-run values above before relying on the summary.';
+        } else if (enteredCount === 0) {
+          boxEl.className = 'pl-verdict-box pl-verdict-clean';
+          headEl.textContent = checkedClauseCount > 0
+            ? `Blank Trade Amounts · ${checkedClauseCount} Contract Flag${checkedClauseCount > 1 ? 's' : ''} Checked`
+            : 'Blank Drafting Sheet — Enter Your Quote or Load Example';
+          subEl.textContent = checkedClauseCount > 0
+            ? `Enter at least one trade amount above to model dollar exposure for the ${checkedClauseCount} checked contract flag(s).`
+            : `Entries are kept separately per preset in this browser tab until reload (${p.label}).`;
+        } else if (benchmarkedCount === 0) {
+          boxEl.className = 'pl-verdict-box pl-verdict-clean';
+          headEl.textContent = `NO COMPARABLE TRADES (${enteredCount}/5 Entered, ${excludedCount} Custom Scope) · Total ${fmt(p.curr, enteredTotal)}${mixedTag}`;
+          subEl.textContent = checkedClauseCount > 0
+            ? `All entered trades are marked Custom Scope and excluded from preset bands and indicative VO bases (${checkedClauseCount} contract flag(s) still noted for review).`
+            : `All entered trades are marked Custom Scope and excluded from preset ${p.label} bands — uncheck Custom Scope on standard trades to benchmark them.`;
+        } else if (overTotal === 0 && checkedClauseCount > 0 && belowCount > 0) {
+          boxEl.className = 'pl-verdict-box';
+          headEl.textContent = `BELOW-BAND (${belowCount} Low) · ${clauseSummaryHead}${partialTag}`;
+          const carpPend = carpFlagMissingAmt ? ' Carpentry VO flag checked — enter carpentry amount to model its +20% impact.' : '';
+          const nonCarpPend = quoteVoFlagMissingAmt ? (carpVoChecked ? ' Quote-wide VO flag checked — enter a non-carpentry trade to model its +20% impact.' : ' Quote-wide VO flag checked — enter a trade amount to model its +20% impact.') : '';
+          subEl.textContent = `${belowCount} ${belowCount === 1 ? 'line sits' : 'lines sit'} below typical ${p.label} bounds (verify hidden exclusions); ${voCount > 0 ? `${voCount} VO ${voCount === 1 ? 'flag models' : 'flags model'} ${fmt(p.curr, voExposure)}` : ''}${voCount > 0 && otherCount > 0 ? ', ' : ''}${otherCount > 0 ? `${otherCount} payment/DLP ${otherCount === 1 ? 'flag models' : 'flags model'} ${fmt(p.curr, contractRisk)}` : ''} (illustrative estimates on ${baseScopeLabel}).${carpPend}${nonCarpPend}`;
+        } else if (overTotal === 0 && checkedClauseCount > 0) {
+          boxEl.className = 'pl-verdict-box';
+          headEl.textContent = `IN BAND · ${clauseSummaryHead}${partialTag}`;
+          const carpPend = carpFlagMissingAmt ? ' Carpentry VO flag checked — enter benchmarked carpentry amount to model its +20% impact.' : '';
+          const nonCarpPend = quoteVoFlagMissingAmt ? (carpVoChecked ? ' Quote-wide VO flag checked — enter a non-carpentry trade to model its +20% impact.' : ' Quote-wide VO flag checked — enter a trade amount to model its +20% impact.') : '';
+          const exclNote = excludedCount > 0 ? ` (${excludedCount} custom-scope ${excludedCount === 1 ? 'trade' : 'trades'} excluded from bands)` : '';
+          subEl.textContent = `All ${benchmarkedCount} benchmarked trade ${benchmarkedCount === 1 ? 'rate sits' : 'rates sit'} within indicative band${exclNote}; ${voCount > 0 ? `${voCount} VO ${voCount === 1 ? 'flag models' : 'flags model'} ${fmt(p.curr, voExposure)}` : ''}${voCount > 0 && otherCount > 0 ? ', ' : ''}${otherCount > 0 ? `${otherCount} payment/DLP ${otherCount === 1 ? 'flag models' : 'flags model'} ${fmt(p.curr, contractRisk)}` : ''} (illustrative estimates on ${baseScopeLabel}).${carpPend}${nonCarpPend}`;
+        } else if (overTotal > 0 || totalClauseRisk > 0) {
+          boxEl.className = 'pl-verdict-box';
+          headEl.textContent = '';
+          const extraRiskParts = [];
+          if (voCount > 0 && hasVoBase) {
+            let voLabel = `~${fmt(p.curr, voExposure)} illustrative VO risk`;
+            if (carpFlagMissingAmt) voLabel += ' (+ carpentry VO pending)';
+            else if (quoteVoFlagMissingAmt) voLabel += ' (+ remaining trades VO pending)';
+            extraRiskParts.push(voLabel);
+          } else if (voCount > 0) {
+            extraRiskParts.push(carpFlagMissingAmt ? 'carpentry VO risk pending (enter carpentry amount)' : clauseParts[0]);
+          }
+          if (otherCount > 0 && hasContractBase) extraRiskParts.push(`~${fmt(p.curr, contractRisk)} illustrative payment/DLP risk`);
+          else if (otherCount > 0) extraRiskParts.push('payment/DLP flags checked');
+          const riskPlain = extraRiskParts.length ? ` — plus ${extraRiskParts.join(' & ')}` : ' (illustrative estimate)';
+          headEl.append(makeVerdictRedline(`${fmt(p.curr, overTotal)} above indicative range`), document.createTextNode(riskPlain));
+          const plWord = (n, s) => n === 1 ? s : s + 's';
+          const belowNote = belowCount > 0 ? ` Also ${belowCount} below-band ${plWord(belowCount, 'line')} — verify hidden exclusions.` : '';
+          const pendNote = carpFlagMissingAmt
+            ? ' Carpentry VO flag checked — enter a benchmarked carpentry amount to model its +20% impact.'
+            : (quoteVoFlagMissingAmt ? ' Quote-wide VO flag checked — enter additional benchmarked trades to model its +20% impact.' : '');
+          const clauseBits = [];
+          if (voCount > 0) {
+            clauseBits.push(hasVoBase
+              ? `${voCount} VO ${plWord(voCount, 'flag')} (${fmt(p.curr, voExposure)} est.)`
+              : `${voCount} VO ${plWord(voCount, 'flag')} (pending trade amount)`);
+          }
+          if (otherCount > 0) {
+            clauseBits.push(hasContractBase
+              ? `${otherCount} payment/DLP ${plWord(otherCount, 'flag')} (${fmt(p.curr, contractRisk)} est.)`
+              : `${otherCount} payment/DLP ${plWord(otherCount, 'flag')}`);
+          }
+          const clauseDetail = clauseBits.length > 0
+            ? `${clauseBits.join(', ')} across ${baseScopeLabel} (illustrative assumptions)`
+            : `no contract red flags ticked yet (tick any that appear in your quote)`;
+          subEl.textContent = `${overLines} ${plWord(overLines, 'trade')} above indicative Dec 2026 range (verify scope & itemization before negotiating); ${clauseDetail}.${pendNote}${mixedTag}${belowNote}`;
+        } else if (belowCount > 0) {
+          boxEl.className = 'pl-verdict-box pl-verdict-clean';
+          headEl.textContent = `BELOW-BAND REVIEW NEEDED (${belowCount} Low Line${belowCount > 1 ? 's' : ''}) · Total ${fmt(p.curr, enteredTotal)}${mixedTag}`;
+          subEl.textContent = `${belowCount} line(s) sit below typical ${p.label} bounds — verify carpentry specs, hacking disposal, and waterproofing inclusions before signing.`;
+        } else {
+          boxEl.className = 'pl-verdict-box pl-verdict-clean';
+          headEl.textContent = `WITHIN INDICATIVE BAND (${benchmarkedCount}/5 Benchmarked${excludedCount > 0 ? `, ${excludedCount} Custom` : ''}) · Total ${fmt(p.curr, enteredTotal)}${mixedTag}`;
+          subEl.textContent = `All ${benchmarkedCount} benchmarked trade(s) sit inside our Dec 2026 indicative ${p.label} bounds with 0 flagged clause risks.`;
+        }
+        const tbTot = document.getElementById('plTbTotal');
+        const tbSub = document.getElementById('plTbSub');
+        const tbFlg = document.getElementById('plTbFlags');
+        const planFlg = document.getElementById('plPlanFlags');
+        const mobTot = document.getElementById('plMobTotal');
+        const mobCnt = document.getElementById('plMobCount');
+        const mobFlg = document.getElementById('plMobFlags');
+        const heroSum = document.getElementById('plHeroSummary');
+        const storyLineEl = document.getElementById('plStoryLine');
+        const hmOverLbl = document.getElementById('plHmOverLbl');
+        const hmOverVal = document.getElementById('plHmOverVal');
+        const hmVoVal = document.getElementById('plHmVoVal');
+        const presetTitle = { my_condo: 'MY Condo', sg_hdb: 'SG HDB', my_landed: 'MY Landed' }[activeKey] || p.label;
+        if (storyLineEl) {
+          if (st.isExample) {
+            storyLineEl.textContent = `A vague "1 lump sum" carpentry quote with no written VO cap invites an RM\u00A018,000 mid-build ambush (e.g., RM\u00A011,500 extra laminate/drawers + RM\u00A06,500 concealed wiring billed after hacking starts). Separately, the ${presetTitle} sheet below models ${fmt(p.curr, overTotal)} in pre-signing overages and ~${fmt(p.curr, voExposure)} in illustrative VO risk.`;
+          } else if (enteredCount === 0) {
+            storyLineEl.textContent = `A vague "1 lump sum" carpentry quote with no written VO cap can wreck a first-home budget. Enter your ${presetTitle} trade prices below to separate pre-signing overages from mid-build VO risk.`;
+          } else {
+            storyLineEl.textContent = `Evaluating your ${presetTitle} quote (${enteredCount}/5 trades entered) locally below — separating pre-signing overages from illustrative mid-build VO clause risk.`;
+          }
+        }
+        const totLabel = enteredCount > 0 ? fmt(p.curr, enteredTotal) : 'BLANK';
+        const flgLabel = invalidCount > 0 ? `${invalidCount} INVALID` : `${overLines} REDLINE`;
+        if (tbTot) tbTot.textContent = totLabel;
+        if (tbSub) tbSub.textContent = `${enteredCount} of 5 trades · excl. unlisted`;
+        if (tbFlg) tbFlg.textContent = flgLabel;
+        if (planFlg) {
+          planFlg.textContent = belowCount > 0
+            ? `${overLines} ABOVE RANGE · ${belowCount} LOW`
+            : `${overLines} ABOVE RANGE`;
+        }
+        if (mobTot) mobTot.textContent = totLabel;
+        if (mobCnt) mobCnt.textContent = String(enteredCount);
+        if (mobFlg) mobFlg.textContent = flgLabel;
+        if (hmOverLbl) hmOverLbl.textContent = st.isExample ? `OVER CEILINGS (${presetTitle.toUpperCase()} EX.)` : (mixedBits.length > 0 ? 'OVER CEILINGS (MIXED)' : 'OVER CEILINGS (YOUR QUOTE)');
+        if (hmOverVal) hmOverVal.textContent = invalidCount > 0 ? 'CHECK INPUT' : (enteredCount === 0 ? '—' : fmt(p.curr, overTotal));
+        if (hmVoVal) hmVoVal.textContent = invalidCount > 0 ? 'CHECK INPUT' : (voExposure > 0 ? `~${fmt(p.curr, voExposure)}` : (carpFlagMissingAmt || quoteVoFlagMissingAmt ? 'PENDING' : fmt(p.curr, 0)));
+        const mobEditHintEl = document.getElementById('plMobEditHint');
+        if (mobEditHintEl) {
+          mobEditHintEl.hidden = false;
+          mobEditHintEl.textContent = st.isExample
+            ? 'Editorial Dec 2026 bands · first price edit clears sample rows.'
+            : (remDemoCount > 0
+              ? 'Editorial Dec 2026 bands · enter a price below to clear remaining sample rows.'
+              : 'Editorial Dec 2026 price bands · illustrative VO percentages.');
+        }
+        if (heroSum) {
+          heroSum.textContent = invalidCount > 0
+            ? `Check input: ${invalidCount} invalid ${invalidCount === 1 ? 'value' : 'values'} below.`
+            : 'Flag overpriced trades and missing contract clauses locally before signing — bands are Dec 2026 editorial estimates & VO % are illustrative.';
+        }
+        const scopeLabel = st.isExample
+          ? `Example ${p.label}`
+          : (mixedBits.length > 0
+            ? `Modified Example ${p.label} (${mixedBits.join(' & ')} still included)`
+            : `Personal Quote (${p.label})`);
+        const copyBtnEl = document.getElementById('plCopyBtn');
+        if (invalidCount > 0 || enteredCount === 0) {
+          lastShareText = '';
+          waLink.setAttribute('aria-disabled', 'true');
+          waLink.removeAttribute('href');
+          waLink.style.opacity = '0.45';
+          waLink.style.pointerEvents = 'none';
+          if (copyBtnEl) copyBtnEl.disabled = true;
+        } else {
+          lastShareText = `PlumbLine Redline [${scopeLabel}]: ${headEl.textContent} — ${subEl.textContent}`;
+          waLink.removeAttribute('aria-disabled');
+          waLink.href = 'https://wa.me/?text=' + encodeURIComponent(lastShareText);
+          waLink.style.opacity = '';
+          waLink.style.pointerEvents = '';
+          if (copyBtnEl) copyBtnEl.disabled = false;
+        }
+      }
+      let lastShareText = '';
+
+      const undoBtn = document.getElementById('plUndoBtn');
+      const undoSnapshots = {};
+      function clonePresetState(st) {
+        return { carpTotal: st.carpTotal, carpFt: st.carpFt, prevCarpFt: st.prevCarpFt || '', ftIsPreview: Boolean(st.ftIsPreview), values: st.values.slice(), outOfScope: (st.outOfScope || [false, false, false, false, false]).slice(), clauses: Object.assign({}, st.clauses), demoClauses: Object.assign({}, st.demoClauses || {}), isExample: Boolean(st.isExample), userEnteredPrice: Boolean(st.userEnteredPrice), demoFlags: (st.demoFlags || [false, false, false, false, false]).slice() };
+      }
+      function refreshUndoVisibility() {
+        undoBtn.hidden = !undoSnapshots[activeKey];
+      }
+
+      [0, 1, 2, 3, 4].forEach(zIdx => {
+        function jumpToTrade() {
+          const inp = document.getElementById(zIdx === 0 ? 'plCarpTot' : ('plLine' + zIdx));
+          const row = rowsEl.querySelector(`.pl-line-row[data-idx="${zIdx}"]`);
+          if (row) row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (inp) setTimeout(() => inp.focus({ preventScroll: true }), 220);
+        }
+        const zEl = document.getElementById('plZone' + zIdx);
+        if (zEl) {
+          zEl.addEventListener('click', jumpToTrade);
+          zEl.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              jumpToTrade();
+            }
+          });
+        }
+        const mzEl = document.getElementById('plMobZ' + zIdx);
+        if (mzEl) mzEl.addEventListener('click', jumpToTrade);
+      });
+
+      document.querySelectorAll('.pl-mode-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.pl-mode-btn').forEach(b => {
+            const on = b === btn;
+            b.classList.toggle('pl-mode-btn-active', on);
+            b.setAttribute('aria-pressed', String(on));
+          });
+          activeKey = btn.dataset.preset;
+          if (resetBannerEl) resetBannerEl.hidden = true;
+          refreshUndoVisibility();
+          renderRows();
+        });
+      });
+
+      document.querySelectorAll('.pl-risk-chk').forEach(chk => {
+        chk.addEventListener('change', () => {
+          const st = savedState[activeKey];
+          markUserEdited(st, -1, false);
+          st.clauses[chk.value] = chk.checked;
+          if (st.demoClauses) st.demoClauses[chk.value] = false;
+          updateRulersAndVerdict();
+        });
+      });
+
+      document.getElementById('plLoadSampleBtn').addEventListener('click', () => {
+        undoSnapshots[activeKey] = clonePresetState(savedState[activeKey]);
+        const p = PRESETS[activeKey];
+        savedState[activeKey] = {
+          carpTotal: String(p.carpUnit.sampleTotal),
+          carpFt: '',
+          prevCarpFt: '',
+          values: p.items.map((it, i) => i === 0 ? '' : String(it.sample)),
+          outOfScope: [false, false, false, false, false],
+          clauses: { lump_sum: true, no_vo_cap: true, high_deposit: false, no_dlp: false },
+          demoClauses: { lump_sum: true, no_vo_cap: true, high_deposit: false, no_dlp: false },
+          isExample: true,
+          demoFlags: [true, true, true, true, true]
+        };
+        if (resetBannerEl) resetBannerEl.hidden = true;
+        refreshUndoVisibility();
+        renderRows();
+      });
+
+      if (clearSampleOnlyBtn) {
+        clearSampleOnlyBtn.addEventListener('click', () => {
+          undoSnapshots[activeKey] = clonePresetState(savedState[activeKey]);
+          const st = savedState[activeKey];
+          (st.demoFlags || []).forEach((isDemo, i) => {
+            if (!isDemo) return;
+            if (i === 0) st.carpTotal = '';
+            else st.values[i] = '';
+            st.demoFlags[i] = false;
+          });
+          Object.keys(st.demoClauses || {}).forEach(k => {
+            if (st.demoClauses[k]) {
+              st.clauses[k] = false;
+              st.demoClauses[k] = false;
+            }
+          });
+          st.isExample = false;
+          if (resetBannerEl) resetBannerEl.hidden = true;
+          refreshUndoVisibility();
+          renderRows();
+        });
+      }
+
+      document.getElementById('plClearBtn').addEventListener('click', () => {
+        undoSnapshots[activeKey] = clonePresetState(savedState[activeKey]);
+        savedState[activeKey] = {
+          carpTotal: '', carpFt: '', prevCarpFt: '', values: ['', '', '', '', ''],
+          outOfScope: [false, false, false, false, false],
+          clauses: { lump_sum: false, no_vo_cap: false, high_deposit: false, no_dlp: false },
+          demoClauses: { lump_sum: false, no_vo_cap: false, high_deposit: false, no_dlp: false },
+          isExample: false,
+          demoFlags: [false, false, false, false, false]
+        };
+        if (resetBannerEl) resetBannerEl.hidden = true;
+        refreshUndoVisibility();
+        renderRows();
+      });
+
+      undoBtn.addEventListener('click', () => {
+        if (!undoSnapshots[activeKey]) return;
+        savedState[activeKey] = undoSnapshots[activeKey];
+        delete undoSnapshots[activeKey];
+        refreshUndoVisibility();
+        renderRows();
+      });
+
+      const copyBtn = document.getElementById('plCopyBtn');
+      copyBtn.addEventListener('click', async () => {
+        if (!lastShareText) return;
+        try {
+          await navigator.clipboard.writeText(lastShareText || '');
+          copyBtn.textContent = 'Copied!';
+          setTimeout(() => { copyBtn.textContent = 'Copy Summary'; }, 1800);
+        } catch { copyBtn.textContent = 'Use WhatsApp Link'; }
+      });
+
+      const tierSelect = document.getElementById('plTierSelect');
+      const emailIn = document.getElementById('plLeadEmail');
+      const form = document.getElementById('plLeadForm');
+      const lBtn = document.getElementById('plLeadBtn');
+      const lStat = document.getElementById('plLeadStatus');
+      let pendingRequestRef = null;
+      function resetIntakeRetryState() {
+        if (pendingRequestRef) {
+          pendingRequestRef = null;
+          lBtn.textContent = 'Submit Intake Request';
+        }
+        lStat.textContent = '';
+      }
+      if (tierSelect) tierSelect.addEventListener('change', resetIntakeRetryState);
+      document.querySelectorAll('[data-pl-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          if (tierSelect.value !== b.dataset.plTier) {
+            tierSelect.value = b.dataset.plTier;
+            resetIntakeRetryState();
+          }
+          emailIn.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailIn.focus(), 240);
+        });
+      });
+
+      form.addEventListener('input', () => {
+        if (pendingRequestRef) {
+          resetIntakeRetryState();
+        }
+      });
+      let intakeSubmitting = false;
+      let pendingIdempotencyKey = '';
+      let pendingPayloadSig = '';
+      function makePlIdemKey() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') return 'pl-' + window.crypto.randomUUID();
+        return 'pl-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 10);
+      }
+      const noteEl = document.getElementById('plProjectNote');
+      const tierCtaBtns = Array.from(document.querySelectorAll('[data-pl-tier]'));
+      function setIntakeLocked(locked) {
+        intakeSubmitting = locked;
+        lBtn.disabled = locked;
+        if (emailIn) emailIn.disabled = locked;
+        if (tierSelect) tierSelect.disabled = locked;
+        if (noteEl) noteEl.disabled = locked;
+        tierCtaBtns.forEach(b => { b.disabled = locked; });
+      }
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (intakeSubmitting) return;
+        const email = emailIn.value.trim();
+        const tier = tierSelect.value;
+        const note = noteEl ? noteEl.value.trim() : '';
+        const isRetry = Boolean(pendingRequestRef && pendingRequestRef.email === email && pendingRequestRef.tier === tier);
+        setIntakeLocked(true);
+        lBtn.textContent = isRetry ? 'Retrying Email...' : 'Submitting...';
+        lStat.textContent = '';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 12000);
+        try {
+          const basePayload = { email, product: 'reno-audit', tier, preset: activeKey, note, source: 'plumbline-blueprint' };
+          const sig = JSON.stringify(basePayload);
+          if (!pendingIdempotencyKey || pendingPayloadSig !== sig) {
+            pendingIdempotencyKey = makePlIdemKey();
+            pendingPayloadSig = sig;
+          }
+          const payload = Object.assign({ idempotency_key: pendingIdempotencyKey }, basePayload);
+          if (isRetry && pendingRequestRef.ref) payload.retry_email_for = pendingRequestRef.ref;
+          const r = await fetch(GATEWAY + '/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && data.ok === true && !data.error);
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingIdempotencyKey = '';
+          pendingPayloadSig = '';
+          const offerNames = {
+            tier0_clauses: 'Tier 0 Free 12-Clause Checklist (USD 0)',
+            tier1_pack_9: 'Tier 1 3-Contractor Comparison Excel & VO-Cap Pack (USD 9)',
+            tier2_pdf_audit_49: 'Tier 2 24-Hour Line-by-Line Redline Audit (USD 49)',
+            tier3_tender_149: 'Tier 3 48-Hour 3-Quote Tender Audit (USD 149)',
+            partner_id_match: 'Optional 2-Contractor Referral (USD 0)'
+          };
+          const nice = offerNames[tier] || 'PlumbLine Intake Request';
+          const emailSt = data.email_status || (data.email_sent === true ? 'sent' : 'failed');
+          if (data.email_sent === true || emailSt === 'sent') {
+            pendingRequestRef = null;
+            lStat.style.color = 'var(--pl-ink)';
+            lStat.textContent = tier === 'tier0_clauses'
+              ? `Confirmed (${nice}) — 12-clause checklist emailed to ${email}.`
+              : `Request logged (${nice}) — acknowledgement emailed to ${email}; our desk follows up manually with next steps.`;
+            form.reset();
+            lBtn.textContent = 'Submit Intake Request';
+          } else if (emailSt === 'queued' || emailSt === 'pending') {
+            pendingRequestRef = null;
+            lStat.style.color = 'var(--pl-ink)';
+            lStat.textContent = tier === 'tier0_clauses'
+              ? `Request saved (#${data.id || 'ok'}) for ${email} — 12-clause checklist email is queued for delivery.`
+              : `Request saved (#${data.id || 'ok'}, ${nice}) for ${email} — acknowledgement email is queued for delivery; our desk follows up manually.`;
+            form.reset();
+            lBtn.textContent = 'Submit Intake Request';
+          } else {
+            pendingRequestRef = { email, tier, ref: data.id || 'recorded' };
+            lStat.style.color = 'var(--pl-redline-text)';
+            lStat.textContent = `Request saved (#${data.id || 'ok'}) for ${email}, but email delivery failed. Click Retry Email Dispatch above to resend for this saved request.`;
+            lBtn.textContent = 'Retry Email Dispatch';
+          }
+        } catch {
+          lStat.textContent = 'Intake desk unreachable right now. Please retry shortly.';
+          lBtn.textContent = pendingRequestRef ? 'Retry Email Dispatch' : 'Submit Intake Request';
+        } finally { clearTimeout(t); setIntakeLocked(false); }
+      });
+
+      function syncFtDisclosureBreakpoint() {
+        if (window.innerWidth > 560) {
+          document.querySelectorAll('.pl-ft-det').forEach(det => { det.open = true; });
+        }
+      }
+      if (window.matchMedia) {
+        const mqNarrow = window.matchMedia('(max-width: 560px)');
+        const onMqChange = () => syncFtDisclosureBreakpoint();
+        if (typeof mqNarrow.addEventListener === 'function') mqNarrow.addEventListener('change', onMqChange);
+        else if (typeof mqNarrow.addListener === 'function') mqNarrow.addListener(onMqChange);
+      }
+      window.addEventListener('resize', syncFtDisclosureBreakpoint);
+
+      renderRows();
+      syncFtDisclosureBreakpoint();
+    })();
+  </script>
+</body>
+</html>

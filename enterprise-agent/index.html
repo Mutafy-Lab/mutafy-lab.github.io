@@ -2,291 +2,603 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Enterprise AI Governed Agent Runtime &amp; 14-Day Shadow-Mode Pilots (MY &amp; SG) — Mutafy Lab</title>
-  <meta name="description" content="95% of enterprise AI has nothing to do with AI. Test our interactive 1-tap Shadow-Mode 3-Way AP, Freight &amp; TPA Claims engine locally, grab the $29 18-step Governed Agent Kit, or book a zero-risk 14-day read-only Shadow-Mode Pilot inside your own VPC." />
-  <link rel="canonical" href="https://mutafy.com/enterprise-agent/" />
-  <meta property="og:site_name" content="Mutafy Lab" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mutafy Enterprise AI — Governed Agent Runtime &amp; 14-Day Shadow-Mode Pilots" />
-  <meta property="og:description" content="Zero cloud PII leakage, penny-accurate deterministic reconciliation, Postgres idempotency, spend caps &amp; kill switches. Try the 1-tap shadow-mode simulator free." />
-  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>VaultLedger — In-VPC Governed Finance AI Architecture</title>
+  <meta name="description" content="Deterministic 3-way PO, GRN, and invoice reconciliation strictly inside your private VPC. Zero cloud LLM egress, real SHA-256 audit receipts, 14-day read-only shadow pilot." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='2' fill='%23111214'/%3E%3Ccircle cx='24' cy='8' r='3' fill='%2310B981'/%3E%3Cpath d='M8 9l8 14 8-14' fill='none' stroke='%23F3F4F6' stroke-width='2.4'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Mutafy Governed Enterprise Agent Runtime",
-    "url": "https://mutafy.com/enterprise-agent/",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Linux, Docker, Web",
-    "offers": [
-      {"@type": "Offer", "name": "Governed Enterprise Agent Runtime Kit", "price": "29", "priceCurrency": "USD"},
-      {"@type": "Offer", "name": "14-Day Read-Only Shadow-Mode Pilot (MY/SG VPC)", "price": "1500", "priceCurrency": "USD"}
-    ]
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Inconsolata:wght@400;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--accent:#EA580C;--ok:#15803D;--err:#B91C1C;--warn:#B45309}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
-    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
-    .top-in{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
-    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#DBEAFE;color:#1E3A8A;padding:3px 8px;border-radius:999px;font-weight:600}
-    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
-    .nav a{text-decoration:none;color:var(--muted)}
-    .wrap{max-width:1100px;margin:0 auto;padding:28px 20px 88px}
-    .hero{background:linear-gradient(135deg,#0B1120 0%,#1E293B 55%,#0F766E 100%);color:#fff;border-radius:20px;padding:34px 28px;margin-bottom:24px}
-    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:#5EEAD4;letter-spacing:.06em;text-transform:uppercase;margin-bottom:10px}
-    h1{font-size:clamp(26px,4.2vw,42px);line-height:1.1;margin:0 0 12px;font-weight:800}
-    .sub{color:#CBD5E1;font-size:15.5px;max-width:780px;margin:0 0 22px}
-    .tap-row{display:flex;gap:10px;flex-wrap:wrap}
-    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
-    .btn-pri{background:#F97316;color:#fff}
-    .btn-pri:hover{background:#EA580C}
-    .btn-sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
-    .btn-teal{background:var(--brand);color:#fff}
-    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .trust{margin-top:16px;font-size:12.5px;color:#94A3B8;display:flex;gap:16px;flex-wrap:wrap}
-    .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;min-width:0}
-    .card h2{margin:0 0 10px;font-size:18px;font-weight:800}
-    .pill-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
-    .pill{border:1px solid var(--line);background:#F8FAFC;color:var(--ink);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;cursor:pointer}
-    .pill.active{background:#0F172A;color:#fff;border-color:#0F172A}
-    .trace{background:#0B1120;color:#E2E8F0;border-radius:12px;padding:14px;font-family:'JetBrains Mono',monospace;font-size:12px;line-height:1.55;overflow-x:auto;white-space:pre-wrap}
-    .verdict{border-radius:12px;padding:14px;margin-bottom:12px;font-size:13.5px}
-    .v-hold{background:#FEF2F2;border-left:4px solid var(--err);color:#7F1D1D}
-    .v-ok{background:#F0FDF4;border-left:4px solid var(--ok);color:#14532D}
-    .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
-    .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-    .tier.hot{border:2px solid var(--accent);background:linear-gradient(180deg,#FFF7ED 0%,#FFFFFF 45%)}
-    .price{font-size:28px;font-weight:800;margin:4px 0}
-    .tier ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6}
-    .foot{margin-top:34px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    :root {
+      --vl-bg: #111214;
+      --vl-surface: #191B1F;
+      --vl-surface-2: #21242A;
+      --vl-ink: #F3F4F6;
+      --vl-muted: #9AA0A9;
+      --vl-line: #2B2F37;
+      --vl-accent: #10B981;
+      --vl-warn: #F59E0B;
+      --vl-display: 'Manrope', sans-serif;
+      --vl-body: 'Hanken Grotesk', sans-serif;
+      --vl-mono: 'Inconsolata', monospace;
+    }
+    html, .vl-top-rail, .vl-top-rail *, .vl-shell, .vl-shell *, .vl-tiers-wrap, .vl-tiers-wrap * { box-sizing: border-box; }
+    html { background: var(--vl-bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--vl-bg);
+      color: var(--vl-ink);
+      font-family: var(--vl-body);
+      font-size: 15.5px;
+      line-height: 1.56;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--vl-ink); }
+    :focus-visible { outline: 2px solid var(--vl-accent); outline-offset: 3px; }
+
+    /* Minimal Hairline Section Index Header (Dieter Rams restraint) */
+    .vl-top-rail {
+      border-bottom: 1px solid var(--vl-line);
+      padding: 13px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      background: #0D0E10;
+    }
+    .vl-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--vl-display);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-size: 18px;
+    }
+    .vl-led {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--vl-accent);
+      box-shadow: 0 0 8px rgba(16, 185, 129, 0.7);
+    }
+    .vl-index-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-family: var(--vl-mono);
+      font-size: 12.5px;
+      color: var(--vl-muted);
+    }
+    .vl-index-links a {
+      text-decoration: none;
+      color: var(--vl-muted);
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .vl-index-links a:hover { color: var(--vl-ink); }
+
+    /* Asymmetric Executive Brief + Sticky Live Vault Schematic */
+    .vl-shell {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 36px 28px 64px;
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+      gap: 36px;
+      align-items: start;
+    }
+    .vl-shell > * { min-width: 0; }
+
+    .vl-kicker {
+      font-family: var(--vl-mono);
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      color: var(--vl-accent);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .vl-h1 {
+      font-family: var(--vl-display);
+      font-size: clamp(2rem, 3.6vw, 3.05rem);
+      font-weight: 800;
+      line-height: 1.07;
+      letter-spacing: -0.03em;
+      margin: 0 0 14px;
+    }
+    .vl-brief-copy {
+      color: var(--vl-muted);
+      font-size: 16.5px;
+      margin: 0 0 24px;
+    }
+
+    .vl-spec-list {
+      border-top: 1px solid var(--vl-line);
+      margin-bottom: 26px;
+    }
+    .vl-spec-row {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr);
+      gap: 14px;
+      padding: 14px 0;
+      border-bottom: 1px solid var(--vl-line);
+    }
+    .vl-spec-num {
+      font-family: var(--vl-mono);
+      font-size: 12.5px;
+      color: var(--vl-muted);
+    }
+    .vl-spec-title {
+      font-family: var(--vl-display);
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 3px;
+    }
+    .vl-spec-desc { font-size: 14.5px; color: var(--vl-muted); }
+
+    /* Right Sticky Interactive Vault Trace Runner */
+    .vl-vault-panel {
+      position: sticky;
+      top: 24px;
+      background: var(--vl-surface);
+      border: 1px solid var(--vl-line);
+      border-radius: 2px;
+      padding: 20px;
+    }
+    .vl-vault-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--vl-line);
+      margin-bottom: 14px;
+    }
+    .vl-vault-title {
+      font-family: var(--vl-mono);
+      font-size: 12.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--vl-ink);
+    }
+    .vl-egress-pill {
+      font-family: var(--vl-mono);
+      font-size: 11.5px;
+      color: var(--vl-accent);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .vl-case-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+    .vl-case-btn {
+      background: var(--vl-bg);
+      border: 1px solid var(--vl-line);
+      border-radius: 2px;
+      min-height: 44px;
+      padding: 8px 11px;
+      font-family: var(--vl-mono);
+      font-size: 12px;
+      color: var(--vl-muted);
+      cursor: pointer;
+    }
+    .vl-case-btn-on {
+      border-color: var(--vl-accent);
+      color: var(--vl-ink);
+      background: rgba(16, 185, 129, 0.1);
+    }
+
+    .vl-tri-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+    .vl-doc-cell {
+      background: var(--vl-bg);
+      border: 1px solid var(--vl-line);
+      border-radius: 2px;
+      padding: 10px;
+      font-family: var(--vl-mono);
+      font-size: 12px;
+    }
+    .vl-doc-k { color: var(--vl-muted); font-size: 10.5px; text-transform: uppercase; }
+    .vl-doc-v { font-size: 15px; font-weight: 700; margin-top: 3px; }
+
+    .vl-trace-steps {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 14px;
+      border: 1px solid var(--vl-line);
+      background: #0D0E10;
+    }
+    .vl-trace-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--vl-line);
+      font-family: var(--vl-mono);
+      font-size: 12.5px;
+    }
+    .vl-trace-row:last-child { border-bottom: 0; }
+    .vl-tag-ok { color: var(--vl-accent); font-weight: 700; }
+    .vl-tag-hold { color: var(--vl-warn); font-weight: 700; }
+
+    .vl-hash-box {
+      padding: 10px 12px;
+      background: #0D0E10;
+      border: 1px solid var(--vl-line);
+      font-family: var(--vl-mono);
+      font-size: 11.5px;
+      color: var(--vl-muted);
+      word-break: break-all;
+      margin-bottom: 14px;
+    }
+    .vl-btn-em {
+      background: var(--vl-accent);
+      color: #08120E;
+      border: 1px solid var(--vl-accent);
+      border-radius: 2px;
+      font-family: var(--vl-display);
+      font-weight: 700;
+      font-size: 13.5px;
+      min-height: 44px;
+      padding: 10px 16px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .vl-btn-ghost {
+      background: transparent;
+      color: var(--vl-ink);
+      border: 1px solid var(--vl-line);
+      border-radius: 2px;
+      font-family: var(--vl-mono);
+      font-size: 12.5px;
+      min-height: 44px;
+      padding: 9px 14px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+
+    /* Swiss Private-Bank Hairline Engagement Ledger (§3.1–§3.4 — NOT a SaaS Card Grid) */
+    .vl-tiers-wrap {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 28px 64px;
+    }
+    .vl-ledger-frame {
+      border-top: 1px solid var(--vl-ink);
+      border-bottom: 1px solid var(--vl-ink);
+      background: var(--vl-surface);
+    }
+    .vl-ledger-row {
+      display: grid;
+      grid-template-columns: 74px minmax(0, 1fr) 170px 190px;
+      gap: 18px;
+      align-items: center;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--vl-line);
+    }
+    .vl-ledger-row:last-child { border-bottom: 0; }
+    .vl-ledger-row-hl { background: #1E2228; }
+    .vl-sec-code { font-family: var(--vl-mono); font-size: 13px; color: var(--vl-accent); font-weight: 700; }
+    .vl-price { font-family: var(--vl-mono); font-size: 16px; font-weight: 700; color: var(--vl-ink); font-variant-numeric: tabular-nums; }
+
+    .vl-pilot-bar {
+      margin-top: 20px;
+      border: 1px solid var(--vl-line);
+      background: var(--vl-surface);
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+    }
+    .vl-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 10px 12px;
+      background: var(--vl-bg);
+      border: 1px solid var(--vl-line);
+      border-radius: 2px;
+      font-family: var(--vl-mono);
+      font-size: 14px;
+    }
+    #vlTierSelect { flex: none; display: block; width: 100%; height: 46px; }
+
+    @media (max-width: 980px) {
+      .vl-shell { grid-template-columns: 1fr; padding: 22px 16px 36px; gap: 24px; }
+      .vl-vault-panel { position: static; }
+      .vl-tiers-wrap { padding: 0 16px 48px; }
+      .vl-ledger-row { grid-template-columns: 1fr; gap: 8px; padding: 14px 16px; }
+      .vl-ledger-row .vl-btn-em, .vl-ledger-row .vl-btn-ghost { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .vl-top-rail { padding: 10px 14px; }
+      .vl-index-links { gap: 10px; font-size: 11.5px; }
+      .vl-h1 { font-size: 1.55rem; }
+      .vl-brief-copy { font-size: 14.5px; margin-bottom: 16px; }
+      .vl-tri-grid { grid-template-columns: 1fr; }
+      .vl-input { font-size: 16px; min-height: 44px; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-in">
-      <a class="logo" href="../">Mutafy Lab <span class="badge">ENTERPRISE AI RUNTIME</span></a>
-      <nav class="nav">
-        <a href="#demo">Shadow-Mode Demo</a>
-        <a href="#offers">Fast-Trial Offers</a>
-        <a href="../myinvois-check/">MyInvois Validator</a>
-        <a href="https://github.com/Mutafy-Lab/governed-agent-kit" target="_blank" rel="noopener">GitHub MIT Starter</a>
-      </nav>
-    </div>
+  <header class="vl-top-rail">
+    <div class="vl-brand-row"><span class="vl-led" aria-hidden="true"></span><span>VaultLedger</span></div>
+    <nav class="vl-index-links" aria-label="Architecture sections">
+      <a href="#brief">§1 CISO Constraint</a>
+      <a href="#trace-runner">§2 Live 3-Way Trace</a>
+      <a href="#tiers">§3 Pilot &amp; Kit</a>
+      <a href="#scope-desk">§4 Security Brief</a>
+    </nav>
   </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="kicker">95% GOVERNED PLUMBING · 5% AI · MY &amp; SG MID-MARKET READY</div>
-      <h1>Ship Governed Enterprise Agents That Reconcile to the Sen — Without Leaking PII to Cloud Vendors.</h1>
-      <p class="sub">Stop betting your finance or ops team on fragile LLM prompts. Test our live deterministic + shadow-mode engine below in 1 tap, grab the self-hosted $29 18-Step Runtime Kit, or run a zero-risk 14-day read-only Shadow-Mode Pilot inside your own VPC.</p>
-      <div class="tap-row">
-        <a class="btn btn-pri" data-polar-enterprise href="https://buy.polar.sh/polar_cl_wJefZ4ucSB5FuwGxVyCd8QxYX5XQIFjxVjfRg30NTiw" target="_blank" rel="noopener">Get $29 Governed Runtime Kit →</a>
-        <a class="btn btn-sec" href="#demo">Try 1-Tap Shadow-Mode Demo</a>
-        <a class="btn btn-sec" href="https://github.com/Mutafy-Lab/governed-agent-kit" target="_blank" rel="noopener">View Open-Source MIT Starter</a>
+  <main class="vl-shell">
+    <section id="brief">
+      <div class="vl-kicker">IN-VPC GOVERNED FINANCE RUNTIME · MY &amp; SG MID-MARKET</div>
+      <h1 class="vl-h1">The CISO says no to cloud AI. Your AP team still reconciles 1,200 invoices by hand.</h1>
+      <p class="vl-brief-copy">VaultLedger runs deterministic 3-way PO, GRN, and supplier invoice reconciliation strictly inside your own private VPC—with zero external LLM data egress and cryptographic SHA-256 audit receipts on every match.</p>
+
+      <div class="vl-spec-list">
+        <div class="vl-spec-row">
+          <div class="vl-spec-num">SPEC 01</div>
+          <div><div class="vl-spec-title">Zero Cloud Egress</div><div class="vl-spec-desc">Runs on local/private-VPC inference and deterministic Python accounting rules. Sensitive ERP ledgers never touch third-party SaaS clouds.</div></div>
+        </div>
+        <div class="vl-spec-row">
+          <div class="vl-spec-num">SPEC 02</div>
+          <div><div class="vl-spec-title">Deterministic Math, Never LLM Guesses</div><div class="vl-spec-desc">Line-item totals, unit-price tolerances, and GST/SST tax arithmetic execute in audited code; exceptions escalate to human Finance approval.</div></div>
+        </div>
+        <div class="vl-spec-row">
+          <div class="vl-spec-num">SPEC 03</div>
+          <div><div class="vl-spec-title">14-Day Read-Only Shadow Mode</div><div class="vl-spec-desc">Proves accuracy against historical ERP exports without write credentials before any production integration is considered.</div></div>
+        </div>
       </div>
-      <div class="trust">
-        <span>✓ Runs inside your VPC / VPS (Zero cloud PII)</span>
-        <span>✓ Plain code owns all math, rules &amp; writes</span>
-        <span>✓ Postgres idempotency · Spend caps · Kill switch</span>
-      </div>
+
+      <a class="vl-btn-ghost" href="#scope-desk">Request Open-Core MIT Spec &amp; CISO Brief</a>
     </section>
 
-    <section id="demo" class="grid">
-      <div class="card">
-        <h2>1-Tap Live Shadow-Mode Simulator (Zero Upload)</h2>
-        <p style="margin:0 0 12px;font-size:13.5px;color:var(--muted)">Pick one of the 3 highest-ROI MY/SG CFO workflows to see how deterministic rules, PII redaction, stop-lists, and penny-accurate reconciliation execute before touching any ERP:</p>
-        <div class="pill-row" id="simPills">
-          <button class="pill active" data-case="ap_mismatch" type="button">1. 3-Way AP Mismatch (MY Distributor)</button>
-          <button class="pill" data-case="freight_shock" type="button">2. LCL Freight Overbill (CN → MY/SG)</button>
-          <button class="pill" data-case="tpa_claim" type="button">3. Clinic TPA Claim Stop-List (MY/SG)</button>
-          <button class="pill" data-case="ap_clean" type="button">4. Clean 3-Way AP Draft Pass</button>
-        </div>
-        <div id="simVerdict" class="verdict v-hold"></div>
-        <div id="simTrace" class="trace"></div>
+    <section class="vl-vault-panel" id="trace-runner" aria-live="polite">
+      <div class="vl-vault-head">
+        <span class="vl-vault-title">3-WAY AP RECONCILIATION TRACE · BROWSER SANDBOX</span>
+        <span class="vl-egress-pill"><span class="vl-led"></span>EGRESS: 0 BYTES</span>
       </div>
 
-      <div class="card">
-        <h2>What Actually Protects Your CFO</h2>
-        <ul style="margin:0;padding-left:18px;font-size:14px;color:var(--muted);line-height:1.7">
-          <li><strong>Deterministic Math Split:</strong> Plain unit-tested code checks totals, SST, PO/DO qty, and stop-lists — zero LLM arithmetic hallucination.</li>
-          <li><strong>Zero Secrets in Sandbox:</strong> Scoped tokens sit strictly outside agent shells; every job runs in an ephemeral isolated container.</li>
-          <li><strong>Idempotency Keys:</strong> Postgres deduplicates every invoice/claim job so ERP timeouts never double-post payments.</li>
-          <li><strong>Automatic PII Redaction:</strong> NRIC (`xxxxxx-xx-xxxx` / `S1234567A`), emails, and phones are scrubbed before any model call.</li>
-          <li><strong>2-Week Read-Only Shadow Mode:</strong> Runs silently beside your live team on 100 real past cases; you only promote after penny-exact agreement.</li>
-          <li><strong>Non-Engineer Kill Switch:</strong> Finance or ops can halt all agent jobs in 2 seconds flat.</li>
-        </ul>
-        <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-teal" href="mailto:hello@mutafy.com?subject=14-Day%20Shadow-Mode%20Pilot%20Request&body=Company%20Name%3A%0ACountry%20(MY%2FSG)%3A%0AWorkflow%20(3-Way%20AP%20%2F%20MyInvois%20%2F%20Freight%20%2F%20TPA%20Claims)%3A%0AMonthly%20Document%20Volume%3A">Request 14-Day Shadow-Mode Pilot →</a>
+      <div class="vl-case-bar">
+        <button class="vl-case-btn vl-case-btn-on" id="vlCaseMatch" type="button" aria-pressed="true">Case A: Clean Match ($14,200)</button>
+        <button class="vl-case-btn" id="vlCaseTrap" type="button" aria-pressed="false">Case B: Overbilled ($15,820)</button>
+        <button class="vl-btn-em" id="vlRunBtn" type="button">Execute &amp; Seal SHA-256</button>
+      </div>
+
+      <div class="vl-tri-grid">
+        <div class="vl-doc-cell"><div class="vl-doc-k">Sample PO Fixture</div><div class="vl-doc-v" id="vlPoVal">PO-8841 · $14,200</div></div>
+        <div class="vl-doc-cell"><div class="vl-doc-k">Sample GRN Fixture</div><div class="vl-doc-v" id="vlGrnVal">GRN-8841 · 200u</div></div>
+        <div class="vl-doc-cell">
+          <label class="vl-doc-k" for="vlInvInput" style="display:block;">Vendor Invoice (USD)</label>
+          <input class="vl-input" id="vlInvInput" type="number" min="1" step="0.01" value="14200" style="padding:4px 7px;margin-top:3px;min-height:44px;width:100%;" />
         </div>
       </div>
-    </section>
 
-    <section id="offers" style="margin-top:26px">
-      <h2 style="font-size:22px;font-weight:800;margin:0 0 6px">Zero-Friction Fast-Trial Ladder (5 Minutes → 14 Days)</h2>
-      <p style="margin:0 0 14px;color:var(--muted);font-size:14.5px">No 9-month enterprise procurement committees. Prove exact ROI on your own numbers at every step.</p>
-      <div class="ladder">
-        <div class="tier">
-          <div>
-            <span class="badge">TIER 0 · 60 SECONDS</span>
-            <div class="price">$0</div>
-            <strong>Keyless API &amp; Browser-Local Trial</strong>
-            <ul>
-              <li>Test LHDN MyInvois, SEA landed-cost &amp; AEO live with zero login</li>
-              <li>Clone open-source MIT <code>governed-agent-kit</code> on GitHub</li>
-              <li>15 free keyless API calls/day for your engineers/agents</li>
-            </ul>
-          </div>
-          <a class="btn btn-out" href="../myinvois-check/">Try Free Local Validator</a>
-        </div>
+      <ol class="vl-trace-steps" id="vlTraceList"></ol>
 
-        <div class="tier hot">
-          <div>
-            <span class="badge" style="background:#FFEDD5;color:#9A3412">TIER 1 · CORPORATE CARD</span>
-            <div class="price">$29 <span style="font-size:13px;font-weight:500;color:var(--muted)">one-time</span></div>
-            <strong>Governed Enterprise Agent Kit</strong>
-            <ul>
-              <li>Full 18-step Docker/Python runtime + Postgres idempotency schema</li>
-              <li>Spend-cap + MY/SG NRIC PII redaction gateway guard</li>
-              <li>50-case golden eval CI harness + 3-Way AP &amp; MyInvois shadow reconciler</li>
-            </ul>
-          </div>
-          <a class="btn btn-pri" data-polar-enterprise href="https://buy.polar.sh/polar_cl_wJefZ4ucSB5FuwGxVyCd8QxYX5XQIFjxVjfRg30NTiw" target="_blank" rel="noopener">Buy $29 Kit Instantly →</a>
-        </div>
-
-        <div class="tier">
-          <div>
-            <span class="badge">TIER 2 · 14-DAY PROOF</span>
-            <div class="price">$1,500 <span style="font-size:13px;font-weight:500;color:var(--muted)">fixed</span></div>
-            <strong>Read-Only Shadow-Mode Pilot</strong>
-            <ul>
-              <li>Deployed inside YOUR VPS/VPC (zero cloud PII leak)</li>
-              <li>Runs read-only on 100 historical invoices, freight bills, or TPA claims</li>
-              <li>CFO reconciliation report proving exact cycle-time &amp; error reduction</li>
-            </ul>
-          </div>
-          <a class="btn btn-teal" href="mailto:hello@mutafy.com?subject=Book%20$1500%2014-Day%20Shadow-Mode%20Pilot">Book Shadow-Mode Pilot</a>
-        </div>
-
-        <div class="tier">
-          <div>
-            <span class="badge">TIER 3 · PRODUCTION OPS</span>
-            <div class="price">$1.5k–$3k<span style="font-size:13px;font-weight:500;color:var(--muted)">/mo</span></div>
-            <strong>Managed Governed Ops Retainer</strong>
-            <ul>
-              <li>1–3 live HITL/autonomous CFO workflows with SLA &amp; kill switch</li>
-              <li>Weekly golden-eval regression checks &amp; drift alerts</li>
-              <li>Zero vendor lock-in — you own the VPC, Postgres &amp; code</li>
-            </ul>
-          </div>
-          <a class="btn btn-out" href="mailto:hello@mutafy.com?subject=Managed%20Governed%20Ops%20Inquiry">Talk to Engineering</a>
-        </div>
+      <div class="vl-hash-box">
+        <div style="color:var(--vl-ink);margin-bottom:3px;">CRYPTOGRAPHIC AUDIT RECEIPT (WEBCRYPTO SHA-256)</div>
+        <span id="vlHashOut">Click Execute &amp; Seal SHA-256 to compute live receipt hash.</span>
       </div>
     </section>
-
-    <footer class="foot">
-      <div><strong>Mutafy Lab</strong> · Governed Enterprise AI Engineering for Malaysia &amp; Singapore Mid-Market Teams.</div>
-      <div><a href="../">Mutafy Home</a> · <a href="../keyless.md">Keyless API</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
-    </footer>
   </main>
+
+  <section class="vl-tiers-wrap" id="tiers">
+    <div class="vl-kicker" style="margin-bottom:10px;">§3 · ENGAGEMENT LEDGER (USD BILLING)</div>
+    <div class="vl-ledger-frame">
+      <div class="vl-ledger-row">
+        <span class="vl-sec-code">§3.1</span>
+        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">Open Core &amp; Browser Sandbox</strong><div style="font-size:14px;color:var(--vl-muted);">Live WebCrypto SHA-256 3-way trace sandbox + CISO zero-egress architecture brief.</div></div>
+        <span class="vl-price">USD $0</span>
+        <button class="vl-btn-ghost" data-vl-tier="tier0_brief" type="button">Request CISO Brief</button>
+      </div>
+      <div class="vl-ledger-row vl-ledger-row-hl">
+        <span class="vl-sec-code">§3.2</span>
+        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">In-VPC Deployment Kit (Self-Hosted)</strong><div style="font-size:14px;color:var(--vl-muted);">18-step private-VPC blueprint, RBAC policy YAML, and deterministic SHA-256 reconciliation scripts.</div></div>
+        <span class="vl-price">USD $29 once</span>
+        <a class="vl-btn-em" href="https://buy.polar.sh/polar_cl_wJefZ4ucSB5FuwGxVyCd8QxYX5XQIFjxVjfRg30NTiw" target="_blank" rel="noopener">Get USD $29 Kit</a>
+      </div>
+      <div class="vl-ledger-row">
+        <span class="vl-sec-code">§3.3</span>
+        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">14-Day Read-Only Shadow Pilot</strong><div style="font-size:14px;color:var(--vl-muted);">Runs inside your private VPC against historical ERP exports with zero write credentials.</div></div>
+        <span class="vl-price">USD $1,500 once</span>
+        <button class="vl-btn-ghost" data-vl-tier="tier2_pilot_1500" type="button">Scope 14-Day Pilot</button>
+      </div>
+      <div class="vl-ledger-row">
+        <span class="vl-sec-code">§3.4</span>
+        <div><strong style="font-family:var(--vl-display);font-size:15.5px;">Managed Governed Finance Ops</strong><div style="font-size:14px;color:var(--vl-muted);">Dedicated rule maintenance, exception telemetry, and strict zero external PII egress.</div></div>
+        <span class="vl-price">USD $2,500/mo</span>
+        <button class="vl-btn-ghost" data-vl-tier="tier3_managed_2500" type="button">Scope Retainer</button>
+      </div>
+    </div>
+
+    <div class="vl-pilot-bar" id="scope-desk">
+      <div>
+        <strong style="font-family:var(--vl-display);font-size:17px;display:block;">CISO Security Brief &amp; Private-VPC Pilot Desk</strong>
+        <span style="font-size:14px;color:var(--vl-muted);">Includes read-only VPC architecture diagram and 14-day shadow pilot checklist.</span>
+      </div>
+      <form id="vlLeadForm" style="display:flex;flex-direction:column;gap:8px;flex:1 1 300px;max-width:460px;">
+        <select class="vl-input" id="vlTierSelect" aria-label="Select VaultLedger inquiry">
+          <option value="tier0_brief">T0 · Free CISO Brief ($0)</option>
+          <option value="tier2_pilot_1500">T2 · 14-Day Pilot ($1,500)</option>
+          <option value="tier3_managed_2500">T3 · Managed Ops ($2,500/mo)</option>
+        </select>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input class="vl-input" id="vlLeadEmail" type="email" placeholder="cfo@enterprise.com.sg" required aria-label="Executive email" />
+          <button class="vl-btn-em" id="vlLeadBtn" type="submit">Submit Request</button>
+        </div>
+      </form>
+      <div id="vlLeadStatus" style="width:100%;font-family:var(--vl-mono);font-size:12px;color:var(--vl-accent);" role="status"></div>
+    </div>
+  </section>
 
   <script>
     (function () {
-      const CASES = {
-        ap_mismatch: {
-          hold: true,
-          title: "HOLD_FOR_HUMAN — Stopped RM2,410.00 Overbilling & Qty Variance",
-          trace: [
-            "correlation_id : corr_ap_90841_my",
-            "idempotency_key: ap:PO-2026-4412:INV-88391",
-            "mode           : SHADOW_READ_ONLY (zero ERP write)",
-            "pii_redaction  : scrubbed 1 NRIC [REDACTED_NRIC] + 1 phone [REDACTED_PHONE]",
-            "deterministic_checks:",
-            "  - PO Total      : RM 18,500.00 (500 units @ RM37.00)",
-            "  - DO Received   : 435 units (65 units short-delivered!)",
-            "  - Supplier Inv  : RM 20,910.00 (billed 500 units + unapproved RM2,410 surcharge)",
-            "  - Penny Variance: +RM 2,410.00 (exceeds RM0.02 tolerance)",
-            "decision       : HOLD_FOR_HUMAN -> staged dispute draft for Finance Manager",
-            "llm_cost_usd   : $0.0000 (100% deterministic rule catch — cap $0.25/run)"
-          ].join("\n")
-        },
-        freight_shock: {
-          hold: true,
-          title: "HOLD_FOR_HUMAN — Caught RM1,180 Hidden Port & Volumetric Overcharge",
-          trace: [
-            "correlation_id : corr_frt_7721_mysg",
-            "idempotency_key: frt:BL-SZKL-202612:INV-FWD-992",
-            "mode           : SHADOW_READ_ONLY",
-            "deterministic_checks:",
-            "  - Quoted LCL    : 4.2 CBM @ RM380/CBM = RM 1,596.00",
-            "  - Billed LCL    : 5.8 CBM + 'Unquoted Port Klang CFS Handling' RM 572.00",
-            "  - Penny Variance: +RM 1,180.00 (73.9% above forwarder quotation)",
-            "decision       : HOLD_FOR_HUMAN -> drafted line-by-line dispute email",
-            "llm_cost_usd   : $0.0014 (local Qwen4 PDF line extraction; cap $0.25/run)"
-          ].join("\n")
-        },
-        tpa_claim: {
-          hold: true,
-          title: "HOLD_FOR_HUMAN — Prevented RM640 Clinic TPA Rejection Before Submission",
-          trace: [
-            "correlation_id : corr_tpa_5510_kl",
-            "idempotency_key: tpa:PMCARE:CLM-2026-1904",
-            "mode           : SHADOW_READ_ONLY (100% in-VPC — zero patient PHI sent to cloud)",
-            "pii_redaction  : Patient NRIC + Name stripped before rule audit",
-            "deterministic_checks:",
-            "  - ICD-10 Code   : Missing secondary diagnosis for lab panel add-on",
-            "  - Cap Check     : Outpatient panel limit RM250 exceeded (billed RM640 without pre-auth)",
-            "decision       : HOLD_FOR_HUMAN -> flagged to clinic counter before TPA rejection",
-            "llm_cost_usd   : $0.0000 (deterministic TPA tariff table)"
-          ].join("\n")
-        },
-        ap_clean: {
-          hold: false,
-          title: "MATCH_APPROVED_DRAFT — Penny-Exact 3-Way Match (RM0.00 Variance)",
-          trace: [
-            "correlation_id : corr_ap_90855_sg",
-            "idempotency_key: ap:PO-2026-4499:INV-91002",
-            "mode           : HITL_DRAFT (staged for 1-click controller sign-off)",
-            "deterministic_checks:",
-            "  - PO Total      : S$ 4,860.00 (GST 9% verified)",
-            "  - DO Received   : 120 / 120 units exact match",
-            "  - Supplier Inv  : S$ 4,860.00 (valid GST reg + UEN)",
-            "  - Stop-List     : Below S$20,000 cap, zero vendor dispute",
-            "  - Penny Variance: S$ 0.00",
-            "decision       : MATCH_APPROVED_DRAFT -> queued in Postgres for batch payout",
-            "llm_cost_usd   : $0.0008 (cap $0.25/run)"
-          ].join("\n")
-        }
-      };
+      const PO_TOTAL = 14200;
+      const listEl = document.getElementById('vlTraceList');
+      const hashOut = document.getElementById('vlHashOut');
+      const invInput = document.getElementById('vlInvInput');
+      const bMatch = document.getElementById('vlCaseMatch');
+      const bTrap = document.getElementById('vlCaseTrap');
 
-      function show(key) {
-        const c = CASES[key] || CASES.ap_mismatch;
-        const v = document.getElementById("simVerdict");
-        v.className = "verdict " + (c.hold ? "v-hold" : "v-ok");
-        v.innerHTML = `<strong>${c.title}</strong>`;
-        document.getElementById("simTrace").textContent = c.trace;
-        if (window.MutafyTrack) window.MutafyTrack("calc", "enterprise_sim_" + key, c.title);
+      function syncPresetButtons(val) {
+        const isA = val === 14200;
+        const isB = val === 15820;
+        bMatch.classList.toggle('vl-case-btn-on', isA); bMatch.setAttribute('aria-pressed', String(isA));
+        bTrap.classList.toggle('vl-case-btn-on', isB); bTrap.setAttribute('aria-pressed', String(isB));
       }
 
-      document.getElementById("simPills").querySelectorAll("button").forEach(btn => {
-        btn.addEventListener("click", () => {
-          document.getElementById("simPills").querySelectorAll("button").forEach(x => x.classList.toggle("active", x === btn));
-          show(btn.getAttribute("data-case"));
+      let traceSeq = 0;
+
+      async function runTrace() {
+        const seq = ++traceSeq;
+        const raw = invInput.value.trim();
+        const invAmt = raw === '' ? NaN : Number(raw);
+        const validAmt = Number.isFinite(invAmt) && invAmt > 0;
+        syncPresetButtons(validAmt ? invAmt : NaN);
+        const poCents = PO_TOTAL * 100;
+        const invCents = validAmt ? Math.round(invAmt * 100) : NaN;
+        const diffCents = validAmt ? invCents - poCents : NaN;
+        const diff = validAmt ? diffCents / 100 : NaN;
+        const pct = validAmt ? (diffCents / poCents) * 100 : NaN;
+        const tolDollars = (PO_TOTAL * 0.005).toFixed(2);
+        const withinTol = validAmt && Math.abs(pct) <= 0.5;
+
+        const steps = !validAmt
+          ? [['01 · VALIDATION', 'Enter a positive USD vendor invoice amount to run 3-way trace', 'INPUT REQ', false]]
+          : [
+              ['01 · INGEST', 'Loaded illustrative fixture PO-8841 / GRN-8841 / INV-992 in local browser memory', 'PASS', true],
+              ['02 · QTY MATCH', 'GRN 200 units == Invoice 200 units', 'PASS', true],
+              ['03 · PRICE TOLERANCE', withinTol ? `Variance ${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(2)} (${pct.toFixed(2)}% <= ±0.5% / ±$${tolDollars})` : `Variance ${diff >= 0 ? '+' : '-'}$${Math.abs(diff).toFixed(2)} (${pct.toFixed(2)}% > ±0.5% / ±$${tolDollars})`, withinTol ? 'PASS' : 'BLOCKED', withinTol],
+              ['04 · LOCAL EXECUTION', 'Browser-local deterministic trace — this demo sends 0 network requests while calculating', 'LOCAL', true],
+              ['05 · DECISION', withinTol ? 'Auto-approve ready for ERP queue' : 'Payment held — routed to Finance Controller', withinTol ? 'APPROVED' : 'HOLD', withinTol]
+            ];
+
+        listEl.textContent = '';
+        steps.forEach(([k, msg, badge, ok]) => {
+          const li = document.createElement('li');
+          li.className = 'vl-trace-row';
+          const left = document.createElement('span');
+          left.textContent = `${k} — ${msg}`;
+          const right = document.createElement('span');
+          right.className = ok ? 'vl-tag-ok' : 'vl-tag-hold';
+          right.textContent = badge;
+          li.append(left, right);
+          listEl.appendChild(li);
+        });
+        if (!validAmt) {
+          hashOut.textContent = 'Receipt paused — enter a positive USD invoice amount above to seal SHA-256.';
+          return;
+        }
+        hashOut.textContent = 'Computing WebCrypto SHA-256 receipt...';
+        const ts = new Date().toISOString().slice(0, 19) + 'Z';
+        const payload = JSON.stringify({ po_usd: PO_TOTAL, inv_usd: Number((invCents / 100).toFixed(2)), verdict: withinTol ? 'APPROVED' : 'HOLD', ts });
+        if (window.crypto && crypto.subtle) {
+          const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(payload));
+          if (seq !== traceSeq) return;
+          const hex = Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+          hashOut.textContent = `sha256:${hex} · sealed ${ts}`;
+        } else {
+          if (seq !== traceSeq) return;
+          hashOut.textContent = 'local-trace:' + payload;
+        }
+      }
+
+      bMatch.addEventListener('click', () => {
+        invInput.value = '14200';
+        bMatch.classList.add('vl-case-btn-on'); bMatch.setAttribute('aria-pressed', 'true');
+        bTrap.classList.remove('vl-case-btn-on'); bTrap.setAttribute('aria-pressed', 'false');
+        runTrace();
+      });
+      bTrap.addEventListener('click', () => {
+        invInput.value = '15820';
+        bTrap.classList.add('vl-case-btn-on'); bTrap.setAttribute('aria-pressed', 'true');
+        bMatch.classList.remove('vl-case-btn-on'); bMatch.setAttribute('aria-pressed', 'false');
+        runTrace();
+      });
+      invInput.addEventListener('input', runTrace);
+      document.getElementById('vlRunBtn').addEventListener('click', runTrace);
+
+      const tierSel = document.getElementById('vlTierSelect');
+      const emailEl = document.getElementById('vlLeadEmail');
+      document.querySelectorAll('[data-vl-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          tierSel.value = b.dataset.vlTier;
+          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailEl.focus(), 220);
         });
       });
-      show("ap_mismatch");
+
+      const form = document.getElementById('vlLeadForm');
+      const btn = document.getElementById('vlLeadBtn');
+      const stat = document.getElementById('vlLeadStatus');
+      let pendingVlKey = '', pendingVlSig = '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const tier = tierSel.value;
+        btn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; btn.textContent = 'Submitting...';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const base = { email, product: 'enterprise-agent', tier, source: 'vaultledger-vpc' };
+          const sig = JSON.stringify(base);
+          if (!pendingVlKey || pendingVlSig !== sig) {
+            pendingVlKey = (window.crypto && crypto.randomUUID) ? ('vl-' + crypto.randomUUID()) : ('vl-' + Date.now().toString(36));
+            pendingVlSig = sig;
+          }
+          const r = await fetch('https://metrics.mutafy.com/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ idempotency_key: pendingVlKey }, base)), signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingVlKey = ''; pendingVlSig = '';
+          const offerNames = {
+            tier0_brief: 'Free CISO Zero-Egress Architecture Brief',
+            tier2_pilot_1500: '14-Day Read-Only Shadow Pilot ($1,500)',
+            tier3_managed_2500: 'Managed Governed Finance Ops ($2,500/mo)'
+          };
+          const nice = offerNames[tier] || 'VaultLedger Inquiry';
+          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          stat.textContent = (emSt === 'sent')
+            ? `Confirmed (${nice}) — sent to ${email}.`
+            : `Request recorded (#${data.id || 'ok'}, ${nice}) for ${email} — confirmation email ${emSt}.`;
+          emailEl.value = '';
+        } catch {
+          stat.textContent = 'Security desk unreachable right now. Press Submit Request again with the same details to retry safely.';
+        } finally { clearTimeout(t); btn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; btn.textContent = 'Submit Request'; }
+      });
+
+      runTrace();
     })();
   </script>
-  <script src="../assets/telemetry.js" defer></script>
-  <script src="../assets/omnibox.js" defer></script>
 </body>
 </html>

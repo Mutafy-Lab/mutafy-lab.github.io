@@ -48,6 +48,12 @@ curl -X POST https://metrics.mutafy.com/v1/aeo/check \
 - Endpoint: `https://metrics.mutafy.com/mcp`
 - Claude Code: `claude mcp add --transport http mutafy https://metrics.mutafy.com/mcp`
 - Languages: EN (`https://mutafy.com/`), Bahasa Malaysia (`https://mutafy.com/ms/`), Simplified Chinese (`https://mutafy.com/zh/`), plus 40 direct Q&A pages (`https://mutafy.com/sitemap.xml`).
-- [Hardware BOM to Shenzhen Landed Cost & SIRIM/IMDA/FCC Studio](https://mutafy.com/hardware-bom/) (Keyless `POST https://metrics.mutafy.com/v1/hardware/bom-cost` & MCP `hardware_bom_cost` · $19 Factory Audit)
-- [5-Pillar ChatGPT & Claude Traffic + Remote MCP Kit](https://mutafy.com/chatgpt-traffic-kit/) (Live domain AEO scan · $49 Self-Serve Kit / $499 72h Sprint)
-- [Singapore InvoiceNow (Peppol BIS 3.0) & GST 9% Browser-Local Validator](https://mutafy.com/invoicenow-sg/) (Keyless `POST https://metrics.mutafy.com/v1/invoicenow/validate` & MCP `invoicenow_sg_validate` · $9 Bulk Pack)
+- [Hardware BOM to Shenzhen Landed Cost & SIRIM/IMDA/FCC Studio — FabBench](https://mutafy.com/hardware-bom/) (Keyless `POST https://metrics.mutafy.com/v1/hardware/bom-cost` · $19 Factory Audit)
+- [5-Pillar ChatGPT & Claude Traffic + Remote MCP Kit — SignalPress](https://mutafy.com/chatgpt-traffic-kit/) (Live domain AEO scan · $49 Self-Serve Kit / $499 72h Sprint)
+- [Singapore InvoiceNow (Peppol BIS 3.0) & GST 9% Browser-Local Clearing Desk — StraitsCert](https://mutafy.com/invoicenow-sg/) (Keyless `POST https://metrics.mutafy.com/v1/invoicenow/validate` · $9 Bulk Pack)
+- [MY & SG Renovation Quote Redliner — PlumbLine](https://mutafy.com/reno-audit/) (Browser-local redline sheet · $9 Pack)
+- [MY & SG Car Insurance Betterment & Renewal Cockpit — ClaimGauge](https://mutafy.com/car-betterment/) (PIAM betterment gauge · US$5 Dispute Pack)
+- [MY & SG Independent Clinic Wholesale Benchmark — DispensaryIndex](https://mutafy.com/clinic-supply-floor/) (Anonymous box-price comparator · USD 19 Pack)
+- [MY & SG Clinic TPA Panel Claims Pre-Flight Clipboard — PanelCheck](https://mutafy.com/tpa-preflight/) (Reception triage check · $29 SOP Pack)
+- [Port Klang & PSA Singapore LCL Surcharge X-Ray — BerthClear](https://mutafy.com/port-surcharge/) (Waybill destination fee check · $9 Audit)
+- [Passive NFC & DuitNow Walnut Countertop Stand — KilnCraft](https://mutafy.com/counter-stand/) (Made-to-order Batch 01 · RM 119 / S$45)

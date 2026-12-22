@@ -2,223 +2,2586 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Singapore InvoiceNow (Peppol BIS 3.0) &amp; GST 9% Pre-Flight Validator (Free, 100% Local) — Mutafy Lab</title>
-  <meta name="description" content="Check Singapore IRAS InvoiceNow (Peppol BIS 3.0) UEN, 0195:SGUEN Participant ID, and GST 9% (SR/ZR/OS) rounding 100% locally in your browser — zero company financial data uploaded." />
-  <link rel="canonical" href="https://mutafy.com/invoicenow-sg/" />
-  <link rel="alternate" hreflang="en" href="https://mutafy.com/invoicenow-sg/" />
-  <link rel="alternate" hreflang="zh-Hans" href="https://mutafy.com/zh/" />
-  <meta property="og:site_name" content="Mutafy Lab" />
-  <meta property="og:title" content="Singapore InvoiceNow (Peppol BIS 3.0) &amp; GST 9% Browser-Local Validator" />
-  <meta property="og:description" content="Catch ACRA UEN, 0195:SGUEN Peppol ID &amp; IRAS GST 9% rounding rejections in 5 seconds — 100% offline in your browser, PDPA-safe." />
-  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>StraitsCert — Singapore InvoiceNow PINT-SG (UBL 2.1) XML Clearing Desk</title>
+  <meta name="description" content="Browser-local Singapore InvoiceNow PINT-SG clearing desk. Validate ACRA UEN format, supplier &amp; buyer 0195:SGUEN Peppol IDs, calendar-aware IRAS GST math, invoice lines, and export UBL 2.1 XML locally." />
+  <meta property="og:title" content="StraitsCert — Zero-Upload Singapore InvoiceNow PINT-SG Clearing Desk" />
+  <meta property="og:description" content="Validate 0195:SGUEN, GST 9% math, and generate InvoiceNow PINT-SG (UBL 2.1) XML with invoice lines strictly inside your browser tab." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%23081C2E'/%3E%3Ccircle cx='16' cy='16' r='11' fill='none' stroke='%23C9A227' stroke-width='2'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%23C9A227' font-family='Georgia,serif' font-size='15'%3ES%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Singapore InvoiceNow Peppol BIS 3.0 & GST 9% Pre-Flight Validator","url":"https://mutafy.com/invoicenow-sg/","applicationCategory":"BusinessApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"SGD"}},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is a valid Singapore InvoiceNow Peppol Participant ID?","acceptedAnswer":{"@type":"Answer","text":"Singapore Peppol IDs use the 0195 scheme prefix followed by SGUEN and the company's 9- or 10-character ACRA UEN (e.g. 0195:SGUEN201912345K)."}},{"@type":"Question","name":"What GST rate and codes apply for Singapore InvoiceNow in 2026?","acceptedAnswer":{"@type":"Answer","text":"Standard-rated (SR) supplies in Singapore carry 9% GST in 2026. Zero-rated exports use ZR (0%), exempt supplies use ES, and out-of-scope supplies use OS."}}]}]}
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "StraitsCert Singapore InvoiceNow Clearing Desk",
+    "applicationCategory": "FinanceApplication",
+    "operatingSystem": "Web (Browser-Local)",
+    "offers": { "@type": "Offer", "price": "9", "priceCurrency": "USD" }
+  }
   </script>
   <style>
-    :root{--bg:#F8FAFC;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--accent:#EA580C;--ok:#15803D;--err:#B91C1C;--warn:#B45309}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
-    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
-    .top-in{max-width:1080px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
-    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
-    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#FEE2E2;color:#991B1B;padding:3px 8px;border-radius:999px;font-weight:600}
-    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
-    .nav a{text-decoration:none;color:var(--muted)}
-    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 88px}
-    .hero{background:linear-gradient(135deg,#0F172A 0%,#7F1D1D 55%,#134E4A 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
-    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;color:#FCA5A5;text-transform:uppercase;letter-spacing:.06em;margin-bottom:10px}
-    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800}
-    .sub{color:#E2E8F0;font-size:15.5px;max-width:760px;margin:0 0 20px}
-    .tap-row{display:flex;gap:10px;flex-wrap:wrap}
-    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
-    .btn-pri{background:#F97316;color:#fff}
-    .btn-sec{background:rgba(255,255,255,.15);color:#fff;border:1px solid rgba(255,255,255,.28)}
-    .btn-teal{background:var(--brand);color:#fff}
-    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}}
-    .card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
-    textarea{width:100%;min-height:170px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:10px;background:#0F172A;color:#E2E8F0}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-    .stat{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-    .stat b{display:block;font-size:22px}
-    .issue{border-radius:10px;padding:10px 12px;font-size:13px;border-left:4px solid var(--err);background:#FEF2F2;margin-bottom:8px}
-    .issue.ok{border-left-color:var(--ok);background:#F0FDF4;color:#14532D}
-    .ladder{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:20px}
-    .tier{background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;justify-content:space-between;gap:12px}
-    .tier.hot{border:2px solid var(--accent);background:linear-gradient(180deg,#FFF7ED 0%,#FFFFFF 45%)}
-    .price{font-size:26px;font-weight:800;margin:4px 0}
-    .tier ul{margin:0;padding-left:18px;font-size:13.5px;color:var(--muted);line-height:1.6}
-    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    :root { --sc-bg: #081C2E; --sc-surface: #0E2740; --sc-surface-deep: #061524; --sc-ink: #F0F4F8; --sc-muted: #AFC4D8; --sc-accent: #C9A227; --sc-accent-hi: #E6C35A; --sc-accent-soft: rgba(201, 162, 39, 0.16); --sc-border: rgba(201, 162, 39, 0.44); --sc-hairline: rgba(240, 244, 248, 0.12); --sc-pass: #34D399; --sc-fail: #F87171; --sc-pending: #FBBF24; --sc-display: 'Instrument Serif', Georgia, serif; --sc-body: 'Plus Jakarta Sans', -apple-system, sans-serif; --sc-mono: 'Fira Code', ui-monospace, monospace; }
+    html, .sc-desk-shell, .sc-desk-shell * { box-sizing: border-box; }
+    html { background: var(--sc-bg); scroll-behavior: smooth; }
+    body { margin: 0; background-color: var(--sc-bg); background-image: repeating-linear-gradient( 180deg, transparent 0, transparent 31px, rgba(201, 162, 39, 0.05) 31px, rgba(201, 162, 39, 0.05) 32px ); color: var(--sc-ink); font-family: var(--sc-body); font-size: 15px; line-height: 1.54; }
+    [hidden] { display: none !important; }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: var(--sc-accent-hi); }
+    :focus-visible { outline: 2px solid var(--sc-accent-hi); outline-offset: 3px; }
+    .sc-desk-shell { display: grid; grid-template-columns: 264px minmax(0, 1fr); min-height: 100svh; width: 100%; }
+    .sc-desk-shell > * { min-width: 0; }
+    .sc-rail { background: linear-gradient(180deg, #061524 0%, #05111D 100%); border-right: 2px solid var(--sc-border); box-shadow: inset -1px 0 0 rgba(230, 195, 90, 0.22); }
+    .sc-rail-sticky { position: sticky; top: 0; padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+    .sc-charter-plate { border: 1.5px solid var(--sc-border); background: linear-gradient(180deg, rgba(201,162,39,0.14), rgba(6,21,36,0.9)); box-shadow: inset 0 1px 0 rgba(230,195,90,0.45), inset 0 -1px 0 rgba(0,0,0,0.5); border-radius: 4px; padding: 12px 13px; }
+    .sc-charter-code { font-family: var(--sc-mono); font-size: 11.5px; letter-spacing: 0.06em; color: var(--sc-accent-hi); text-transform: uppercase; white-space: nowrap; }
+    .sc-brand-name { font-family: var(--sc-display); font-size: 35px; font-weight: 400; line-height: 1; margin: 5px 0 4px; }
+    .sc-brand-sub { margin: 0; font-size: 12px; color: var(--sc-muted); }
+    .sc-rail-nav { display: flex; flex-direction: column; gap: 7px; padding-left: 10px; border-left: 2px solid rgba(201, 162, 39, 0.32); }
+    .sc-rail-step { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 10px; text-decoration: none; color: var(--sc-muted); background: rgba(14, 39, 64, 0.45); border: 1px solid rgba(201, 162, 39, 0.24); border-radius: 4px; font-size: 12.5px; font-weight: 500; box-shadow: inset 0 1px 0 rgba(230,195,90,0.16); }
+    .sc-rail-step:hover, .sc-rail-step-active { background: var(--sc-accent-soft); border-color: var(--sc-accent-hi); color: var(--sc-ink); }
+    .sc-rail-left { display: flex; align-items: center; gap: 7px; }
+    .sc-rail-token { font-family: var(--sc-mono); font-size: 10.5px; font-weight: 600; color: #061524; background: linear-gradient(180deg, #E6C35A, #B58C1B); padding: 2px 5px; border-radius: 2px; }
+    .sc-step-led { font-family: var(--sc-mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; }
+    .sc-led-pass { color: var(--sc-pass); }
+    .sc-led-fail { color: var(--sc-fail); }
+    .sc-led-pend { color: var(--sc-pending); }
+    .sc-led-info { color: var(--sc-accent-hi); }
+    .sc-docket-plate { border: 1px solid var(--sc-border); background: rgba(201,162,39,0.08); box-shadow: inset 0 1px 0 rgba(230,195,90,0.35); padding: 11px 12px; border-radius: 4px; font-family: var(--sc-mono); font-size: 11.5px; line-height: 1.5; color: var(--sc-muted); }
+    .sc-docket-plate strong { display: block; color: var(--sc-accent-hi); margin-bottom: 3px; letter-spacing: 0.05em; }
+    .sc-workbench { padding: 14px 24px 44px; width: 100%; max-width: 1160px; min-width: 0; }
+    .sc-docket-strip { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 14px; padding: 6px 12px; margin-bottom: 11px; background: var(--sc-surface-deep); border: 1px solid var(--sc-border); box-shadow: inset 0 1px 0 rgba(230,195,90,0.28); border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; color: var(--sc-muted); }
+    .sc-docket-cut { color: var(--sc-accent-hi); font-weight: 600; }
+    .sc-brief-bar { padding-bottom: 8px; border-bottom: 1px solid var(--sc-border); margin-bottom: 10px; }
+    .sc-brief-title { font-family: var(--sc-display); font-size: clamp(1.52rem, 2.6vw, 2.2rem); font-weight: 400; line-height: 1.07; margin: 0 0 6px; }
+    .sc-brief-story { margin: 0; max-width: 800px; color: var(--sc-muted); font-size: 14px; }
+    .sc-split-console { display: grid; grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr); gap: 16px; margin-bottom: 22px; align-items: stretch; }
+    .sc-pane { background: var(--sc-surface); border: 1.5px solid var(--sc-border); box-shadow: inset 0 1px 0 rgba(230, 195, 90, 0.45), inset 0 -2px 0 rgba(0, 0, 0, 0.45), 0 10px 26px rgba(3, 10, 18, 0.36); border-radius: 4px; display: flex; flex-direction: column; min-width: 0; max-width: 100%; }
+    .sc-pane-counterfoil { background: linear-gradient(180deg, #13304C 0%, #0D253D 100%); border: 1.5px solid var(--sc-accent-hi); box-shadow: inset 0 2px 0 rgba(230, 195, 90, 0.52), inset 0 -2px 0 rgba(0, 0, 0, 0.5), 0 12px 28px rgba(3, 10, 18, 0.44); }
+    .sc-pane-head { padding: 10px 14px; border-bottom: 1px solid var(--sc-border); background: linear-gradient(180deg, rgba(201,162,39,0.13), rgba(201,162,39,0.03)); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .sc-pane-label { font-family: var(--sc-mono); font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent-hi); }
+    .sc-sample-switch { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+    .sc-seg-group { display: inline-flex; background: #04101C; border: 1.5px solid var(--sc-border); border-radius: 4px; padding: 2px; gap: 2px; }
+    .sc-seg-btn { border: 0; background: transparent; color: var(--sc-muted); font-family: var(--sc-mono); font-size: 11.5px; font-weight: 600; min-height: 38px; padding: 6px 10px; border-radius: 3px; cursor: pointer; white-space: nowrap; }
+    .sc-seg-btn-on { background: linear-gradient(180deg, #E6C35A, #B58C1B); color: #061524; }
+    .sc-btn-tab { border: 1px solid var(--sc-border); background: var(--sc-surface-deep); color: var(--sc-ink); font-family: var(--sc-mono); font-size: 11.5px; min-height: 44px; padding: 6px 10px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .sc-btn-tab:hover { border-color: var(--sc-accent-hi); color: var(--sc-ink); }
+    .sc-editor { width: 100%; flex: 1 1 230px; min-height: 220px; border: 0; padding: 10px 14px; background: var(--sc-surface-deep); color: #DCE8F5; font-family: var(--sc-mono); font-size: 12.2px; line-height: 1.44; white-space: pre; overflow: auto; resize: vertical; }
+    .sc-editor.sc-editor-tall { height: 520px; }
+    .sc-editor-wrap { white-space: pre-wrap; word-break: normal; overflow-wrap: break-word; overflow-x: hidden; }
+    .sc-pane-counterfoil #scErrSummary { display: none; }
+    .sc-xml-lock-bar { margin-top: 10px; padding: 10px 12px; background: rgba(6, 21, 36, 0.72); border: 1.5px dashed rgba(201, 162, 39, 0.48); border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; color: var(--sc-accent-hi); line-height: 1.5; }
+    .sc-footer { margin-top: 22px; padding-top: 14px; border-top: 1.5px dashed var(--sc-border); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; font-family: var(--sc-mono); font-size: 11px; color: var(--sc-muted); }
+    .sc-footer a { color: var(--sc-accent-hi); }
+    .sc-pane-foot { padding: 12px 14px; border-top: 1px solid var(--sc-border); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .sc-btn-brass { background: linear-gradient(180deg, #E6C35A, #B58C1B); color: #061524; border: 1px solid #F2D880; box-shadow: inset 0 1px 0 rgba(255,255,255,0.42), 0 2px 6px rgba(0,0,0,0.35); font-weight: 700; font-size: 13px; min-height: 44px; padding: 10px 15px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .sc-btn-brass:hover:not(:disabled) { filter: brightness(1.06); }
+    .sc-btn-brass:disabled { background: rgba(6, 21, 36, 0.78); color: #C7D8E8; border: 1.5px dashed rgba(230, 195, 90, 0.58); box-shadow: none; cursor: not-allowed; filter: none; }
+    .sc-btn-outline { background: rgba(6, 21, 36, 0.55); color: var(--sc-ink); border: 1px solid var(--sc-border); font-weight: 600; font-size: 12.5px; min-height: 44px; padding: 10px 13px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .sc-btn-outline:hover:not(:disabled) { background: var(--sc-accent-soft); }
+    .sc-btn-outline:disabled { opacity: 0.42; cursor: not-allowed; }
+    .sc-mobile-status { display: none; align-items: center; justify-content: space-between; gap: 10px; padding: 8px 12px; background: rgba(201, 162, 39, 0.12); border-bottom: 1px solid var(--sc-border); font-family: var(--sc-mono); font-size: 11.5px; }
+    .sc-repair-note { width: 100%; font-family: var(--sc-mono); font-size: 11.5px; color: var(--sc-accent-hi); margin-top: 2px; }
+    .sc-repair-note:empty { display: none; }
+    .sc-seal-banner { padding: 10px 14px; display: flex; align-items: center; gap: 13px; border-bottom: 2px dashed rgba(201,162,39,0.36); background: linear-gradient(180deg, rgba(6,21,36,0.55), rgba(14,39,64,0.2)); }
+@keyframes scStampStrike { 0% { transform: scale(1.22) rotate(-6deg); opacity: 0.72; } 65% { transform: scale(0.95) rotate(1deg); opacity: 1; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .sc-seal-strike { animation: scStampStrike 340ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .sc-seal-svg { flex-shrink: 0; width: 96px; height: 96px; filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.62)); }
+    .sc-verdict-title { font-family: var(--sc-display); font-size: 24px; line-height: 1.05; margin: 0 0 3px; }
+    .sc-verdict-sub { margin: 0; font-family: var(--sc-mono); font-size: 12px; color: #C4D6E8; }
+    .sc-rule-list { list-style: none; margin: 0; padding: 7px 14px 8px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .sc-rule-row { padding: 0; background: var(--sc-surface-deep); border: 1px solid rgba(201,162,39,0.2); border-left: 3px solid var(--sc-pass); border-radius: 3px; scroll-margin-top: 24px; }
+    .sc-rule-btn { width: 100%; text-align: left; background: transparent; border: 0; padding: 5px 10px; display: grid; grid-template-columns: 98px minmax(0, 1fr) auto; gap: 8px; align-items: center; font-size: 12.2px; cursor: pointer; }
+    .sc-rule-msg { min-width: 0; overflow-wrap: anywhere; word-break: break-word; }
+    .sc-rule-row:hover { border-color: var(--sc-accent-hi); }
+    .sc-rule-row-fail { border-left-color: var(--sc-fail); }
+    .sc-rule-row-warn { border-left-color: var(--sc-pending); }
+    .sc-rule-code { font-family: var(--sc-mono); font-size: 11.5px; color: var(--sc-accent-hi); font-weight: 600; }
+    .sc-rule-badge-pass { font-family: var(--sc-mono); font-size: 11.5px; color: var(--sc-pass); font-weight: 600; }
+    .sc-rule-badge-fail { font-family: var(--sc-mono); font-size: 11.5px; color: var(--sc-fail); font-weight: 600; }
+    .sc-rule-badge-warn { font-family: var(--sc-mono); font-size: 11.5px; color: var(--sc-pending); font-weight: 600; }
+    .sc-counterfoil { padding: 10px 14px; border-top: 1px solid var(--sc-border); background: rgba(6, 21, 36, 0.72); font-family: var(--sc-mono); font-size: 11px; color: var(--sc-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .sc-section-bar { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+    .sc-section-title { font-family: var(--sc-display); font-size: 27px; font-weight: 400; margin: 0; }
+    .sc-table-wrap { overflow-x: auto; max-width: 100%; border: 1.5px solid var(--sc-accent-hi); box-shadow: inset 0 2px 0 rgba(230,195,90,0.45), 0 8px 20px rgba(3,10,18,0.34); border-radius: 4px; background: linear-gradient(180deg, #102B46 0%, #0A2036 100%); margin-bottom: 22px; }
+    .sc-docket-bar-sub { padding: 8px 14px; border-bottom: 1.5px dashed rgba(201,162,39,0.38); background: rgba(6,21,36,0.75); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; font-family: var(--sc-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--sc-accent-hi); text-transform: uppercase; }
+    .sc-fee-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+    .sc-fee-table th { text-align: left; font-family: var(--sc-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sc-accent-hi); padding: 11px 14px; border-bottom: 1px solid var(--sc-border); background: var(--sc-surface-deep); }
+    .sc-fee-table td { padding: 12px 14px; border-bottom: 1px solid var(--sc-hairline); vertical-align: top; }
+    .sc-fee-table tr:last-child td { border-bottom: 0; }
+    .sc-tier-col { white-space: nowrap; min-width: 78px; font-family: var(--sc-mono); font-size: 12.5px; color: var(--sc-accent-hi); }
+    .sc-price-cell { font-family: var(--sc-mono); font-weight: 600; color: var(--sc-accent-hi); white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .sc-action-cell { width: 210px; }
+    .sc-buy-link { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; background: linear-gradient(180deg, #E6C35A, #B58C1B); color: #061524; text-decoration: none; font-weight: 700; font-size: 12.5px; padding: 9px 13px; border-radius: 4px; white-space: nowrap; }
+    .sc-tier-link-btn { display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid var(--sc-border); color: var(--sc-accent-hi); font-family: var(--sc-mono); font-size: 11.5px; min-height: 44px; padding: 8px 11px; border-radius: 4px; cursor: pointer; white-space: nowrap; }
+    .sc-rail-tally { border: 1px solid var(--sc-border); background: linear-gradient(180deg, rgba(6,21,36,0.92), rgba(14,39,64,0.55)); border-left: 3px solid var(--sc-accent-hi); padding: 10px 12px; border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; line-height: 1.5; }
+    .sc-rail-tally-k { color: var(--sc-muted); font-size: 11.5px; letter-spacing: 0.06em; display: block; }
+    .sc-rail-tally-v { color: var(--sc-accent-hi); font-size: 12.5px; font-weight: 600; display: block; margin: 2px 0; white-space: nowrap; }
+    .sc-mob-stepbar { display: none; }
+    .sc-mob-cfo-strap { display: none; }
+    .sc-tier-link-btn:hover { background: var(--sc-accent-soft); }
+    .sc-bottom-grid { display: grid; grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr); gap: 18px; align-items: stretch; }
+    .sc-panel-box { background: linear-gradient(180deg, #102B46 0%, #0A2036 100%); border: 1.5px solid var(--sc-border); box-shadow: inset 0 2px 0 rgba(230,195,90,0.38); border-radius: 4px; padding: 16px; min-width: 0; max-width: 100%; display: flex; flex-direction: column; }
+    .sc-panel-head-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 44px; padding-bottom: 9px; margin-bottom: 10px; border-bottom: 1.5px dashed rgba(201,162,39,0.38); }
+    .sc-panel-heading { font-family: var(--sc-display); font-weight: 400; font-size: 24px; line-height: 1.1; color: var(--sc-ink); margin: 0; }
+    .sc-panel-code { font-family: var(--sc-mono); font-size: 10.5px; letter-spacing: 0.08em; color: var(--sc-accent-hi); white-space: nowrap; }
+    .sc-form-stack { display: flex; flex-direction: column; gap: 9px; margin-top: 10px; }
+    .sc-sheet-bullets { margin: 8px 0 0; padding: 8px 10px 8px 24px; background: rgba(6, 21, 36, 0.55); border: 1px dashed rgba(201, 162, 39, 0.32); border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; color: var(--sc-muted); line-height: 1.5; }
+    .sc-email-input, .sc-select { width: 100%; min-height: 44px; padding: 9px 11px; background: var(--sc-surface-deep); border: 1px solid var(--sc-border); border-radius: 4px; font-size: 14px; }
+    .sc-email-status { margin-top: 4px; font-family: var(--sc-mono); font-size: 12px; color: var(--sc-pass); }
+    .sc-email-status:empty { display: none; }
+    .sc-xml-pre { margin: 8px 0 0; padding: 10px 12px; background: var(--sc-surface-deep); border: 1px solid var(--sc-hairline); border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; max-height: 240px; max-width: 100%; overflow: auto; white-space: pre; color: #CBE0F5; }
+    .sc-xml-pre-locked { color: #8BA2B8; white-space: pre-wrap; word-break: break-word; }
+    .sc-mob-tools-sum { display: none; }
+    .sc-mob-tools-det { display: contents; }
+    .sc-mob-head-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .sc-mode-badge { font-family: var(--sc-mono); font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 3px; border: 1px solid rgba(230, 195, 90, 0.55); background: rgba(201, 162, 39, 0.14); color: var(--sc-accent-hi); white-space: nowrap; }
+    .sc-mode-badge-custom { border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.12); color: var(--sc-pass); }
+    .sc-btn-outline:disabled { opacity: 1; color: #C7D8E8; background: rgba(6, 21, 36, 0.78); border: 1.5px dashed rgba(230, 195, 90, 0.58); cursor: not-allowed; }
+@media (max-width: 980px) {
+    .sc-mob-tools-det { display: block; }
+    .sc-mob-head-controls { display: grid; grid-template-columns: auto auto 1fr; gap: 6px; width: 100%; align-items: start; }
+    .sc-desk-shell { grid-template-columns: 1fr; }
+    .sc-rail { border-right: 0; border-bottom: 2px solid var(--sc-accent); position: sticky; top: 0; z-index: 20; }
+    .sc-rail-sticky { position: static; padding: 6px 12px 0; gap: 6px; }
+    .sc-charter-plate { padding: 4px 10px; display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+    .sc-charter-code, .sc-brand-sub, .sc-mob-stepbar { display: none; }
+    .sc-brand-name { font-size: 20px; margin: 0; }
+    .sc-rail-nav { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-left: 0; border-top: 1px solid var(--sc-border); padding: 0 6px; gap: 0; margin: 0 -12px; background: #05111D; }
+    .sc-rail-step { min-height: 44px; padding: 4px 2px; border: 0; border-right: 1px solid rgba(201, 162, 39, 0.28); border-radius: 0; background: transparent; box-shadow: none; flex-direction: column; justify-content: center; align-items: center; gap: 2px; font-size: 12px; }
+    .sc-rail-step:last-child { border-right: 0; }
+    .sc-rail-step-active { background: rgba(201, 162, 39, 0.16); border-bottom: 2px solid var(--sc-accent-hi); }
+    .sc-rail-left { flex-direction: row; gap: 3px; }
+    .sc-rail-token { display: inline-block; font-size: 9.5px; padding: 1px 4px; margin-right: 2px; }
+    .sc-step-led { display: inline-block; padding: 1px 4px; border-radius: 2px; font-size: 10.5px; font-weight: 700; line-height: 1.15; letter-spacing: 0.02em; flex-shrink: 0; }
+    .sc-led-pass { background: rgba(52, 211, 153, 0.18); color: #34D399; }
+    .sc-led-fail { background: rgba(248, 113, 113, 0.22); color: #FCA5A5; }
+    .sc-led-pend { background: rgba(251, 191, 36, 0.2); color: #FDE68A; }
+    .sc-led-info { display: none; }
+    .sc-docket-plate, .sc-rail-tally { display: none; }
+    .sc-workbench { padding: 6px 12px 36px; }
+    .sc-split-console, .sc-bottom-grid { grid-template-columns: 1fr; }
+    .sc-pane-counterfoil #scErrSummary { display: none; }
+    .sc-seal-banner { padding: 10px 12px; gap: 10px; }
+    .sc-pane-head { flex-wrap: wrap; gap: 4px; padding: 6px 10px; }
+    .sc-mob-head-controls { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; width: 100%; align-items: start; }
+    .sc-mob-head-controls .sc-btn-tab { padding: 4px 4px; font-size: 11px; }
+    .sc-mob-tools-det { grid-column: auto; width: 100%; }
+    .sc-mob-tools-det[open] { grid-column: 1 / -1; }
+    .sc-mob-tools-sum { display: flex; align-items: center; justify-content: center; gap: 3px; min-height: 44px; padding: 4px 4px; background: #081C2E; border: 1px solid var(--sc-border); border-radius: 4px; font-family: var(--sc-mono); font-size: 11px; color: var(--sc-accent-hi); cursor: pointer; list-style: none; }
+    .sc-mob-tools-sum::-webkit-details-marker { display: none; }
+    .sc-mob-tools-det[open] .sc-sample-switch { margin-top: 6px; }
+    .sc-mobile-status { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; order: 2; padding: 5px 10px; gap: 4px 8px; }
+    .sc-mobile-status svg { width: 44px; height: 44px; display: block; }
+    .sc-mob-err-det { width: 100%; margin: 2px 0 0; }
+    .sc-mob-err-sum { list-style: none; cursor: pointer; min-height: 44px; display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; background: rgba(248, 113, 113, 0.1); border: 1px solid rgba(248, 113, 113, 0.45); border-radius: 4px; color: #FCA5A5; font-family: var(--sc-mono); font-size: 11.5px; font-weight: 700; }
+    .sc-mob-err-sum::-webkit-details-marker { display: none; }
+    .sc-mob-jumps { display: flex; flex-wrap: wrap; gap: 4px; width: 100%; margin-top: 6px; }
+    .sc-mob-jump-btn { min-height: 44px; padding: 5px 8px; background: rgba(248, 113, 113, 0.14); border: 1px solid rgba(248, 113, 113, 0.55); border-radius: 4px; color: #FCA5A5; font-family: var(--sc-mono); font-size: 11.5px; font-weight: 600; white-space: normal; line-height: 1.25; text-align: left; flex: 1 1 130px; cursor: pointer; }
+    .sc-editor { order: 1; flex: none; height: 196px; min-height: 184px; max-height: none; font-size: 16px; line-height: 21px; padding: 6px 8px; resize: vertical; }
+    .sc-editor.sc-editor-tall { height: 420px; }
+    .sc-pane-foot { order: 3; border-top: 1px solid var(--sc-border); border-bottom: 0; padding: 6px 10px; gap: 5px; }
+    .sc-scope-banner { order: 4; }
+    .sc-pane-foot .sc-btn-brass { flex: 1 1 46%; padding: 8px 8px; font-size: 12px; min-height: 48px; }
+    .sc-pane-foot .sc-btn-outline { flex: 1 1 46%; padding: 6px 8px; font-size: 11.5px; min-height: 44px; }
+    .sc-pane-foot #scDownloadXmlBtn { flex: 1 1 100%; }
+    .sc-jump-ledger { display: inline-flex; align-items: center; min-height: 44px; padding: 0 6px; }
+    #clearing-inspector, #audit-ledger, #fee-schedule, #iras-dispatch, #ubl-preview { scroll-margin-top: 132px; }
+}
+@media (max-width: 520px) {
+    .sc-docket-strip { display: none; }
+    .sc-brief-bar { padding-bottom: 3px; margin-bottom: 4px; }
+    .sc-brief-title { font-size: 1.25rem; line-height: 1.09; margin-bottom: 3px; }
+    .sc-brief-story { display: none; }
+    .sc-mob-cfo-strap { display: block; margin: 0; font-family: var(--sc-mono); font-size: 12px; line-height: 1.28; color: var(--sc-accent-hi); }
+    .sc-scope-banner { display: block; padding: 0 10px !important; font-size: 11.5px !important; line-height: 1.25; }
+    .sc-scope-banner > div { display: none; }
+    .sc-email-input, .sc-select { font-size: 16px; }
+    .sc-pane-foot { flex-direction: row; flex-wrap: wrap; align-items: stretch; }
+    .sc-btn-brass { min-height: 48px; text-align: center; white-space: normal; line-height: 1.22; }
+    .sc-btn-outline { text-align: center; }
+    .sc-sample-switch { width: 100%; display: flex; flex-direction: column; gap: 5px; }
+    .sc-seg-group { width: 100%; display: grid; grid-template-columns: 1fr 1fr; }
+    .sc-seg-btn { min-height: 44px; font-size: 12px; }
+    .sc-sample-switch .sc-btn-tab { min-height: 44px; padding: 6px 8px; font-size: 12px; text-align: center; white-space: nowrap; width: 100%; }
+    .sc-rule-btn { grid-template-columns: 80px minmax(0, 1fr) auto; font-size: 12px; min-height: 44px; }
+    .sc-seal-svg { width: 118px; height: 118px; }
+    .sc-table-wrap { overflow-x: visible; }
+    .sc-fee-table, .sc-fee-table tbody, .sc-fee-table tr, .sc-fee-table td { display: block; width: 100%; }
+    .sc-fee-table thead { display: none; }
+    .sc-fee-table tr { padding: 12px; border-bottom: 1.5px solid var(--sc-border); display: flex; flex-direction: column; gap: 6px; }
+    .sc-fee-table tr:last-child { border-bottom: 0; }
+    .sc-fee-table td { padding: 0; border-bottom: 0; white-space: normal; }
+    .sc-fee-table .sc-action-cell { width: 100%; }
+    .sc-fee-table td .sc-buy-link, .sc-fee-table td .sc-tier-link-btn { width: 100%; min-height: 44px; text-align: center; margin-top: 4px; }
+}
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-in">
-      <a class="logo" href="../">Mutafy Lab <span class="badge">SG INVOICENOW · PEPPOL</span></a>
-      <nav class="nav">
-        <a href="#validator">Validator</a>
-        <a href="#ladder">Pricing Ladder</a>
-        <a href="../myinvois-check/">MY MyInvois</a>
-        <a href="../enterprise-agent/">Shadow-Mode AI</a>
-      </nav>
-    </div>
-  </header>
+  <div class="sc-desk-shell">
+    <aside class="sc-rail" aria-label="Clearing Desk Navigation">
+      <div class="sc-rail-sticky">
+        <div class="sc-charter-plate">
+          <div class="sc-charter-code">SG · PINT-SG · UBL 2.1</div>
+          <div class="sc-brand-name">StraitsCert</div>
+          <p class="sc-brand-sub">Raffles Place Browser-Local Clearing Desk</p>
+        </div>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="kicker">SINGAPORE IRAS INVOICENOW · PEPPOL BIS 3.0 · 9% GST · 100% LOCAL</div>
-      <h1>Catch Singapore InvoiceNow &amp; GST 9% Rejections Before IRAS or Peppol Rejects Your Batch.</h1>
-      <p class="sub">Runs 100% locally in your browser (PDPA-safe — zero financial files uploaded). Validates ACRA UEN, <code>0195:SGUEN</code> Peppol Participant IDs, IRAS 9% GST (<code>SR/ZR/ES/OS</code>) arithmetic, and exports clean CSV.</p>
-      <div class="tap-row">
-        <button class="btn btn-pri" id="btnSgBroken" type="button">1-Tap: Test Broken SG Invoice (5 Errors)</button>
-        <button class="btn btn-sec" id="btnSgClean" type="button">Test Clean 9% GST Invoice</button>
-      </div>
-    </section>
+        <div class="sc-mob-stepbar" aria-hidden="true">
+          <span id="scMobStepLabel">CLEARING DOCKET · STEP 01 / 05</span>
+          <span>0 BYTES UPLOADED</span>
+        </div>
 
-    <section id="validator" class="grid">
-      <div class="card">
-        <h2 style="margin:0 0 10px;font-size:18px">1. Paste SG InvoiceNow CSV / JSON</h2>
-        <textarea id="sgRaw" spellcheck="false"></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-teal" id="btnSgRun" type="button">Validate Locally</button>
-          <button class="btn btn-out" id="btnSgFix" type="button">Auto-Fix &amp; Download Clean CSV</button>
+        <nav class="sc-rail-nav" id="scRailNav">
+          <a class="sc-rail-step sc-rail-step-active" data-step="01" href="#clearing-inspector">
+            <span class="sc-rail-left"><span class="sc-rail-token">01</span><span>Input</span></span>
+            <span class="sc-step-led sc-led-info" id="scLed01">LOCAL</span>
+          </a>
+          <a class="sc-rail-step" data-step="02" href="#audit-ledger">
+            <span class="sc-rail-left"><span class="sc-rail-token">02</span><span>Audit</span></span>
+            <span class="sc-step-led sc-led-fail" id="scLed02">HOLD</span>
+          </a>
+          <a class="sc-rail-step" data-step="03" href="#fee-schedule">
+            <span class="sc-rail-left"><span class="sc-rail-token">03</span><span>Fees</span></span>
+            <span class="sc-step-led sc-led-info">4 TIERS</span>
+          </a>
+          <a class="sc-rail-step" data-step="04" href="#iras-dispatch">
+            <span class="sc-rail-left"><span class="sc-rail-token">04</span><span>Desk</span></span>
+            <span class="sc-step-led sc-led-info">INQUIRY</span>
+          </a>
+          <a class="sc-rail-step" data-step="05" href="#ubl-preview">
+            <span class="sc-rail-left"><span class="sc-rail-token">05</span><span>XML</span></span>
+            <span class="sc-step-led sc-led-pend" id="scLed05">LOCKED</span>
+          </a>
+        </nav>
+
+        <div class="sc-rail-tally" aria-live="polite">
+          <span class="sc-rail-tally-k">LIVE CLEARING TALLY</span>
+          <span class="sc-rail-tally-v" id="scRailTallyVal">READY · LOCAL CHECK</span>
+          <span class="sc-rail-tally-k" id="scRailDocketRef">DOCKET PENDING</span>
+        </div>
+
+        <div class="sc-docket-plate">
+          <strong>LOCAL VALIDATION BOUNDARY</strong>
+          Invoice contents and UBL 2.1 XML generation stay strictly inside this browser tab. Only optional inquiry emails submitted in §04 are sent to our server.
         </div>
       </div>
+    </aside>
 
-      <div class="card">
-        <h2 style="margin:0 0 10px;font-size:18px">2. Peppol &amp; IRAS GST Verdict</h2>
-        <div class="stats">
-          <div class="stat"><b id="sgRows">0</b><span>Rows</span></div>
-          <div class="stat"><b id="sgErr" style="color:var(--err)">0</b><span>Rejects</span></div>
-          <div class="stat"><b id="sgOk" style="color:var(--ok)">0</b><span>Clean</span></div>
-        </div>
-        <div id="sgIssues"></div>
-        <a class="btn btn-teal" id="btnSgWa" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20local%20Singapore%20InvoiceNow%20Peppol%20%26%20GST%209%25%20validator%3A%20https%3A%2F%2Fmutafy.com%2Finvoicenow-sg%2F" style="margin-top:8px">Send Result to SG Accountant (WhatsApp) →</a>
+    <main class="sc-workbench">
+      <div class="sc-docket-strip">
+        <span>DOCKET SC-SG-2026-Q4 · RAFFLES PLACE LOCAL CLEARING DESK</span>
+        <span class="sc-docket-cut">Q4 GST QUARTER-END SCENARIO · 16:58 SGT · 100% BROWSER LOCAL</span>
       </div>
-    </section>
 
-    <section class="card" style="margin-top:20px">
-      <strong>Get the Free 2026 IRAS InvoiceNow Deadline &amp; GST Code Cheat Sheet Emailed to You</strong>
-      <form id="sgLeadForm" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px">
-        <input id="sgLeadEmail" type="email" required placeholder="finance@company.com.sg" style="flex:1;min-width:220px;padding:11px 13px;border:1px solid #CBD5E1;border-radius:10px;font-size:14px" />
-        <button class="btn btn-teal" type="submit">Send Free SG Sheet →</button>
-      </form>
-      <div id="sgLeadMsg" style="margin-top:8px;font-size:13px;font-weight:600;color:var(--brand)"></div>
-    </section>
-
-    <section id="ladder" style="margin-top:22px">
-      <h2 style="font-size:22px;font-weight:800;margin:0 0 6px">Singapore InvoiceNow Pricing Ladder</h2>
-      <div class="ladder">
-        <div class="tier">
-          <div><span class="badge">TIER 0 · INSTANT</span><div class="price">S$0</div><strong>Local Validator + Keyless MCP</strong><ul><li>Browser-local UEN, <code>0195:SGUEN</code> &amp; 9% GST check</li><li>15 free keyless API/MCP calls/day (`invoicenow_sg_validate`)</li></ul></div>
-          <a class="btn btn-out" href="#validator">Use Free Above</a>
-        </div>
-        <div class="tier hot">
-          <div><span class="badge" style="background:#FFEDD5;color:#9A3412">TIER 1 · ONE-TIME</span><div class="price">$9 <span style="font-size:13px;font-weight:500;color:var(--muted)">USD</span></div><strong>SG InvoiceNow Bulk Pack</strong><ul><li>Offline Python/Excel Peppol BIS 3.0 &amp; UEN cleaner</li><li>Xero / QuickBooks GST 9% export mapping SOP</li></ul></div>
-          <a class="btn btn-pri" data-polar-invoicenow href="https://buy.polar.sh/polar_cl_hB0EOhqwm7Ln0YlLHLwdrK0r9t0wLYsPH2jLS4HjeTE" target="_blank" rel="noopener">Get $9 Bulk Pack →</a>
-        </div>
-        <div class="tier">
-          <div><span class="badge">TIER 2 · 14-DAY PROOF</span><div class="price">$1,500</div><strong>In-VPC Shadow-Mode Pilot</strong><ul><li>Runs read-only inside your SG VPC on 100 real invoices</li><li>Penny-accurate 3-way AP + Peppol reconciliation</li></ul></div>
-          <a class="btn btn-teal" href="mailto:hello@mutafy.com?subject=SG%20InvoiceNow%2014-Day%20Shadow-Mode%20Pilot">Book SG Pilot</a>
-        </div>
+      <div class="sc-brief-bar">
+        <h1 class="sc-brief-title">At 4:58pm on GST quarter-end, your Access Point rejected the InvoiceNow file over a 0195:SGUEN or 9% GST mismatch.</h1>
+        <p class="sc-brief-story">Your CFO bans pasting company financials into cloud tools. Paste rejected Peppol UBL 2.1 XML or InvoiceNow JSON text locally, click any flagged row to jump to that field, repair eligible rules in-tab, and export a pre-flight UBL 2.1 XML draft (for final Access Point Schematron checks).</p>
+        <p class="sc-mob-cfo-strap" id="scMobCfoStrap">Your CFO bans cloud uploads, so this desk runs 100% inside this tab — tap Paste Yours to check, auto-repair, and export draft UBL 2.1 XML.</p>
       </div>
-    </section>
 
-    <footer class="foot">
-      <div><strong>Mutafy Lab</strong> · Keyless API: <code>POST https://metrics.mutafy.com/v1/invoicenow/validate</code> · MCP: <code>https://metrics.mutafy.com/mcp</code></div>
-      <div><a href="../">Home</a> · <a href="../myinvois-check/">MY MyInvois</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
-    </footer>
-  </main>
+      <section class="sc-split-console" id="clearing-inspector">
+        <div class="sc-pane">
+          <div class="sc-pane-head">
+            <span class="sc-pane-label" style="display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;"><span>01 · UBL 2.1 XML or JSON (Single-Subtotal SGD Only)</span><span class="sc-mode-badge" id="scPayloadModeBadge">SAMPLE · BOUNCED DEMO</span></span>
+            <div class="sc-mob-head-controls">
+              <button class="sc-btn-tab" id="scClearPasteBtn" type="button" style="min-height:44px;white-space:nowrap;border-color:var(--sc-accent);color:var(--sc-accent-hi);">Paste Yours</button>
+              <button class="sc-btn-tab" id="scWrapToggle" type="button" style="min-height:44px;white-space:nowrap;">Wrap: OFF</button>
+              <button class="sc-btn-tab" id="scExpandToggle" type="button" aria-pressed="false" style="min-height:44px;white-space:nowrap;">Expand</button>
+              <button class="sc-btn-tab" id="scUndoSample" type="button" hidden style="min-height:44px;white-space:nowrap;grid-column:1/-1;border-color:var(--sc-pending);color:#FDE68A;">Undo Clear</button>
+              <button class="sc-btn-tab" id="scRestoreCustomBtn" type="button" hidden style="min-height:44px;white-space:nowrap;grid-column:1/-1;border-color:var(--sc-pass);color:var(--sc-pass);">Restore Your Draft</button>
+              <details class="sc-mob-tools-det" id="scToolsDet" open>
+                <summary class="sc-mob-tools-sum"><span>Samples</span><span>▾</span></summary>
+                <div class="sc-sample-switch">
+                  <div class="sc-seg-group" role="group" aria-label="Sample invoice fixtures">
+                    <button class="sc-seg-btn sc-seg-btn-on" id="scLoadBroken" type="button" aria-pressed="true">Bounced (3)</button>
+                    <button class="sc-seg-btn" id="scLoadClean" type="button" aria-pressed="false">Clean Sample (0)</button>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+          <div class="sc-mobile-status">
+            <span style="display:flex;align-items:center;gap:10px;min-width:0;flex:1 1 auto;">
+              <svg id="scMobSealSvg" width="72" height="72" viewBox="0 0 120 120" aria-hidden="true" style="flex-shrink:0;">
+                <defs>
+                  <radialGradient id="scMobBrass" cx="30%" cy="25%" r="74%">
+                    <stop offset="0%" stop-color="#FFF5C8"/>
+                    <stop offset="48%" stop-color="#C9A227"/>
+                    <stop offset="92%" stop-color="#6B4F0A"/>
+                  </radialGradient>
+                </defs>
+                <circle cx="60" cy="60" r="56" fill="none" stroke="#E6C35A" stroke-width="5" stroke-dasharray="5 3"/>
+                <circle cx="60" cy="60" r="50" fill="url(#scMobBrass)" stroke="#FFF2BE" stroke-width="2"/>
+                <circle cx="60" cy="60" r="40" fill="#061524" stroke="#8C6B10" stroke-width="2"/>
+                <circle cx="60" cy="60" r="35" fill="none" stroke="rgba(230,195,90,0.45)" stroke-width="1.2" stroke-dasharray="2 2"/>
+                <text id="scMiniSeal" x="60" y="69" text-anchor="middle" fill="#F87171" font-family="Fira Code, monospace" font-size="27" font-weight="700">HOLD</text>
+              </svg>
+              <span id="scMobSummary" style="color:var(--sc-muted);font-weight:700;font-size:11.5px;line-height:1.25;">RUNNING LOCAL CHECK...</span>
+            </span>
+            <a class="sc-jump-ledger" href="#audit-ledger" style="color:var(--sc-accent-hi);font-weight:600;white-space:nowrap;flex-shrink:0;">Ledger ↓</a>
+            <details class="sc-mob-err-det" id="scMobErrDet" hidden>
+              <summary class="sc-mob-err-sum"><span id="scMobErrCount">3 flagged fields — tap to jump</span><span aria-hidden="true">▾</span></summary>
+              <div class="sc-mob-jumps" id="scMobJumps"></div>
+            </details>
+          </div>
+          <div class="sc-scope-banner" style="padding:0 12px;background:rgba(6,21,36,0.72);border-bottom:1px solid var(--sc-hairline);font-family:var(--sc-mono);font-size:11px;color:var(--sc-muted);">
+            <details style="margin:0;">
+              <summary style="cursor:pointer;color:var(--sc-accent-hi);min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:11.5px;list-style:none;"><span>Scope: single-subtotal SGD (JSON &amp; XML limits)</span><span aria-hidden="true" style="flex-shrink:0;">▾</span></summary>
+              <p style="margin:0 0 8px;line-height:1.4;"><strong>Restriction:</strong> Single-subtotal <strong>SGD</strong> invoices only (paste full UBL 2.1 XML to preserve extra tags; non-SGD currencies, multi-tax subtotals, prepayments, allowances/charges, and payable rounding require Access Point validation). JSON keys: <code>invoice_number</code>, <code>issue_date</code>, <code>buyer_reference</code>, <code>supplier_name</code>, <code>supplier_uen</code>, <code>supplier_gst_reg</code>, <code>supplier_postal</code>, <code>peppol_id</code>, <code>buyer_name</code>, <code>buyer_postal</code>, <code>buyer_peppol_id</code>, <code>customization_id</code>, <code>currency</code>, <code>gst_category</code>, <code>lines[]</code> (<code>id</code>, <code>description</code>, <code>quantity</code>, <code>unit_code</code>, <code>unit_price</code>), <code>subtotal</code>, <code>gst_rate</code>, <code>gst_amount</code>, <code>total</code>.</p>
+            </details>
+          </div>
+          <textarea class="sc-editor" id="scPayload" aria-label="Singapore InvoiceNow UBL 2.1 XML or JSON pre-flight payload" placeholder="Paste your rejected Peppol UBL 2.1 XML or InvoiceNow JSON here, then click Run Local Pre-Flight..." spellcheck="false"></textarea>
+          <div class="sc-pane-foot">
+            <button class="sc-btn-brass" id="scValidateBtn" type="button">Run Local Pre-Flight</button>
+            <button class="sc-btn-outline" id="scRepairBtn" type="button">Auto-Repair Eligible</button>
+            <button class="sc-btn-outline" id="scUndoRepairBtn" type="button" hidden>Undo Repair</button>
+            <button class="sc-btn-outline" id="scDownloadXmlBtn" type="button" disabled title="Clear all 7 clearing rules to unlock export">Export XML (Locked)</button>
+            <div id="scConfirmBox" hidden style="width:100%;padding:9px 11px;background:#07192B;border:1.5px solid var(--sc-accent);border-radius:4px;font-family:var(--sc-mono);font-size:11.5px;color:var(--sc-ink);display:flex;flex-direction:column;gap:8px;">
+              <div id="scConfirmText"></div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="sc-btn-brass" id="scConfirmApplyBtn" type="button" style="flex:1;min-height:44px;">Confirm &amp; Apply Repair</button>
+                <button class="sc-btn-outline" id="scConfirmCancelBtn" type="button" style="flex:1;min-height:44px;">Cancel</button>
+              </div>
+            </div>
+            <div class="sc-repair-note" id="scRepairNote" role="status"></div>
+          </div>
+        </div>
+
+        <div class="sc-pane sc-pane-counterfoil" id="audit-ledger" aria-live="polite">
+          <div class="sc-pane-head">
+            <span class="sc-pane-label">02 · Clearing Counterfoil &amp; 7-Rule Audit</span>
+            <span class="sc-pane-label" id="scErrSummary" style="color:var(--sc-muted);">RUNNING LOCAL CHECK...</span>
+          </div>
+          <div class="sc-seal-banner">
+            <svg class="sc-seal-svg" id="scSealSvg" viewBox="0 0 140 140" aria-hidden="true">
+              <defs>
+                <radialGradient id="scBrassFace" cx="30%" cy="25%" r="74%">
+                  <stop offset="0%" stop-color="#FFF5C8"/>
+                  <stop offset="44%" stop-color="#C9A227"/>
+                  <stop offset="84%" stop-color="#7A5B0E"/>
+                  <stop offset="100%" stop-color="#422F04"/>
+                </radialGradient>
+                <radialGradient id="scInnerWell" cx="65%" cy="72%" r="75%">
+                  <stop offset="0%" stop-color="#0E2740"/>
+                  <stop offset="100%" stop-color="#040D17"/>
+                </radialGradient>
+                <path id="scRimTop" d="M 24.5,70 A 45.5,45.5 0 0,1 115.5,70" />
+                <path id="scRimBot" d="M 22.5,70 A 47.5,47.5 0 0,0 117.5,70" />
+              </defs>
+              <circle cx="70" cy="70" r="66" fill="none" stroke="#E6C35A" stroke-width="4.5" stroke-dasharray="4.5 3"/>
+              <circle cx="70" cy="70" r="61" fill="url(#scBrassFace)" stroke="#FFF2BE" stroke-width="1.6"/>
+              <circle cx="70" cy="70" r="55" fill="#061524" stroke="#8C6B10" stroke-width="2"/>
+              <circle cx="70" cy="70" r="36" fill="url(#scInnerWell)" stroke="#E6C35A" stroke-width="2"/>
+              <circle cx="70" cy="70" r="32" fill="none" stroke="rgba(230,195,90,0.42)" stroke-width="1" stroke-dasharray="2 2"/>
+              <text fill="#F6DC88" font-family="Fira Code, monospace" font-size="7.6" font-weight="600" letter-spacing="0.7">
+                <textPath href="#scRimTop" startOffset="50%" text-anchor="middle">RAFFLES PLACE · SG</textPath>
+              </text>
+              <text fill="#C7D8E8" font-family="Fira Code, monospace" font-size="7.6" font-weight="600" letter-spacing="0.7">
+                <textPath href="#scRimBot" startOffset="50%" text-anchor="middle">INVOICENOW UBL</textPath>
+              </text>
+              <text id="scSealGlyph" x="70" y="77" text-anchor="middle" fill="#F87171" font-family="Fira Code, monospace" font-size="22" font-weight="700">HOLD</text>
+            </svg>
+            <div>
+              <h2 class="sc-verdict-title" id="scVerdictTitle">Local Pre-Flight Desk Ready</h2>
+              <p class="sc-verdict-sub" id="scVerdictSub">Evaluating payload against 7 core SG InvoiceNow rules locally in this browser tab.</p>
+            </div>
+          </div>
+          <ul class="sc-rule-list" id="scRuleList"></ul>
+          <div id="scLedgerExportWrap" hidden style="padding:0 14px 10px;">
+            <button class="sc-btn-brass" id="scLedgerExportBtn" type="button" style="width:100%;">Export Pre-Flight Draft XML</button>
+          </div>
+          <div class="sc-bis-ref" id="scBisRefBox" hidden style="margin:0 14px 10px;padding:8px 10px;background:#07192B;border:1px dashed var(--sc-border);border-radius:4px;font-family:var(--sc-mono);font-size:11px;color:var(--sc-muted);">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px;">
+              <span style="color:var(--sc-accent-hi);font-weight:700;">PRIMARY SG PINT-SG URN (LEGACY BIS 3.0 ALSO ACCEPTED)</span>
+              <button class="sc-btn-tab" id="scCopyUrnBtn" type="button" style="min-height:44px;padding:4px 10px;font-size:11px;">Copy URN</button>
+            </div>
+            <code id="scBisUrnCode" style="display:block;color:var(--sc-ink);white-space:normal;overflow-wrap:anywhere;word-break:break-word;line-height:1.4;padding:3px 0;font-size:11px;">urn:peppol:pint:billing-1@sg-1</code>
+          </div>
+          <div class="sc-counterfoil">
+            <span id="scFoilRef">COUNTERFOIL: INV-SG-2026-0842</span>
+            <span id="scFoilMode">IMPRESSION: HOLD · 0 BYTES UPLOADED</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="fee-schedule">
+        <div class="sc-section-bar">
+          <h2 class="sc-section-title">03 · Clearing Desk Fee Schedule</h2>
+          <span style="font-family:var(--sc-mono);font-size:11.5px;color:var(--sc-muted);">SGD APPROX. + USD BILLING · SG SMEs &amp; ACRA FIRMS</span>
+        </div>
+        <div class="sc-table-wrap">
+          <div class="sc-docket-bar-sub"><span>COUNTERFOIL SCHEDULE SC-SG-FEES</span><span>LOCAL BROWSER TAB · ZERO UPLOAD BOUNDARY</span></div>
+          <table class="sc-fee-table">
+            <thead>
+              <tr>
+                <th>Docket</th>
+                <th>Clearing Deliverable &amp; Data Boundary</th>
+                <th>Fee (SGD / USD)</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="sc-tier-col"><strong>SC-T0</strong></td>
+                <td>Unlimited <strong>browser-local (0 upload)</strong> 7-rule pre-flight desk + UBL 2.1 XML draft export once all 7 rules clear (request optional StraitsCert reference sheet covering IRAS rules in §04 below).</td>
+                <td class="sc-price-cell">S$0 (USD $0)</td>
+                <td class="sc-action-cell"><a class="sc-tier-link-btn" href="#clearing-inspector" style="text-decoration:none;width:100%;display:inline-flex;justify-content:center;align-items:center;">Open Clearing Desk ↑</a></td>
+              </tr>
+              <tr>
+                <td class="sc-tier-col"><strong>SC-T1</strong></td>
+                <td><strong>SG InvoiceNow &amp; GST 9% Bulk Pre-Flight Pack</strong> — offline Python/Excel batch UEN &amp; Peppol cleaner + Xero/ERP mapping SOP.</td>
+                <td class="sc-price-cell">~S$12 (USD $9 once)</td>
+                <td class="sc-action-cell"><a class="sc-buy-link" href="https://buy.polar.sh/polar_cl_hB0EOhqwm7Ln0YlLHLwdrK0r9t0wLYsPH2jLS4HjeTE" target="_blank" rel="noopener" style="width:100%;display:inline-flex;justify-content:center;align-items:center;">Unlock USD $9 Pack</a></td>
+              </tr>
+              <tr>
+                <td class="sc-tier-col"><strong>SC-T2</strong></td>
+                <td>14-Day Read-Only InvoiceNow &amp; AP Reconciliation Pilot running inside your own Singapore cloud/VPC with zero write credentials.</td>
+                <td class="sc-price-cell">~S$2,010 (USD $1,500 once)</td>
+                <td class="sc-action-cell"><button class="sc-tier-link-btn" data-sc-tier="tier2_pilot_1500" type="button" style="width:100%;">Scope USD $1,500 Pilot</button><div style="font-family:var(--sc-mono);font-size:10px;color:var(--sc-muted);margin-top:4px;">Pre-selects §04 inquiry form ($0 today; email reply)</div></td>
+              </tr>
+              <tr>
+                <td class="sc-tier-col"><strong>SC-T3</strong></td>
+                <td>Monthly SG InvoiceNow Maintenance Retainer: quarterly IRAS GST/PINT-SG rule updates applied, a named reviewer, and 1-business-day exception turnaround inside your VPC.</td>
+                <td class="sc-price-cell">~S$3,200/mo (USD $2,400/mo)</td>
+                <td class="sc-action-cell"><button class="sc-tier-link-btn" data-sc-tier="tier3_retainer" type="button" style="width:100%;">Scope Monthly Retainer</button><div style="font-family:var(--sc-mono);font-size:10px;color:var(--sc-muted);margin-top:4px;">Pre-selects §04 inquiry form ($0 today; email reply)</div></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="sc-bottom-grid" id="iras-dispatch">
+        <div class="sc-panel-box">
+          <div class="sc-panel-head-row">
+            <h3 class="sc-panel-heading">04 · Reference Sheet &amp; Pilot Desk</h3>
+            <span class="sc-panel-code">DOCKET §04</span>
+          </div>
+          <p style="margin:0;color:var(--sc-muted);font-size:13.5px;">Request the optional 1-page StraitsCert reference sheet covering IRAS <code>0195:SGUEN</code> &amp; GST rules, or scope a private-VPC shadow pilot for your SG accounting team.</p>
+          <ul class="sc-sheet-bullets">
+            <li><code>0195:SGUEN</code> supplier &amp; buyer Peppol ID syntax</li>
+            <li>PINT-SG (<code>urn:peppol:pint:billing-1@sg-1</code>) &amp; legacy BIS 3.0 URN</li>
+            <li>IRAS GST codes (<code>SR/ZR/OS/ES/NG</code>) &amp; 7%/8%/9% effective rates</li>
+          </ul>
+          <form class="sc-form-stack" id="scLeadForm">
+            <select class="sc-select" id="scTierSelect" aria-label="Select service inquiry tier">
+              <option value="tier0_iras_sheet">SC-T0 · StraitsCert Ref Sheet — IRAS Rules (S$0)</option>
+              <option value="tier2_pilot_1500">SC-T2 · 14-Day Pilot (USD $1,500)</option>
+              <option value="tier3_retainer">SC-T3 · Retainer (USD $2,400/mo)</option>
+            </select>
+            <div id="scTierCaption" style="font-family:var(--sc-mono);font-size:11.5px;color:var(--sc-accent-hi);line-height:1.4;">Selected: SC-T0 · Free StraitsCert Reference Sheet covering IRAS 0195:SGUEN &amp; GST rules (S$0 / USD $0)</div>
+            <label for="scLeadEmail" style="font-family:var(--sc-mono);font-size:11.5px;font-weight:700;color:var(--sc-accent-hi);letter-spacing:0.04em;margin-bottom:-4px;">Work Email</label>
+            <input class="sc-email-input" id="scLeadEmail" type="email" placeholder="ap@example.com" required />
+            <button class="sc-btn-brass" id="scLeadBtn" type="submit">Request Free Reference Sheet</button>
+            <div class="sc-email-status" id="scLeadStatus" role="status"></div>
+            <p style="margin:2px 0 0;font-family:var(--sc-mono);font-size:11px;color:var(--sc-muted);">Privacy boundary: invoice payloads &amp; UBL XML stay strictly in this browser tab. Submitting this form sends only your work email and selected inquiry tier to our server.</p>
+          </form>
+        </div>
+
+        <div class="sc-panel-box" id="ubl-preview">
+          <div class="sc-panel-head-row">
+            <h3 class="sc-panel-heading">05 · Live UBL 2.1 XML Draft</h3>
+            <span class="sc-panel-code">DOCKET §05</span>
+          </div>
+          <p style="margin:0;color:var(--sc-muted);font-size:13.5px;" id="scXmlNote">Locked until all 7 clearing rules pass above (export unlocks in §01). Includes <code>cac:InvoiceLine</code>, <code>cac:PostalAddress</code> (SG), <code>cac:PartyTaxScheme</code>, and <code>cbc:BuyerReference</code>.</p>
+          <pre class="sc-xml-pre sc-xml-pre-locked" id="scXmlPre"></pre>
+          <div class="sc-xml-lock-bar" id="scXmlLockBar">EXPORT LOCKED · Clear outstanding rules in §02 to unlock UBL 2.1 XML draft download in §01.</div>
+          <a class="sc-btn-outline" id="scJumpExportLink" href="#clearing-inspector" style="margin-top:10px;width:100%;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;">Return to §01 Export Control ↑</a>
+        </div>
+      </section>
+
+      <footer class="sc-footer">
+        <span>STRAITSCERT · Independent SG InvoiceNow Pre-Flight Tool · Not affiliated with IRAS or IMDA · Not tax or legal advice.</span>
+        <span>Privacy: invoice XML/JSON stays strictly in this browser tab (only §04 inquiry emails are transmitted) · Contact: <a href="#iras-dispatch">§04 StraitsCert Clearing Desk</a></span>
+      </footer>
+    </main>
+  </div>
 
   <script>
     (function () {
-      const $ = id => document.getElementById(id);
-      const UEN_RE = /^(\d{8}[A-Z]|\d{9}[A-Z]|[TSR]\d{2}[A-Z]{2}\d{4}[A-Z])$/i;
-      const GST_CODES = new Set(["SR","ZR","ES","OS","NG","TX"]);
-      const BROKEN = "invoice_no,supplier_uen,buyer_uen,peppol_id,currency,gst_code,gst_rate,subtotal,gst_amount,total,country\nSG-INV-101,12345,202012345K,SGUEN201912345K,SGD,SR,8,1000.00,80.00,1080.00,SG";
-      const CLEAN = "invoice_no,supplier_uen,buyer_uen,peppol_id,currency,gst_code,gst_rate,subtotal,gst_amount,total,country\nSG-INV-205,201912345K,202054321M,0195:SGUEN201912345K,SGD,SR,9,1000.00,90.00,1090.00,SG";
-
-      function parseCsv(txt) {
-        const lines = (txt || "").trim().split(/\r?\n/).filter(Boolean);
-        if (lines.length < 2) return [];
-        const h = lines[0].split(",").map(x => x.trim().toLowerCase());
-        return lines.slice(1).map(l => {
-          const c = l.split(","), o = {};
-          h.forEach((k, i) => o[k] = (c[i] || "").trim());
-          return o;
-        });
-      }
-
-      function validate() {
-        const rows = parseCsv($("sgRaw").value);
-        let errs = 0, clean = 0, html = "";
-        rows.forEach((r, idx) => {
-          const e = [];
-          if (!UEN_RE.test(r.supplier_uen || "")) e.push(`<code>SG-UEN-01</code> Invalid ACRA supplier_uen '${r.supplier_uen}'.`);
-          if (r.buyer_uen && !UEN_RE.test(r.buyer_uen)) e.push(`<code>SG-UEN-02</code> Invalid ACRA buyer_uen '${r.buyer_uen}'.`);
-          if (!(r.peppol_id || "").toUpperCase().startsWith("0195:SGUEN")) e.push(`<code>SG-PEPPOL-01</code> Peppol ID '${r.peppol_id}' must start with <code>0195:SGUEN</code>.`);
-          const gc = (r.gst_code || "SR").toUpperCase();
-          if (!GST_CODES.has(gc)) e.push(`<code>IRAS-GST-01</code> Invalid GST code '${gc}'.`);
-          const sub = parseFloat(r.subtotal), rate = parseFloat(r.gst_rate || "0"), gst = parseFloat(r.gst_amount || "0"), tot = parseFloat(r.total);
-          if (gc === "SR" && Math.abs(rate - 9) > 0.01) e.push(`<code>IRAS-GST-02</code> Standard-rated SG GST (SR) must be <strong>9%</strong> in 2026 (found ${rate}%).`);
-          const exp = Math.round(sub * (rate / 100) * 100) / 100;
-          if (Math.abs(gst - exp) > 0.02) e.push(`<code>IRAS-GST-03</code> GST mismatch: expected S$${exp.toFixed(2)}, got S$${gst.toFixed(2)}.`);
-          if (Math.abs((sub + gst) - tot) > 0.02) e.push(`<code>PEPPOL-03</code> Total mismatch: ${sub.toFixed(2)} + ${gst.toFixed(2)} != ${tot.toFixed(2)}.`);
-          if (e.length) { errs += e.length; html += e.map(m => `<div class="issue"><strong>Row ${idx + 1}:</strong> ${m}</div>`).join(""); }
-          else { clean++; }
-        });
-        $("sgRows").textContent = String(rows.length);
-        $("sgErr").textContent = String(errs);
-        $("sgOk").textContent = String(clean);
-        $("sgIssues").innerHTML = html || '<div class="issue ok"><strong>PASS — 0 Singapore InvoiceNow / GST 9% Rejections!</strong></div>';
-        if (window.MutafyTrack) window.MutafyTrack("calc", "invoicenow_sg_validate", `rows=${rows.length},err=${errs}`);
-      }
-
-      $("btnSgBroken").addEventListener("click", () => { $("sgRaw").value = BROKEN; validate(); });
-      $("btnSgClean").addEventListener("click", () => { $("sgRaw").value = CLEAN; validate(); });
-      $("btnSgRun").addEventListener("click", validate);
-      $("btnSgFix").addEventListener("click", () => {
-        const rows = parseCsv($("sgRaw").value);
-        if (!rows.length) return;
-        const h = Object.keys(rows[0]);
-        const fixed = rows.map(r => {
-          const x = Object.assign({}, r);
-          x.supplier_uen = (x.supplier_uen || "").toUpperCase();
-          x.buyer_uen = (x.buyer_uen || "").toUpperCase();
-          if (x.peppol_id && !x.peppol_id.toUpperCase().startsWith("0195:SGUEN")) x.peppol_id = "0195:SGUEN" + x.supplier_uen;
-          if ((x.gst_code || "").toUpperCase() === "SR") x.gst_rate = "9";
-          const sub = parseFloat(x.subtotal) || 0, rate = parseFloat(x.gst_rate) || 0;
-          const g = Math.round(sub * (rate / 100) * 100) / 100;
-          x.gst_amount = g.toFixed(2);
-          x.total = (sub + g).toFixed(2);
-          return x;
-        });
-        const csv = [h.join(","), ...fixed.map(r => h.map(k => r[k]).join(","))].join("\n");
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(new Blob([csv], {type: "text/csv"}));
-        a.download = "sg-invoicenow-cleaned.csv";
-        a.click();
+      const GATEWAY = 'https://metrics.mutafy.com';
+      const EXACT_SG_PINT_ID = "urn:peppol:pint:billing-1@sg-1";
+      const LEGACY_SG_BIS_ID = "urn:cen.eu:en16931:2017#conformant#urn:fdc:peppol.eu:2017:poacc:billing:international:sg:3.0";
+      const EXACT_SG_BIS_ID = EXACT_SG_PINT_ID;
+      const ACCEPTED_SG_URNS = new Set([EXACT_SG_PINT_ID, LEGACY_SG_BIS_ID]);
+      const BROKEN_SAMPLE = {
+        invoice_number: "INV-SG-2026-0842",
+        issue_date: "2026-12-21",
+        buyer_reference: "PO-SG-4410",
+        supplier_name: "Straits Precision Pte Ltd",
+        supplier_uen: "201912345K",
+        supplier_gst_reg: "M90312345K",
+        supplier_postal: "048619",
+        peppol_id: "201912345K",
+        buyer_name: "Harbour Logistics Pte Ltd",
+        buyer_postal: "608526",
+        buyer_peppol_id: "0195:SGUEN202198765M",
+        customization_id: "urn:cen.eu:en16931:2017",
+        currency: "SGD",
+        gst_category: "SR",
+        lines: [
+          { id: "1", description: "CNC Aluminium Bracket Assembly", quantity: 10, unit_code: "EA", unit_price: 245.00 }
+        ],
+        subtotal: 2450.00,
+        gst_rate: 0.08,
+        gst_amount: 196.00,
+        total: 2646.00
+      };
+      const CLEAN_SAMPLE = Object.assign({}, BROKEN_SAMPLE, {
+        peppol_id: "0195:SGUEN201912345K",
+        customization_id: EXACT_SG_BIS_ID,
+        gst_rate: 0.09,
+        gst_amount: 220.50,
+        total: 2670.50
       });
-      $("sgLeadForm").addEventListener("submit", e => {
+      const SKELETON_XML_HINT = [
+        '<!-- LOCKED — Pass all 7 rules to unlock -->',
+        '<Invoice xmlns="...ubl:schema:xsd:Invoice-2">',
+        '  <cbc:CustomizationID>urn:peppol:pint:billing-1@sg-1</cbc:CustomizationID>',
+        '  <cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID>',
+        '  <cbc:BuyerReference>PO-SG-4410</cbc:BuyerReference>',
+        '  <cac:AccountingSupplierParty>0195:SGUEN</cac:AccountingSupplierParty>',
+        '  <cac:AccountingCustomerParty>0195:SGUEN</cac:AccountingCustomerParty>',
+        '  <cac:TaxTotal>IRAS GST 9% SR / SGD</cac:TaxTotal>',
+        '  <cac:InvoiceLine>ID, Qty, Unit, Amt</cac:InvoiceLine>',
+        '</Invoice>'
+      ].join('\n');
+
+      const VALID_GST_CATS = new Set(["SR", "ZR", "OS", "ES", "NG"]);
+      const UEN_RE = /^([0-9]{8,9}[A-Z]|[TSR][0-9]{2}[A-Z]{2}[0-9]{4}[A-Z])$/;
+      const PEPPOL_RE = /^0195:SGUEN([0-9]{8,9}[A-Z]|[TSR][0-9]{2}[A-Z]{2}[0-9]{4}[A-Z])$/;
+
+      const editor = document.getElementById('scPayload');
+      const ruleList = document.getElementById('scRuleList');
+      const errSummary = document.getElementById('scErrSummary');
+      const mobSummary = document.getElementById('scMobSummary');
+      const miniSeal = document.getElementById('scMiniSeal');
+      const verdictTitle = document.getElementById('scVerdictTitle');
+      const verdictSub = document.getElementById('scVerdictSub');
+      const sealGlyph = document.getElementById('scSealGlyph');
+      const sealSvg = document.getElementById('scSealSvg');
+      const downloadXmlBtn = document.getElementById('scDownloadXmlBtn');
+      const downloadXmlBtn2 = document.getElementById('scDownloadXmlBtn2');
+      const ledgerExportWrap = document.getElementById('scLedgerExportWrap');
+      const ledgerExportBtn = document.getElementById('scLedgerExportBtn');
+      const railTallyVal = document.getElementById('scRailTallyVal');
+      const railDocketRef = document.getElementById('scRailDocketRef');
+      const mobStepLabel = document.getElementById('scMobStepLabel');
+      const repairNote = document.getElementById('scRepairNote');
+      const foilRef = document.getElementById('scFoilRef');
+      const foilMode = document.getElementById('scFoilMode');
+      const xmlPre = document.getElementById('scXmlPre');
+      const xmlNote = document.getElementById('scXmlNote');
+      const xmlLockBar = document.getElementById('scXmlLockBar');
+      const led02 = document.getElementById('scLed02');
+      const led05 = document.getElementById('scLed05');
+      const wrapBtn = document.getElementById('scWrapToggle');
+      const payloadModeBadge = document.getElementById('scPayloadModeBadge');
+      const clearPasteBtn = document.getElementById('scClearPasteBtn');
+      let payloadSourceMode = 'sample_broken';
+
+      function syncPayloadModeBadge() {
+        const bBtn = document.getElementById('scLoadBroken');
+        const cBtn = document.getElementById('scLoadClean');
+        if (bBtn) {
+          const on = payloadSourceMode === 'sample_broken';
+          bBtn.classList.toggle('sc-seg-btn-on', on);
+          bBtn.setAttribute('aria-pressed', String(on));
+        }
+        if (cBtn) {
+          const on = payloadSourceMode === 'sample_clean';
+          cBtn.classList.toggle('sc-seg-btn-on', on);
+          cBtn.setAttribute('aria-pressed', String(on));
+        }
+        if (!payloadModeBadge) return;
+        if (payloadSourceMode === 'sample_broken') {
+          payloadModeBadge.textContent = 'SAMPLE · BOUNCED DEMO';
+          payloadModeBadge.className = 'sc-mode-badge';
+        } else if (payloadSourceMode === 'sample_clean') {
+          payloadModeBadge.textContent = 'SAMPLE · CLEAN 9%';
+          payloadModeBadge.className = 'sc-mode-badge';
+        } else if (payloadSourceMode === 'sample_edited') {
+          payloadModeBadge.textContent = 'EDITED SAMPLE';
+          payloadModeBadge.className = 'sc-mode-badge';
+        } else {
+          payloadModeBadge.textContent = 'YOUR INVOICE';
+          payloadModeBadge.className = 'sc-mode-badge sc-mode-badge-custom';
+        }
+      }
+
+      let lastXml = '';
+
+      const MAX_SAFE_NUM = 1e12;
+      function isFiniteNum(v) { return typeof v === 'number' && Number.isFinite(v); }
+      function isSafeNum(v) { return isFiniteNum(v) && Math.abs(v) <= MAX_SAFE_NUM; }
+      function toCentsBigInt(v) {
+        if (!isSafeNum(v)) return null;
+        const sc = decimalToScaled(v);
+        if (!sc || sc.scale > 2) return null;
+        return sc.num * (10n ** BigInt(2 - sc.scale));
+      }
+      function isExactCent(v) { return toCentsBigInt(v) !== null; }
+      function sameCents(a, b) {
+        const ca = toCentsBigInt(a);
+        const cb = toCentsBigInt(b);
+        return ca !== null && cb !== null && ca === cb;
+      }
+      function calcGstHalfUp(subtotal, rate) {
+        const subCents = toCentsBigInt(subtotal);
+        if (subCents === null || !isSafeNum(rate)) return NaN;
+        const rateBps = BigInt(Math.round(rate * 10000));
+        const num = subCents * rateBps;
+        const absN = num < 0n ? -num : num;
+        const mag = (absN + 5000n) / 10000n;
+        const cents = num < 0n ? -mag : mag;
+        return Number(cents) / 100;
+      }
+      function hasIllegalXmlChars(s) {
+        if (typeof s !== 'string') return false;
+        return /[\u0000-\u0008\u000B\u000C\u000E-\u001F\uFFFE\uFFFF]/.test(s);
+      }
+      function decimalToScaled(val) {
+        if (!isSafeNum(val)) return null;
+        const s = String(val).trim().toLowerCase();
+        const m = /^(-?)(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/.exec(s);
+        if (!m) return null;
+        const neg = m[1] === '-';
+        const rawDigits = (m[2] || '0') + (m[3] || '');
+        const fracLen = (m[3] || '').length;
+        const exp = m[4] ? Number(m[4]) : 0;
+        let digits = BigInt(rawDigits);
+        let scale = fracLen - exp;
+        if (scale < 0) {
+          digits *= (10n ** BigInt(-scale));
+          scale = 0;
+        }
+        return { num: neg ? -digits : digits, scale };
+      }
+      function fmtPlainDecimal(n, minDec) {
+        if (!isSafeNum(n)) return minDec ? ('0.' + '0'.repeat(minDec)) : '0';
+        const sc = decimalToScaled(n);
+        if (!sc) return '0.00';
+        const neg = sc.num < 0n;
+        const absStr = (neg ? -sc.num : sc.num).toString();
+        let iPart, fPart;
+        if (sc.scale === 0) {
+          iPart = absStr;
+          fPart = '';
+        } else if (absStr.length <= sc.scale) {
+          iPart = '0';
+          fPart = '0'.repeat(sc.scale - absStr.length) + absStr;
+        } else {
+          iPart = absStr.slice(0, absStr.length - sc.scale);
+          fPart = absStr.slice(absStr.length - sc.scale);
+        }
+        fPart = fPart.replace(/0+$/, '');
+        if (minDec && fPart.length < minDec) fPart = fPart.padEnd(minDec, '0');
+        return (neg ? '-' : '') + iPart + (fPart ? '.' + fPart : '');
+      }
+      function fmtUnitPrice(p) { return fmtPlainDecimal(p, 2); }
+      function calcLineAmtHalfUp(qty, unitPrice) {
+        const a = decimalToScaled(qty);
+        const b = decimalToScaled(unitPrice);
+        if (!a || !b) return NaN;
+        const prod = a.num * b.num;
+        const totalScale = a.scale + b.scale;
+        let cents;
+        if (totalScale <= 2) {
+          const factor = 10n ** BigInt(2 - totalScale);
+          cents = prod * factor;
+        } else {
+          const div = 10n ** BigInt(totalScale - 2);
+          const half = div / 2n;
+          const absP = prod < 0n ? -prod : prod;
+          const mag = (absP + half) / div;
+          cents = prod < 0n ? -mag : mag;
+        }
+        const out = Number(cents) / 100;
+        return isSafeNum(out) ? out : NaN;
+      }
+      function xmlEsc(s) {
+        return String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+      }
+      function isValidIsoDate(str) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        const [y, m, d] = str.split('-').map(Number);
+        const dt = new Date(Date.UTC(y, m - 1, d));
+        return dt.getUTCFullYear() === y && (dt.getUTCMonth() + 1) === m && dt.getUTCDate() === d;
+      }
+      function expectedSrRate(issueDate) {
+        if (!isValidIsoDate(issueDate)) return null;
+        if (issueDate >= '2024-01-01') return 0.09;
+        if (issueDate >= '2023-01-01') return 0.08;
+        return 0.07;
+      }
+
+      const XML_TAG_MAP = {
+        invoice_number: 'ID',
+        buyer_reference: 'BuyerReference',
+        supplier_gst_reg: 'CompanyID',
+        supplier_postal: 'PostalZone',
+        buyer_postal: 'PostalZone',
+        supplier_uen: 'CompanyID',
+        peppol_id: 'EndpointID',
+        buyer_peppol_id: 'EndpointID',
+        issue_date: 'IssueDate',
+        gst_category: 'TaxCategory',
+        gst_rate: 'Percent',
+        gst_amount: 'TaxAmount',
+        line_tax: 'ClassifiedTaxCategory',
+        line_amount: 'LineExtensionAmount',
+        customization_id: 'CustomizationID',
+        profile_id: 'ProfileID',
+        supplier_name: 'RegistrationName',
+        buyer_name: 'RegistrationName',
+        lines: 'InvoiceLine',
+        currency: 'DocumentCurrencyCode',
+        tax_inclusive_amount: 'TaxInclusiveAmount',
+        payable_amount: 'PayableAmount',
+        total: 'PayableAmount'
+      };
+
+      function fmtSgd(n) {
+        return 'S$' + Number(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      }
+      function parseXmlElementRanges(raw) {
+        const nodes = [];
+        const stack = [];
+        const len = raw.length;
+        let i = 0;
+        while (i < len) {
+          const lt = raw.indexOf('<', i);
+          if (lt < 0) break;
+          if (raw.startsWith('<!--', lt)) {
+            const end = raw.indexOf('-->', lt + 4);
+            i = end < 0 ? len : end + 3;
+            continue;
+          }
+          if (raw.startsWith('<![CDATA[', lt)) {
+            const end = raw.indexOf(']]>', lt + 9);
+            i = end < 0 ? len : end + 3;
+            continue;
+          }
+          if (raw.startsWith('<?', lt)) {
+            const end = raw.indexOf('?>', lt + 2);
+            i = end < 0 ? len : end + 2;
+            continue;
+          }
+          if (raw.startsWith('<!', lt)) {
+            const end = raw.indexOf('>', lt + 2);
+            i = end < 0 ? len : end + 1;
+            continue;
+          }
+          // Find tag end respecting quoted attribute values
+          let gt = lt + 1;
+          let quote = '';
+          while (gt < len) {
+            const ch = raw[gt];
+            if (quote) {
+              if (ch === quote) quote = '';
+            } else if (ch === '"' || ch === "'") {
+              quote = ch;
+            } else if (ch === '>') {
+              break;
+            }
+            gt++;
+          }
+          if (gt >= len) break;
+          const inside = raw.slice(lt + 1, gt);
+          if (inside.startsWith('/')) {
+            const closeName = inside.slice(1).trim();
+            for (let s = stack.length - 1; s >= 0; s--) {
+              if (stack[s].qname === closeName) {
+                const popped = stack[s];
+                popped.closeStart = lt;
+                popped.end = gt + 1;
+                stack.length = s;
+                break;
+              }
+            }
+            i = gt + 1;
+            continue;
+          }
+          const selfClosing = inside.endsWith('/');
+          const clean = (selfClosing ? inside.slice(0, -1) : inside).trim();
+          const spIdx = clean.search(/[\s]/);
+          const qname = spIdx < 0 ? clean : clean.slice(0, spIdx);
+          const attrStr = spIdx < 0 ? '' : clean.slice(spIdx);
+          const parent = stack.length ? stack[stack.length - 1] : null;
+          const nsMap = Object.assign({}, parent ? parent.nsMap : {});
+          const attrs = [];
+          const attrRe = /([A-Za-z_][\w:.-]*)\s*=\s*(?:"([^"]*)"|'([^']*)')/g;
+          let am;
+          while ((am = attrRe.exec(attrStr)) !== null) {
+            const k = am[1];
+            const v = am[2] !== undefined ? am[2] : am[3];
+            const attrStart = lt + 1 + (spIdx < 0 ? 0 : spIdx) + am.index;
+            attrs.push({ name: k, value: v, start: attrStart, end: attrStart + am[0].length });
+            if (k === 'xmlns') nsMap[''] = v;
+            else if (k.startsWith('xmlns:')) nsMap[k.slice(6)] = v;
+          }
+          const colonPos = qname.indexOf(':');
+          const prefix = colonPos >= 0 ? qname.slice(0, colonPos) : '';
+          const local = colonPos >= 0 ? qname.slice(colonPos + 1) : qname;
+          const ns = nsMap[prefix] || '';
+          const node = {
+            qname, local, ns, nsMap, attrs,
+            start: lt, openEnd: gt + 1,
+            closeStart: selfClosing ? gt + 1 : lt,
+            end: gt + 1,
+            children: []
+          };
+          if (parent) parent.children.push(node);
+          else nodes.push(node);
+          if (!selfClosing) stack.push(node);
+          i = gt + 1;
+        }
+        return nodes;
+      }
+
+      function findRangeChild(parent, ns, local) {
+        if (!parent) return null;
+        return parent.children.find(c => c.ns === ns && c.local === local) || null;
+      }
+      function findRangeChildren(parent, ns, local) {
+        if (!parent) return [];
+        return parent.children.filter(c => c.ns === ns && c.local === local);
+      }
+      function scrollEditorToOffset(charOffset) {
+        const raw = editor.value || '';
+        const cs = window.getComputedStyle(editor);
+        const mirror = document.createElement('div');
+        mirror.style.position = 'fixed';
+        mirror.style.top = '-9999px';
+        mirror.style.left = '-9999px';
+        mirror.style.visibility = 'hidden';
+        mirror.style.boxSizing = 'border-box';
+        mirror.style.width = editor.clientWidth + 'px';
+        mirror.style.font = cs.font;
+        mirror.style.fontSize = cs.fontSize;
+        mirror.style.lineHeight = cs.lineHeight;
+        mirror.style.letterSpacing = cs.letterSpacing;
+        mirror.style.padding = cs.padding;
+        mirror.style.border = '0';
+        mirror.style.whiteSpace = cs.whiteSpace;
+        mirror.style.wordBreak = cs.wordBreak;
+        mirror.style.overflowWrap = cs.overflowWrap;
+        mirror.textContent = raw.slice(0, Math.max(0, charOffset));
+        const mark = document.createElement('span');
+        mark.textContent = '\u200b';
+        mirror.appendChild(mark);
+        document.body.appendChild(mirror);
+        const targetY = mark.offsetTop;
+        document.body.removeChild(mirror);
+        editor.scrollTop = Math.max(0, targetY - Math.round(editor.clientHeight * 0.35));
+      }
+      function selectXmlNodeValue(raw, node, msg) {
+        editor.focus();
+        const textSlice = raw.slice(node.openEnd, node.closeStart);
+        let selPos = node.start;
+        if (node.closeStart > node.openEnd && textSlice.length > 0) {
+          editor.setSelectionRange(node.openEnd, node.closeStart);
+          selPos = node.openEnd;
+        } else {
+          editor.setSelectionRange(node.start, node.end);
+        }
+        scrollEditorToOffset(selPos);
+        repairNote.textContent = msg;
+      }
+
+      function focusField(key, lineIdx, lineField, hintMsg) {
+        const raw = editor.value || '';
+        const isXml = raw.trim().startsWith('<');
+        if (isXml) {
+          const roots = parseXmlElementRanges(raw);
+          const root = roots.find(r => r.ns === UBL_NS && r.local === 'Invoice') || null;
+          if (!root) {
+            editor.focus();
+            repairNote.textContent = 'Missing UBL 2.1 root element <Invoice xmlns="' + UBL_NS + '">.';
+            return;
+          }
+          const supParty = findRangeChild(findRangeChild(root, CAC_NS, 'AccountingSupplierParty'), CAC_NS, 'Party');
+          const buyParty = findRangeChild(findRangeChild(root, CAC_NS, 'AccountingCustomerParty'), CAC_NS, 'Party');
+          const taxTotal = findRangeChild(root, CAC_NS, 'TaxTotal');
+          const taxSub = findRangeChild(taxTotal, CAC_NS, 'TaxSubtotal');
+          const taxCat = findRangeChild(taxSub, CAC_NS, 'TaxCategory');
+          const mon = findRangeChild(root, CAC_NS, 'LegalMonetaryTotal');
+          const lineNodes = findRangeChildren(root, CAC_NS, 'InvoiceLine');
+
+          if (key === 'bad_currency_attr') {
+            const amountNodes = [
+              findRangeChild(taxTotal, CBC_NS, 'TaxAmount'),
+              findRangeChild(taxSub, CBC_NS, 'TaxableAmount'),
+              findRangeChild(taxSub, CBC_NS, 'TaxAmount'),
+              findRangeChild(mon, CBC_NS, 'LineExtensionAmount'),
+              findRangeChild(mon, CBC_NS, 'TaxExclusiveAmount'),
+              findRangeChild(mon, CBC_NS, 'TaxInclusiveAmount'),
+              findRangeChild(mon, CBC_NS, 'PayableAmount'),
+              ...lineNodes.map(ln => findRangeChild(ln, CBC_NS, 'LineExtensionAmount')),
+              ...lineNodes.map(ln => findRangeChild(findRangeChild(ln, CAC_NS, 'Price'), CBC_NS, 'PriceAmount'))
+            ].filter(Boolean);
+            for (const an of amountNodes) {
+              const ca = an.attrs.find(a => a.name === 'currencyID');
+              if (!ca) {
+                editor.focus();
+                editor.setSelectionRange(an.start, an.openEnd);
+                repairNote.textContent = `Missing currencyID="SGD" attribute on <${an.qname}> — add currencyID="SGD".`;
+                return;
+              }
+              if (ca.value.trim() !== 'SGD') {
+                editor.focus();
+                editor.setSelectionRange(ca.start, ca.end);
+                repairNote.textContent = `Highlighted mismatched currencyID="${ca.value}" on <${an.qname}> (expected currencyID="SGD").`;
+                return;
+              }
+            }
+          }
+
+          if (key === 'peppol_id' || key === 'buyer_peppol_id') {
+            const isSup = key === 'peppol_id';
+            const partyNode = isSup ? supParty : buyParty;
+            const partyLbl = isSup ? '<cac:AccountingSupplierParty>/<cac:Party>' : '<cac:AccountingCustomerParty>/<cac:Party>';
+            const ep = findRangeChild(partyNode, CBC_NS, 'EndpointID');
+            if (!ep) {
+              editor.focus();
+              repairNote.textContent = `Missing <cbc:EndpointID schemeID="0195">SGUEN...</cbc:EndpointID> directly inside ${partyLbl} — insert it manually (Auto-Repair updates existing elements only).`;
+              return;
+            }
+            const sch = ep.attrs.find(a => a.name === 'schemeID');
+            if (!sch || sch.value.trim() !== '0195') {
+              editor.focus();
+              if (sch) {
+                editor.setSelectionRange(sch.start, sch.end);
+                repairNote.textContent = `Highlighted wrong schemeID="${sch.value}" on <${ep.qname}> inside ${partyLbl} (expected schemeID="0195").`;
+              } else {
+                editor.setSelectionRange(ep.start, ep.openEnd);
+                repairNote.textContent = `Missing schemeID="0195" attribute on <${ep.qname}> inside ${partyLbl}.`;
+              }
+              return;
+            }
+            selectXmlNodeValue(raw, ep, `Highlighted <${ep.qname}> inside ${partyLbl}.`);
+            return;
+          }
+
+          if (key === 'line_tax' || key === 'line_amount' || key === 'lines') {
+            const idx = (typeof lineIdx === 'number' && lineIdx >= 0 && lineIdx < lineNodes.length) ? lineIdx : 0;
+            const ln = lineNodes[idx];
+            if (!ln) {
+              editor.focus();
+              repairNote.textContent = 'Missing <cac:InvoiceLine> directly inside <Invoice> — add at least one invoice line.';
+              return;
+            }
+            if (key === 'line_tax') {
+              const lc = findRangeChild(findRangeChild(ln, CAC_NS, 'Item'), CAC_NS, 'ClassifiedTaxCategory');
+              if (lc) {
+                editor.focus();
+                editor.setSelectionRange(lc.start, lc.end);
+                repairNote.textContent = `Highlighted <${lc.qname}> inside <cac:InvoiceLine> #${idx + 1}.`;
+              } else {
+                editor.focus();
+                repairNote.textContent = `Missing <cac:ClassifiedTaxCategory> inside <cac:InvoiceLine> #${idx + 1}/<cac:Item>.`;
+              }
+              return;
+            }
+            if (key === 'line_amount') {
+              const la = findRangeChild(ln, CBC_NS, 'LineExtensionAmount');
+              if (la) selectXmlNodeValue(raw, la, `Highlighted <${la.qname}> inside <cac:InvoiceLine> #${idx + 1}.`);
+              else {
+                editor.focus();
+                repairNote.textContent = `Missing <cbc:LineExtensionAmount currencyID="SGD"> inside <cac:InvoiceLine> #${idx + 1}.`;
+              }
+              return;
+            }
+            const qNode = findRangeChild(ln, CBC_NS, 'InvoicedQuantity');
+            const pNode = findRangeChild(findRangeChild(ln, CAC_NS, 'Price'), CBC_NS, 'PriceAmount');
+            const strictNum = (n) => {
+              if (!n) return NaN;
+              const s = raw.slice(n.openEnd, n.closeStart).trim();
+              return /^-?\d+(\.\d+)?$/.test(s) ? Number(s) : NaN;
+            };
+            const qVal = strictNum(qNode);
+            const pVal = strictNum(pNode);
+            const qBad = !qNode || !isSafeNum(qVal) || qVal <= 0;
+            const pBad = !pNode || !isSafeNum(pVal) || pVal < 0;
+            const prodBad = !qBad && !pBad && !isSafeNum(calcLineAmtHalfUp(qVal, pVal));
+            const chosen = (qBad || (prodBad && qVal >= pVal)) ? (qNode || pNode) : (pNode || qNode);
+            if (chosen) selectXmlNodeValue(raw, chosen, `Highlighted <${chosen.qname}> inside <cac:InvoiceLine> #${idx + 1}.`);
+            else {
+              editor.focus();
+              editor.setSelectionRange(ln.start, ln.openEnd);
+              repairNote.textContent = `Missing <cbc:InvoicedQuantity> or <cac:Price>/<cbc:PriceAmount> inside <cac:InvoiceLine> #${idx + 1}.`;
+            }
+            return;
+          }
+
+          const exactTargets = {
+            customization_id: [findRangeChild(root, CBC_NS, 'CustomizationID'), `<cbc:CustomizationID>${EXACT_SG_BIS_ID}</cbc:CustomizationID> directly inside <Invoice>`],
+            profile_id: [findRangeChild(root, CBC_NS, 'ProfileID'), '<cbc:ProfileID>urn:peppol:bis:billing</cbc:ProfileID> directly after <cbc:CustomizationID> inside <Invoice>'],
+            invoice_number: [findRangeChild(root, CBC_NS, 'ID'), '<cbc:ID> directly inside <Invoice>'],
+            issue_date: [findRangeChild(root, CBC_NS, 'IssueDate'), '<cbc:IssueDate>YYYY-MM-DD</cbc:IssueDate> directly inside <Invoice>'],
+            currency: [findRangeChild(root, CBC_NS, 'DocumentCurrencyCode'), '<cbc:DocumentCurrencyCode>SGD</cbc:DocumentCurrencyCode> directly inside <Invoice>'],
+            buyer_reference: [findRangeChild(root, CBC_NS, 'BuyerReference'), '<cbc:BuyerReference> directly inside <Invoice>'],
+            supplier_name: [findRangeChild(findRangeChild(supParty, CAC_NS, 'PartyLegalEntity'), CBC_NS, 'RegistrationName'), '<cbc:RegistrationName> inside <cac:AccountingSupplierParty>/<cac:Party>/<cac:PartyLegalEntity>'],
+            supplier_uen: [findRangeChild(findRangeChild(supParty, CAC_NS, 'PartyLegalEntity'), CBC_NS, 'CompanyID'), '<cbc:CompanyID> inside <cac:AccountingSupplierParty>/<cac:Party>/<cac:PartyLegalEntity>'],
+            supplier_gst_reg: [findRangeChild(findRangeChild(supParty, CAC_NS, 'PartyTaxScheme'), CBC_NS, 'CompanyID'), '<cbc:CompanyID> inside <cac:AccountingSupplierParty>/<cac:Party>/<cac:PartyTaxScheme>'],
+            supplier_postal: [findRangeChild(findRangeChild(supParty, CAC_NS, 'PostalAddress'), CBC_NS, 'PostalZone'), '<cbc:PostalZone> inside <cac:AccountingSupplierParty>/<cac:Party>/<cac:PostalAddress>'],
+            buyer_name: [findRangeChild(findRangeChild(buyParty, CAC_NS, 'PartyLegalEntity'), CBC_NS, 'RegistrationName'), '<cbc:RegistrationName> inside <cac:AccountingCustomerParty>/<cac:Party>/<cac:PartyLegalEntity>'],
+            buyer_postal: [findRangeChild(findRangeChild(buyParty, CAC_NS, 'PostalAddress'), CBC_NS, 'PostalZone'), '<cbc:PostalZone> inside <cac:AccountingCustomerParty>/<cac:Party>/<cac:PostalAddress>'],
+            gst_category: [findRangeChild(taxCat, CBC_NS, 'ID'), '<cbc:ID> (SR/ZR/OS/ES/NG) inside <cac:TaxTotal>/<cac:TaxSubtotal>/<cac:TaxCategory>'],
+            gst_rate: [findRangeChild(taxCat, CBC_NS, 'Percent'), '<cbc:Percent> inside <cac:TaxTotal>/<cac:TaxSubtotal>/<cac:TaxCategory>'],
+            gst_amount: [findRangeChild(taxTotal, CBC_NS, 'TaxAmount'), '<cbc:TaxAmount currencyID="SGD"> inside <cac:TaxTotal>'],
+            sub_tax_amount: [findRangeChild(taxSub, CBC_NS, 'TaxAmount'), '<cbc:TaxAmount currencyID="SGD"> inside <cac:TaxTotal>/<cac:TaxSubtotal>'],
+            sub_taxable_amount: [findRangeChild(taxSub, CBC_NS, 'TaxableAmount'), '<cbc:TaxableAmount currencyID="SGD"> inside <cac:TaxTotal>/<cac:TaxSubtotal>'],
+            line_extension_total: [findRangeChild(mon, CBC_NS, 'LineExtensionAmount'), '<cbc:LineExtensionAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>'],
+            tax_exclusive_total: [findRangeChild(mon, CBC_NS, 'TaxExclusiveAmount'), '<cbc:TaxExclusiveAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>'],
+            subtotal: [findRangeChild(mon, CBC_NS, 'TaxExclusiveAmount') || findRangeChild(mon, CBC_NS, 'LineExtensionAmount'), '<cbc:TaxExclusiveAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>'],
+            tax_inclusive_amount: [findRangeChild(mon, CBC_NS, 'TaxInclusiveAmount'), '<cbc:TaxInclusiveAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>'],
+            payable_amount: [findRangeChild(mon, CBC_NS, 'PayableAmount'), '<cbc:PayableAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>'],
+            total: [findRangeChild(mon, CBC_NS, 'PayableAmount') || findRangeChild(mon, CBC_NS, 'TaxInclusiveAmount'), '<cbc:PayableAmount currencyID="SGD"> inside <cac:LegalMonetaryTotal>']
+          };
+          const found = exactTargets[key];
+          if (found && found[0]) {
+            selectXmlNodeValue(raw, found[0], `Highlighted <${found[0].qname}> (${found[1]}).`);
+          } else if (found) {
+            editor.focus();
+            repairNote.textContent = `Missing ${found[1]} — insert this element manually (Auto-Repair updates existing elements only).`;
+          } else {
+            editor.focus();
+            repairNote.textContent = `Missing required XML field for "${key}" — insert it in your UBL 2.1 XML.`;
+          }
+          return;
+        }
+        if (key === 'lines' && typeof lineIdx === 'number' && lineIdx >= 0) {
+          const linesArrPos = raw.search(/"lines"\s*:\s*\[/);
+          if (linesArrPos >= 0) {
+            const bracketPos = raw.indexOf('[', linesArrPos);
+            let depth = 0, inStr = false, esc = false, objCount = -1, objStart = -1, objEnd = -1;
+            for (let i = bracketPos + 1; i < raw.length; i++) {
+              const ch = raw[i];
+              if (inStr) {
+                if (esc) { esc = false; continue; }
+                if (ch === '\\') { esc = true; continue; }
+                if (ch === '"') inStr = false;
+                continue;
+              }
+              if (ch === '"') { inStr = true; continue; }
+              if (ch === '{') {
+                if (depth === 0) { objCount += 1; if (objCount === lineIdx) objStart = i; }
+                depth += 1;
+              } else if (ch === '}') {
+                depth -= 1;
+                if (depth === 0 && objCount === lineIdx) { objEnd = i + 1; break; }
+              } else if (ch === ']' && depth === 0) {
+                break;
+              }
+            }
+            if (objStart >= 0 && objEnd > objStart) {
+              const slice = raw.slice(objStart, objEnd);
+              let pickKey = lineField || 'quantity';
+              if (!lineField) {
+                try {
+                  const obj = JSON.parse(slice);
+                  if (obj && isSafeNum(obj.quantity) && obj.quantity > 0) {
+                    pickKey = !(isSafeNum(obj.unit_price) && obj.unit_price >= 0) ? 'unit_price' : 'description';
+                  }
+                } catch {}
+              }
+              const m = new RegExp('"' + pickKey + '"\\s*:\\s*([^,}\\r\\n]+)').exec(slice);
+              editor.focus();
+              if (m) {
+                const vStart = objStart + m.index + m[0].indexOf(m[1]);
+                editor.setSelectionRange(vStart, vStart + m[1].trim().length);
+                repairNote.textContent = `Selected "${pickKey}" on line #${lineIdx + 1} in the JSON editor.`;
+              } else {
+                editor.setSelectionRange(objStart, objEnd);
+                repairNote.textContent = `Highlighted line #${lineIdx + 1} in the JSON editor.`;
+              }
+              return;
+            }
+          }
+        }
+        // Depth-1 JSON scanner so top-level keys never collide with nested keys of the same name
+        let dDepth = 0, dInStr = false, dEsc = false, keyIdx = -1, colonIdx = -1;
+        for (let i = 0; i < raw.length; i++) {
+          const ch = raw[i];
+          if (dInStr) {
+            if (dEsc) { dEsc = false; continue; }
+            if (ch === '\\') { dEsc = true; continue; }
+            if (ch === '"') dInStr = false;
+            continue;
+          }
+          if (ch === '"') {
+            if (dDepth === 1) {
+              let j = i + 1, esc2 = false;
+              while (j < raw.length) {
+                if (esc2) { esc2 = false; j++; continue; }
+                if (raw[j] === '\\') { esc2 = true; j++; continue; }
+                if (raw[j] === '"') break;
+                j++;
+              }
+              let k = j + 1;
+              while (k < raw.length && /\s/.test(raw[k])) k++;
+              if (raw[k] === ':') {
+                let decoded = '';
+                try { decoded = JSON.parse(raw.slice(i, j + 1)); } catch {}
+                if (decoded === key) {
+                  keyIdx = i;
+                  colonIdx = k;
+                  break;
+                }
+              }
+              i = j;
+              continue;
+            }
+            dInStr = true;
+            continue;
+          }
+          if (ch === '{' || ch === '[') dDepth += 1;
+          else if (ch === '}' || ch === ']') dDepth -= 1;
+        }
+        if (keyIdx >= 0) {
+          editor.focus();
+          if (colonIdx >= 0) {
+            let vStart = colonIdx + 1;
+            while (vStart < raw.length && /\s/.test(raw[vStart])) vStart++;
+            let vEnd = vStart;
+            let isQuotedStr = false;
+            if (raw[vStart] === '"') {
+              isQuotedStr = true;
+              vEnd = vStart + 1;
+              while (vEnd < raw.length && raw[vEnd] !== '"') {
+                if (raw[vEnd] === '\\') vEnd += 2;
+                else vEnd++;
+              }
+              if (vEnd < raw.length) vEnd++;
+            } else {
+              while (vEnd < raw.length && !/[,}\]\n\r]/.test(raw[vEnd])) vEnd++;
+            }
+            const selStart = isQuotedStr ? (vStart + 1) : vStart;
+            const selEnd = isQuotedStr ? Math.max(selStart, vEnd - 1) : Math.max(vEnd, vStart + 1);
+            editor.setSelectionRange(selStart, selEnd);
+            scrollEditorToOffset(selStart);
+            editor.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            repairNote.textContent = hintMsg
+              ? `Selected "${key}" — ${hintMsg}`
+              : `Selected value inside quotes for "${key}" — type replacement text.`;
+          } else {
+            editor.setSelectionRange(keyIdx, keyIdx + key.length + 2);
+            repairNote.textContent = 'Highlighted "' + key + '" in the JSON editor.';
+          }
+        } else {
+          editor.focus();
+          repairNote.textContent = 'Missing key "' + key + '" — add "' + key + '" to the JSON object and re-run.';
+        }
+      }
+
+      function buildUblXml(canon) {
+        const supId = canon.peppol_id.replace(/^0195:/, '');
+        const buyId = canon.buyer_peppol_id.replace(/^0195:/, '');
+        const taxPct = (canon.gst_rate * 100).toFixed(2);
+        const linesXml = canon.lines.map((ln, idx) => {
+          const lineAmt = calcLineAmtHalfUp(ln.quantity, ln.unit_price);
+          return [
+            '  <cac:InvoiceLine>',
+            `    <cbc:ID>${xmlEsc(ln.id || String(idx + 1))}</cbc:ID>`,
+            `    <cbc:InvoicedQuantity unitCode="${xmlEsc(ln.unit_code || 'EA')}">${fmtPlainDecimal(ln.quantity, 0)}</cbc:InvoicedQuantity>`,
+            `    <cbc:LineExtensionAmount currencyID="${canon.currency}">${lineAmt.toFixed(2)}</cbc:LineExtensionAmount>`,
+            '    <cac:Item>',
+            `      <cbc:Name>${xmlEsc(ln.description)}</cbc:Name>`,
+            `      <cac:ClassifiedTaxCategory><cbc:ID>${canon.gst_category}</cbc:ID><cbc:Percent>${taxPct}</cbc:Percent><cac:TaxScheme><cbc:ID>GST</cbc:ID></cac:TaxScheme></cac:ClassifiedTaxCategory>`,
+            '    </cac:Item>',
+            `    <cac:Price><cbc:PriceAmount currencyID="${canon.currency}">${fmtUnitPrice(ln.unit_price)}</cbc:PriceAmount></cac:Price>`,
+            '  </cac:InvoiceLine>'
+          ].join('\n');
+        }).join('\n');
+
+        const profileId = canon.customization_id === EXACT_SG_PINT_ID
+          ? 'urn:peppol:bis:billing'
+          : 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
+        return [
+          '<?xml version="1.0" encoding="UTF-8"?>',
+          '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"',
+          '         xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"',
+          '         xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">',
+          `  <cbc:CustomizationID>${xmlEsc(canon.customization_id)}</cbc:CustomizationID>`,
+          `  <cbc:ProfileID>${profileId}</cbc:ProfileID>`,
+          `  <cbc:ID>${xmlEsc(canon.invoice_number)}</cbc:ID>`,
+          `  <cbc:IssueDate>${xmlEsc(canon.issue_date)}</cbc:IssueDate>`,
+          '  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>',
+          `  <cbc:DocumentCurrencyCode>${canon.currency}</cbc:DocumentCurrencyCode>`,
+          `  <cbc:BuyerReference>${xmlEsc(canon.buyer_reference)}</cbc:BuyerReference>`,
+          '  <cac:AccountingSupplierParty><cac:Party>',
+          `    <cbc:EndpointID schemeID="0195">${xmlEsc(supId)}</cbc:EndpointID>`,
+          `    <cac:PostalAddress><cbc:PostalZone>${xmlEsc(canon.supplier_postal)}</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SG</cbc:IdentificationCode></cac:Country></cac:PostalAddress>`,
+          `    <cac:PartyTaxScheme><cbc:CompanyID>${xmlEsc(canon.supplier_gst_reg)}</cbc:CompanyID><cac:TaxScheme><cbc:ID>GST</cbc:ID></cac:TaxScheme></cac:PartyTaxScheme>`,
+          `    <cac:PartyLegalEntity><cbc:RegistrationName>${xmlEsc(canon.supplier_name)}</cbc:RegistrationName><cbc:CompanyID>${xmlEsc(canon.supplier_uen)}</cbc:CompanyID></cac:PartyLegalEntity>`,
+          '  </cac:Party></cac:AccountingSupplierParty>',
+          '  <cac:AccountingCustomerParty><cac:Party>',
+          `    <cbc:EndpointID schemeID="0195">${xmlEsc(buyId)}</cbc:EndpointID>`,
+          `    <cac:PostalAddress><cbc:PostalZone>${xmlEsc(canon.buyer_postal)}</cbc:PostalZone><cac:Country><cbc:IdentificationCode>SG</cbc:IdentificationCode></cac:Country></cac:PostalAddress>`,
+          `    <cac:PartyLegalEntity><cbc:RegistrationName>${xmlEsc(canon.buyer_name)}</cbc:RegistrationName></cac:PartyLegalEntity>`,
+          '  </cac:Party></cac:AccountingCustomerParty>',
+          '  <cac:TaxTotal>',
+          `    <cbc:TaxAmount currencyID="${canon.currency}">${canon.gst_amount.toFixed(2)}</cbc:TaxAmount>`,
+          '    <cac:TaxSubtotal>',
+          `      <cbc:TaxableAmount currencyID="${canon.currency}">${canon.subtotal.toFixed(2)}</cbc:TaxableAmount>`,
+          `      <cbc:TaxAmount currencyID="${canon.currency}">${canon.gst_amount.toFixed(2)}</cbc:TaxAmount>`,
+          `      <cac:TaxCategory><cbc:ID>${canon.gst_category}</cbc:ID><cbc:Percent>${taxPct}</cbc:Percent><cac:TaxScheme><cbc:ID>GST</cbc:ID></cac:TaxScheme></cac:TaxCategory>`,
+          '    </cac:TaxSubtotal>',
+          '  </cac:TaxTotal>',
+          '  <cac:LegalMonetaryTotal>',
+          `    <cbc:LineExtensionAmount currencyID="${canon.currency}">${canon.subtotal.toFixed(2)}</cbc:LineExtensionAmount>`,
+          `    <cbc:TaxExclusiveAmount currencyID="${canon.currency}">${canon.subtotal.toFixed(2)}</cbc:TaxExclusiveAmount>`,
+          `    <cbc:TaxInclusiveAmount currencyID="${canon.currency}">${canon.total.toFixed(2)}</cbc:TaxInclusiveAmount>`,
+          `    <cbc:PayableAmount currencyID="${canon.currency}">${canon.total.toFixed(2)}</cbc:PayableAmount>`,
+          '  </cac:LegalMonetaryTotal>',
+          linesXml,
+          '</Invoice>'
+        ].join('\n');
+      }
+
+      const UBL_NS = 'urn:oasis:names:specification:ubl:schema:xsd:Invoice-2';
+      const CAC_NS = 'urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2';
+      const CBC_NS = 'urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2';
+
+      function directChildNs(parent, ns, local) {
+        if (!parent) return null;
+        for (let i = 0; i < parent.children.length; i++) {
+          const ch = parent.children[i];
+          if (ch.localName === local && ch.namespaceURI === ns) return ch;
+        }
+        return null;
+      }
+      function directChildrenNs(parent, ns, local) {
+        if (!parent) return [];
+        const out = [];
+        for (let i = 0; i < parent.children.length; i++) {
+          const ch = parent.children[i];
+          if (ch.localName === local && ch.namespaceURI === ns) out.push(ch);
+        }
+        return out;
+      }
+      function childTxtNs(parent, ns, local) {
+        const el = directChildNs(parent, ns, local);
+        return el ? el.textContent.trim() : '';
+      }
+
+      function parseUblXmlToInvoice(raw) {
+        const doc = new DOMParser().parseFromString(raw, 'application/xml');
+        if (doc.querySelector('parsererror')) {
+          throw new Error('Malformed UBL XML document.');
+        }
+        const root = doc.documentElement;
+        if (!root || root.localName !== 'Invoice' || root.namespaceURI !== UBL_NS) {
+          throw new Error('XML root element must be UBL 2.1 <Invoice xmlns="' + UBL_NS + '">.');
+        }
+        const taxTotals = directChildrenNs(root, CAC_NS, 'TaxTotal');
+        const taxTotal = taxTotals[0] || null;
+        const taxSubtotals = directChildrenNs(taxTotal, CAC_NS, 'TaxSubtotal');
+        const taxSub = taxSubtotals[0] || null;
+        const taxCat = directChildNs(taxSub, CAC_NS, 'TaxCategory');
+        const mon = directChildNs(root, CAC_NS, 'LegalMonetaryTotal');
+        const lineEls = directChildrenNs(root, CAC_NS, 'InvoiceLine');
+
+        const hasPrepaid = Boolean(directChildNs(mon, CBC_NS, 'PrepaidAmount'));
+        const hasRounding = Boolean(directChildNs(mon, CBC_NS, 'PayableRoundingAmount'));
+        const hasDocAllowance = directChildrenNs(root, CAC_NS, 'AllowanceCharge').length > 0;
+        const hasLineAllowance = lineEls.some(el => directChildrenNs(el, CAC_NS, 'AllowanceCharge').length > 0);
+        const hasNonUnitBaseQty = lineEls.some(el => {
+          const priceEl = directChildNs(el, CAC_NS, 'Price');
+          const bqEl = directChildNs(priceEl, CBC_NS, 'BaseQuantity');
+          if (!bqEl) return false;
+          const v = Number((bqEl.textContent || '').trim());
+          return !Number.isFinite(v) || Math.abs(v - 1) > 1e-9;
+        });
+
+        const supWrapper = directChildNs(root, CAC_NS, 'AccountingSupplierParty');
+        const supParty = directChildNs(supWrapper, CAC_NS, 'Party');
+        const supEndEl = directChildNs(supParty, CBC_NS, 'EndpointID');
+        const supAddr = directChildNs(supParty, CAC_NS, 'PostalAddress');
+        const supLegal = directChildNs(supParty, CAC_NS, 'PartyLegalEntity');
+        const supTax = directChildNs(supParty, CAC_NS, 'PartyTaxScheme');
+
+        const buyWrapper = directChildNs(root, CAC_NS, 'AccountingCustomerParty');
+        const buyParty = directChildNs(buyWrapper, CAC_NS, 'Party');
+        const buyEndEl = directChildNs(buyParty, CBC_NS, 'EndpointID');
+        const buyAddr = directChildNs(buyParty, CAC_NS, 'PostalAddress');
+        const buyLegal = directChildNs(buyParty, CAC_NS, 'PartyLegalEntity');
+
+        const supScheme = supEndEl ? (supEndEl.getAttribute('schemeID') || '') : '';
+        const buyScheme = buyEndEl ? (buyEndEl.getAttribute('schemeID') || '') : '';
+        const supEndVal = supEndEl ? supEndEl.textContent.trim() : '';
+        const buyEndVal = buyEndEl ? buyEndEl.textContent.trim() : '';
+
+        const numOrNaN = (s) => (typeof s === 'string' && /^-?\d+(\.\d+)?$/.test(s.trim())) ? Number(s.trim()) : NaN;
+        const pctRaw = childTxtNs(taxCat, CBC_NS, 'Percent');
+        const pctNum = numOrNaN(pctRaw);
+        const lines = lineEls.map((el, i) => {
+          const qEl = directChildNs(el, CBC_NS, 'InvoicedQuantity');
+          const declaredRaw = childTxtNs(el, CBC_NS, 'LineExtensionAmount');
+          const itemEl = directChildNs(el, CAC_NS, 'Item');
+          const priceEl = directChildNs(el, CAC_NS, 'Price');
+          const priceRaw = childTxtNs(priceEl, CBC_NS, 'PriceAmount');
+          const lineTaxCat = directChildNs(itemEl, CAC_NS, 'ClassifiedTaxCategory');
+          const linePctRaw = childTxtNs(lineTaxCat, CBC_NS, 'Percent');
+          return {
+            id: childTxtNs(el, CBC_NS, 'ID') || String(i + 1),
+            description: childTxtNs(itemEl, CBC_NS, 'Name'),
+            quantity: numOrNaN(qEl ? qEl.textContent : ''),
+            unit_code: (qEl && qEl.getAttribute('unitCode')) || 'EA',
+            unit_price: numOrNaN(priceRaw),
+            declared_line_amount: numOrNaN(declaredRaw),
+            line_tax_cat: childTxtNs(lineTaxCat, CBC_NS, 'ID').toUpperCase(),
+            line_tax_pct_raw: linePctRaw,
+            line_tax_rate: Number.isFinite(numOrNaN(linePctRaw)) ? numOrNaN(linePctRaw) / 100 : NaN
+          };
+        });
+        const lineExtRaw = childTxtNs(mon, CBC_NS, 'LineExtensionAmount');
+        const taxExclEl = directChildNs(mon, CBC_NS, 'TaxExclusiveAmount');
+        const taxExclRaw = taxExclEl ? (taxExclEl.textContent || '').trim() : '';
+        const incRaw = childTxtNs(mon, CBC_NS, 'TaxInclusiveAmount');
+        const payRaw = childTxtNs(mon, CBC_NS, 'PayableAmount');
+        const taxAmtRaw = childTxtNs(taxTotal, CBC_NS, 'TaxAmount');
+        const subTaxRaw = childTxtNs(taxSub, CBC_NS, 'TaxAmount');
+        const subTaxableRaw = childTxtNs(taxSub, CBC_NS, 'TaxableAmount');
+        const docCurrency = childTxtNs(root, CBC_NS, 'DocumentCurrencyCode').trim();
+        const amountCurrencyEls = [
+          directChildNs(taxTotal, CBC_NS, 'TaxAmount'),
+          directChildNs(taxSub, CBC_NS, 'TaxableAmount'),
+          directChildNs(taxSub, CBC_NS, 'TaxAmount'),
+          directChildNs(mon, CBC_NS, 'LineExtensionAmount'),
+          directChildNs(mon, CBC_NS, 'TaxExclusiveAmount'),
+          directChildNs(mon, CBC_NS, 'TaxInclusiveAmount'),
+          directChildNs(mon, CBC_NS, 'PayableAmount'),
+          ...lineEls.map(el => directChildNs(el, CBC_NS, 'LineExtensionAmount')),
+          ...lineEls.map(el => directChildNs(directChildNs(el, CAC_NS, 'Price'), CBC_NS, 'PriceAmount'))
+        ].filter(Boolean);
+        const badCurrencyEl = amountCurrencyEls.find(el => !el.hasAttribute('currencyID') || (el.getAttribute('currencyID') || '').trim() !== 'SGD');
+        const badCurrencyDesc = !badCurrencyEl
+          ? ''
+          : (!badCurrencyEl.hasAttribute('currencyID')
+            ? `${badCurrencyEl.localName} missing currencyID attribute`
+            : `${badCurrencyEl.localName} currencyID="${badCurrencyEl.getAttribute('currencyID')}"`);
+        return {
+          invoice_number: childTxtNs(root, CBC_NS, 'ID'),
+          issue_date: childTxtNs(root, CBC_NS, 'IssueDate'),
+          buyer_reference: childTxtNs(root, CBC_NS, 'BuyerReference') || childTxtNs(directChildNs(root, CAC_NS, 'OrderReference'), CBC_NS, 'ID'),
+          supplier_name: childTxtNs(supLegal, CBC_NS, 'RegistrationName'),
+          supplier_uen: childTxtNs(supLegal, CBC_NS, 'CompanyID'),
+          supplier_gst_reg: childTxtNs(supTax, CBC_NS, 'CompanyID'),
+          supplier_postal: childTxtNs(supAddr, CBC_NS, 'PostalZone'),
+          _xmlSupCountry: childTxtNs(directChildNs(supAddr, CAC_NS, 'Country'), CBC_NS, 'IdentificationCode').trim().toUpperCase(),
+          peppol_id: supScheme ? `${supScheme}:${supEndVal}` : supEndVal,
+          _xmlSupSchemeOk: supScheme.trim() === '0195' && !supEndVal.includes(':'),
+          _xmlBuySchemeOk: buyScheme.trim() === '0195' && !buyEndVal.includes(':'),
+          buyer_name: childTxtNs(buyLegal, CBC_NS, 'RegistrationName'),
+          buyer_postal: childTxtNs(buyAddr, CBC_NS, 'PostalZone'),
+          _xmlBuyCountry: childTxtNs(directChildNs(buyAddr, CAC_NS, 'Country'), CBC_NS, 'IdentificationCode').trim().toUpperCase(),
+          buyer_peppol_id: buyScheme ? `${buyScheme}:${buyEndVal}` : buyEndVal,
+          customization_id: childTxtNs(root, CBC_NS, 'CustomizationID'),
+          profile_id: childTxtNs(root, CBC_NS, 'ProfileID'),
+          currency: docCurrency,
+          gst_category: childTxtNs(taxCat, CBC_NS, 'ID'),
+          lines,
+          line_extension_total: numOrNaN(lineExtRaw),
+          _xmlHasTaxExclEl: Boolean(taxExclEl),
+          tax_exclusive_total: numOrNaN(taxExclRaw),
+          subtotal: taxExclEl ? numOrNaN(taxExclRaw) : numOrNaN(lineExtRaw),
+          gst_rate: Number.isFinite(pctNum) ? pctNum / 100 : NaN,
+          gst_amount: numOrNaN(taxAmtRaw),
+          tax_subtotal_amount: numOrNaN(subTaxRaw),
+          tax_subtotal_taxable: numOrNaN(subTaxableRaw),
+          tax_inclusive_amount: numOrNaN(incRaw),
+          payable_amount: numOrNaN(payRaw),
+          total: numOrNaN(payRaw || incRaw),
+          _xmlCurrencyMismatch: badCurrencyDesc,
+          _xmlComplexTax: taxTotals.length > 1 || taxSubtotals.length > 1 || hasPrepaid || hasRounding || hasDocAllowance || hasLineAllowance || hasNonUnitBaseQty
+        };
+      }
+
+      function findDuplicateJsonKey(src) {
+        let i = 0;
+        const n = src.length;
+        function skipWs() { while (i < n && /\s/.test(src[i])) i++; }
+        function readStr() {
+          const start = i;
+          i++; // skip opening "
+          while (i < n) {
+            const ch = src[i];
+            if (ch === '\\') { i += 2; continue; }
+            if (ch === '"') { i++; return JSON.parse(src.slice(start, i)); }
+            i++;
+          }
+          return null;
+        }
+        function scanVal(path) {
+          skipWs();
+          if (i >= n) return null;
+          const ch = src[i];
+          if (ch === '{') {
+            i++;
+            const seen = new Set();
+            skipWs();
+            if (i < n && src[i] === '}') { i++; return null; }
+            while (i < n) {
+              skipWs();
+              if (src[i] !== '"') return null;
+              const key = readStr();
+              if (key === null) return null;
+              const fullKey = path ? (path + '.' + key) : key;
+              if (seen.has(key)) return fullKey;
+              seen.add(key);
+              skipWs();
+              if (src[i] !== ':') return null;
+              i++;
+              const dup = scanVal(fullKey);
+              if (dup) return dup;
+              skipWs();
+              if (src[i] === ',') { i++; continue; }
+              if (src[i] === '}') { i++; return null; }
+              return null;
+            }
+          } else if (ch === '[') {
+            i++;
+            let idx = 0;
+            skipWs();
+            if (i < n && src[i] === ']') { i++; return null; }
+            while (i < n) {
+              const dup = scanVal((path || '') + '[' + idx + ']');
+              if (dup) return dup;
+              idx++;
+              skipWs();
+              if (src[i] === ',') { i++; continue; }
+              if (src[i] === ']') { i++; return null; }
+              return null;
+            }
+          } else if (ch === '"') {
+            readStr();
+          } else {
+            while (i < n && !/[\s,\}\]]/.test(src[i])) i++;
+          }
+          return null;
+        }
+        return scanVal('');
+      }
+
+      function parseStrictObject(raw) {
+        const trimmed = (raw || '').trim();
+        if (trimmed.startsWith('<')) {
+          return parseUblXmlToInvoice(trimmed);
+        }
+        const parsed = JSON.parse(trimmed);
+        if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) {
+          throw new Error('Root payload must be a JSON object or Peppol UBL 2.1 <Invoice> XML.');
+        }
+        const dupKey = findDuplicateJsonKey(trimmed);
+        if (dupKey) {
+          throw new Error(`Duplicate JSON key "${dupKey}" — remove the duplicate field before validation, repair, or draft export.`);
+        }
+        return parsed;
+      }
+
+      function patchUblXmlInPlace(rawXml, updates) {
+        const doc = new DOMParser().parseFromString(rawXml, 'application/xml');
+        if (doc.querySelector('parsererror')) throw new Error('Malformed UBL XML document.');
+        const root = doc.documentElement;
+        if (!root || root.localName !== 'Invoice' || root.namespaceURI !== UBL_NS) {
+          throw new Error('XML root element must be UBL 2.1 <Invoice>.');
+        }
+        const applied = [];
+        const manual = [];
+
+        if (updates.peppol_changed) {
+          const supParty = directChildNs(directChildNs(root, CAC_NS, 'AccountingSupplierParty'), CAC_NS, 'Party');
+          const supEnd = directChildNs(supParty, CBC_NS, 'EndpointID');
+          if (supEnd) {
+            supEnd.setAttribute('schemeID', '0195');
+            supEnd.textContent = updates.peppol_id.replace(/^0195:/, '');
+            applied.push('EndpointID -> ' + updates.peppol_id);
+          } else {
+            manual.push('missing <cbc:EndpointID> under supplier Party');
+          }
+        }
+        if (updates.bis_changed || updates.profile_changed) {
+          const custEl = directChildNs(root, CBC_NS, 'CustomizationID');
+          const profEl = directChildNs(root, CBC_NS, 'ProfileID');
+          const wantProf = updates.customization_id === EXACT_SG_PINT_ID
+            ? 'urn:peppol:bis:billing'
+            : 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
+          if (updates.bis_changed && !custEl) manual.push('missing <cbc:CustomizationID>');
+          if (updates.profile_changed && !profEl) manual.push('missing <cbc:ProfileID>');
+          if ((!updates.bis_changed || custEl) && (!updates.profile_changed || profEl)) {
+            if (updates.bis_changed && custEl) {
+              custEl.textContent = updates.customization_id;
+              applied.push('CustomizationID -> PINT-SG URN');
+            }
+            if (updates.profile_changed && profEl) {
+              profEl.textContent = wantProf;
+              applied.push('ProfileID -> ' + wantProf);
+            }
+          }
+        }
+        const taxTotal = directChildNs(root, CAC_NS, 'TaxTotal');
+        const taxAmt = directChildNs(taxTotal, CBC_NS, 'TaxAmount');
+        const taxSub = directChildNs(taxTotal, CAC_NS, 'TaxSubtotal');
+        const subAmt = directChildNs(taxSub, CBC_NS, 'TaxAmount');
+        const taxCat = directChildNs(taxSub, CAC_NS, 'TaxCategory');
+        const pctEl = directChildNs(taxCat, CBC_NS, 'Percent');
+        const mon = directChildNs(root, CAC_NS, 'LegalMonetaryTotal');
+        const inc = directChildNs(mon, CBC_NS, 'TaxInclusiveAmount');
+        const pay = directChildNs(mon, CBC_NS, 'PayableAmount');
+        const gstElementsOk = Boolean(taxAmt && subAmt && pctEl);
+        const totalElementsOk = Boolean(inc && pay);
+
+        if (updates.gst_changed || updates.total_changed) {
+          if ((updates.gst_changed && !gstElementsOk) || (updates.total_changed && !totalElementsOk)) {
+            if (updates.gst_changed && !gstElementsOk) manual.push('missing <cac:TaxTotal>/<cac:TaxSubtotal>/<cac:TaxCategory>/<cbc:Percent> — GST & totals preserved atomically');
+            if (updates.total_changed && !totalElementsOk) manual.push('missing <cbc:TaxInclusiveAmount>/<cbc:PayableAmount> — GST & totals preserved atomically');
+          } else {
+            if (updates.gst_changed) {
+              taxAmt.textContent = updates.gst_amount.toFixed(2);
+              subAmt.textContent = updates.gst_amount.toFixed(2);
+              pctEl.textContent = (updates.gst_rate * 100).toFixed(2);
+              const lineEls = directChildrenNs(root, CAC_NS, 'InvoiceLine');
+              let patchedLineCount = 0;
+              const targetCatUpper = String(updates.gst_category || '').trim().toUpperCase();
+              const targetPctText = (updates.gst_rate * 100).toFixed(2);
+              lineEls.forEach(ln => {
+                const lc = directChildNs(directChildNs(ln, CAC_NS, 'Item'), CAC_NS, 'ClassifiedTaxCategory');
+                const lcId = directChildNs(lc, CBC_NS, 'ID');
+                let lcPct = directChildNs(lc, CBC_NS, 'Percent');
+                if (lcId && lcId.textContent.trim().toUpperCase() === targetCatUpper) {
+                  let insertedPct = false;
+                  if (!lcPct) {
+                    lcPct = doc.createElementNS(CBC_NS, 'cbc:Percent');
+                    if (lcId.nextSibling) lc.insertBefore(lcPct, lcId.nextSibling);
+                    else lc.appendChild(lcPct);
+                    insertedPct = true;
+                  }
+                  const rawPctTxt = lcPct.textContent.trim();
+                  const curPctNum = /^-?\d+(\.\d+)?$/.test(rawPctTxt) ? Number(rawPctTxt) : NaN;
+                  const idChanged = lcId.textContent.trim() !== targetCatUpper;
+                  const pctChanged = insertedPct || !Number.isFinite(curPctNum) || Math.abs(curPctNum - Number(targetPctText)) > 1e-6;
+                  if (idChanged) lcId.textContent = targetCatUpper;
+                  if (pctChanged) lcPct.textContent = targetPctText;
+                  if (idChanged || pctChanged) patchedLineCount += 1;
+                }
+              });
+              applied.push(`TaxAmount/Percent${patchedLineCount > 0 ? ` & ${patchedLineCount} line rate${patchedLineCount > 1 ? 's' : ''}` : ''} -> ${fmtSgd(updates.gst_amount)} (${Number((updates.gst_rate * 100).toFixed(4))}%)`);
+            }
+            if (updates.total_changed) {
+              inc.textContent = updates.total.toFixed(2);
+              pay.textContent = updates.total.toFixed(2);
+              applied.push('TaxInclusiveAmount & PayableAmount -> ' + fmtSgd(updates.total));
+            }
+          }
+        }
+        return { xml: new XMLSerializer().serializeToString(doc), applied, manual };
+      }
+
+      const PLAIN_FIELD_LABELS = {
+        supplier_uen: 'Supplier UEN',
+        peppol_id: 'Supplier Peppol ID',
+        buyer_peppol_id: 'Buyer Peppol ID',
+        issue_date: 'Issue Date',
+        gst_category: 'GST Category',
+        gst_rate: 'GST Rate',
+        gst_amount: 'GST Amount',
+        sub_tax_amount: 'Tax Subtotal',
+        sub_taxable_amount: 'Taxable Base',
+        line_tax: 'Line GST',
+        customization_id: 'PINT-SG Customization ID',
+        profile_id: 'Peppol Profile ID',
+        lines: 'Invoice Lines',
+        line_amount: 'Line Amount',
+        line_extension_total: 'Lines Subtotal',
+        tax_exclusive_total: 'Tax-Excl. Total',
+        subtotal: 'Subtotal',
+        invoice_number: 'Invoice No.',
+        buyer_reference: 'Buyer Ref',
+        supplier_gst_reg: 'GST Reg No.',
+        supplier_name: 'Supplier Name',
+        supplier_postal: 'Supplier Postcode',
+        buyer_name: 'Buyer Name',
+        buyer_postal: 'Buyer Postcode',
+        bad_currency_attr: 'Currency Attr',
+        currency: 'Currency',
+        tax_inclusive_amount: 'Tax-Incl. Total',
+        payable_amount: 'Payable Total',
+        total: 'Invoice Total'
+      };
+
+      const SHORT_JUMP_LABELS = {
+        supplier_uen: 'UEN',
+        peppol_id: 'Peppol ID',
+        buyer_peppol_id: 'Buyer ID',
+        issue_date: 'Date',
+        gst_category: 'GST Cat',
+        gst_rate: 'GST Rate',
+        gst_amount: 'GST Amt',
+        sub_tax_amount: 'Tax Sub',
+        sub_taxable_amount: 'Tax Base',
+        line_tax: 'Line GST',
+        customization_id: 'PINT-SG ID',
+        profile_id: 'Profile ID',
+        lines: 'Lines',
+        line_amount: 'Line Amt',
+        line_extension_total: 'Subtotal',
+        tax_exclusive_total: 'Subtotal',
+        subtotal: 'Subtotal',
+        invoice_number: 'Inv No.',
+        buyer_reference: 'Buyer Ref',
+        supplier_gst_reg: 'GST Reg',
+        supplier_name: 'Supplier',
+        supplier_postal: 'Postcode',
+        buyer_name: 'Buyer',
+        buyer_postal: 'Postcode',
+        bad_currency_attr: 'Currency',
+        currency: 'Currency',
+        tax_inclusive_amount: 'Total',
+        payable_amount: 'Total',
+        total: 'Total'
+      };
+
+      function renderRuleRows(rows) {
+        ruleList.textContent = '';
+        const mobJumps = document.getElementById('scMobJumps');
+        if (mobJumps) mobJumps.textContent = '';
+        let jumpCount = 0;
+        rows.forEach(r => {
+          const li = document.createElement('li');
+          if (r.id) li.id = r.id;
+          li.className = 'sc-rule-row' + (r.state === 'fail' ? ' sc-rule-row-fail' : (r.state === 'warn' ? ' sc-rule-row-warn' : ''));
+          const isInteractive = Boolean(r.jsonKey);
+          const rowEl = document.createElement(isInteractive ? 'button' : 'div');
+          if (isInteractive) rowEl.type = 'button';
+          rowEl.className = 'sc-rule-btn';
+          rowEl.style.minHeight = '44px';
+          if (isInteractive) {
+            const niceField = PLAIN_FIELD_LABELS[r.jsonKey] || r.jsonKey;
+            rowEl.title = 'Jump to ' + niceField + ' in editor';
+            rowEl.addEventListener('click', () => focusField(r.jsonKey, r.lineIdx, r.lineField, r.msg));
+          } else {
+            rowEl.style.cursor = 'default';
+          }
+          const cEl = document.createElement('span'); cEl.className = 'sc-rule-code'; cEl.textContent = r.code;
+          const mEl = document.createElement('span'); mEl.className = 'sc-rule-msg'; mEl.textContent = r.msg;
+          const bEl = document.createElement('span'); bEl.className = r.state === 'pass' ? 'sc-rule-badge-pass' : (r.state === 'warn' ? 'sc-rule-badge-warn' : 'sc-rule-badge-fail'); bEl.textContent = r.badge;
+          rowEl.append(cEl, mEl, bEl);
+          li.appendChild(rowEl);
+          ruleList.appendChild(li);
+          if (mobJumps && r.state === 'fail' && isInteractive) {
+            const jb = document.createElement('button');
+            jb.type = 'button';
+            jb.className = 'sc-mob-jump-btn';
+            const shortReasons = {
+              peppol_id: 'Peppol ID · Missing 0195:SGUEN',
+              buyer_peppol_id: 'Buyer Peppol · Invalid ID',
+              customization_id: 'Profile URN · Non-SG Profile',
+              profile_id: 'ProfileID · Mismatch',
+              gst_rate: 'GST Rate · Expects 9% SR',
+              gst_amount: 'GST Amt · Math Mismatch',
+              total: 'Total · Math Mismatch'
+            };
+            jb.textContent = shortReasons[r.jsonKey] || ((SHORT_JUMP_LABELS[r.jsonKey] || r.code) + ' · Flagged');
+            jb.addEventListener('click', () => focusField(r.jsonKey, r.lineIdx, r.lineField, r.msg));
+            mobJumps.appendChild(jb);
+            jumpCount += 1;
+          }
+        });
+        const mobErrDet = document.getElementById('scMobErrDet');
+        const mobErrCount = document.getElementById('scMobErrCount');
+        if (mobErrDet) {
+          mobErrDet.hidden = jumpCount === 0;
+          if (jumpCount === 0) mobErrDet.open = false;
+        }
+        if (mobErrCount) mobErrCount.textContent = `${jumpCount} flagged field${jumpCount === 1 ? '' : 's'} — tap to expand jumps`;
+      }
+
+      function resetXmlLocked(reason) {
+        lastXml = '';
+        downloadXmlBtn.disabled = true;
+        downloadXmlBtn.textContent = 'Export XML (Locked)';
+        if (downloadXmlBtn2) { downloadXmlBtn2.disabled = true; downloadXmlBtn2.textContent = 'Export Draft XML (Locked — Clear 7/7)'; }
+        if (ledgerExportWrap) ledgerExportWrap.hidden = true;
+        led05.textContent = 'LOCKED'; led05.className = 'sc-step-led sc-led-pend';
+        xmlNote.textContent = reason;
+        xmlPre.className = 'sc-xml-pre sc-xml-pre-locked';
+        xmlPre.textContent = SKELETON_XML_HINT;
+        if (xmlLockBar) {
+          xmlLockBar.style.color = 'var(--sc-accent-hi)';
+          xmlLockBar.style.borderColor = 'rgba(201, 162, 39, 0.48)';
+          xmlLockBar.textContent = 'EXPORT LOCKED · ' + reason;
+        }
+      }
+
+      function setPendingState() {
+        errSummary.textContent = 'EDITED · RE-RUN'; errSummary.style.color = 'var(--sc-pending)';
+        mobSummary.textContent = 'EDITED — TAP RUN LOCAL PRE-FLIGHT BELOW TO RE-CHECK'; mobSummary.style.color = 'var(--sc-pending)';
+        verdictTitle.textContent = 'Pending Validation — Payload Edited';
+        verdictSub.textContent = 'Previous rule results cleared. Click Run Local Pre-Flight to re-check all 7 rules.';
+        sealGlyph.textContent = 'WAIT'; sealGlyph.setAttribute('fill', '#FBBF24');
+        if (miniSeal) { miniSeal.textContent = 'WAIT'; miniSeal.setAttribute('fill', '#FBBF24'); }
+        if (railTallyVal) { railTallyVal.textContent = 'PENDING · RE-RUN'; railTallyVal.style.color = 'var(--sc-pending)'; }
+        if (railDocketRef) railDocketRef.textContent = 'DOCKET PENDING';
+        if (foilRef) foilRef.textContent = 'COUNTERFOIL: PENDING RE-CHECK';
+        if (foilMode) foilMode.textContent = 'IMPRESSION: WAIT · RE-RUN PRE-FLIGHT';
+        led02.textContent = 'WAIT'; led02.className = 'sc-step-led sc-led-pend';
+        const bRefPending = document.getElementById('scBisRefBox');
+        if (bRefPending) bRefPending.hidden = true;
+        renderRuleRows([{ code: 'PENDING', msg: 'Payload modified — click Run Local Pre-Flight to re-evaluate all 7 clearing rules.', state: 'fail', badge: 'STALE' }]);
+        resetXmlLocked('Payload edited — run local pre-flight to regenerate UBL 2.1 XML draft.');
+      }
+
+      function strikeSeal() {
+        sealSvg.classList.remove('sc-seal-strike');
+        void sealSvg.offsetWidth;
+        sealSvg.classList.add('sc-seal-strike');
+        const mobSvg = document.getElementById('scMobSealSvg');
+        if (mobSvg) {
+          mobSvg.classList.remove('sc-seal-strike');
+          void mobSvg.offsetWidth;
+          mobSvg.classList.add('sc-seal-strike');
+        }
+      }
+
+      function checkPayload(animate) {
+        const rawTrim = (editor.value || '').trim();
+        const isXmlInput = rawTrim.startsWith('<');
+        let inv;
+        try {
+          inv = parseStrictObject(rawTrim);
+        } catch (e) {
+          const fmtTag = isXmlInput ? 'XML' : 'JSON';
+          const bRefErr = document.getElementById('scBisRefBox');
+          if (bRefErr) bRefErr.hidden = true;
+          renderRuleRows([{ code: fmtTag + '-ERR', msg: String(e.message), state: 'fail', badge: 'FAIL' }]);
+          errSummary.textContent = 'INVALID ' + fmtTag; errSummary.style.color = 'var(--sc-fail)';
+          mobSummary.textContent = 'INVALID ' + fmtTag; mobSummary.style.color = 'var(--sc-fail)';
+          if (miniSeal) { miniSeal.textContent = 'HOLD'; miniSeal.setAttribute('fill', '#F87171'); }
+          if (railTallyVal) { railTallyVal.textContent = `0 / 7 · INVALID ${fmtTag}`; railTallyVal.style.color = 'var(--sc-fail)'; }
+          if (railDocketRef) railDocketRef.textContent = 'DOCKET INVALID';
+          foilRef.textContent = `COUNTERFOIL: INVALID ${fmtTag}`;
+          led02.textContent = 'HOLD'; led02.className = 'sc-step-led sc-led-fail';
+          verdictTitle.textContent = `Clearing Hold — Invalid ${fmtTag} Input`;
+          verdictSub.textContent = `Fix ${fmtTag} syntax (${e.message}) before running the 7 clearing rules.`;
+          sealGlyph.textContent = 'HOLD'; sealGlyph.setAttribute('fill', '#F87171');
+          foilMode.textContent = 'IMPRESSION: HOLD · 0 BYTES UPLOADED';
+          resetXmlLocked(`Invalid ${fmtTag} — previous XML preview cleared.`);
+          return;
+        }
+
+        const supName = typeof inv.supplier_name === 'string' ? inv.supplier_name.trim() : '';
+        const buyName = typeof inv.buyer_name === 'string' ? inv.buyer_name.trim() : '';
+        const uenStr = typeof inv.supplier_uen === 'string' ? inv.supplier_uen.trim().toUpperCase() : '';
+        const peppolRaw = typeof inv.peppol_id === 'string' ? inv.peppol_id.trim() : '';
+        const buyerPeppolRaw = typeof inv.buyer_peppol_id === 'string' ? inv.buyer_peppol_id.trim() : '';
+        const custStr = typeof inv.customization_id === 'string' ? inv.customization_id.trim() : '';
+        const catStr = typeof inv.gst_category === 'string' ? inv.gst_category.trim().toUpperCase() : '';
+        const currStr = typeof inv.currency === 'string' ? (isXmlInput ? inv.currency.trim() : inv.currency.trim().toUpperCase()) : '';
+        const dateStr = typeof inv.issue_date === 'string' ? inv.issue_date.trim() : '';
+        const buyerRef = typeof inv.buyer_reference === 'string' ? inv.buyer_reference.trim() : '';
+        const supGst = typeof inv.supplier_gst_reg === 'string' ? inv.supplier_gst_reg.trim() : '';
+        const supPost = typeof inv.supplier_postal === 'string' ? inv.supplier_postal.trim() : '';
+        const buyPost = typeof inv.buyer_postal === 'string' ? inv.buyer_postal.trim() : '';
+        const invNoFull = typeof inv.invoice_number === 'string' ? inv.invoice_number.trim() : '';
+        const invNoDisplay = invNoFull.length > 32 ? invNoFull.slice(0, 32) + '…' : invNoFull;
+        foilRef.textContent = 'COUNTERFOIL: ' + (invNoDisplay || 'UNNUMBERED');
+        if (railDocketRef) railDocketRef.textContent = 'DOCKET ' + (invNoDisplay || 'UNNUMBERED');
+
+        const uenOk = UEN_RE.test(uenStr);
+        const xmlSupSchemeOk = !isXmlInput || Boolean(inv._xmlSupSchemeOk);
+        const xmlBuySchemeOk = !isXmlInput || Boolean(inv._xmlBuySchemeOk);
+        const peppolOk = xmlSupSchemeOk && PEPPOL_RE.test(peppolRaw) && (!uenOk || peppolRaw === '0195:SGUEN' + uenStr);
+        const buyerOk = xmlBuySchemeOk && PEPPOL_RE.test(buyerPeppolRaw);
+        const expectedProfileForCust = custStr === EXACT_SG_PINT_ID
+          ? 'urn:peppol:bis:billing'
+          : (custStr === LEGACY_SG_BIS_ID ? 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0' : '');
+        const profStr = typeof inv.profile_id === 'string' ? inv.profile_id.trim() : '';
+        const xmlProfileOk = !isXmlInput || (expectedProfileForCust !== '' && profStr === expectedProfileForCust);
+        const bisOk = ACCEPTED_SG_URNS.has(custStr) && xmlProfileOk;
+        const dateOk = isValidIsoDate(dateStr);
+        const subOk = isSafeNum(inv.subtotal) && isExactCent(inv.subtotal);
+        const ratePresent = isSafeNum(inv.gst_rate);
+        const gstAmtOk = isSafeNum(inv.gst_amount) && isExactCent(inv.gst_amount);
+        const numsOk = subOk && ratePresent && gstAmtOk && isSafeNum(inv.total);
+        const catOk = VALID_GST_CATS.has(catStr);
+        const srRate = expectedSrRate(dateStr);
+        const expectedRate = catOk ? (catStr === 'SR' ? srRate : 0) : null;
+        const expectedGst = (expectedRate !== null && subOk) ? calcGstHalfUp(inv.subtotal, expectedRate) : NaN;
+        const linesArr = Array.isArray(inv.lines) ? inv.lines : [];
+        const badLineTaxIdx = isXmlInput ? linesArr.findIndex(l => !(l && expectedRate !== null && l.line_tax_cat === catStr && isSafeNum(l.line_tax_rate) && Math.abs(l.line_tax_rate - expectedRate) < 1e-6)) : -1;
+        const xmlLineTaxOk = badLineTaxIdx === -1;
+        const xmlSubTaxOk = !isXmlInput || sameCents(inv.tax_subtotal_amount, inv.gst_amount);
+        const xmlTaxableOk = !isXmlInput || sameCents(inv.tax_subtotal_taxable, inv.subtotal);
+        const gstOk = catOk && dateOk && subOk && ratePresent && gstAmtOk && expectedRate !== null && Math.abs(inv.gst_rate - expectedRate) < 1e-6 && sameCents(inv.gst_amount, expectedGst) && xmlLineTaxOk && xmlSubTaxOk && xmlTaxableOk;
+        let badLineXmlIdx = -1, badLineXmlField = '', badLineTypeMsg = '';
+        for (let i = 0; i < linesArr.length; i++) {
+          const l = linesArr[i];
+          if (!l || typeof l !== 'object' || Array.isArray(l)) {
+            badLineXmlIdx = i; badLineXmlField = 'id'; badLineTypeMsg = `Line #${i + 1} must be an object`; break;
+          }
+          if (l.id !== undefined && l.id !== null && typeof l.id !== 'string' && typeof l.id !== 'number') {
+            badLineXmlIdx = i; badLineXmlField = 'id'; badLineTypeMsg = `Line #${i + 1} field "id" must be a string or number`; break;
+          }
+          if (l.unit_code !== undefined && l.unit_code !== null && typeof l.unit_code !== 'string') {
+            badLineXmlIdx = i; badLineXmlField = 'unit_code'; badLineTypeMsg = `Line #${i + 1} field "unit_code" must be a string`; break;
+          }
+          if (typeof l.description !== 'string') {
+            badLineXmlIdx = i; badLineXmlField = 'description'; badLineTypeMsg = `Line #${i + 1} field "description" must be a non-empty string`; break;
+          }
+          if (typeof l.id === 'string' && hasIllegalXmlChars(l.id)) { badLineXmlIdx = i; badLineXmlField = 'id'; break; }
+          if (hasIllegalXmlChars(l.description)) { badLineXmlIdx = i; badLineXmlField = 'description'; break; }
+          if (typeof l.unit_code === 'string' && hasIllegalXmlChars(l.unit_code)) { badLineXmlIdx = i; badLineXmlField = 'unit_code'; break; }
+        }
+        const linesXmlSafe = badLineXmlIdx === -1;
+        const headerXmlPairs = [
+          ['invoice_number', invNoFull], ['supplier_name', supName], ['buyer_name', buyName],
+          ['buyer_reference', buyerRef], ['supplier_gst_reg', supGst], ['supplier_postal', supPost], ['buyer_postal', buyPost]
+        ];
+        const badHeaderXmlPair = headerXmlPairs.find(([, v]) => hasIllegalXmlChars(v));
+        const headerXmlSafe = !badHeaderXmlPair;
+        const badLineRangeIdx = linesArr.findIndex(l => !(l && isSafeNum(l.quantity) && l.quantity > 0 && isSafeNum(l.unit_price) && l.unit_price >= 0 && isSafeNum(calcLineAmtHalfUp(l.quantity, l.unit_price))));
+        const linesValid = linesArr.length > 0 && linesXmlSafe && badLineRangeIdx === -1 && linesArr.every(l => l && typeof l.description === 'string' && l.description.trim());
+        const badLineAmtIdx = (isXmlInput && linesValid) ? linesArr.findIndex(l => {
+          const calc = calcLineAmtHalfUp(l.quantity, l.unit_price);
+          return !sameCents(l.declared_line_amount, calc);
+        }) : -1;
+        const xmlLineAmtOk = badLineAmtIdx === -1;
+        const roundedLinesSum = linesValid ? Math.round(linesArr.reduce((a, l) => a + Math.round(calcLineAmtHalfUp(l.quantity, l.unit_price) * 100), 0)) / 100 : NaN;
+        const xmlLineExtMatch = !isXmlInput || sameCents(inv.line_extension_total, roundedLinesSum);
+        const xmlTaxExclMatch = !isXmlInput || !inv._xmlHasTaxExclEl || sameCents(inv.tax_exclusive_total, roundedLinesSum);
+        const xmlLineExtTotalOk = xmlLineExtMatch && xmlTaxExclMatch;
+        const subtotalMatchesLines = subOk && sameCents(roundedLinesSum, inv.subtotal);
+        const linesOk = linesValid && isSafeNum(roundedLinesSum) && xmlLineAmtOk && xmlLineExtTotalOk && subtotalMatchesLines;
+        const xmlCountryOk = !isXmlInput || (inv._xmlSupCountry === 'SG' && inv._xmlBuyCountry === 'SG');
+        const metaOk = Boolean(invNoFull && supName && buyName && buyerRef && supGst && /^\d{6}$/.test(supPost) && /^\d{6}$/.test(buyPost) && xmlCountryOk && headerXmlSafe);
+        const expectedTotal = (subOk && gstAmtOk) ? Math.round((inv.subtotal + inv.gst_amount) * 100) / 100 : NaN;
+        const xmlIncOk = !isXmlInput || sameCents(inv.tax_inclusive_amount, expectedTotal);
+        const xmlPayOk = !isXmlInput || sameCents(inv.payable_amount, expectedTotal);
+        const SUPPORTED_JSON_KEYS = new Set([
+          'invoice_number', 'issue_date', 'buyer_reference', 'supplier_name', 'supplier_uen',
+          'supplier_gst_reg', 'supplier_postal', 'peppol_id', 'buyer_name', 'buyer_postal',
+          'buyer_peppol_id', 'customization_id', 'currency', 'gst_category', 'lines',
+          'subtotal', 'gst_rate', 'gst_amount', 'total'
+        ]);
+        const SUPPORTED_LINE_KEYS = new Set(['id', 'description', 'quantity', 'unit_code', 'unit_price']);
+        const extraJsonFields = !isXmlInput
+          ? Object.keys(inv).filter(k => !SUPPORTED_JSON_KEYS.has(k))
+          : [];
+        const extraLineFields = (!isXmlInput && Array.isArray(inv.lines))
+          ? Array.from(new Set(inv.lines.flatMap(l => (l && typeof l === 'object' && !Array.isArray(l)) ? Object.keys(l).filter(k => !SUPPORTED_LINE_KEYS.has(k)) : [])))
+          : [];
+        const unsupportedJsonFields = extraJsonFields.concat(extraLineFields.map(k => 'lines[].' + k));
+        const jsonSchemaOk = unsupportedJsonFields.length === 0;
+        const xmlScopeOk = !(isXmlInput && inv._xmlComplexTax);
+        const xmlTotalsConsistent = !isXmlInput || (!inv._xmlCurrencyMismatch && xmlScopeOk && xmlIncOk && xmlPayOk);
+        const totalOk = subOk && gstAmtOk && isSafeNum(inv.total) && isExactCent(inv.total) && currStr === 'SGD' && sameCents(inv.total, expectedTotal) && xmlTotalsConsistent && jsonSchemaOk;
+        const gstFocusKey = !dateOk ? 'issue_date' : (!catOk ? 'gst_category' : (!ratePresent ? 'gst_rate' : (!subOk ? 'subtotal' : (!xmlTaxableOk ? 'sub_taxable_amount' : (!xmlSubTaxOk ? 'sub_tax_amount' : (!xmlLineTaxOk ? 'line_tax' : ((expectedRate !== null && Math.abs(inv.gst_rate - expectedRate) >= 1e-6) ? 'gst_rate' : 'gst_amount')))))));
+        const linesFocusKey = !linesXmlSafe
+          ? 'lines'
+          : (!headerXmlSafe
+            ? badHeaderXmlPair[0]
+            : (badLineRangeIdx >= 0
+              ? 'lines'
+              : (!xmlLineAmtOk
+                ? 'line_amount'
+                : (!xmlLineExtMatch
+                  ? 'line_extension_total'
+                  : (!xmlTaxExclMatch
+                    ? 'tax_exclusive_total'
+                    : (!subtotalMatchesLines
+                      ? (isXmlInput ? 'tax_exclusive_total' : 'subtotal')
+                      : (!invNoFull ? 'invoice_number' : (!buyerRef ? 'buyer_reference' : (!supGst ? 'supplier_gst_reg' : (!supName ? 'supplier_name' : (!/^\d{6}$/.test(supPost) ? 'supplier_postal' : (!buyName ? 'buyer_name' : (!/^\d{6}$/.test(buyPost) ? 'buyer_postal' : 'lines')))))))))))));
+        const badJsonKey = !jsonSchemaOk ? unsupportedJsonFields[0].replace(/^lines\[\]\./, '') : '';
+        const totalFocusKey = !jsonSchemaOk ? badJsonKey : (inv._xmlCurrencyMismatch ? 'bad_currency_attr' : (currStr !== 'SGD' ? 'currency' : (!xmlIncOk ? 'tax_inclusive_amount' : (!xmlPayOk ? 'payable_amount' : 'total'))));
+        const totalFailMsg = !jsonSchemaOk
+          ? `Unsupported JSON field(s) [${unsupportedJsonFields.slice(0, 4).join(', ')}] would be omitted by draft XML export — remove them or paste full UBL 2.1 XML to preserve extra tags`
+          : (!xmlScopeOk
+            ? 'Unsupported XML scope: multi-tax-subtotal, prepayment, document/line allowance/charge, non-1 Price/BaseQuantity, or payable-rounding invoices require full Access Point validation (draft export locked)'
+          : (inv._xmlCurrencyMismatch
+            ? `XML amount currency mismatch (${inv._xmlCurrencyMismatch} != SGD)`
+            : (currStr !== 'SGD'
+              ? `DocumentCurrencyCode "${currStr || '(blank)'}" rejected — SGD required`
+              : (!xmlIncOk
+                ? `TaxInclusiveAmount ${isSafeNum(inv.tax_inclusive_amount) ? fmtSgd(inv.tax_inclusive_amount) : '(missing)'} != expected ${isSafeNum(expectedTotal) ? fmtSgd(expectedTotal) : '(pending subtotal/GST)'}`
+                : (!xmlPayOk
+                  ? `PayableAmount ${isSafeNum(inv.payable_amount) ? fmtSgd(inv.payable_amount) : '(missing)'} != expected ${isSafeNum(expectedTotal) ? fmtSgd(expectedTotal) : '(pending subtotal/GST)'}`
+                  : `Total ${isSafeNum(inv.total) ? fmtSgd(inv.total) : '(missing)'} != expected subtotal + GST (${isSafeNum(expectedTotal) ? fmtSgd(expectedTotal) : 'fix subtotal/GST first'})`)))));
+        const correctedTotalStr = (subOk && isSafeNum(expectedGst)) ? ` (corrected total: ${fmtSgd(Math.round((inv.subtotal + expectedGst) * 100) / 100)})` : '';
+        const gstFailMsg = !dateOk
+          ? `Issue date "${dateStr}" rejected — valid YYYY-MM-DD required`
+          : (!catOk
+            ? `GST category "${catStr}" rejected — use SR, ZR, OS, ES or NG`
+            : (!ratePresent
+              ? `Missing or invalid gst_rate — expected ${catStr} ${(expectedRate * 100).toFixed(0)}%${isSafeNum(expectedGst) ? ` (${fmtSgd(expectedGst)} on subtotal ${fmtSgd(inv.subtotal)}${correctedTotalStr})` : ''}`
+              : (!subOk
+                ? 'Subtotal missing or out of supported range (max 1e12, exact cents required)'
+                : (!xmlTaxableOk
+                  ? `TaxSubtotal TaxableAmount disagrees with invoice subtotal ${fmtSgd(inv.subtotal)}`
+                  : (!xmlSubTaxOk
+                    ? `TaxSubtotal TaxAmount disagrees with header TaxAmount ${fmtSgd(inv.gst_amount)}`
+                    : (!xmlLineTaxOk
+                      ? `Line #${badLineTaxIdx + 1} GST category/rate conflicts with header ${catStr} ${(expectedRate * 100).toFixed(0)}%`
+                      : (Math.abs(inv.gst_rate - expectedRate) >= 1e-6
+                        ? `Filed GST rate ${(inv.gst_rate * 100).toFixed(2)}% rejected — expected ${catStr} ${(expectedRate * 100).toFixed(0)}% = ${fmtSgd(expectedGst)}${correctedTotalStr}`
+                        : `Expected ${catStr} ${(expectedRate * 100).toFixed(0)}% = ${fmtSgd(expectedGst)}${correctedTotalStr} (filed ${isSafeNum(inv.gst_amount) ? fmtSgd(inv.gst_amount) : '(missing)'}; exact cent required)`)))))));
+        const linesFailMsg = !linesXmlSafe
+          ? (badLineTypeMsg || `Illegal XML control character in line #${badLineXmlIdx + 1} field "${badLineXmlField}"`)
+          : (!headerXmlSafe
+            ? `Illegal XML control character in header field "${badHeaderXmlPair[0]}"`
+            : (badLineRangeIdx >= 0
+              ? `Line #${badLineRangeIdx + 1} quantity or unit_price is missing, non-positive, or exceeds supported range (max 1e12)`
+              : (!xmlLineAmtOk
+                ? `Line #${badLineAmtIdx + 1} extension amount disagrees with quantity × unit price`
+                : (!xmlLineExtMatch
+                  ? `LegalMonetaryTotal LineExtensionAmount (${isSafeNum(inv.line_extension_total) ? fmtSgd(inv.line_extension_total) : 'missing'}) != sum of invoice lines (${fmtSgd(roundedLinesSum)})`
+                  : (!xmlTaxExclMatch
+                    ? `LegalMonetaryTotal TaxExclusiveAmount (${isSafeNum(inv.tax_exclusive_total) ? fmtSgd(inv.tax_exclusive_total) : 'missing'}) != sum of invoice lines (${fmtSgd(roundedLinesSum)})`
+                    : (!subtotalMatchesLines
+                      ? `Invoice subtotal (${isSafeNum(inv.subtotal) ? fmtSgd(inv.subtotal) : 'missing'}) != sum of invoice lines (${fmtSgd(roundedLinesSum)})`
+                      : (!supName || !buyName
+                        ? 'Missing supplier or buyer legal entity name'
+                        : (!xmlCountryOk
+                          ? `PostalAddress Country/IdentificationCode must be "SG" for both supplier (${inv._xmlSupCountry || 'missing'}) and buyer (${inv._xmlBuyCountry || 'missing'})`
+                          : 'Require ≥1 line matching subtotal plus invoice no., buyer ref, GST reg & 6-digit SG postcodes'))))))));
+
+        const bisShortCust = custStr ? (custStr.length > 26 ? custStr.slice(0, 26) + '…' : custStr) : '(blank)';
+        const rows = [
+          { id: 'rule-uen', jsonKey: 'supplier_uen', code: 'UEN-FMT', msg: uenOk ? `UEN ${uenStr} — format cleared (non-registry)` : 'Supplier UEN rejected — ACRA format required', state: uenOk ? 'pass' : 'fail', badge: uenOk ? 'PASS' : 'REJECT' },
+          { id: 'rule-peppol', jsonKey: 'peppol_id', code: 'SUPP-0195', msg: peppolOk ? `Supplier ${peppolRaw} — cleared` : `Supplier Peppol ID "${peppolRaw || '(blank)'}" rejected — expected ${uenOk ? '0195:SGUEN' + uenStr : '0195:SGUEN<ACRA_UEN>'} (exact uppercase)`, state: peppolOk ? 'pass' : 'fail', badge: peppolOk ? 'PASS' : 'REJECT' },
+          { id: 'rule-buyer', jsonKey: 'buyer_peppol_id', code: 'BUYER-0195', msg: buyerOk ? `Buyer ${buyerPeppolRaw} — cleared` : `Buyer Peppol ID "${buyerPeppolRaw || '(blank)'}" rejected — exact uppercase 0195:SGUEN<ACRA_UEN> required`, state: buyerOk ? 'pass' : 'fail', badge: buyerOk ? 'PASS' : 'REJECT' },
+          { id: 'rule-gst', jsonKey: gstFocusKey, lineIdx: badLineTaxIdx, code: 'IRAS-GST', msg: gstOk ? `${dateStr} · GST ${catStr} ${(expectedRate * 100).toFixed(0)}% = ${fmtSgd(expectedGst)} (exact cent) — cleared` : gstFailMsg, state: gstOk ? 'pass' : 'fail', badge: gstOk ? 'PASS' : 'REJECT' },
+          { id: 'rule-bis', jsonKey: (ACCEPTED_SG_URNS.has(custStr) && !xmlProfileOk) ? 'profile_id' : 'customization_id', code: 'PINT-SG ID', msg: bisOk ? (custStr === EXACT_SG_PINT_ID ? 'SG PINT-SG Customization ID & ProfileID — cleared' : 'Legacy SG BIS 3.0 Customization ID & ProfileID — accepted (PINT-SG preferred)') : (ACCEPTED_SG_URNS.has(custStr) && !xmlProfileOk ? `ProfileID "${profStr || '(missing)'}" mismatches CustomizationID — ${profStr ? 'expected' : 'insert after <cbc:CustomizationID>:'} ${expectedProfileForCust}` : `Customization ID "${bisShortCust}" rejected — tap to jump or copy PINT-SG URN below`), state: bisOk ? 'pass' : 'fail', badge: bisOk ? 'PASS' : 'REJECT' },
+          { id: 'rule-lines', jsonKey: linesFocusKey, lineIdx: !linesXmlSafe ? badLineXmlIdx : (badLineRangeIdx >= 0 ? badLineRangeIdx : badLineAmtIdx), lineField: !linesXmlSafe ? badLineXmlField : '', code: 'UBL-LINES', msg: (linesOk && metaOk) ? `${linesArr.length} line${linesArr.length === 1 ? '' : 's'} · ${fmtSgd(roundedLinesSum)} · parties & SG postcodes cleared` : linesFailMsg, state: (linesOk && metaOk) ? 'pass' : 'fail', badge: (linesOk && metaOk) ? 'PASS' : 'REJECT' },
+          { id: 'rule-total', jsonKey: totalFocusKey, code: !jsonSchemaOk ? 'JSON-SCHEMA' : 'TOTAL-SGD', msg: totalOk ? (gstOk ? `SGD total ${fmtSgd(inv.total)} — balanced` : `SGD total ${fmtSgd(inv.total)} — blocked by IRAS-GST${correctedTotalStr}`) : totalFailMsg, state: totalOk ? (gstOk ? 'pass' : 'warn') : 'fail', badge: totalOk ? (gstOk ? 'PASS' : 'HOLD') : 'REJECT' }
+        ];
+        renderRuleRows(rows);
+        const bisRefBox = document.getElementById('scBisRefBox');
+        if (bisRefBox) bisRefBox.hidden = bisOk;
+
+        const fails = rows.filter(r => r.state === 'fail').length;
+        const warns = rows.filter(r => r.state === 'warn').length;
+        const cleared = rows.filter(r => r.state === 'pass').length;
+        if (railTallyVal) {
+          if (fails === 0 && warns === 0) {
+            railTallyVal.textContent = `${cleared}/${rows.length} RULES CLEARED`;
+          } else {
+            const parts = [`${cleared}/${rows.length} OK`];
+            if (fails > 0) parts.push(`${fails} REJ`);
+            if (warns > 0) parts.push(`${warns} HOLD`);
+            railTallyVal.textContent = parts.join(' · ');
+          }
+          railTallyVal.style.color = (fails === 0 && warns === 0) ? 'var(--sc-pass)' : 'var(--sc-accent-hi)';
+        }
+        led02.textContent = fails === 0 ? 'PASS' : 'HOLD';
+        led02.className = 'sc-step-led ' + (fails === 0 ? 'sc-led-pass' : 'sc-led-fail');
+        if (fails === 0) {
+          const canon = {
+            invoice_number: invNoFull,
+            issue_date: dateStr,
+            buyer_reference: buyerRef,
+            supplier_name: supName,
+            supplier_uen: uenStr,
+            supplier_gst_reg: supGst,
+            supplier_postal: supPost,
+            peppol_id: peppolRaw,
+            buyer_name: buyName,
+            buyer_postal: buyPost,
+            buyer_peppol_id: buyerPeppolRaw,
+            customization_id: ACCEPTED_SG_URNS.has(custStr) ? custStr : EXACT_SG_PINT_ID,
+            currency: 'SGD',
+            gst_category: catStr,
+            lines: linesArr,
+            subtotal: roundedLinesSum,
+            gst_rate: inv.gst_rate,
+            gst_amount: inv.gst_amount,
+            total: inv.total
+          };
+          const draftXml = isXmlInput ? rawTrim : buildUblXml(canon);
+          if (!isXmlInput) {
+            parseUblXmlToInvoice(draftXml);
+          }
+          lastXml = draftXml;
+          downloadXmlBtn.disabled = false;
+          downloadXmlBtn.textContent = 'Export Draft XML';
+          if (downloadXmlBtn2) { downloadXmlBtn2.disabled = false; downloadXmlBtn2.textContent = 'Export Pre-Flight Draft XML'; }
+          if (ledgerExportWrap) ledgerExportWrap.hidden = false;
+          const isSample = payloadSourceMode !== 'custom';
+          errSummary.textContent = (isSample ? 'SAMPLE · ' : '') + '7/7 PRE-FLIGHT OK'; errSummary.style.color = 'var(--sc-pass)';
+          mobSummary.textContent = (isSample ? 'SAMPLE · ' : '') + '7/7 OK · DRAFT READY'; mobSummary.style.color = 'var(--sc-pass)';
+          if (miniSeal) { miniSeal.textContent = 'OK'; miniSeal.setAttribute('fill', '#34D399'); }
+          verdictTitle.textContent = (isSample ? 'Sample · ' : '') + '7/7 Pre-Flight Checks Passed (Draft)';
+          verdictSub.textContent = isXmlInput
+            ? 'Passed 7 core pre-flight checks with unrelated XML tags preserved. Run full Schematron validation at your Access Point before filing.'
+            : 'Passed 7 core pre-flight checks. Exported UBL 2.1 XML is a pre-flight draft — validate full Schematron rules at your IMDA Access Point.';
+          sealGlyph.textContent = 'OK'; sealGlyph.setAttribute('fill', '#34D399');
+          foilMode.textContent = 'IMPRESSION: 7/7 DRAFT OK · 0 BYTES UPLOADED';
+          led05.textContent = 'DRAFT'; led05.className = 'sc-step-led sc-led-pass';
+          xmlNote.textContent = 'Pre-flight UBL 2.1 XML draft generated locally (0 bytes uploaded). Complete full Schematron/Peppol validation at your Access Point.';
+          xmlPre.className = 'sc-xml-pre';
+          xmlPre.textContent = lastXml;
+          if (xmlLockBar) {
+            xmlLockBar.style.color = 'var(--sc-pass)';
+            xmlLockBar.style.borderColor = 'rgba(52, 211, 153, 0.5)';
+            xmlLockBar.textContent = 'DRAFT UNLOCKED · All 7 core pre-flight rules passed — use Export Pre-Flight Draft XML in §01 (validate full Schematron rules at your Access Point).';
+          }
+          if (animate) strikeSeal();
+        } else {
+          const isSample = payloadSourceMode !== 'custom';
+          const failCodes = rows.filter(r => r.state === 'fail').map(r => r.code).join(', ');
+          errSummary.textContent = (isSample ? 'SAMPLE · ' : '') + `${fails} ERROR${fails > 1 ? 'S' : ''} FOUND`; errSummary.style.color = 'var(--sc-fail)';
+          mobSummary.textContent = (isSample ? 'SAMPLE · ' : '') + `${fails} ERROR${fails > 1 ? 'S' : ''} FOUND`; mobSummary.style.color = 'var(--sc-fail)';
+          if (miniSeal) { miniSeal.textContent = 'HOLD'; miniSeal.setAttribute('fill', '#F87171'); }
+          verdictTitle.textContent = `${isSample ? 'Sample · ' : ''}Clearing Hold — ${fails} Error${fails > 1 ? 's' : ''} Found`;
+          verdictSub.textContent = 'Click any red row to highlight that field in the editor, or click Auto-Repair Eligible.';
+          sealGlyph.textContent = 'HOLD'; sealGlyph.setAttribute('fill', '#F87171');
+          foilMode.textContent = 'IMPRESSION: HOLD · 0 BYTES UPLOADED';
+          resetXmlLocked('Locked — fix the ' + fails + ' flagged rule(s) above to unlock pre-flight UBL 2.1 XML draft.');
+          if (xmlLockBar) {
+            xmlLockBar.style.color = 'var(--sc-accent-hi)';
+            xmlLockBar.style.borderColor = 'rgba(201, 162, 39, 0.48)';
+            xmlLockBar.textContent = `EXPORT LOCKED · Clear ${fails} outstanding rule${fails > 1 ? 's' : ''} in §02 (${failCodes}) to unlock UBL 2.1 XML draft download in §01.`;
+          }
+          if (animate) strikeSeal();
+        }
+      }
+
+      const confirmBox = document.getElementById('scConfirmBox');
+      const confirmText = document.getElementById('scConfirmText');
+      const confirmApplyBtn = document.getElementById('scConfirmApplyBtn');
+      const confirmCancelBtn = document.getElementById('scConfirmCancelBtn');
+      let pendingRepairAction = null;
+
+      function clearPendingConfirm() {
+        pendingRepairAction = null;
+        if (confirmBox) confirmBox.hidden = true;
+      }
+
+      function repairPayload(confirmedAddressing) {
+        repairNote.textContent = '';
+        clearPendingConfirm();
+        const rawTrim = (editor.value || '').trim();
+        const isXmlInput = rawTrim.startsWith('<');
+        let inv;
+        try { inv = parseStrictObject(rawTrim); }
+        catch (e) { repairNote.textContent = 'Repair blocked (original preserved): ' + e.message; return false; }
+        if (isXmlInput && inv._xmlComplexTax) {
+          repairNote.textContent = 'Repair blocked: multi-tax-subtotal, prepayment, document/line allowance/charge, non-1 Price/BaseQuantity, or payable-rounding XML requires manual ERP correction to preserve accounting.';
+          return false;
+        }
+        const uen = typeof inv.supplier_uen === 'string' ? inv.supplier_uen.trim().toUpperCase() : '';
+        if (!UEN_RE.test(uen)) { repairNote.textContent = 'Repair blocked: enter a valid ACRA supplier_uen first.'; return false; }
+        const curr = typeof inv.currency === 'string' ? inv.currency.trim().toUpperCase() : '';
+        if (curr !== 'SGD') { repairNote.textContent = 'Repair blocked: confirm SGD currency explicitly before recalculating.'; return false; }
+        const cat = typeof inv.gst_category === 'string' ? inv.gst_category.trim().toUpperCase() : '';
+        if (!VALID_GST_CATS.has(cat)) { repairNote.textContent = 'Repair blocked: set gst_category explicitly to SR, ZR, OS, ES, or NG.'; return false; }
+        const dateStr = typeof inv.issue_date === 'string' ? inv.issue_date.trim() : '';
+        const srRate = expectedSrRate(dateStr);
+        if (srRate === null) { repairNote.textContent = 'Repair blocked: enter a valid calendar issue_date (YYYY-MM-DD) first.'; return false; }
+        if (!isFiniteNum(inv.subtotal)) { repairNote.textContent = 'Repair blocked: subtotal must be a finite number.'; return false; }
+
+        const changes = [];
+        const linesArr = Array.isArray(inv.lines) ? inv.lines : [];
+        const linesValidForRepair = linesArr.length > 0 && linesArr.every(l => l && typeof l.description === 'string' && l.description.trim() && isSafeNum(l.quantity) && l.quantity > 0 && isSafeNum(l.unit_price) && l.unit_price >= 0 && isSafeNum(calcLineAmtHalfUp(l.quantity, l.unit_price)));
+        const linesSumForRepair = linesValidForRepair ? Math.round(linesArr.reduce((a, l) => a + Math.round(calcLineAmtHalfUp(l.quantity, l.unit_price) * 100), 0)) / 100 : NaN;
+        const xmlLineAmtOkForRepair = !isXmlInput || (linesValidForRepair && linesArr.every(l => sameCents(l.declared_line_amount, calcLineAmtHalfUp(l.quantity, l.unit_price))));
+        const xmlLineExtOkForRepair = !isXmlInput || (sameCents(inv.line_extension_total, linesSumForRepair) && (!inv._xmlHasTaxExclEl || sameCents(inv.tax_exclusive_total, linesSumForRepair)));
+        const subtotalReconciles = linesValidForRepair && isExactCent(inv.subtotal) && sameCents(linesSumForRepair, inv.subtotal) && xmlLineAmtOkForRepair && xmlLineExtOkForRepair;
+
+        const oldPeppol = typeof inv.peppol_id === 'string' ? inv.peppol_id.trim() : '';
+        const targetPeppol = '0195:SGUEN' + uen;
+        const peppolChanged = oldPeppol !== targetPeppol || (isXmlInput && !inv._xmlSupSchemeOk);
+        const rawCust = typeof inv.customization_id === 'string' ? inv.customization_id.trim() : '';
+        const bisChanged = !ACCEPTED_SG_URNS.has(rawCust);
+        const targetCust = bisChanged ? EXACT_SG_PINT_ID : rawCust;
+        const targetProfile = targetCust === EXACT_SG_PINT_ID ? 'urn:peppol:bis:billing' : 'urn:fdc:peppol.eu:2017:poacc:billing:01:1.0';
+        const rawProf = typeof inv.profile_id === 'string' ? inv.profile_id.trim() : '';
+        const profileChanged = isXmlInput && rawProf !== targetProfile;
+        const targetRate = cat === 'SR' ? srRate : 0;
+        const targetGst = subtotalReconciles ? (cat === 'SR' ? calcGstHalfUp(inv.subtotal, srRate) : 0) : NaN;
+        const headerGstChanged = subtotalReconciles && (!isFiniteNum(inv.gst_rate) || inv.gst_rate !== targetRate || !sameCents(inv.gst_amount, targetGst));
+        const lineTaxMismatch = subtotalReconciles && isXmlInput && Array.isArray(inv.lines) && inv.lines.some(l => l && l.line_tax_cat === cat && (!isFiniteNum(l.line_tax_rate) || Math.abs(l.line_tax_rate - targetRate) >= 1e-6));
+        const subTaxMismatch = subtotalReconciles && isXmlInput && !sameCents(inv.tax_subtotal_amount, targetGst);
+        const gstChanged = headerGstChanged || lineTaxMismatch || subTaxMismatch;
+        const targetTot = subtotalReconciles ? Math.round((inv.subtotal + targetGst) * 100) / 100 : NaN;
+        const headerTotalChanged = subtotalReconciles && !sameCents(inv.total, targetTot);
+        const xmlIncMismatch = subtotalReconciles && isXmlInput && !sameCents(inv.tax_inclusive_amount, targetTot);
+        const xmlPayMismatch = subtotalReconciles && isXmlInput && !sameCents(inv.payable_amount, targetTot);
+        const totalChanged = headerTotalChanged || xmlIncMismatch || xmlPayMismatch;
+        const monetaryBlockedMsg = !subtotalReconciles
+          ? 'Monetary repairs (GST & total) skipped because subtotal does not reconcile with invoice lines.'
+          : '';
+
+        const previewItems = [];
+        const manualPrecheck = [];
+        let xmlHasSupEnd = true, xmlHasCust = true, xmlHasProf = true, xmlHasGstEls = true, xmlHasTotEls = true;
+        if (isXmlInput) {
+          const chkDoc = new DOMParser().parseFromString(rawTrim, 'application/xml');
+          const chkRoot = chkDoc.documentElement;
+          const supParty = directChildNs(directChildNs(chkRoot, CAC_NS, 'AccountingSupplierParty'), CAC_NS, 'Party');
+          xmlHasSupEnd = Boolean(directChildNs(supParty, CBC_NS, 'EndpointID'));
+          xmlHasCust = Boolean(directChildNs(chkRoot, CBC_NS, 'CustomizationID'));
+          xmlHasProf = Boolean(directChildNs(chkRoot, CBC_NS, 'ProfileID'));
+          const tTot = directChildNs(chkRoot, CAC_NS, 'TaxTotal');
+          const tSub = directChildNs(tTot, CAC_NS, 'TaxSubtotal');
+          const tCat = directChildNs(tSub, CAC_NS, 'TaxCategory');
+          xmlHasGstEls = Boolean(directChildNs(tTot, CBC_NS, 'TaxAmount') && directChildNs(tSub, CBC_NS, 'TaxAmount') && directChildNs(tCat, CBC_NS, 'Percent'));
+          const lMon = directChildNs(chkRoot, CAC_NS, 'LegalMonetaryTotal');
+          xmlHasTotEls = Boolean(directChildNs(lMon, CBC_NS, 'TaxInclusiveAmount') && directChildNs(lMon, CBC_NS, 'PayableAmount'));
+        }
+        const canPatchPeppol = !isXmlInput || xmlHasSupEnd;
+        const canPatchBisPair = !isXmlInput || ((!bisChanged || xmlHasCust) && (!profileChanged || xmlHasProf));
+        const canPatchMoney = !isXmlInput || ((!gstChanged || xmlHasGstEls) && (!totalChanged || xmlHasTotEls));
+        if (peppolChanged) {
+          if (canPatchPeppol) previewItems.push(`Supplier EndpointID: "${oldPeppol || '(blank)'}" -> "${targetPeppol}"`);
+          else manualPrecheck.push('add missing <cbc:EndpointID> under AccountingSupplierParty/Party manually');
+        }
+        if (bisChanged || profileChanged) {
+          if (canPatchBisPair) {
+            if (bisChanged) previewItems.push(`CustomizationID: "${typeof inv.customization_id === 'string' ? (inv.customization_id.trim() || '(blank)') : String(inv.customization_id ?? '(blank)')}" -> PINT-SG URN (urn:peppol:pint:billing-1@sg-1)`);
+            if (profileChanged) previewItems.push(`ProfileID: "${rawProf || '(blank)'}" -> "${targetProfile}"`);
+          } else {
+            if (bisChanged && !xmlHasCust) manualPrecheck.push('add missing <cbc:CustomizationID> element manually');
+            if (profileChanged && !xmlHasProf) manualPrecheck.push('add missing <cbc:ProfileID> element manually (must match CustomizationID)');
+          }
+        }
+        if (gstChanged && !canPatchMoney) {
+          if (!xmlHasGstEls) manualPrecheck.push('add missing TaxTotal/TaxSubtotal/Percent elements manually');
+        }
+        if (totalChanged && !canPatchMoney) {
+          if (!xmlHasTotEls) manualPrecheck.push('add missing TaxInclusiveAmount/PayableAmount elements manually');
+        }
+        if (headerGstChanged && canPatchMoney) {
+          const oldRateStr = isFiniteNum(inv.gst_rate) ? (Number((inv.gst_rate * 100).toFixed(4)) + '%') : '(blank)';
+          const oldGstStr = isFiniteNum(inv.gst_amount) ? fmtSgd(inv.gst_amount) : '(blank)';
+          previewItems.push(`Header GST (${cat}): ${oldRateStr} (${oldGstStr}) -> ${Number((targetRate * 100).toFixed(4))}% (${fmtSgd(targetGst)})`);
+        }
+        if (subTaxMismatch && canPatchMoney) {
+          const oldSubStr = isFiniteNum(inv.tax_subtotal_amount) ? fmtSgd(inv.tax_subtotal_amount) : '(blank)';
+          previewItems.push(`TaxSubtotal TaxAmount: ${oldSubStr} -> ${fmtSgd(targetGst)}`);
+        }
+        if (lineTaxMismatch && canPatchMoney && isXmlInput && Array.isArray(inv.lines)) {
+          inv.lines.forEach((ln, idx) => {
+            if (!ln || ln.line_tax_cat !== cat) return;
+            if (!isFiniteNum(ln.line_tax_rate) || Math.abs(ln.line_tax_rate - targetRate) >= 1e-6) {
+              const oldLnPct = isFiniteNum(ln.line_tax_rate)
+                ? (Number((ln.line_tax_rate * 100).toFixed(4)) + '%')
+                : `"${ln.line_tax_pct_raw || '(blank)'}"`;
+              previewItems.push(`Line #${idx + 1} GST: ${oldLnPct} -> ${Number((targetRate * 100).toFixed(4))}%`);
+            }
+          });
+        }
+        if (isXmlInput && canPatchMoney) {
+          if (xmlIncMismatch) {
+            const oldIncStr = isFiniteNum(inv.tax_inclusive_amount) ? fmtSgd(inv.tax_inclusive_amount) : '(blank)';
+            previewItems.push(`TaxInclusiveAmount: ${oldIncStr} -> ${fmtSgd(targetTot)}`);
+          }
+          if (xmlPayMismatch) {
+            const oldPayStr = isFiniteNum(inv.payable_amount) ? fmtSgd(inv.payable_amount) : '(blank)';
+            previewItems.push(`PayableAmount: ${oldPayStr} -> ${fmtSgd(targetTot)}`);
+          }
+        } else if (!isXmlInput && headerTotalChanged) {
+          const oldTotStr = isFiniteNum(inv.total) ? fmtSgd(inv.total) : '(blank)';
+          previewItems.push(`Invoice Total: ${oldTotStr} -> ${fmtSgd(targetTot)}`);
+        }
+
+        const manualCombined = [monetaryBlockedMsg, manualPrecheck.length ? ('Manual XML additions required: ' + manualPrecheck.join('; ')) : ''].filter(Boolean).join(' · ');
+        if (previewItems.length === 0 && manualCombined) {
+          repairNote.textContent = 'No auto-patchable elements found. ' + manualCombined;
+          return false;
+        }
+        if (previewItems.length > 0 && !confirmedAddressing) {
+          if (confirmBox && confirmText) {
+            const reviewedSnapshot = rawTrim;
+            confirmText.textContent = '';
+            const hd = document.createElement('div');
+            hd.style.cssText = 'font-weight:700;color:var(--sc-accent-hi);margin-bottom:4px;';
+            hd.textContent = `Review all ${previewItems.length} proposed local repair${previewItems.length === 1 ? '' : 's'} before applying:`;
+            const ul = document.createElement('ul');
+            ul.style.cssText = 'margin:0;padding-left:16px;display:flex;flex-direction:column;gap:3px;';
+            previewItems.forEach(item => {
+              const li = document.createElement('li');
+              li.textContent = item;
+              ul.appendChild(li);
+            });
+            confirmText.append(hd, ul);
+            if (manualCombined) {
+              const mn = document.createElement('div');
+              mn.style.cssText = 'margin-top:5px;color:var(--sc-pending);';
+              mn.textContent = 'Note: ' + manualCombined;
+              confirmText.appendChild(mn);
+            }
+            confirmBox.hidden = false;
+            pendingRepairAction = () => {
+              if ((editor.value || '').trim() !== reviewedSnapshot) {
+                repairNote.textContent = 'Payload changed since preview — click Auto-Repair Eligible again to review the updated diff.';
+                return;
+              }
+              const applied = repairPayload(true);
+              if (applied && window.innerWidth <= 980) {
+                document.getElementById('audit-ledger').scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }
+            };
+            if (confirmApplyBtn) confirmApplyBtn.focus();
+            repairNote.textContent = 'Review every proposed field & monetary change above and click Confirm & Apply Repair.';
+            return false;
+          }
+        }
+        if (peppolChanged) { inv.peppol_id = targetPeppol; changes.push('peppol_id -> ' + targetPeppol); }
+        if (bisChanged) { inv.customization_id = EXACT_SG_PINT_ID; changes.push('PINT-SG URN'); }
+        if (gstChanged) {
+          inv.gst_rate = targetRate; inv.gst_amount = targetGst;
+          changes.push(`GST ${cat} (${dateStr}) -> ${(targetRate * 100).toFixed(0)}% (S$${targetGst.toFixed(2)})`);
+        }
+        if (totalChanged) { inv.total = targetTot; changes.push('total -> S$' + targetTot.toFixed(2)); }
+
+        if (isXmlInput) {
+          const patched = patchUblXmlInPlace(rawTrim, Object.assign({}, inv, {
+            peppol_changed: peppolChanged, bis_changed: bisChanged, profile_changed: profileChanged, gst_changed: gstChanged, total_changed: totalChanged
+          }));
+          if (patched.applied.length) {
+            savedBeforeRepair = editor.value;
+            if (undoRepairBtn) undoRepairBtn.hidden = false;
+            editor.value = patched.xml;
+            if (payloadSourceMode === 'custom') userEditedPayload = true;
+          }
+          const parts = [];
+          if (patched.applied.length) parts.push('Patched XML in place: ' + patched.applied.join(' · '));
+          if (patched.manual.length) parts.push('Manual XML fix required: ' + patched.manual.join('; '));
+          if (monetaryBlockedMsg) parts.push(monetaryBlockedMsg);
+          repairNote.textContent = parts.length ? parts.join(' | ') : 'No eligible changes needed.';
+          checkPayload(true);
+          return patched.applied.length > 0;
+        } else {
+          if (changes.length) {
+            savedBeforeRepair = editor.value;
+            if (undoRepairBtn) undoRepairBtn.hidden = false;
+            if (payloadSourceMode === 'custom') userEditedPayload = true;
+            const origText = editor.value;
+            let patchedText = origText;
+            let allInPlaceOk = true;
+            const candidateKeys = ['peppol_id', 'buyer_peppol_id', 'customization_id', 'gst_rate', 'gst_amount', 'total'];
+            candidateKeys.forEach(k => {
+              if (!Object.prototype.hasOwnProperty.call(inv, k)) return;
+              const newLiteral = JSON.stringify(inv[k]);
+              const keyRe = new RegExp(`("${k}"\\s*:\\s*)("(?:[^"\\\\]|\\\\.)*"|-?\\d+(?:\\.\\d+)?(?:[eE][+-]?\\d+)?|true|false|null)`);
+              if (keyRe.test(patchedText)) {
+                patchedText = patchedText.replace(keyRe, (_, pfx) => pfx + newLiteral);
+              } else {
+                allInPlaceOk = false;
+              }
+            });
+            try {
+              const reparsed = JSON.parse(patchedText);
+              const matches = allInPlaceOk && candidateKeys.every(k =>
+                !Object.prototype.hasOwnProperty.call(inv, k) || reparsed[k] === inv[k]
+              );
+              editor.value = matches ? patchedText : JSON.stringify(inv, null, 2);
+            } catch {
+              editor.value = JSON.stringify(inv, null, 2);
+            }
+          }
+          const jsonMsg = changes.length ? 'Applied locally: ' + changes.join(' · ') : 'No eligible changes needed.';
+          repairNote.textContent = monetaryBlockedMsg ? `${jsonMsg} | ${monetaryBlockedMsg}` : jsonMsg;
+          checkPayload(true);
+          return changes.length > 0;
+        }
+      }
+
+      // Collapse sample/size menu & default Wrap ON on narrow phone widths (clean break at colons/spaces, toggleable)
+      if (window.innerWidth <= 980) {
+        const toolsDet = document.getElementById('scToolsDet');
+        if (toolsDet) toolsDet.open = false;
+      }
+      if (window.innerWidth <= 640) {
+        editor.classList.add('sc-editor-wrap');
+        wrapBtn.textContent = 'Wrap: ON';
+      }
+      wrapBtn.addEventListener('click', () => {
+        const on = editor.classList.toggle('sc-editor-wrap');
+        wrapBtn.textContent = 'Wrap: ' + (on ? 'ON' : 'OFF');
+      });
+      const expandBtn = document.getElementById('scExpandToggle');
+      if (expandBtn) {
+        expandBtn.addEventListener('click', () => {
+          const tall = editor.classList.toggle('sc-editor-tall');
+          expandBtn.setAttribute('aria-pressed', String(tall));
+          expandBtn.textContent = tall ? 'Compact' : 'Expand';
+        });
+      }
+
+      const undoBtn = document.getElementById('scUndoSample');
+      const restoreCustomBtn = document.getElementById('scRestoreCustomBtn');
+      const undoRepairBtn = document.getElementById('scUndoRepairBtn');
+      let savedBeforeClear = null;
+      let savedBeforeClearMode = 'sample_broken';
+      let savedCustomDraft = null;
+      let savedBeforeRepair = null;
+      let userEditedPayload = false;
+
+      function syncDraftRestoreButtons() {
+        if (undoBtn) undoBtn.hidden = savedBeforeClear === null;
+        if (restoreCustomBtn) {
+          const sameAsEditor = savedCustomDraft !== null && editor.value === savedCustomDraft;
+          restoreCustomBtn.hidden = savedCustomDraft === null || sameAsEditor;
+        }
+      }
+
+      function loadSampleWithUndo(obj, mode) {
+        clearPendingConfirm();
+        if (payloadSourceMode === 'custom' && userEditedPayload && editor.value.trim()) {
+          savedCustomDraft = editor.value;
+        }
+        savedBeforeClear = null;
+        savedBeforeRepair = null;
+        if (undoRepairBtn) undoRepairBtn.hidden = true;
+        editor.value = JSON.stringify(obj, null, 2);
+        userEditedPayload = false;
+        payloadSourceMode = mode || 'sample_broken';
+        syncPayloadModeBadge();
+        syncDraftRestoreButtons();
+        repairNote.textContent = savedCustomDraft ? 'Sample loaded — your pasted draft stays saved (click Restore Your Draft anytime).' : '';
+        checkPayload(true);
+      }
+
+      document.getElementById('scLoadBroken').addEventListener('click', () => loadSampleWithUndo(BROKEN_SAMPLE, 'sample_broken'));
+      document.getElementById('scLoadClean').addEventListener('click', () => loadSampleWithUndo(CLEAN_SAMPLE, 'sample_clean'));
+      if (clearPasteBtn) {
+        clearPasteBtn.addEventListener('click', () => {
+          clearPendingConfirm();
+          savedBeforeRepair = null;
+          if (undoRepairBtn) undoRepairBtn.hidden = true;
+          if (editor.value.trim()) {
+            savedBeforeClear = editor.value;
+            savedBeforeClearMode = payloadSourceMode;
+            if (payloadSourceMode === 'custom') {
+              savedCustomDraft = editor.value;
+            }
+            if (undoBtn) undoBtn.textContent = 'Undo Clear';
+          }
+          editor.value = '';
+          userEditedPayload = true;
+          payloadSourceMode = 'custom';
+          syncPayloadModeBadge();
+          syncDraftRestoreButtons();
+          repairNote.textContent = 'Editor cleared — paste your Peppol UBL 2.1 XML or InvoiceNow JSON, then click Run Local Pre-Flight.';
+          setPendingState();
+          editor.focus();
+        });
+      }
+      if (undoBtn) {
+        undoBtn.addEventListener('click', () => {
+          clearPendingConfirm();
+          savedBeforeRepair = null;
+          if (undoRepairBtn) undoRepairBtn.hidden = true;
+          if (savedBeforeClear === null) return;
+          editor.value = savedBeforeClear;
+          payloadSourceMode = savedBeforeClearMode;
+          userEditedPayload = (savedBeforeClearMode === 'custom');
+          savedBeforeClear = null;
+          syncPayloadModeBadge();
+          syncDraftRestoreButtons();
+          repairNote.textContent = 'Restored cleared editor contents.';
+          checkPayload(true);
+        });
+      }
+      if (restoreCustomBtn) {
+        restoreCustomBtn.addEventListener('click', () => {
+          clearPendingConfirm();
+          savedBeforeRepair = null;
+          if (undoRepairBtn) undoRepairBtn.hidden = true;
+          if (savedCustomDraft === null) return;
+          editor.value = savedCustomDraft;
+          userEditedPayload = true;
+          payloadSourceMode = 'custom';
+          savedBeforeClear = null;
+          syncPayloadModeBadge();
+          syncDraftRestoreButtons();
+          repairNote.textContent = 'Restored your saved custom invoice draft.';
+          checkPayload(true);
+        });
+      }
+      if (undoRepairBtn) {
+        undoRepairBtn.addEventListener('click', () => {
+          clearPendingConfirm();
+          if (savedBeforeRepair === null) return;
+          editor.value = savedBeforeRepair;
+          savedBeforeRepair = null;
+          undoRepairBtn.hidden = true;
+          repairNote.textContent = 'Undid Auto-Repair and restored pre-repair payload.';
+          checkPayload(true);
+        });
+      }
+      document.getElementById('scValidateBtn').addEventListener('click', () => {
+        clearPendingConfirm();
+        repairNote.textContent = ''; checkPayload(true);
+        if (window.innerWidth <= 980) document.getElementById('audit-ledger').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+      if (confirmApplyBtn) {
+        confirmApplyBtn.addEventListener('click', () => {
+          const fn = pendingRepairAction;
+          clearPendingConfirm();
+          if (fn) fn();
+        });
+      }
+      if (confirmCancelBtn) {
+        confirmCancelBtn.addEventListener('click', () => {
+          clearPendingConfirm();
+          repairNote.textContent = 'Repair cancelled — original invoice left unchanged.';
+        });
+      }
+      document.getElementById('scRepairBtn').addEventListener('click', () => {
+        const applied = repairPayload(false);
+        if (applied && window.innerWidth <= 980) {
+          document.getElementById('audit-ledger').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+      editor.addEventListener('input', () => {
+        clearPendingConfirm();
+        userEditedPayload = true;
+        if (payloadSourceMode === 'sample_broken' || payloadSourceMode === 'sample_clean' || payloadSourceMode === 'sample_edited') {
+          const val = editor.value.trim();
+          const looksLikeDemo = val.includes('INV-SG-2026-0842') || val.includes('Straits Precision Pte Ltd') || val.includes('201912345K');
+          payloadSourceMode = (!val || !looksLikeDemo) ? 'custom' : 'sample_edited';
+        } else {
+          payloadSourceMode = 'custom';
+        }
+        syncPayloadModeBadge();
+        if (savedBeforeRepair !== null) {
+          savedBeforeRepair = null;
+          if (undoRepairBtn) undoRepairBtn.hidden = true;
+        }
+        setPendingState();
+      });
+      function triggerXmlDownload() {
+        if (!lastXml) return;
+        const blob = new Blob([lastXml], { type: 'application/xml' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = 'straitscert-invoicenow-ubl21.xml'; a.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+      }
+      downloadXmlBtn.addEventListener('click', triggerXmlDownload);
+      if (downloadXmlBtn2) downloadXmlBtn2.addEventListener('click', triggerXmlDownload);
+      if (ledgerExportBtn) ledgerExportBtn.addEventListener('click', triggerXmlDownload);
+
+      const railLinks = Array.from(document.querySelectorAll('#scRailNav .sc-rail-step'));
+      function setActiveRailStep(stepNum) {
+        railLinks.forEach(l => l.classList.toggle('sc-rail-step-active', l.dataset.step === stepNum));
+        if (mobStepLabel && stepNum) mobStepLabel.textContent = `CLEARING DOCKET · STEP ${stepNum} / 05`;
+      }
+      railLinks.forEach(link => {
+        link.addEventListener('click', () => setActiveRailStep(link.dataset.step));
+      });
+      if ('IntersectionObserver' in window) {
+        const secMap = [
+          ['clearing-inspector', '01'],
+          ['audit-ledger', '02'],
+          ['fee-schedule', '03'],
+          ['iras-dispatch', '04'],
+          ['ubl-preview', '05']
+        ];
+        const obs = new IntersectionObserver(entries => {
+          const vis = entries.filter(e => e.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+          if (vis.length) {
+            const match = secMap.find(([id]) => id === vis[0].target.id);
+            if (match) setActiveRailStep(match[1]);
+          }
+        }, { rootMargin: '-18% 0px -55% 0px', threshold: [0.1, 0.35] });
+        secMap.forEach(([id]) => { const el = document.getElementById(id); if (el) obs.observe(el); });
+      }
+
+      const copyUrnBtn = document.getElementById('scCopyUrnBtn');
+      if (copyUrnBtn) {
+        copyUrnBtn.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(EXACT_SG_BIS_ID);
+            copyUrnBtn.textContent = 'Copied';
+            setTimeout(() => { copyUrnBtn.textContent = 'Copy URN'; }, 1600);
+          } catch {
+            const codeEl = document.getElementById('scBisUrnCode');
+            if (codeEl && window.getSelection) {
+              const range = document.createRange();
+              range.selectNodeContents(codeEl);
+              const sel = window.getSelection();
+              sel.removeAllRanges();
+              sel.addRange(range);
+              copyUrnBtn.textContent = 'Selected';
+              setTimeout(() => { copyUrnBtn.textContent = 'Copy URN'; }, 1600);
+            }
+          }
+        });
+      }
+
+      const tierSelect = document.getElementById('scTierSelect');
+      const tierCaption = document.getElementById('scTierCaption');
+      const leadEmail = document.getElementById('scLeadEmail');
+      const leadForm = document.getElementById('scLeadForm');
+      const leadBtn = document.getElementById('scLeadBtn');
+      const leadStatus = document.getElementById('scLeadStatus');
+      const SC_TIER_CAPS = {
+        tier0_iras_sheet: 'Selected: SC-T0 · Free StraitsCert Reference Sheet covering IRAS 0195:SGUEN & GST rules (S$0 / USD $0)',
+        tier2_pilot_1500: 'Selected: SC-T2 · 14-Day Read-Only InvoiceNow Pilot inside your SG VPC (~S$2,010 / USD $1,500 once)',
+        tier3_retainer: 'Selected: SC-T3 · Monthly SG InvoiceNow Maintenance Retainer (~S$3,200/mo / USD $2,400/mo)'
+      };
+      const SC_TIER_BTNS = {
+        tier0_iras_sheet: 'Request Free Reference Sheet',
+        tier2_pilot_1500: 'Send $1,500 Pilot Inquiry',
+        tier3_retainer: 'Send Monthly Retainer Inquiry'
+      };
+      function syncScTierCaption() {
+        if (tierCaption && tierSelect) tierCaption.textContent = SC_TIER_CAPS[tierSelect.value] || '';
+        if (leadBtn && tierSelect && !leadBtn.disabled) {
+          leadBtn.textContent = SC_TIER_BTNS[tierSelect.value] || 'Request Free Reference Sheet';
+        }
+      }
+      if (tierSelect) tierSelect.addEventListener('change', syncScTierCaption);
+      syncScTierCaption();
+      document.querySelectorAll('[data-sc-tier]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          tierSelect.value = btn.dataset.scTier;
+          syncScTierCaption();
+          leadEmail.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => leadEmail.focus(), 250);
+        });
+      });
+
+      leadForm.addEventListener('submit', async (e) => {
         e.preventDefault();
-        $("sgLeadMsg").textContent = "Sending...";
-        fetch("https://metrics.mutafy.com/api/lead", {
-          method: "POST",
-          headers: {"Content-Type": "application/json"},
-          body: JSON.stringify({email: $("sgLeadEmail").value.trim(), topic: "sg_invoicenow_2026", path: "/invoicenow-sg/", lang: "en"})
-        }).then(r => r.json()).then(d => { $("sgLeadMsg").textContent = d.message || "Sent!"; });
+        const email = leadEmail.value.trim();
+        if (!email) return;
+        const tier = tierSelect.value;
+        const selectedLabel = (tierSelect.options[tierSelect.selectedIndex] && tierSelect.options[tierSelect.selectedIndex].textContent.trim()) || 'Clearing Desk Request';
+        leadBtn.disabled = true; leadBtn.textContent = 'Submitting...'; leadStatus.textContent = '';
+        const ctrl = new AbortController();
+        const timer = setTimeout(() => ctrl.abort(), 8500);
+        try {
+          const r = await fetch(GATEWAY + '/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, product: 'invoicenow-sg', tier, source: 'straitscert-clearing-desk' }),
+            signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && data.ok === true && !data.error);
+          if (!recorded) throw new Error('Unconfirmed response');
+          leadStatus.textContent = (data.email_sent === true)
+            ? `Confirmed (${selectedLabel}) — sent to ${email}.`
+            : `Request recorded (${selectedLabel}) for ${email}.`;
+          leadEmail.value = '';
+        } catch {
+          leadStatus.textContent = 'Clearing mail desk unreachable right now. Please retry shortly.';
+        } finally { clearTimeout(timer); leadBtn.disabled = false; syncScTierCaption(); }
       });
-      $("sgRaw").value = BROKEN;
-      validate();
+
+      editor.value = JSON.stringify(BROKEN_SAMPLE, null, 2);
+      payloadSourceMode = 'sample_broken';
+      syncPayloadModeBadge();
+      checkPayload(false);
     })();
   </script>
-  <script src="../assets/telemetry.js" defer></script>
-  <script src="../assets/omnibox.js" defer></script>
 </body>
 </html>

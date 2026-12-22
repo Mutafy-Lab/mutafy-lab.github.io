@@ -2,383 +2,732 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>MY LHDN MyInvois v1.1 CSV &amp; JSON Pre-Flight Validator (Free, 100% Local) — Mutafy Lab</title>
-  <meta name="description" content="Catch LHDN MyInvois e-Invoice rejections BEFORE submitting. Free 100% browser-local validator for TIN, 12-digit SSM BRN, 5-digit MSIC 2008, Classification 001-045, SST rounding, state codes &amp; 72h UTC window. Zero company data uploaded." />
-  <link rel="canonical" href="https://mutafy.com/myinvois-check/" />
-  <meta property="og:site_name" content="Mutafy Lab" />
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="MY LHDN MyInvois v1.1 Pre-Flight Validator — Catch Rejections Before LHDN Does" />
-  <meta property="og:description" content="1-tap sample test or drop your CSV/JSON locally. Validates TIN, MSIC, Classification 004/022, SST rounding, E.164 +60 phone &amp; cryptic DS302/CF321 errors. Zero data leaves your browser." />
-  <meta property="og:image" content="https://mutafy.com/assets/og-card.png" />
-  <link rel="icon" type="image/svg+xml" href="../favicon.svg" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>CukaiGuard — Malaysia LHDN MyInvois Offline Pre-Flight Dossier</title>
+  <meta name="description" content="Catch LHDN MyInvois CF321, CF364, CF401, and CV312 rejections offline inside your browser before submitting. Zero cloud upload of Malaysian TINs or NRICs." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EAE2CF'/%3E%3Crect x='4' y='4' width='24' height='24' fill='none' stroke='%239B1C1C' stroke-width='2.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' fill='%239B1C1C' font-family='Georgia,serif' font-size='15' font-weight='700'%3EC%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@graph": [
-      {
-        "@type": "WebApplication",
-        "name": "MY LHDN MyInvois v1.1 CSV & JSON Pre-Flight Validator",
-        "url": "https://mutafy.com/myinvois-check/",
-        "applicationCategory": "BusinessApplication",
-        "operatingSystem": "Web",
-        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "MYR"}
-      },
-      {
-        "@type": "FAQPage",
-        "mainEntity": [
-          {"@type": "Question", "name": "Why does LHDN MyInvois reject valid-looking SME invoices?", "acceptedAnswer": {"@type": "Answer", "text": "The top 2026 MyInvois rejections are malformed TIN prefixes (missing C/IG or wrong EI00000000010 general TIN), mixing Classification 004 (Consolidated) with non-general buyers, invalid 5-digit MSIC 2008 codes, non-E.164 phone numbers (012 instead of +6012), SST rounding drift over RM0.02, and issue timestamps outside the 72-hour UTC window."}},
-          {"@type": "Question", "name": "Is it safe to check my company's invoice CSV here?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. All validation and CSV auto-fixing runs 100% locally inside your browser using JavaScript. Zero invoice rows, TINs, or customer details are uploaded to any server."}}
-        ]
-      }
-    ]
-  }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root{--bg:#F8F9FB;--card:#FFFFFF;--ink:#0F172A;--muted:#475569;--line:#E2E8F0;--brand:#0F766E;--brand-dark:#115E59;--accent:#EA580C;--ok:#15803D;--err:#B91C1C;--warn:#B45309}
-    *{box-sizing:border-box}
-    body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,sans-serif;line-height:1.55}
-    a{color:var(--brand)}
-    .top{background:#fff;border-bottom:1px solid var(--line);padding:14px 20px;position:sticky;top:0;z-index:30}
-    .top-in{max-width:1080px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-    .logo{font-weight:800;font-size:16px;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;gap:8px}
-    .badge{font-family:'JetBrains Mono',monospace;font-size:11px;background:#CCFBF1;color:#115E59;padding:3px 8px;border-radius:999px;font-weight:600}
-    .nav{display:flex;gap:16px;flex-wrap:wrap;font-size:13.5px;font-weight:600}
-    .nav a{text-decoration:none;color:var(--muted)}
-    .nav a:hover{color:var(--ink)}
-    .wrap{max-width:1080px;margin:0 auto;padding:28px 20px 88px}
-    .hero{background:linear-gradient(135deg,#0F172A 0%,#134E4A 100%);color:#fff;border-radius:20px;padding:32px 28px;margin-bottom:24px}
-    .kicker{font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em;color:#5EEAD4;text-transform:uppercase;margin-bottom:10px}
-    h1{font-size:clamp(26px,4vw,40px);line-height:1.12;margin:0 0 12px;font-weight:800}
-    .sub{color:#CBD5E1;font-size:15.5px;max-width:740px;margin:0 0 22px}
-    .tap-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-    .btn{border:none;border-radius:10px;padding:11px 16px;font-weight:700;font-size:13.5px;cursor:pointer;display:inline-flex;align-items:center;gap:7px;text-decoration:none}
-    .btn-pri{background:#F97316;color:#fff}
-    .btn-pri:hover{background:#EA580C}
-    .btn-sec{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.26)}
-    .btn-sec:hover{background:rgba(255,255,255,.22)}
-    .btn-teal{background:var(--brand);color:#fff}
-    .btn-teal:hover{background:var(--brand-dark)}
-    .btn-out{background:#fff;color:var(--ink);border:1px solid var(--line)}
-    .trust{margin-top:16px;font-size:12.5px;color:#94A3B8;display:flex;gap:16px;flex-wrap:wrap}
-    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:20px;align-items:start}
-    @media(max-width:860px){.grid{grid-template-columns:1fr}}
-    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:0 2px 10px rgba(15,23,42,.03);min-width:0}
-    .card h2{margin:0 0 10px;font-size:18px;font-weight:800}
-    .drop{border:2px dashed #CBD5E1;border-radius:12px;padding:16px;text-align:center;background:#F8FAFC;margin-bottom:12px;cursor:pointer}
-    .drop:hover{border-color:var(--brand)}
-    textarea{width:100%;min-height:190px;font-family:'JetBrains Mono',monospace;font-size:12px;padding:12px;border:1px solid var(--line);border-radius:10px;resize:vertical;background:#0F172A;color:#E2E8F0}
-    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
-    .stat{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
-    .stat b{display:block;font-size:22px}
-    .stat span{font-size:11.5px;color:var(--muted);font-weight:600}
-    .st-ok b{color:var(--ok)}
-    .st-err b{color:var(--err)}
-    .st-warn b{color:var(--warn)}
-    .issue-list{display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto}
-    .issue{border-radius:10px;padding:10px 12px;font-size:13px;border-left:4px solid var(--err);background:#FEF2F2}
-    .issue.warn{border-left-color:var(--warn);background:#FFFBEB}
-    .issue.ok{border-left-color:var(--ok);background:#F0FDF4;color:#14532D}
-    .issue code{font-family:'JetBrains Mono',monospace;font-size:11.5px;background:rgba(0,0,0,.06);padding:1px 5px;border-radius:4px}
-    .code-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:14px}
-    .code-box{background:#F8FAFC;border:1px solid var(--line);border-radius:12px;padding:14px;font-size:13px}
-    .code-box strong{font-family:'JetBrains Mono',monospace;color:var(--err);display:block;margin-bottom:4px}
-    .pay-card{margin-top:24px;background:linear-gradient(135deg,#FFF7ED 0%,#FFFFFF 100%);border:1px solid #FDBA74;border-radius:16px;padding:22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-    .foot{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+    :root {
+      --ck-bg: #EAE2CF;
+      --ck-paper: #FAF7F0;
+      --ck-tab: #DDD2B8;
+      --ck-ink: #1F1D1A;
+      --ck-muted: #585247;
+      --ck-accent: #9B1C1C;
+      --ck-pass: #166534;
+      --ck-rule: #4A4338;
+      --ck-line: rgba(31, 29, 26, 0.22);
+      --ck-display: 'Libre Baskerville', Georgia, serif;
+      --ck-body: 'Public Sans', sans-serif;
+      --ck-mono: 'Courier Prime', monospace;
+    }
+    html, .ck-binder, .ck-binder * { box-sizing: border-box; }
+    html { background: var(--ck-bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ck-bg);
+      color: var(--ck-ink);
+      font-family: var(--ck-body);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+    button, input, textarea, select { font: inherit; color: inherit; }
+    a { color: var(--ck-accent); }
+    :focus-visible { outline: 2px solid var(--ck-accent); outline-offset: 3px; }
+
+    .ck-binder {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 18px 54px;
+    }
+
+    /* Physical Top Manila Folder Tabs */
+    .ck-folder-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      padding-left: 8px;
+    }
+    .ck-tab-btn {
+      border: 1.5px solid var(--ck-rule);
+      border-bottom: 0;
+      background: var(--ck-tab);
+      color: var(--ck-muted);
+      font-family: var(--ck-mono);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 9px 15px;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+      text-transform: uppercase;
+    }
+    .ck-tab-btn-active {
+      background: var(--ck-paper);
+      color: var(--ck-ink);
+      position: relative;
+      top: 1.5px;
+    }
+
+    /* Manila Dossier Sheet */
+    .ck-dossier {
+      background: var(--ck-paper);
+      border: 1.5px solid var(--ck-rule);
+      box-shadow: 4px 6px 0 rgba(31, 29, 26, 0.14);
+      padding: 24px;
+    }
+    .ck-form-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ck-rule);
+      margin-bottom: 18px;
+    }
+    .ck-kicker {
+      font-family: var(--ck-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ck-accent);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .ck-h1 {
+      font-family: var(--ck-display);
+      font-size: clamp(1.65rem, 3.1vw, 2.4rem);
+      line-height: 1.18;
+      margin: 6px 0 8px;
+    }
+    .ck-story {
+      margin: 0;
+      max-width: 720px;
+      color: var(--ck-muted);
+      font-size: 15px;
+    }
+    .ck-rubber-seal {
+      border: 3px solid var(--ck-accent);
+      color: var(--ck-accent);
+      font-family: var(--ck-mono);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 8px 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      transform: rotate(-3deg);
+      text-align: center;
+      flex-shrink: 0;
+    }
+    .ck-rubber-seal-ok {
+      border-color: var(--ck-pass);
+      color: var(--ck-pass);
+    }
+
+    .ck-panel { display: none; }
+    .ck-panel-active { display: block; }
+
+    .ck-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 18px;
+    }
+    .ck-box {
+      border: 1px solid var(--ck-rule);
+      background: #FFFDF8;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+    .ck-box-head {
+      padding: 9px 12px;
+      background: var(--ck-bg);
+      border-bottom: 1px solid var(--ck-rule);
+      font-family: var(--ck-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ck-textarea {
+      width: 100%;
+      min-height: 250px;
+      border: 0;
+      padding: 12px;
+      background: #FFFDF8;
+      font-family: var(--ck-mono);
+      font-size: 12.5px;
+      line-height: 1.5;
+      white-space: pre;
+      overflow-x: auto;
+      resize: vertical;
+    }
+    .ck-btn-row {
+      padding: 10px 12px;
+      border-top: 1px solid var(--ck-line);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ck-btn-crimson {
+      background: var(--ck-accent);
+      color: #FAF7F0;
+      border: 1.5px solid var(--ck-accent);
+      font-family: var(--ck-mono);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 9px 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ck-btn-plain {
+      background: var(--ck-bg);
+      color: var(--ck-ink);
+      border: 1px solid var(--ck-rule);
+      font-family: var(--ck-mono);
+      font-size: 12px;
+      font-weight: 700;
+      min-height: 44px;
+      padding: 8px 12px;
+      cursor: pointer;
+      text-transform: uppercase;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .ck-btn-sm { min-height: 44px; padding: 6px 10px; font-size: 11px; }
+
+    .ck-stat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .ck-stat-table th, .ck-stat-table td {
+      padding: 9px 11px;
+      border-bottom: 1px solid var(--ck-line);
+      text-align: left;
+      vertical-align: top;
+    }
+    .ck-stat-table th {
+      background: var(--ck-bg);
+      font-family: var(--ck-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+    }
+    .ck-code-fail { font-family: var(--ck-mono); font-weight: 700; color: var(--ck-accent); }
+    .ck-code-pass { font-family: var(--ck-mono); font-weight: 700; color: var(--ck-pass); }
+
+    /* Statutory Manila Fee Schedule (Borang Fi — NOT a 4-Column SaaS Card Grid) */
+    .ck-fee-dossier {
+      margin-top: 22px;
+      border: 1.5px solid var(--ck-rule);
+      background: #FFFDF8;
+    }
+    .ck-fee-banner {
+      padding: 9px 14px;
+      background: var(--ck-bg);
+      border-bottom: 1.5px solid var(--ck-rule);
+      font-family: var(--ck-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .ck-fee-line {
+      display: grid;
+      grid-template-columns: 76px minmax(0, 1fr) 150px 210px;
+      gap: 12px;
+      align-items: center;
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--ck-line);
+    }
+    .ck-fee-line:last-child { border-bottom: 0; }
+    .ck-item-code {
+      font-family: var(--ck-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ck-accent);
+      border: 1px solid var(--ck-rule);
+      padding: 4px 6px;
+      text-align: center;
+      background: var(--ck-bg);
+    }
+    .ck-tier-price { font-family: var(--ck-mono); font-size: 15px; font-weight: 700; color: var(--ck-accent); }
+
+    .ck-email-strip {
+      margin-top: 18px;
+      border: 1px solid var(--ck-rule);
+      background: var(--ck-bg);
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    .ck-input {
+      flex: 1 1 200px;
+      min-width: 0;
+      padding: 9px 11px;
+      border: 1px solid var(--ck-rule);
+      background: #FFFDF8;
+      font-family: var(--ck-mono);
+      font-size: 14px;
+    }
+    #ckTierSelect { flex-basis: auto; flex-grow: 0; width: 100%; height: 44px; }
+
+    @media (max-width: 900px) {
+      .ck-grid { grid-template-columns: 1fr; }
+      .ck-fee-line { grid-template-columns: 1fr; gap: 8px; }
+      .ck-fee-line .ck-btn-crimson, .ck-fee-line .ck-btn-plain { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .ck-binder { padding: 10px 10px 40px; }
+      .ck-folder-tabs { padding-left: 0; gap: 3px; }
+      .ck-tab-btn { font-size: 10.5px; padding: 8px 9px; }
+      .ck-dossier { padding: 14px; }
+      .ck-h1 { font-size: 1.4rem; }
+      .ck-story { font-size: 13.5px; }
+      .ck-textarea { min-height: 190px; font-size: 16px; white-space: pre-wrap; word-break: break-word; }
+      .ck-input { font-size: 16px; min-height: 44px; }
+    }
   </style>
 </head>
 <body>
-  <header class="top">
-    <div class="top-in">
-      <a class="logo" href="../">Mutafy Lab <span class="badge">MYINVOIS v1.1</span></a>
-      <nav class="nav">
-        <a href="#validator">Validator</a>
-        <a href="#codes">Error Codes</a>
-        <a href="#pack">$9 Bulk Fixer</a>
-        <a href="../my-sg-payroll/">MY/SG Payroll</a>
-        <a href="../">Sourcing Studio</a>
-      </nav>
-    </div>
-  </header>
+  <div class="ck-binder">
+    <nav class="ck-folder-tabs" role="tablist" aria-label="Dossier Folder Tabs">
+      <button class="ck-tab-btn ck-tab-btn-active" role="tab" aria-selected="true" data-tab="preflight" type="button">[01] Pre-Flight</button>
+      <button class="ck-tab-btn" role="tab" aria-selected="false" data-tab="codes" type="button">[02] Error Codes</button>
+      <button class="ck-tab-btn" role="tab" aria-selected="false" data-tab="tiers" type="button">[03] Rollout Notes</button>
+    </nav>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="kicker">MALAYSIA LHDN MYINVOIS v1.1 · 100% BROWSER-LOCAL · ZERO UPLOAD</div>
-      <h1>Catch LHDN MyInvois Rejections in 5 Seconds — Before Accounting Software Bills You RM2,000.</h1>
-      <p class="sub">Drop your CSV or JSON — or tap a 1-click sample below. Instant check for TIN prefixes, 12-digit SSM BRN, 5-digit MSIC 2008, Classification 004/022 traps, SST rounding drift, E.164 <code>+60</code> phones &amp; 72-hour UTC windows.</p>
-      <div class="tap-row">
-        <button class="btn btn-pri" type="button" id="btnSampleBroken">1-Tap: Test Broken SME Invoice (7 Errors)</button>
-        <button class="btn btn-sec" type="button" id="btnSampleConsol">Test Consolidated (004)</button>
-        <button class="btn btn-sec" type="button" id="btnSampleClean">Test Clean B2B Invoice</button>
-      </div>
-      <div class="trust">
-        <span>✓ Runs 100% offline in your browser (PDPA-safe)</span>
-        <span>✓ Zero login · Zero files sent to any server</span>
-        <span>✓ Auto-fixes formatting &amp; exports clean CSV</span>
-      </div>
-    </section>
-
-    <section id="validator" class="grid">
-      <div class="card">
-        <h2>1. Drop CSV / JSON or Paste Rows</h2>
-        <label class="drop" for="fileInp">
-          <strong style="display:block;margin-bottom:4px">Drop MyInvois CSV or JSON file here (or click to browse)</strong>
-          <span style="font-size:12.5px;color:var(--muted)">Required columns: <code>invoice_no, issue_utc, supplier_tin, supplier_msic, buyer_tin, buyer_id, classification, currency, fx_rate, subtotal, tax_type, tax_rate, tax_amount, total, state_code, country, phone</code></span>
-          <input id="fileInp" type="file" accept=".csv,.json,.txt" style="display:none" />
-        </label>
-        <textarea id="rawInput" spellcheck="false" aria-label="CSV or JSON invoice data"></textarea>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">
-          <button class="btn btn-teal" id="btnRun" type="button">Run Pre-Flight Check</button>
-          <button class="btn btn-out" id="btnAutoFix" type="button">Auto-Fix &amp; Download Clean CSV</button>
+    <main class="ck-dossier">
+      <header class="ck-form-top">
+        <div>
+          <div class="ck-kicker">CUKAIGUARD · MALAYSIA LHDN MYINVOIS STATUTORY PRE-FLIGHT</div>
+          <h1 class="ck-h1">11:45pm Phase-3 MyInvois submission. Catch CF321 &amp; CV312 offline.</h1>
+          <p class="ck-story">Malaysian SMEs cannot paste company TINs, SSM registration numbers, and customer NRICs onto overseas SaaS websites. Check LHDN MyInvois v1.1 format &amp; arithmetic rules strictly inside your own browser tab (zero upload; format check only, not live LHDN portal verification).</p>
         </div>
-      </div>
+        <div class="ck-rubber-seal" id="ckSeal">LHDN REJECT<br />4 FLAGS</div>
+      </header>
 
-      <div class="card">
-        <h2>2. LHDN Pre-Flight Verdict</h2>
-        <div class="stats">
-          <div class="stat st-ok"><b id="cntRows">0</b><span>Rows Checked</span></div>
-          <div class="stat st-err"><b id="cntErr">0</b><span>Hard Rejects</span></div>
-          <div class="stat st-warn"><b id="cntWarn">0</b><span>Warnings</span></div>
+      <section class="ck-panel ck-panel-active" id="ckTab-preflight">
+        <div class="ck-grid">
+          <div class="ck-box">
+            <div class="ck-box-head">
+              <span>FORM 01 · MYINVOIS JSON RECORD (0 UPLOAD)</span>
+              <div style="display:flex;gap:6px;">
+                <button class="ck-btn-plain ck-btn-sm" id="ckLoadBad" type="button">Load Rejected</button>
+                <button class="ck-btn-plain ck-btn-sm" id="ckLoadGood" type="button">Load Valid</button>
+              </div>
+            </div>
+            <textarea class="ck-textarea" id="ckInput" aria-label="LHDN MyInvois JSON record" spellcheck="false"></textarea>
+            <div class="ck-btn-row">
+              <button class="ck-btn-crimson" id="ckCheckBtn" type="button">Stamp Pre-Flight Local</button>
+              <button class="ck-btn-plain" id="ckFixBtn" type="button">Auto-Repair Formatting</button>
+            </div>
+            <div id="ckFixNote" style="padding:0 12px 10px;font-family:var(--ck-mono);font-size:12px;color:var(--ck-accent);" role="status"></div>
+          </div>
+
+          <div class="ck-box" aria-live="polite">
+            <div class="ck-box-head"><span>FORM 02 · STATUTORY FIELD AUDIT TABLE</span><span id="ckCount">4 FLAGS</span></div>
+            <div style="overflow-x:auto;">
+              <table class="ck-stat-table">
+                <thead><tr><th>LHDN Code</th><th>Field Rule</th><th>Status</th></tr></thead>
+                <tbody id="ckTableBody"></tbody>
+              </table>
+            </div>
+          </div>
         </div>
-        <div id="issues" class="issue-list">
-          <div class="issue ok">Tap any sample button above or paste your CSV to validate instantly.</div>
+      </section>
+
+      <section class="ck-panel" id="ckTab-codes">
+        <table class="ck-stat-table">
+          <thead><tr><th>Code</th><th>Common Malaysia SME Trigger</th><th>Offline Fix</th></tr></thead>
+          <tbody>
+            <tr><td class="ck-code-fail">CV312</td><td>Invalid supplier TIN prefix or missing 9–12 digit LHDN TIN format (e.g. C2584563200).</td><td>Verify TIN prefix (C/IG/D/CS/etc.) and strip spaces or dashes before XML export.</td></tr>
+            <tr><td class="ck-code-fail">CF364</td><td>Missing or out-of-range 3-digit LHDN classification code (must be 001–045, e.g. 004, 022).</td><td>Map every SKU line to an official LHDN 001–045 classification code.</td></tr>
+            <tr><td class="ck-code-fail">CF401</td><td>SST / total arithmetic variance exceeding RM 0.02 or non-ISO currency code (e.g. RM instead of MYR).</td><td>Round line tax to 2 decimal places and enforce MYR ISO-4217 code.</td></tr>
+            <tr><td class="ck-code-fail">CF321</td><td>Issue timestamp older than 72 hours, in the future, or missing UTC Z offset.</td><td>Generate ISO-8601 UTC timestamp immediately prior to MyInvois SDK submission.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ck-panel" id="ckTab-tiers">
+        <table class="ck-stat-table">
+          <thead><tr><th>Rollout Gate</th><th>Local Verification Step</th><th>Zero-Upload Boundary</th></tr></thead>
+          <tbody>
+            <tr><td class="ck-code-pass">1. TIN Hygiene</td><td>Normalize spaces/hyphens and validate C/IG/D/CS 10–12 digit format before batch export.</td><td>100% browser / local Python</td></tr>
+            <tr><td class="ck-code-pass">2. MSIC Map</td><td>Map every product SKU to official 3-digit LHDN classification codes (001–045).</td><td>Offline CSV lookup table</td></tr>
+            <tr><td class="ck-code-pass">3. 72h Window</td><td>Stamp ISO-8601 UTC Z timestamps immediately before MyInvois SDK submission.</td><td>No third-party SaaS relay</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="ck-fee-dossier" aria-label="CukaiGuard Statutory Fee Schedule">
+        <div class="ck-fee-banner"><span>BORANG FI · MYINVOIS OFFLINE PACK &amp; PILOT SCHEDULE</span><span>USD BILLING · ZERO-UPLOAD BOUNDARY</span></div>
+        <div class="ck-fee-line">
+          <span class="ck-item-code">ITEM 00</span>
+          <div><strong>Browser-Local Pre-Flight Desk</strong><div style="font-size:13.5px;color:var(--ck-muted);">Check CF321/CF364/CF401/CV312 inside your browser tab with zero server upload of Malaysian TINs.</div></div>
+          <span class="ck-tier-price">USD $0</span>
+          <button class="ck-btn-plain" data-ck-tier="tier0_sheet" type="button">Email Error Sheet</button>
         </div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-teal" id="btnWaShare" target="_blank" rel="noopener" href="https://wa.me/?text=Free%20browser-local%20MY%20LHDN%20MyInvois%20CSV%2FJSON%20validator%3A%20https%3A%2F%2Fmutafy.com%2Fmyinvois-check%2F">Send Report to Accountant (WhatsApp) →</a>
+        <div class="ck-fee-line" style="background:#FBF3E2;">
+          <span class="ck-item-code">ITEM 01</span>
+          <div><strong>Offline Batch Python &amp; Excel Fixer Pack</strong><div style="font-size:13.5px;color:var(--ck-muted);">Local CSV/JSON pre-flight scripts + full LHDN 3-digit MSIC classification lookup table.</div></div>
+          <span class="ck-tier-price">USD $9 once</span>
+          <a class="ck-btn-crimson" href="https://buy.polar.sh/polar_cl_tuiVYzDVKZQY63zUCNhRBsqvZ3c21f4gaOAqz2fslM7" target="_blank" rel="noopener">Unlock USD $9 Pack</a>
         </div>
-      </div>
-    </section>
+        <div class="ck-fee-line">
+          <span class="ck-item-code">ITEM 02</span>
+          <div><strong>14-Day MIA Accounting Firm In-VPC Pilot</strong><div style="font-size:13.5px;color:var(--ck-muted);">Read-only shadow MyInvois &amp; SQL Accounting reconciliation running inside your firm's private VPC.</div></div>
+          <span class="ck-tier-price">USD $1,500 once</span>
+          <button class="ck-btn-plain" data-ck-tier="tier2_pilot_1500" type="button">Request Firm Pilot</button>
+        </div>
+        <div class="ck-fee-line">
+          <span class="ck-item-code">ITEM 03</span>
+          <div><strong>Managed Private-VPC MyInvois Ops Retainer</strong><div style="font-size:13.5px;color:var(--ck-muted);">Quarterly LHDN SDK rule updates and exception triage inside your private cloud boundary.</div></div>
+          <span class="ck-tier-price">USD $2,400/mo</span>
+          <button class="ck-btn-plain" data-ck-tier="tier3_managed_2400" type="button">Scope Monthly Ops</button>
+        </div>
+      </section>
 
-    <section id="codes" class="card" style="margin-top:20px">
-      <h2>Top 6 Cryptic LHDN MyInvois Rejection Codes (Plain English / BM / 中文)</h2>
-      <div class="code-grid">
-        <div class="code-box"><strong>CF321 — Document Issue Date Invalid</strong>Invoice UTC timestamp is &gt;72 hours old or set in Malaysia UTC+8 instead of UTC (Z). <em>Fix:</em> Convert MYT to UTC (minus 8 hours).</div>
-        <div class="code-box"><strong>CF364 — Invalid Classification Code</strong>Used <code>004</code> (Consolidated) with a specific company Buyer TIN, or left item classification blank. <em>Fix:</em> Use <code>004</code> ONLY with <code>EI00000000010</code>; use <code>022</code> for general B2B items.</div>
-        <div class="code-box"><strong>CF401 — Tax / Total Arithmetic Mismatch</strong><code>subtotal + tax_amount != total</code> or SST rounding differs by &gt;RM0.02. <em>Fix:</em> Round line tax to 2 decimals before summing.</div>
-        <div class="code-box"><strong>CV312 — Invalid TIN / ID Combo</strong>Buyer TIN missing prefix (<code>C</code> for Sdn Bhd, <code>IG</code> for individual) or old SSM number used instead of 12-digit 2019+ BRN.</div>
-        <div class="code-box"><strong>CF322 — Invalid MSIC / State Code</strong>Used <code>00000</code> MSIC on a Malaysian business supplier, or state code <code>17</code> (Not Applicable) on a <code>MYS</code> address instead of <code>01</code>–<code>16</code>.</div>
-        <div class="code-box"><strong>DS302 — Duplicate / Formatting Error</strong>Duplicate <code>invoice_no</code> submitted within 72h, or phone missing E.164 country prefix (<code>012-3456789</code> instead of <code>+60123456789</code>).</div>
-      </div>
-    </section>
-
-    <section id="pack" class="pay-card">
-      <div style="max-width:650px">
-        <span class="badge" style="background:#FFEDD5;color:#9A3412">ONE-TIME $9 · ZERO SUBSCRIPTION</span>
-        <h2 style="margin:8px 0 6px;font-size:21px">Need to Clean 5,000+ Monthly Invoices Offline (AutoCount / SQL Accounting / Bukku / Excel)?</h2>
-        <p style="margin:0;color:var(--muted);font-size:14.5px">Grab the <strong>MY LHDN MyInvois 2026 Bulk Fixer Pack ($9)</strong>: offline Python + Excel PowerQuery bulk cleaner, full searchable 2008 MSIC &amp; Classification (001–045) CSV lookup tables, and EN/BM/CN SOP sheet for your finance clerk.</p>
-      </div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap">
-        <a class="btn btn-pri" data-polar-myinvois href="https://buy.polar.sh/polar_cl_tuiVYzDVKZQY63zUCNhRBsqvZ3c21f4gaOAqz2fslM7" target="_blank" rel="noopener">Get $9 Bulk Fixer Pack →</a>
-        <a class="btn btn-out" href="mailto:hello@mutafy.com?subject=MyInvois%20Bulk%20Validator%20Question">Email hello@mutafy.com</a>
-      </div>
-    </section>
-
-    <footer class="foot">
-      <div><strong>Mutafy Lab</strong> · Independent MY SME compliance utility based on LHDN MyInvois SDK v1.1 public specs. Verify final filings in the official MyInvois Portal.</div>
-      <div><a href="../">Mutafy Home</a> · <a href="../my-sg-payroll/">MY/SG Payroll</a> · <a href="mailto:hello@mutafy.com">hello@mutafy.com</a></div>
-    </footer>
-  </main>
+      <section class="ck-email-strip">
+        <div>
+          <strong style="font-family:var(--ck-display);font-size:16px;display:block;">LHDN Cheat Sheet &amp; MIA Accounting Firm Pilot Desk</strong>
+          <span style="font-size:13.5px;color:var(--ck-muted);">Select free error reference or private-VPC pilot scoping.</span>
+        </div>
+        <form id="ckLeadForm" style="display:flex;flex-direction:column;gap:8px;flex:1 1 300px;max-width:460px;">
+          <select class="ck-input" id="ckTierSelect" aria-label="Select CukaiGuard inquiry">
+            <option value="tier0_sheet">T0 · Free LHDN Sheet ($0)</option>
+            <option value="tier2_pilot_1500">T2 · 14-Day VPC Pilot ($1,500)</option>
+            <option value="tier3_managed_2400">T3 · Managed Ops ($2,400/mo)</option>
+          </select>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="ck-input" id="ckLeadEmail" type="email" placeholder="accounts@sme.com.my" required aria-label="Accounts email" />
+            <button class="ck-btn-crimson" id="ckLeadBtn" type="submit">Submit Request</button>
+          </div>
+        </form>
+        <div id="ckLeadStatus" style="width:100%;font-family:var(--ck-mono);font-size:12px;color:var(--ck-pass);" role="status"></div>
+      </section>
+    </main>
+  </div>
 
   <script>
     (function () {
-      const $ = id => document.getElementById(id);
-      const VALID_CLASS = new Set(Array.from({length: 45}, (_, i) => String(i + 1).padStart(3, "0")));
-      const VALID_TAX = new Set(["01", "02", "03", "04", "05", "06", "E"]);
-      const VALID_MY_STATES = new Set(Array.from({length: 16}, (_, i) => String(i + 1).padStart(2, "0")));
-      const TIN_RE = /^(EI000000000[1-4]0|(C|CS|D|E|F|FA|IG|J|LE|OG|PT|TA|TC|TN|TR|TP)\d{9,12})$/i;
-      const MSIC_RE = /^\d{5}$/;
-
-      function nowUtcIso(offsetHours) {
-        return new Date(Date.now() + offsetHours * 3600 * 1000).toISOString().replace(/\.\d{3}Z$/, "Z");
-      }
-
-      const SAMPLES = {
-        broken: [
-          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
-          `INV-2026-0881,${nowUtcIso(-96)},25845632020,00000,C20845611010,123456-A,004,USD,,1000.00,02,8,85.00,1080.00,17,MYS,012-3456789`
-        ].join("\n"),
-        consol: [
-          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
-          `CON-2026-1201,${nowUtcIso(-4)},C25845632020,47911,EI00000000010,NA,004,MYR,1,4250.00,06,0,0.00,4250.00,14,MYS,+60123456789`
-        ].join("\n"),
-        clean: [
-          "invoice_no,issue_utc,supplier_tin,supplier_msic,buyer_tin,buyer_id,classification,currency,fx_rate,subtotal,tax_type,tax_rate,tax_amount,total,state_code,country,phone",
-          `INV-2026-0905,${nowUtcIso(-2)},C25845632020,62010,C20845611010,202001012345,022,MYR,1,2500.00,02,8,200.00,2700.00,10,MYS,+60377889900`
-        ].join("\n")
+      const BAD = {
+        invoice_no: "MY-2026-0194",
+        supplier_tin: "C 2584-563",
+        classification_code: "99",
+        currency: "RM",
+        subtotal: 1500.00,
+        sst_rate: 0.08,
+        sst_amount: 100.00,
+        total: 1600.00,
+        issue_utc: "2026-12-10T08:00:00"
       };
+      const GOOD = {
+        invoice_no: "MY-2026-0194",
+        supplier_tin: "C2584563200",
+        classification_code: "022",
+        currency: "MYR",
+        subtotal: 1500.00,
+        sst_rate: 0.08,
+        sst_amount: 120.00,
+        total: 1620.00,
+        issue_utc: new Date().toISOString().slice(0, 19) + "Z"
+      };
+      const inputEl = document.getElementById('ckInput');
+      const tbody = document.getElementById('ckTableBody');
+      const seal = document.getElementById('ckSeal');
+      const countEl = document.getElementById('ckCount');
+      const fixNote = document.getElementById('ckFixNote');
 
-      function parseInput(txt) {
-        const t = (txt || "").trim();
-        if (!t) return [];
-        if (t.startsWith("[") || t.startsWith("{")) {
-          const parsed = JSON.parse(t);
-          return Array.isArray(parsed) ? parsed : [parsed];
+      function isNum(v) { return typeof v === 'number' && Number.isFinite(v); }
+
+      function renderRows(rows) {
+        tbody.textContent = '';
+        rows.forEach(r => {
+          const tr = document.createElement('tr');
+          const td1 = document.createElement('td');
+          td1.className = r.ok ? 'ck-code-pass' : 'ck-code-fail';
+          td1.textContent = r.code;
+          const td2 = document.createElement('td');
+          td2.textContent = r.msg;
+          const td3 = document.createElement('td');
+          td3.className = r.ok ? 'ck-code-pass' : 'ck-code-fail';
+          td3.textContent = r.ok ? 'PASS' : 'REJECT';
+          tr.append(td1, td2, td3);
+          tbody.appendChild(tr);
+        });
+      }
+
+      function extractMyInvoisFields(obj) {
+        // Support both flat CukaiGuard JSON and official LHDN MyInvois v1.1 nested UBL JSON
+        if (Array.isArray(obj.Invoice) && obj.Invoice[0] && typeof obj.Invoice[0] === 'object') {
+          const inv = obj.Invoice[0];
+          const val0 = (arr) => (Array.isArray(arr) && arr[0] && arr[0]._ !== undefined) ? arr[0]._ : '';
+          const supObj = (Array.isArray(inv.AccountingSupplierParty) && inv.AccountingSupplierParty[0]) || {};
+          const supParty = (Array.isArray(supObj.Party) && supObj.Party[0]) || {};
+          const partyIds = Array.isArray(supParty.PartyIdentification) ? supParty.PartyIdentification : [];
+          const tinEntry = partyIds.find(p => p && Array.isArray(p.ID) && p.ID[0] && p.ID[0].schemeID === 'TIN');
+          const tin = tinEntry ? String((tinEntry.ID[0] || {})._ || '').trim() : '';
+          const invLines = Array.isArray(inv.InvoiceLine) ? inv.InvoiceLine : [];
+          const lineClasses = invLines.map(ln => {
+            const it = (ln && Array.isArray(ln.Item) && ln.Item[0]) || {};
+            const cl = Array.isArray(it.CommodityClassification) ? it.CommodityClassification : [];
+            const ce = cl.find(c => c && Array.isArray(c.ItemClassificationCode) && c.ItemClassificationCode[0] && c.ItemClassificationCode[0].listID === 'CLASS') || cl[0];
+            return ce && Array.isArray(ce.ItemClassificationCode) && ce.ItemClassificationCode[0] ? String(ce.ItemClassificationCode[0]._ || '').trim() : '';
+          });
+          const cls = lineClasses.length ? lineClasses[0] : '';
+          const curr = String(val0(inv.DocumentCurrencyCode)).trim().toUpperCase();
+          const parseOptNum = (raw) => (raw === '' || raw === null || raw === undefined) ? NaN : Number(raw);
+          const lmt = (Array.isArray(inv.LegalMonetaryTotal) && inv.LegalMonetaryTotal[0]) || {};
+          const subRaw = val0(lmt.TaxExclusiveAmount) !== '' ? val0(lmt.TaxExclusiveAmount) : val0(lmt.LineExtensionAmount);
+          const totRaw = val0(lmt.PayableAmount) !== '' ? val0(lmt.PayableAmount) : val0(lmt.TaxInclusiveAmount);
+          const lmtPrepaidRaw = val0(lmt.PrepaidAmount);
+          const ppArr = Array.isArray(inv.PrepaidPayment) ? inv.PrepaidPayment : [];
+          const ppSum = ppArr.reduce((acc, pp) => {
+            const v = parseOptNum(val0(pp && pp.PaidAmount));
+            return acc + (Number.isFinite(v) ? v : 0);
+          }, 0);
+          const prepaid = (lmtPrepaidRaw !== '' && Number.isFinite(Number(lmtPrepaidRaw))) ? Number(lmtPrepaidRaw) : ppSum;
+          const roundingRaw = val0(lmt.PayableRoundingAmount);
+          const rounding = (roundingRaw !== '' && Number.isFinite(Number(roundingRaw))) ? Number(roundingRaw) : 0;
+          const subtotal = parseOptNum(subRaw);
+          const total = parseOptNum(totRaw);
+          const tt = (Array.isArray(inv.TaxTotal) && inv.TaxTotal[0]) || {};
+          const sstAmt = parseOptNum(val0(tt.TaxAmount));
+          const taxSubs = Array.isArray(tt.TaxSubtotal) ? tt.TaxSubtotal : [];
+          let expectedSstOverride = NaN;
+          let sstRate = NaN;
+          if (taxSubs.length > 0) {
+            let sumSst = 0;
+            let allValid = true;
+            for (const sub of taxSubs) {
+              const cat = (sub && Array.isArray(sub.TaxCategory) && sub.TaxCategory[0]) || {};
+              const pct = parseOptNum(val0(cat.Percent));
+              const taxable = parseOptNum(val0(sub && sub.TaxableAmount));
+              if (!Number.isFinite(pct) || pct < 0) { allValid = false; break; }
+              if (taxSubs.length > 1) {
+                if (!Number.isFinite(taxable) || taxable < 0) { allValid = false; break; }
+                sumSst += taxable * (pct / 100);
+              } else {
+                sstRate = pct / 100;
+                if (Number.isFinite(taxable) && taxable >= 0) sumSst += taxable * (pct / 100);
+                else if (Number.isFinite(subtotal) && subtotal >= 0) sumSst += subtotal * (pct / 100);
+                else { allValid = false; break; }
+              }
+            }
+            if (allValid) {
+              expectedSstOverride = Math.round(sumSst * 100) / 100;
+              if (!Number.isFinite(sstRate) && Number.isFinite(subtotal) && subtotal > 0) {
+                sstRate = expectedSstOverride / subtotal;
+              } else if (!Number.isFinite(sstRate)) {
+                sstRate = 0;
+              }
+            }
+          }
+          const idate = String(val0(inv.IssueDate)).trim();
+          const itime = String(val0(inv.IssueTime)).trim();
+          const ts = (idate && itime) ? `${idate}T${itime}` : '';
+          return { isSdkUbl: true, tin, cls, lineClasses, curr, subtotal, sst_rate: sstRate, expected_sst_override: expectedSstOverride, sst_amount: sstAmt, prepaid, rounding, total, ts };
         }
-        const lines = t.split(/\r?\n/).filter(l => l.trim());
-        if (lines.length < 2) return [];
-        const headers = lines[0].split(",").map(h => h.trim().toLowerCase());
-        return lines.slice(1).map(line => {
-          const cols = line.split(",");
-          const obj = {};
-          headers.forEach((h, i) => { obj[h] = (cols[i] || "").trim(); });
-          return obj;
-        });
+        return {
+          isSdkUbl: false,
+          tin: String(obj.supplier_tin || '').trim(),
+          cls: String(obj.classification_code || '').trim(),
+          lineClasses: null,
+          curr: String(obj.currency || '').trim().toUpperCase(),
+          subtotal: obj.subtotal,
+          sst_rate: obj.sst_rate,
+          sst_amount: obj.sst_amount,
+          total: obj.total,
+          ts: String(obj.issue_utc || '').trim()
+        };
       }
 
-      function validateRows(rows) {
-        const findings = [];
-        let errs = 0, warns = 0;
-        const seenInv = new Set();
-        const now = Date.now();
-
-        rows.forEach((r, idx) => {
-          const rn = `Row ${idx + 1} (${r.invoice_no || "no invoice_no"})`;
-          const add = (sev, code, msg) => {
-            if (sev === "err") errs++; else warns++;
-            findings.push({ sev, code, rn, msg });
-          };
-
-          if (!r.invoice_no) add("err", "DS302", "Missing invoice_no.");
-          else if (seenInv.has(r.invoice_no)) add("err", "DS302", `Duplicate invoice_no '${r.invoice_no}' in batch.`);
-          seenInv.add(r.invoice_no);
-
-          // Issue UTC 72h check
-          const ts = Date.parse(r.issue_utc || "");
-          if (isNaN(ts)) add("err", "CF321", "Invalid issue_utc timestamp (must be ISO-8601 UTC, e.g. 2026-12-21T08:00:00Z).");
-          else {
-            const ageH = (now - ts) / 3600000;
-            if (ageH > 72) add("err", "CF321", `Invoice is ${Math.round(ageH)}h old — exceeds LHDN's 72-hour submission window.`);
-            if (ageH < -1) add("err", "CF321", "Issue timestamp is in the future (check MYT UTC+8 vs UTC conversion).");
-          }
-
-          // Supplier TIN & MSIC
-          const stin = (r.supplier_tin || "").toUpperCase();
-          if (!TIN_RE.test(stin) || stin.startsWith("EI")) add("err", "CV312", `Supplier TIN '${r.supplier_tin}' invalid — must start with C, IG, D, etc. + 9-12 digits.`);
-          if (!MSIC_RE.test(r.supplier_msic || "") || r.supplier_msic === "00000") add("err", "CF322", `Supplier MSIC '${r.supplier_msic}' invalid — Malaysian business suppliers cannot use '00000'; must be a 5-digit MSIC 2008 code.`);
-
-          // Buyer TIN & Classification
-          const btin = (r.buyer_tin || "").toUpperCase();
-          if (!TIN_RE.test(btin)) add("err", "CV312", `Buyer TIN '${r.buyer_tin}' invalid — use company/individual TIN or EI00000000010 for general public.`);
-          const cls = String(r.classification || "").padStart(3, "0");
-          if (!VALID_CLASS.has(cls)) add("err", "CF364", `Classification '${r.classification}' invalid (must be 001–045).`);
-          if (cls === "004" && btin !== "EI00000000010") add("err", "CF364", `Classification 004 (Consolidated) requires Buyer TIN = EI00000000010, not '${btin}'.`);
-          if (btin !== "EI00000000010" && r.buyer_id && !/^(\d{12}|[A-Z0-9]{6,15})$/i.test(r.buyer_id.replace(/-/g, ""))) {
-            add("warn", "CV312", `Buyer ID '${r.buyer_id}' looks like legacy SSM format — verify 12-digit new SSM BRN (e.g. 202001012345).`);
-          }
-
-          // Currency & FX
-          const cur = (r.currency || "").toUpperCase();
-          if (!/^[A-Z]{3}$/.test(cur)) add("err", "CF401", `Currency '${r.currency}' must be 3-letter ISO-4217 (e.g. MYR, USD, SGD).`);
-          if (cur && cur !== "MYR" && !(parseFloat(r.fx_rate) > 0)) add("err", "CF401", `Non-MYR invoice (${cur}) requires a numeric fx_rate to MYR.`);
-
-          // Tax & Arithmetic
-          const sub = parseFloat(r.subtotal), rate = parseFloat(r.tax_rate || "0"), tax = parseFloat(r.tax_amount || "0"), tot = parseFloat(r.total);
-          if (!VALID_TAX.has((r.tax_type || "").toUpperCase())) add("err", "CF401", `Tax type '${r.tax_type}' invalid (use 01 Sales Tax, 02 Service Tax, 06 Not Applicable, E Exempt).`);
-          if (!isNaN(sub) && !isNaN(tax) && !isNaN(tot)) {
-            const expectedTax = Math.round(sub * (rate / 100) * 100) / 100;
-            if (Math.abs(tax - expectedTax) > 0.02) add("err", "CF401", `SST mismatch: ${sub.toFixed(2)} × ${rate}% = ${expectedTax.toFixed(2)}, but tax_amount is ${tax.toFixed(2)}.`);
-            if (Math.abs((sub + tax) - tot) > 0.02) add("err", "CF401", `Total mismatch: subtotal (${sub.toFixed(2)}) + tax (${tax.toFixed(2)}) = ${(sub + tax).toFixed(2)}, but total is ${tot.toFixed(2)}.`);
-          }
-
-          // Country & State
-          const ctry = (r.country || "").toUpperCase();
-          const stc = String(r.state_code || "").padStart(2, "0");
-          if (ctry === "MYS" && !VALID_MY_STATES.has(stc)) add("err", "CF322", `State code '${r.state_code}' invalid for MYS (must be 01–16; code 17 is ONLY for non-Malaysia addresses).`);
-
-          // Phone E.164
-          if (r.phone && !/^\+\d{9,15}$/.test(r.phone.replace(/[\s-]/g, ""))) {
-            add("warn", "DS302", `Phone '${r.phone}' is not E.164 format (should start with +60, e.g. +60123456789).`);
-          }
-        });
-
-        return { findings, errs, warns };
-      }
-
-      function runCheck() {
-        let rows = [];
+      function validate() {
+        let obj;
         try {
-          rows = parseInput($("rawInput").value);
+          obj = JSON.parse(inputEl.value);
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Must be a JSON object.');
         } catch (e) {
-          $("issues").innerHTML = `<div class="issue"><strong>Parse Error:</strong> ${String(e.message || e).replace(/[<>&]/g, "")}</div>`;
+          renderRows([{ code: 'JSON', msg: String(e.message), ok: false }]);
+          seal.className = 'ck-rubber-seal';
+          seal.textContent = 'INVALID JSON';
+          countEl.textContent = 'SYNTAX ERROR';
           return;
         }
-        const { findings, errs, warns } = validateRows(rows);
-        $("cntRows").textContent = String(rows.length);
-        $("cntErr").textContent = String(errs);
-        $("cntWarn").textContent = String(warns);
+        const f = extractMyInvoisFields(obj);
+        const tin = f.tin, cls = f.cls, curr = f.curr, ts = f.ts;
+        const tinOk = /^(C|CS|D|E|F|FA|IG|J|LE|OG|PT|TA|TC|TN|TR|TP)[0-9]{9,12}$/.test(tin);
+        const isValidCls = (c) => /^[0-9]{3}$/.test(c) && Number(c) >= 1 && Number(c) <= 45;
+        const badLineIdx = f.isSdkUbl && Array.isArray(f.lineClasses)
+          ? f.lineClasses.findIndex(c => !isValidCls(c))
+          : -1;
+        const clsOk = f.isSdkUbl
+          ? (Array.isArray(f.lineClasses) && f.lineClasses.length > 0 && badLineIdx === -1)
+          : isValidCls(cls);
+        const numsOk = isNum(f.subtotal) && f.subtotal >= 0 && isNum(f.sst_rate) && f.sst_rate >= 0 && isNum(f.sst_amount) && isNum(f.total);
+        const prepaid = isNum(f.prepaid) ? f.prepaid : 0;
+        const rounding = isNum(f.rounding) ? f.rounding : 0;
+        const expectedSst = numsOk ? (isNum(f.expected_sst_override) ? f.expected_sst_override : Math.round(f.subtotal * f.sst_rate * 100) / 100) : NaN;
+        const expectedTot = numsOk ? Math.round((f.subtotal + f.sst_amount - prepaid + rounding) * 100) / 100 : NaN;
+        const mathOk = numsOk && curr === 'MYR' && Math.abs(f.sst_amount - expectedSst) <= 0.02 && Math.abs(f.total - expectedTot) <= 0.02;
+        const tsFmtOk = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/.test(ts);
+        const tsMs = tsFmtOk ? Date.parse(ts) : NaN;
+        const tsAgeHrs = Number.isFinite(tsMs) ? (Date.now() - tsMs) / 3600000 : NaN;
+        const tsFuture = tsFmtOk && Number.isFinite(tsAgeHrs) && tsAgeHrs < 0;
+        const tsOk = tsFmtOk && Number.isFinite(tsAgeHrs) && tsAgeHrs >= 0 && tsAgeHrs <= 72;
 
-        if (!rows.length) {
-          $("issues").innerHTML = '<div class="issue warn">No valid CSV/JSON rows detected. Tap a sample button above to test.</div>';
-          return;
-        }
-        if (!findings.length) {
-          $("issues").innerHTML = `<div class="issue ok"><strong>PASS — 0 LHDN Rejections Detected!</strong> All ${rows.length} row(s) pass TIN, MSIC, Classification, SST rounding, state code, and 72-hour UTC checks.</div>`;
+        const rows = [
+          { code: 'CV312', msg: tinOk ? `TIN format valid (${tin}; format-only check)` : 'Supplier TIN must match LHDN prefix + 9–12 digits (no spaces/dashes)', ok: tinOk },
+          { code: 'CF364', msg: clsOk ? `Valid LHDN classification code ${cls} (001–045)` : 'Classification code must be an official 3-digit LHDN code (001–045, e.g. 022)', ok: clsOk },
+          { code: 'CF401', msg: mathOk ? `MYR total RM ${f.total.toFixed(2)} balanced (expected SST RM ${expectedSst.toFixed(2)})` : `Currency must be MYR and SST/total arithmetic must match within RM 0.02${numsOk ? ` (expected SST ${expectedSst.toFixed(2)}, total ${(f.subtotal + expectedSst).toFixed(2)})` : ''}`, ok: mathOk },
+          { code: 'CF321', msg: tsOk ? `UTC timestamp within 72h LHDN window (${ts})` : (!tsFmtOk ? 'Timestamp must end with UTC Z (YYYY-MM-DDTHH:MM:SSZ)' : (tsFuture ? `Timestamp (${ts}) is in the future — LHDN rejects future issue times` : `Timestamp (${ts}) is older than the 72-hour submission window`)), ok: tsOk }
+        ];
+        renderRows(rows);
+        const fails = rows.filter(r => !r.ok).length;
+        countEl.textContent = fails === 0 ? '0 FLAGS' : `${fails} FLAG${fails > 1 ? 'S' : ''}`;
+        if (fails === 0) {
+          seal.className = 'ck-rubber-seal ck-rubber-seal-ok';
+          seal.textContent = 'LHDN READY · 0 FLAGS';
         } else {
-          $("issues").innerHTML = findings.map(f =>
-            `<div class="issue ${f.sev === "warn" ? "warn" : ""}"><code>${f.code}</code> <strong>${f.rn}:</strong> ${f.msg}</div>`
-          ).join("");
+          seal.className = 'ck-rubber-seal';
+          seal.textContent = `LHDN REJECT · ${fails} FLAGS`;
         }
-
-        const waTxt = `LHDN MyInvois Pre-Flight Result: ${rows.length} row(s) checked — ${errs} hard rejection(s), ${warns} warning(s). Check/fix free locally: https://mutafy.com/myinvois-check/?utm_source=whatsapp&utm_medium=share`;
-        $("btnWaShare").href = "https://wa.me/?text=" + encodeURIComponent(waTxt);
-        if (window.MutafyTrack) window.MutafyTrack("calc", "myinvois_validate", `rows=${rows.length},err=${errs},warn=${warns}`);
       }
 
-      function autoFixAndDownload() {
-        let rows = [];
-        try { rows = parseInput($("rawInput").value); } catch (e) { return; }
-        if (!rows.length) return;
-        const headers = Object.keys(rows[0]);
-        const fixed = rows.map(r => {
-          const x = Object.assign({}, r);
-          if (x.supplier_tin) x.supplier_tin = x.supplier_tin.toUpperCase().replace(/\s+/g, "");
-          if (x.buyer_tin) x.buyer_tin = x.buyer_tin.toUpperCase().replace(/\s+/g, "");
-          if (x.currency) x.currency = x.currency.toUpperCase();
-          if (x.country) x.country = x.country.toUpperCase();
-          if (x.state_code) x.state_code = String(x.state_code).padStart(2, "0");
-          if (x.classification) x.classification = String(x.classification).padStart(3, "0");
-          if (x.phone && /^0\d/.test(x.phone.replace(/[\s-]/g, ""))) {
-            x.phone = "+6" + x.phone.replace(/[\s-]/g, "");
-          }
-          const sub = parseFloat(x.subtotal), rate = parseFloat(x.tax_rate || "0");
-          if (!isNaN(sub) && !isNaN(rate)) {
-            const calcTax = Math.round(sub * (rate / 100) * 100) / 100;
-            x.tax_amount = calcTax.toFixed(2);
-            x.total = (sub + calcTax).toFixed(2);
-          }
-          return x;
-        });
-        const csvOut = [headers.join(","), ...fixed.map(r => headers.map(h => String(r[h] ?? "")).join(","))].join("\n");
-        const blob = new Blob([csvOut], { type: "text/csv;charset=utf-8" });
-        const a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "myinvois-cleaned-preflight.csv";
-        a.click();
-        if (window.MutafyTrack) window.MutafyTrack("click", "myinvois_download_fixed_csv", `rows=${fixed.length}`);
-      }
-
-      $("btnSampleBroken").addEventListener("click", () => { $("rawInput").value = SAMPLES.broken; runCheck(); });
-      $("btnSampleConsol").addEventListener("click", () => { $("rawInput").value = SAMPLES.consol; runCheck(); });
-      $("btnSampleClean").addEventListener("click", () => { $("rawInput").value = SAMPLES.clean; runCheck(); });
-      $("btnRun").addEventListener("click", runCheck);
-      $("btnAutoFix").addEventListener("click", autoFixAndDownload);
-      $("fileInp").addEventListener("change", ev => {
-        const f = ev.target.files && ev.target.files[0];
-        if (!f) return;
-        const rd = new FileReader();
-        rd.onload = () => { $("rawInput").value = String(rd.result || ""); runCheck(); };
-        rd.readAsText(f);
+      document.getElementById('ckCheckBtn').addEventListener('click', () => { fixNote.textContent = ''; validate(); });
+      document.getElementById('ckLoadBad').addEventListener('click', () => { inputEl.value = JSON.stringify(BAD, null, 2); fixNote.textContent = ''; validate(); });
+      document.getElementById('ckLoadGood').addEventListener('click', () => {
+        const fresh = Object.assign({}, GOOD, { issue_utc: new Date().toISOString().slice(0, 19) + 'Z' });
+        inputEl.value = JSON.stringify(fresh, null, 2); fixNote.textContent = ''; validate();
+      });
+      document.getElementById('ckFixBtn').addEventListener('click', () => {
+        fixNote.textContent = '';
+        let obj;
+        try {
+          obj = JSON.parse(inputEl.value);
+          if (!obj || typeof obj !== 'object' || Array.isArray(obj)) throw new Error('Invalid JSON object.');
+        } catch (e) {
+          fixNote.textContent = 'Repair blocked (original preserved): ' + e.message;
+          return;
+        }
+        if (Array.isArray(obj.Invoice)) {
+          fixNote.textContent = 'Nested LHDN MyInvois v1.1 UBL JSON detected — Auto-Repair Formatting applies to flat JSON only; edit flagged fields inside Invoice[0] directly (original preserved).';
+          validate();
+          return;
+        }
+        const notes = [];
+        const cleanedTin = String(obj.supplier_tin || '').replace(/[\s-]+/g, '').toUpperCase();
+        if (!/^(C|CS|D|E|F|FA|IG|J|LE|OG|PT|TA|TC|TN|TR|TP)[0-9]{9,12}$/.test(cleanedTin)) {
+          notes.push('Enter your real 9–12 digit LHDN TIN manually (we never invent TINs).');
+        }
+        obj.supplier_tin = cleanedTin;
+        const rawCls = String(obj.classification_code || '').trim();
+        if (/^[0-9]{1,2}$/.test(rawCls) && Number(rawCls) >= 1 && Number(rawCls) <= 45) {
+          obj.classification_code = rawCls.padStart(3, '0');
+        } else if (!(/^[0-9]{3}$/.test(rawCls) && Number(rawCls) >= 1 && Number(rawCls) <= 45)) {
+          notes.push(`Classification "${rawCls}" is outside official LHDN 001–045 range — choose the exact code manually.`);
+        }
+        if (String(obj.currency || '').trim().toUpperCase() === 'RM') obj.currency = 'MYR';
+        if (isNum(obj.subtotal) && isNum(obj.sst_rate) && obj.subtotal >= 0 && obj.sst_rate >= 0) {
+          obj.sst_amount = Math.round(obj.subtotal * obj.sst_rate * 100) / 100;
+          obj.total = Math.round((obj.subtotal + obj.sst_amount) * 100) / 100;
+        }
+        if (typeof obj.issue_utc === 'string' && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}$/.test(obj.issue_utc.trim())) {
+          notes.push('issue_utc has no timezone — convert MYT (+08:00) to UTC manually (subtract 8h and append Z) so invoice time is never shifted.');
+        }
+        if (notes.length) fixNote.textContent = 'Repair note: ' + notes.join(' ');
+        inputEl.value = JSON.stringify(obj, null, 2);
+        validate();
       });
 
-      // Load broken SME sample immediately so visitors see real value in 0 clicks!
-      $("rawInput").value = SAMPLES.broken;
-      runCheck();
+      document.querySelectorAll('.ck-tab-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.ck-tab-btn').forEach(b => {
+            b.classList.remove('ck-tab-btn-active');
+            b.setAttribute('aria-selected', 'false');
+          });
+          document.querySelectorAll('.ck-panel').forEach(p => p.classList.remove('ck-panel-active'));
+          btn.classList.add('ck-tab-btn-active');
+          btn.setAttribute('aria-selected', 'true');
+          document.getElementById('ckTab-' + btn.dataset.tab).classList.add('ck-panel-active');
+        });
+      });
+
+      const tierSel = document.getElementById('ckTierSelect');
+      const emailEl = document.getElementById('ckLeadEmail');
+      document.querySelectorAll('[data-ck-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          tierSel.value = b.dataset.ckTier;
+          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailEl.focus(), 220);
+        });
+      });
+
+      const form = document.getElementById('ckLeadForm');
+      const lBtn = document.getElementById('ckLeadBtn');
+      const lStat = document.getElementById('ckLeadStatus');
+      let pendingCkKey = '', pendingCkSig = '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const tier = tierSel.value;
+        lBtn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; lBtn.textContent = 'Submitting...';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const base = { email, product: 'myinvois-check', tier, source: 'cukaiguard-dossier' };
+          const sig = JSON.stringify(base);
+          if (!pendingCkKey || pendingCkSig !== sig) {
+            pendingCkKey = (window.crypto && crypto.randomUUID) ? ('ck-' + crypto.randomUUID()) : ('ck-' + Date.now().toString(36));
+            pendingCkSig = sig;
+          }
+          const r = await fetch('https://metrics.mutafy.com/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ idempotency_key: pendingCkKey }, base)), signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingCkKey = ''; pendingCkSig = '';
+          const offerNames = {
+            tier0_sheet: 'Free LHDN MyInvois Error Sheet',
+            tier2_pilot_1500: '14-Day MIA Accounting Firm In-VPC Pilot ($1,500)',
+            tier3_managed_2400: 'Managed Private-VPC MyInvois Ops ($2,400/mo)'
+          };
+          const nice = offerNames[tier] || 'CukaiGuard Inquiry';
+          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          lStat.textContent = (emSt === 'sent')
+            ? `Confirmed (${nice}) — dispatched to ${email}.`
+            : `Request recorded (#${data.id || 'ok'}, ${nice}) for ${email} — confirmation email ${emSt}.`;
+          emailEl.value = '';
+        } catch {
+          lStat.textContent = 'Dispatch desk unreachable right now. Press Submit Request again with the same details to retry safely.';
+        } finally { clearTimeout(t); lBtn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; lBtn.textContent = 'Submit Request'; }
+      });
+
+      inputEl.value = JSON.stringify(BAD, null, 2);
+      validate();
     })();
   </script>
-  <script src="../assets/telemetry.js" defer></script>
-  <script src="../assets/omnibox.js" defer></script>
 </body>
 </html>

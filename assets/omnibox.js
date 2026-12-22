@@ -34,8 +34,9 @@
   style.textContent = [
     ".mfy-dock{position:fixed;right:14px;bottom:14px;z-index:9998;display:flex;gap:8px;align-items:center;font-family:Inter,-apple-system,sans-serif}",
     ".mfy-fab{border:none;border-radius:999px;padding:10px 14px;font-size:12.5px;font-weight:700;cursor:pointer;box-shadow:0 8px 24px rgba(15,23,42,.26);display:inline-flex;align-items:center;gap:6px}",
-    ".mfy-fab-chat{background:#0f172a;color:#fff}",
-    ".mfy-fab-share{background:#fff;color:#0f172a;border:1px solid #cbd5e1}",
+    ".mfy-fab-chat{background:#38BDF8;color:#091522}",
+    ".mfy-fab-share{background:#112233;color:#F8FAFC;border:1px solid rgba(56,189,248,.45)}",
+    "@media(max-width:960px){.mfy-dock{right:8px;bottom:8px;gap:4px}.mfy-fab-share{display:none!important}.mfy-fab{padding:8px 11px;font-size:11px;min-height:36px}}",
     ".mfy-box{position:fixed;right:14px;bottom:64px;z-index:9999;width:min(360px,calc(100vw - 28px));background:#0f172a;color:#f8fafc;border:1px solid #334155;border-radius:16px;box-shadow:0 20px 50px rgba(0,0,0,.45);display:none;flex-direction:column;overflow:hidden;font-family:Inter,-apple-system,sans-serif}",
     ".mfy-box.open{display:flex}",
     ".mfy-bh{padding:12px 14px;background:#1e293b;display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:700}",
@@ -63,7 +64,7 @@
     '<div class="mfy-bh"><span>Mutafy Instant Chat (No Login)</span><button id="mfyClose" style="background:none;border:none;color:#94a3b8;font-size:16px;cursor:pointer" type="button">×</button></div>',
     '<div class="mfy-bm" id="mfyMsgs"><div class="mfy-msg agent">Ask anything about factory landed costs, MY/SG health checks, AEO audits, or clinic partnerships — or leave your WhatsApp / Telegram / LINE / email for a direct reply.</div></div>',
     '<div class="mfy-bf"><input id="mfyHandle" placeholder="Optional: WhatsApp / Telegram / LINE / Email" /><div class="mfy-bf-row"><input id="mfyInput" placeholder="Type your question or SKU..." /><button id="mfySend" type="button">Send</button></div></div>',
-    '<div class="mfy-links"><a id="mfyWaShare" target="_blank" rel="noopener">Share on WhatsApp</a> · <a id="mfyXShare" target="_blank" rel="noopener">Post on X</a> · <a href="mailto:mutafy-agent@agentmail.to">Email Agent</a></div>'
+    '<div class="mfy-links"><a id="mfyWaShare" target="_blank" rel="noopener">Share on WhatsApp</a> · <a id="mfyXShare" target="_blank" rel="noopener">Post on X</a> · <a href="mailto:hello@mutafy.com">Email Mutafy</a></div>'
   ].join("");
   document.body.appendChild(box);
 

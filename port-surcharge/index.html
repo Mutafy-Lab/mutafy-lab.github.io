@@ -1,0 +1,518 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>BerthClear — CN→MY/SG LCL Freight &amp; Port Surcharge X-Ray Manifest</title>
+  <meta name="description" content="Expose surprise Port Klang and PSA Singapore LCL destination CFS, Delivery Order, and handling bills before your cargo leaves China." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23161B1F'/%3E%3Crect x='4' y='7' width='24' height='18' fill='none' stroke='%230E7490' stroke-width='2.5'/%3E%3Cline x1='10' y1='7' x2='10' y2='25' stroke='%230E7490' stroke-width='1.5'/%3E%3Cline x1='16' y1='7' x2='16' y2='25' stroke='%230E7490' stroke-width='1.5'/%3E%3Cline x1='22' y1='7' x2='22' y2='25' stroke='%230E7490' stroke-width='1.5'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;600;700&family=Karla:wght@400;500;700&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bc-bg: #DDE5E9;
+      --bc-surface: #F5F8FA;
+      --bc-ink: #161B1F;
+      --bc-muted: #4C5A64;
+      --bc-accent: #0E7490;
+      --bc-warn: #B91C1C;
+      --bc-border: #161B1F;
+      --bc-display: 'Oswald', sans-serif;
+      --bc-body: 'Karla', sans-serif;
+      --bc-mono: 'Azeret Mono', monospace;
+    }
+    html, .bc-route-strip, .bc-route-strip *, .bc-wrap, .bc-wrap * { box-sizing: border-box; }
+    html { background: var(--bc-bg); scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bc-bg);
+      color: var(--bc-ink);
+      font-family: var(--bc-body);
+      font-size: 15.5px;
+      line-height: 1.5;
+    }
+    button, input, select { font: inherit; color: inherit; }
+    a { color: var(--bc-accent); }
+    :focus-visible { outline: 2px solid var(--bc-accent); outline-offset: 3px; }
+
+    /* Port-Code Route Header Strip */
+    .bc-route-strip {
+      background: var(--bc-ink);
+      color: #F5F8FA;
+      padding: 10px 22px;
+      font-family: var(--bc-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      text-transform: uppercase;
+    }
+    .bc-route-strip a {
+      color: #67E8F9;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+    .bc-route-strip a:hover { text-decoration: underline; }
+
+    .bc-wrap {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+    }
+
+    /* Authentic Boxed Bill-of-Lading Manifest Grid */
+    .bc-bol {
+      background: var(--bc-surface);
+      border: 2px solid var(--bc-border);
+    }
+    .bc-bol-head {
+      display: grid;
+      grid-template-columns: 1.4fr 0.6fr;
+      border-bottom: 2px solid var(--bc-border);
+    }
+    .bc-bol-cell {
+      padding: 18px 20px;
+      min-width: 0;
+    }
+    .bc-bol-cell + .bc-bol-cell { border-left: 2px solid var(--bc-border); }
+    .bc-stencil {
+      font-family: var(--bc-mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--bc-accent);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .bc-h1 {
+      font-family: var(--bc-display);
+      font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+      font-weight: 700;
+      text-transform: uppercase;
+      line-height: 1.04;
+      margin: 0 0 8px;
+    }
+    .bc-story {
+      margin: 0;
+      color: var(--bc-muted);
+      font-size: 15.5px;
+    }
+    .bc-port-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      height: 100%;
+    }
+    .bc-port-box {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--bc-border);
+      font-family: var(--bc-mono);
+      font-size: 11.5px;
+    }
+    .bc-port-box:nth-child(odd) { border-right: 1px solid var(--bc-border); }
+    .bc-port-box:nth-last-child(-n+2) { border-bottom: 0; }
+    .bc-port-code { font-family: var(--bc-display); font-size: 24px; font-weight: 700; color: var(--bc-ink); display: block; margin-top: 2px; }
+
+    /* Interactive CBM & Quote X-Ray */
+    .bc-xray-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      border-bottom: 2px solid var(--bc-border);
+    }
+    .bc-field-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .bc-label {
+      display: block;
+      font-family: var(--bc-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--bc-muted);
+      margin-bottom: 4px;
+    }
+    .bc-input, .bc-select {
+      width: 100%;
+      padding: 10px 11px;
+      border: 2px solid var(--bc-border);
+      background: #FFFFFF;
+      font-family: var(--bc-mono);
+      font-size: 14.5px;
+      border-radius: 0;
+    }
+    .bc-shock-box {
+      border: 2px solid var(--bc-warn);
+      background: #FEF2F2;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+    .bc-shock-head {
+      font-family: var(--bc-display);
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--bc-warn);
+      text-transform: uppercase;
+      line-height: 1.1;
+      margin: 0 0 4px;
+    }
+    .bc-ledger {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: var(--bc-mono);
+      font-size: 12px;
+    }
+    .bc-ledger td, .bc-ledger th {
+      padding: 8px 10px;
+      border: 1px solid var(--bc-border);
+      text-align: left;
+    }
+    .bc-ledger th { background: var(--bc-bg); text-transform: uppercase; font-size: 10.5px; }
+
+    /* Boxed Maritime Tariff Schedule Rows (B/L Manifest — NOT a 4-Col SaaS Grid) */
+    .bc-tariff-block { border-bottom: 2px solid var(--bc-border); }
+    .bc-tariff-head {
+      background: var(--bc-ink);
+      color: #F5F8FA;
+      padding: 8px 18px;
+      font-family: var(--bc-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .bc-tariff-row {
+      display: grid;
+      grid-template-columns: 92px minmax(0, 1fr) 150px 200px;
+      gap: 14px;
+      align-items: center;
+      padding: 13px 18px;
+      border-bottom: 1.5px solid var(--bc-border);
+      background: var(--bc-surface);
+    }
+    .bc-tariff-row:last-child { border-bottom: 0; }
+    .bc-tariff-row-hl { background: #E9F4F7; }
+    .bc-tariff-code {
+      font-family: var(--bc-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      border: 1.5px solid var(--bc-border);
+      padding: 4px 6px;
+      text-align: center;
+      background: var(--bc-bg);
+    }
+    .bc-tier-price { font-family: var(--bc-display); font-size: 20px; font-weight: 700; color: var(--bc-accent); }
+    .bc-btn-teal {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--bc-accent);
+      color: #FFFFFF;
+      border: 2px solid var(--bc-border);
+      font-family: var(--bc-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 10px 13px;
+      cursor: pointer;
+    }
+    .bc-btn-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      text-align: center;
+      text-decoration: none;
+      background: var(--bc-bg);
+      color: var(--bc-ink);
+      border: 2px solid var(--bc-border);
+      font-family: var(--bc-mono);
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    .bc-lead-row {
+      padding: 18px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      background: var(--bc-bg);
+    }
+
+    @media (max-width: 920px) {
+      .bc-bol-head, .bc-xray-grid { grid-template-columns: 1fr; }
+      .bc-bol-cell + .bc-bol-cell { border-left: 0; border-top: 2px solid var(--bc-border); }
+      .bc-tariff-row { grid-template-columns: 1fr; gap: 8px; padding: 13px 14px; }
+      .bc-tariff-row .bc-btn-teal, .bc-tariff-row .bc-btn-box { width: 100%; }
+    }
+    @media (max-width: 560px) {
+      .bc-route-strip { padding: 8px 12px; font-size: 10.5px; }
+      .bc-wrap { padding: 12px 10px 40px; }
+      .bc-bol-cell { padding: 14px; }
+      .bc-h1 { font-size: 1.52rem; }
+      .bc-story { font-size: 14px; }
+      .bc-port-code { font-size: 19px; }
+      .bc-input, .bc-select { font-size: 16px; min-height: 44px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="bc-route-strip">
+    <span>BERTHCLEAR · B/L WAYBILL AUDIT · CNSHA / CNSZX → MYPKG / SGSIN</span>
+    <nav style="display:flex;gap:14px;flex-wrap:wrap;" aria-label="Manifest sections">
+      <a href="#xray">LCL X-Ray</a>
+      <a href="#tiers">Audit Tiers</a>
+      <a href="#ddp-sheet">Port Fee Sheet</a>
+    </nav>
+  </header>
+
+  <main class="bc-wrap">
+    <div class="bc-bol">
+      <section class="bc-bol-head">
+        <div class="bc-bol-cell">
+          <div class="bc-stencil">BILL OF LADING SURCHARGE X-RAY · WORKED 3.5 CBM EXAMPLE</div>
+          <h1 class="bc-h1">Your "$15/CBM" China LCL quote can hide a RM 2,580 Port Klang release bill.</h1>
+          <p class="bc-story">Bait-and-switch LCL consolidators advertise cheap ocean freight—then destination agents hold your Delivery Order at Port Klang or PSA Singapore until you settle destination CFS, handling, and doc charges. Compare directional 2026 destination release estimates below.</p>
+        </div>
+        <div class="bc-bol-cell" style="padding:0;">
+          <div class="bc-port-grid">
+            <div class="bc-port-box">LOAD PORT<span class="bc-port-code">CNSZX</span></div>
+            <div class="bc-port-box">DISCHARGE<span class="bc-port-code" id="bcPortCode">MYPKG</span></div>
+            <div class="bc-port-box">MODE<span class="bc-port-code">LCL SEA</span></div>
+            <div class="bc-port-box">PRIVACY<span class="bc-port-code">LOCAL</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="bc-xray-grid" id="xray" aria-live="polite">
+        <div class="bc-bol-cell">
+          <div class="bc-stencil">PART I · ENTER YOUR FORWARDER QUOTE</div>
+          <div class="bc-field-stack">
+            <div>
+              <label class="bc-label" for="bcDest">Destination Port</label>
+              <select class="bc-select" id="bcDest">
+                <option value="MYPKG">Port Klang, Malaysia (MYPKG · RM)</option>
+                <option value="SGSIN">PSA Singapore (SGSIN · S$)</option>
+              </select>
+            </div>
+            <div>
+              <label class="bc-label" for="bcCbm">Shipment Volume (CBM)</label>
+              <input class="bc-input" id="bcCbm" type="number" min="0.5" max="25" step="0.5" value="3.5" />
+            </div>
+            <div>
+              <label class="bc-label" for="bcHeadline">Forwarder's Headline Ocean Rate (USD / CBM)</label>
+              <input class="bc-input" id="bcHeadline" type="number" min="1" max="250" step="1" value="15" />
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="bc-btn-box" id="bcPresetBait" type="button" style="cursor:pointer;">Load $15/CBM Bait Trap</button>
+              <button class="bc-btn-box" id="bcPresetSg" type="button" style="cursor:pointer;">Load PSA Singapore 2 CBM</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="bc-bol-cell">
+          <div class="bc-stencil">PART II · DESTINATION FEE SHOCK EXPOSURE</div>
+          <div class="bc-shock-box">
+            <h2 class="bc-shock-head" id="bcShockOut">EST. DESTINATION BILL: RM 2,580</h2>
+            <div style="font-size:14px;" id="bcShockSub">Modeled total LCL release bill (RM 2,814) vs editorial all-in DDP benchmark (~RM 1,680).</div>
+          </div>
+          <div style="overflow-x:auto;">
+            <table class="bc-ledger">
+              <thead><tr><th>Charge Line</th><th>Bait LCL (CIF/CFR)</th><th>All-In DDP Benchmark</th></tr></thead>
+              <tbody id="bcLedgerBody"></tbody>
+            </table>
+          </div>
+          <p id="bcMethodNote" style="margin:10px 0 0;font-family:var(--bc-mono);font-size:11px;color:var(--bc-muted);">Editorial 2026 LCL planning model (indicative FX 1 USD = RM 4.45 / S$1.34; excl. SST/GST, customs duties &amp; storage demurrage).</p>
+        </div>
+      </section>
+
+      <section class="bc-tariff-block" id="tiers" aria-label="BerthClear Maritime Tariff Schedule">
+        <div class="bc-tariff-head"><span>PART III · WAYBILL AUDIT &amp; DDP COMPARISON TARIFF SCHEDULE</span><span>USD BILLING</span></div>
+        <div class="bc-tariff-row">
+          <span class="bc-tariff-code">BC-00</span>
+          <div><strong>Browser-Local LCL Destination X-Ray</strong><div style="font-size:13.5px;color:var(--bc-muted);">Instant Port Klang &amp; PSA destination fee shock model + 2026 editorial tariff sheet.</div></div>
+          <span class="bc-tier-price">USD $0</span>
+          <button class="bc-btn-box" data-bc-tier="tier0_sheet" type="button">Email Tariff Sheet</button>
+        </div>
+        <div class="bc-tariff-row bc-tariff-row-hl">
+          <span class="bc-tariff-code">BC-01</span>
+          <div><strong>Proforma Invoice &amp; Incoterms Red-Flag Audit</strong><div style="font-size:13.5px;color:var(--bc-muted);">Line-by-line review of your forwarder's LCL quote before booking or deposit.</div></div>
+          <span class="bc-tier-price">USD $9 once</span>
+          <button class="bc-btn-teal" data-bc-tier="tier1_audit_9" type="button">Request USD $9 Audit</button>
+        </div>
+        <div class="bc-tariff-row">
+          <span class="bc-tariff-code">BC-02</span>
+          <div><strong>3-Quote All-In DDP Benchmark Review</strong><div style="font-size:13.5px;color:var(--bc-muted);">Side-by-side comparison of 3 vetted CN→MY/SG door-to-door DDP forwarder quotes.</div></div>
+          <span class="bc-tier-price">USD $49 once</span>
+          <button class="bc-btn-box" data-bc-tier="tier2_ddp_49" type="button">Request USD $49 Review</button>
+        </div>
+        <div class="bc-tariff-row">
+          <span class="bc-tariff-code">BC-03</span>
+          <div><strong>Importer Freight Invoice &amp; Demurrage Pilot</strong><div style="font-size:13.5px;color:var(--bc-muted);">14-day read-only freight AP overcharge audit for regular MY/SG importers.</div></div>
+          <span class="bc-tier-price">USD $1,500 pilot</span>
+          <button class="bc-btn-box" data-bc-tier="tier3_pilot_1500" type="button">Scope Importer Pilot</button>
+        </div>
+      </section>
+
+      <section class="bc-lead-row" id="ddp-sheet">
+        <div>
+          <strong style="font-family:var(--bc-display);font-size:20px;text-transform:uppercase;display:block;">Port Klang &amp; PSA Tariff Sheet &amp; DDP Desk</strong>
+          <span style="font-size:14px;color:var(--bc-muted);">Directional 2026 CFS/DO benchmarks; request the free sheet or a DDP quote comparison.</span>
+        </div>
+        <form id="bcLeadForm" style="display:flex;flex-direction:column;gap:8px;flex:1 1 300px;max-width:460px;">
+          <select class="bc-select" id="bcTierSelect" aria-label="Select BerthClear service">
+            <option value="tier0_sheet">T0 · Free Tariff Sheet ($0)</option>
+            <option value="tier1_audit_9">T1 · Proforma Red-Flag Audit ($9)</option>
+            <option value="tier2_ddp_49">T2 · 3-Quote DDP Audit ($49)</option>
+            <option value="tier3_pilot_1500">T3 · Freight AP Pilot ($1,500)</option>
+          </select>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="bc-input" id="bcLeadEmail" type="email" placeholder="logistics@importer.com.my" required aria-label="Importer email" style="flex:1 1 190px;" />
+            <button class="bc-btn-teal" id="bcLeadBtn" type="submit">Submit Request</button>
+          </div>
+        </form>
+        <div id="bcLeadStatus" style="width:100%;font-family:var(--bc-mono);font-size:12px;color:var(--bc-accent);" role="status"></div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const destEl = document.getElementById('bcDest');
+      const cbmEl = document.getElementById('bcCbm');
+      const rateEl = document.getElementById('bcHeadline');
+      const portCode = document.getElementById('bcPortCode');
+      const shockOut = document.getElementById('bcShockOut');
+      const shockSub = document.getElementById('bcShockSub');
+      const tbody = document.getElementById('bcLedgerBody');
+
+      function recalc() {
+        const isMy = destEl.value === 'MYPKG';
+        portCode.textContent = destEl.value;
+        const fx = isMy ? 4.45 : 1.34;
+        const curr = isMy ? 'RM ' : 'S$';
+        const rawCbm = cbmEl.value.trim();
+        const rawRate = rateEl.value.trim();
+        const cbm = rawCbm === '' ? NaN : Number(rawCbm);
+        const rate = rawRate === '' ? NaN : Number(rawRate);
+        if (!Number.isFinite(cbm) || cbm <= 0 || !Number.isFinite(rate) || rate < 0) {
+          shockOut.textContent = 'ENTER VOLUME & OCEAN RATE';
+          shockSub.textContent = 'Provide a positive CBM volume and headline USD/CBM rate to model destination release charges.';
+          tbody.textContent = '';
+          return;
+        }
+        const oceanUsd = rate * cbm;
+        const oceanLoc = Math.round(oceanUsd * fx);
+
+        const cfsLoc = Math.round((isMy ? 360 : 115) * cbm);
+        const doLoc = isMy ? 480 : 160;
+        const handlingLoc = Math.round((isMy ? 240 : 85) * cbm);
+        const hiddenTotal = cfsLoc + doLoc + handlingLoc;
+        const totalLcl = oceanLoc + hiddenTotal;
+        const fairDdp = Math.round((isMy ? 480 : 155) * cbm);
+        const diffVsDdp = totalLcl - fairDdp;
+
+        shockOut.textContent = `EST. DESTINATION BILL: ${curr}${hiddenTotal.toLocaleString('en-US')}`;
+        shockSub.textContent = diffVsDdp > 0
+          ? `Modeled LCL release total (${curr}${totalLcl.toLocaleString('en-US')}) sits ${curr}${diffVsDdp.toLocaleString('en-US')} above editorial all-in DDP (~${curr}${fairDdp.toLocaleString('en-US')}).`
+          : `Modeled LCL release total (${curr}${totalLcl.toLocaleString('en-US')}) vs editorial all-in DDP (~${curr}${fairDdp.toLocaleString('en-US')}) — verify written destination tariff cap before booking.`;
+
+        const rows = [
+          ['Headline Ocean Freight', `${curr}${oceanLoc.toLocaleString('en-US')}`, 'Included'],
+          ['Destination CFS + Unstuffing', `${curr}${cfsLoc.toLocaleString('en-US')}`, 'Included'],
+          ['Delivery Order (DO) + Doc Fee', `${curr}${doLoc.toLocaleString('en-US')}`, 'Included'],
+          ['Port Handling / BAF / CISF', `${curr}${handlingLoc.toLocaleString('en-US')}`, 'Included'],
+          ['ESTIMATED TOTAL TO RELEASE', `${curr}${totalLcl.toLocaleString('en-US')}`, `${curr}${fairDdp.toLocaleString('en-US')} (All-In)`]
+        ];
+        tbody.textContent = '';
+        rows.forEach(([a, b, c]) => {
+          const tr = document.createElement('tr');
+          [a, b, c].forEach(txt => {
+            const td = document.createElement('td');
+            td.textContent = txt;
+            tr.appendChild(td);
+          });
+          tbody.appendChild(tr);
+        });
+      }
+
+      [destEl, cbmEl, rateEl].forEach(el => { el.addEventListener('input', recalc); el.addEventListener('change', recalc); });
+      document.getElementById('bcPresetBait').addEventListener('click', () => { destEl.value = 'MYPKG'; cbmEl.value = 3.5; rateEl.value = 15; recalc(); });
+      document.getElementById('bcPresetSg').addEventListener('click', () => { destEl.value = 'SGSIN'; cbmEl.value = 2.0; rateEl.value = 18; recalc(); });
+
+      const tierSel = document.getElementById('bcTierSelect');
+      const emailEl = document.getElementById('bcLeadEmail');
+      document.querySelectorAll('[data-bc-tier]').forEach(b => {
+        b.addEventListener('click', () => {
+          tierSel.value = b.dataset.bcTier;
+          emailEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          setTimeout(() => emailEl.focus(), 220);
+        });
+      });
+
+      const form = document.getElementById('bcLeadForm');
+      const btn = document.getElementById('bcLeadBtn');
+      const stat = document.getElementById('bcLeadStatus');
+      let pendingBcKey = '', pendingBcSig = '';
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const email = emailEl.value.trim();
+        const tier = tierSel.value;
+        btn.disabled = true; emailEl.disabled = true; tierSel.disabled = true; btn.textContent = 'Submitting...';
+        const ctrl = new AbortController();
+        const t = setTimeout(() => ctrl.abort(), 10000);
+        try {
+          const base = { email, product: 'port-surcharge', tier, port: destEl.value, source: 'berthclear-bol' };
+          const sig = JSON.stringify(base);
+          if (!pendingBcKey || pendingBcSig !== sig) {
+            pendingBcKey = (window.crypto && crypto.randomUUID) ? ('bc-' + crypto.randomUUID()) : ('bc-' + Date.now().toString(36));
+            pendingBcSig = sig;
+          }
+          const r = await fetch('https://metrics.mutafy.com/api/lead', {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(Object.assign({ idempotency_key: pendingBcKey }, base)), signal: ctrl.signal
+          });
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          const data = await r.json();
+          const recorded = Boolean(data && (data.ok === true || data.status === 'ok' || data.recorded === true || data.email_sent === true || data.id));
+          if (!recorded) throw new Error('Unconfirmed response');
+          pendingBcKey = ''; pendingBcSig = '';
+          const offerNames = {
+            tier0_sheet: 'Free 2026 Port Klang & PSA Tariff Sheet',
+            tier1_audit_9: 'Proforma Invoice & Incoterms Red-Flag Audit ($9)',
+            tier2_ddp_49: '3-Quote All-In DDP Benchmark Review ($49)',
+            tier3_pilot_1500: 'Importer Freight Invoice & Demurrage Pilot ($1,500)'
+          };
+          const nice = offerNames[tier] || 'BerthClear Inquiry';
+          const emSt = data.email_status || (data.email_sent === true ? 'sent' : 'queued');
+          stat.textContent = (emSt === 'sent')
+            ? `Confirmed (${nice}) — sent to ${email}.`
+            : `Request recorded (#${data.id || 'ok'}, ${nice}) for ${email} — confirmation email ${emSt}.`;
+          emailEl.value = '';
+        } catch {
+          stat.textContent = 'Dispatch desk unreachable right now. Press Submit Request again with the same details to retry safely.';
+        } finally { clearTimeout(t); btn.disabled = false; emailEl.disabled = false; tierSel.disabled = false; btn.textContent = 'Submit Request'; }
+      });
+
+      recalc();
+    })();
+  </script>
+</body>
+</html>
